@@ -23,28 +23,28 @@ const Main = () => {
 
   const [params, setParams] = useState(null)
 
-  const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
+  const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
 
-  const [filters, setFilters] = useQueryParams({
-    name: withDefault(StringParam, '') || '',
-    phone_number: withDefault(StringParam, '') || '',
-    id: withDefault(StringParam, '') || '',
-    national_number: withDefault(StringParam, '') || '',
-    city: withDefault(StringParam, '') || '',
-    date: withDefault(StringParam, '') || ''
-  })
+  // const [filters, setFilters] = useQueryParams({
+  //   name: withDefault(StringParam, '') || '',
+  //   phone_number: withDefault(StringParam, '') || '',
+  //   id: withDefault(StringParam, '') || '',
+  //   national_number: withDefault(StringParam, '') || '',
+  //   city: withDefault(StringParam, '') || '',
+  //   date: withDefault(StringParam, '') || ''
+  // })
 
-  useEffect(() => {
-    setParams({
-      name: filters?.name,
-      phone_number: filters?.phone_number,
-      id: filters?.id,
-      national_number: filters?.national_number,
-      city: filters?.city,
-      date: filters?.date
-    })
-  }, [filters])
+  // useEffect(() => {
+  //   setParams({
+  //     name: filters?.name,
+  //     phone_number: filters?.phone_number,
+  //     id: filters?.id,
+  //     national_number: filters?.national_number,
+  //     city: filters?.city,
+  //     date: filters?.date
+  //   })
+  // }, [filters])
 
 
   const imgRef = useRef()
@@ -120,11 +120,11 @@ const Main = () => {
           </HStack>
         </HStack>
         <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {
+          {/* {
             cams?.map((item) => (
               <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
             ))
-          }
+          } */}
         </SimpleGrid>
         <HStack w={'100%'} justifyContent={'space-between'}>
           <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
@@ -138,11 +138,11 @@ const Main = () => {
           </HStack>
         </HStack>
         <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {
+          {/* {
             dataMobile?.map((item) => (
               <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
             ))
-          }
+          } */}
         </SimpleGrid>
         <HStack w={'100%'} justifyContent={'space-between'}>
           <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین خارجی</Text>
@@ -156,10 +156,10 @@ const Main = () => {
           </HStack>
         </HStack>
         <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {Object.keys(cameras)?.map(camId =>
+          {/* {Object.keys(cameras)?.map(camId =>
             <CameraCard type={'external'} id={camId} />
 
-          )}
+          )} */}
         </SimpleGrid>
       </VStack>
     </HStack>
