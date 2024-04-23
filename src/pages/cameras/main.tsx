@@ -116,7 +116,7 @@ const Main = () => {
                 مشاهده بیشتر
               </Link>
             </Text>
-            <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+            {/* <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} /> */}
           </HStack>
         </HStack>
         <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
@@ -134,7 +134,7 @@ const Main = () => {
                 مشاهده بیشتر
               </Link>
             </Text>
-            <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+            {/* <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} /> */}
           </HStack>
         </HStack>
         <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
@@ -152,7 +152,7 @@ const Main = () => {
                 مشاهده بیشتر
               </Link>
             </Text>
-            <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} />
+            {/* <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} /> */}
           </HStack>
         </HStack>
         <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
