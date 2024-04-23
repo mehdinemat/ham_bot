@@ -12,14 +12,16 @@ import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-quer
 import { Link } from 'react-router-dom';
 const settings = {
 
-  infinite: true,
+  infinite: false,
   speed: 500,
   slidesToShow: 2,
   slidesToScroll: 1,
   centerMode: true,
   centerPadding: '40px',   // Adjusts the space around the centered item
   focusOnSelect: true,
-  arrows: false
+  arrows: false,
+  variableWidth: false,
+  rtl: true,
 };
 
 const cdn = 'https://cdn.d.aiengines.ir/'
@@ -73,14 +75,13 @@ const FaceCard = ({ item }) => {
             </VStack>
 
           </GridItem>
-          <GridItem height={'100%'} width={'100%'} as={Stack} position={'relative'} area={'frame'}>
-
+          <GridItem height={'100%'} as={Stack} position={'relative'} area={'frame'}>
             <Image
               height={'100%'}
               border={'1px'}
               borderColor={'white'}
               w={'50%'}
-              fit={''}
+              fit={'cover'}
               src={`${cdn}${item?.face_url}`}
               alt='Green double couch with wooden legs'
               borderRadius='md'
@@ -148,6 +149,9 @@ const FaceCard = ({ item }) => {
             </Stack>}
             {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)">
               <Slider {...settings} >
+                {console.log(item?.identification_result?.find((it) => (
+                  it?.method == 'findface'
+                ))?.identities)}
                 {
                   item?.identification_result?.find((it) => (
                     it?.method == 'findface'
@@ -163,6 +167,14 @@ const FaceCard = ({ item }) => {
                         alt="Green double couch with wooden legs"
                         borderRadius="md"
                       />
+                      <HStack mt={'50px'}>
+                        <Text color={'white'} fontSize={'xs'}>نام:</Text>
+                        <Text color={'white'} fontSize={'xs'}>{iden?.name}</Text>
+                      </HStack>
+                      <HStack>
+                        <Text color={'white'} fontSize={'xs'}>اعتماد</Text>
+                        <Text color={'white'} fontSize={'xs'}>{iden?.confidence}</Text>
+                      </HStack>
                     </Box>
                   ))
                 }
