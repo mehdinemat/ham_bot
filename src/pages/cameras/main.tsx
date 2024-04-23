@@ -105,9 +105,9 @@ const Main = () => {
 
 
   return (
-    <HStack>
+    <HStack w={'100%'}>
       {/* <SubLayout /> */}
-     
+      <Text mr={'300px'} color={'white'}>sdgsdgsdg</Text>
     </HStack>
 
   )
