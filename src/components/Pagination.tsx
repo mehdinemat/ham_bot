@@ -2,7 +2,7 @@ import { Button, HStack, Text } from '@chakra-ui/react';
 import { IoArrowBackOutline, IoArrowForward } from "react-icons/io5";
 import convertToPersianNumber from './lib/convertPersianNumber';
 
-const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true  , limitPage}) => {
+const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, limitPage }) => {
   const pageNumbers = [];
   const maxPagesToShow = 5; // Adjust the number of pages to show
 
@@ -37,6 +37,17 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true  ,
           {convertToPersianNumber(number)}
         </Button>
       ))}
+      <Text color={'white'}>..</Text>
+      <Button
+        key={Math.round(totalPages)}
+        textColor={'white'}
+        onClick={() => onPageChange(Math.round(totalPages))}
+        backgroundColor={(currentPage === Math.round(totalPages)) ? 'white' : '#404099'}
+        color={(currentPage === Math.round(totalPages)) ? 'black' : 'white'}
+
+      >
+        {convertToPersianNumber(Math.round(totalPages))}
+      </Button>
       <Button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
