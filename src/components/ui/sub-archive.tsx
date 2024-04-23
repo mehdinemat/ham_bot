@@ -15,7 +15,7 @@ const SubArchive = () => {
     cam_id: withDefault(StringParam, ''),
     national_code: withDefault(StringParam, ''),
     date: withDefault(StringParam, ''),
-    page: withDefault(StringParam, ''),
+    page: withDefault(NumberParam, 1),
     unseen: withDefault(BooleanParam, true),
     deleted: withDefault(BooleanParam, false),
     confirmed: withDefault(BooleanParam, false),
