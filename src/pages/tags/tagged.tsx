@@ -1,0 +1,71 @@
+import { HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import React, { useEffect, useState } from 'react'
+import CameraCard from '../../components/card/camera-card'
+import Pagination from '../../components/Pagination'
+import SubArchive from '../../components/ui/sub-archive'
+import SubLayout from '../../components/ui/sub-layout'
+import { NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import useSWR from 'swr'
+
+const Tagged = () => {
+
+  const [filters, setFilters] = useQueryParams({
+    size: withDefault(NumberParam, 6),
+    name: withDefault(StringParam, ''),
+    phone_number: withDefault(StringParam, ''),
+    id: withDefault(StringParam, ''),
+    date: withDefault(StringParam, ''),
+    page: withDefault(NumberParam, 1)
+  })
+
+  const [params, setParams] = useState('')
+  useEffect(() => {
+    setParams({
+      size: filters?.size,
+      name: filters?.name || '',
+      phone_number: filters?.phone_number || '',
+      id: filters?.id || '',
+      date: filters?.date || '',
+      page: filters?.page
+    })
+  }, [filters])
+
+
+  const { data: dataUserVidoe, isLoading: isLoadingVideo, error: errorUserVideo } = useSWR(`/v1/analyze/get_video_by_id?${new URLSearchParams(params)}`, { refreshInterval: 5000 })
+  const { data: dataListUser, isLoading: isLoadingListUser, error: errorListUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true&${new URLSearchParams(params)}`, { refreshInterval: 5000, populateCache: true })
+
+
+  const handlePageChange = (pageNumber) => {
+    // setCurrentPage(pageNumber);
+    setFilters({ page: pageNumber })
+    // You can also fetch data from backend based on the selected page number
+  };
+
+  return (
+    <HStack>
+      <SubLayout />
+      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
+        <HStack w={'100%'} justifyContent={'space-between'}>
+
+        </HStack>
+        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+          <SimpleGrid columns={[2, 3, 3]} spacing={8} w={'100%'}  >
+            {
+              dataUserVidoe?.data?.map((item) => (
+                <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
+
+              ))
+            }
+          </SimpleGrid>
+          <Pagination currentPage={filters?.page}
+            totalPages={(dataUserVidoe?.total_counts) / 6 || 1}
+            onPageChange={handlePageChange}
+          />
+        </VStack>
+      </VStack>
+    </HStack>
+
+  )
+}
+
+export default Tagged

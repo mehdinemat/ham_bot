@@ -1,0 +1,98 @@
+import {
+  Box,
+  Button,
+  Checkbox,
+  Container,
+  FormControl,
+  FormLabel,
+  Heading,
+  HStack,
+  Input,
+  Link,
+  Stack,
+  Text
+} from '@chakra-ui/react'
+import axios from 'axios'
+import { useEffect } from 'react'
+import { useForm } from 'react-hook-form'
+import useSWRMutation from 'swr/mutation'
+import { baseUrl } from '../components/lib/api'
+import { useNavigate } from 'react-router-dom'
+import { useToast } from '@chakra-ui/react'
+
+const loginRequest = (url, { arg: { username, password } }) => axios.post(baseUrl + url, { username, password })
+
+export default function Login() {
+  const navigate = useNavigate();
+  const toast = useToast()
+
+  const { trigger: login, isMutating: isLogin, error, data } = useSWRMutation('/v1/users/login', loginRequest)
+  const { register, setValue, getValues, handleSubmit } = useForm()
+
+  useEffect(() => {
+    console.log(data)
+    if (data?.data?.token) {
+      localStorage.setItem('tokencameratracker', data?.data?.token)
+      navigate("/archive");
+    } else if (data) {
+      toast({
+        title: 'خطا.',
+        description: "نام کاربری یا رمز عبور اشتباست.",
+        status: 'warning',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  }, [data])
+
+  const handleSendForm = (e) => {
+    console.log(e)
+    login(e)
+  }
+
+  return (
+    <Container maxW="lg" py={{ base: '12', md: '24' }} px={{ base: '0', sm: '8' }} h={'100vh'}>
+      <Stack spacing="8">
+        <Stack spacing="6">
+          <Stack spacing={{ base: '2', md: '3' }} textAlign="center">
+            <Heading size={{ base: 'xs', md: 'sm' }} color="white">ورود به اکانت</Heading>
+            <Text color="white">
+              ثبت نام نکرده اید؟ <Link href="#">ثبت نام</Link>
+            </Text>
+          </Stack>
+        </Stack>
+        <Box
+          py={{ base: '0', sm: '8' }}
+          px={{ base: '4', sm: '10' }}
+          bg={{ base: 'transparent', sm: '#404099' }}
+          boxShadow={{ base: 'none', sm: 'md' }}
+          borderRadius={{ base: 'none', sm: 'xl' }}
+        >
+          <Stack as={'form'} spacing="6" onSubmit={handleSubmit(handleSendForm)}>
+            <Stack spacing="5">
+              <FormControl>
+                <FormLabel htmlFor="email" color="white">نام کاربری</FormLabel>
+                <Input id="username" type="text" {...register('username')} color={'white'} />
+              </FormControl>
+              <FormControl>
+                <FormLabel htmlFor="email" color="white">رمز عبور</FormLabel>
+                <Input id="password" type="password" {...register('password')} color={'white'} />
+              </FormControl>
+            </Stack>
+            <HStack justify="space-between">
+              <Checkbox defaultChecked color="white">مرا بخاطر بسپار</Checkbox>
+              <Button variant="text" size="sm" color="white">
+                فراموشی رمز عبور؟
+              </Button>
+            </HStack>
+            <Stack spacing="6">
+              <Button type='submit'>ورود</Button>
+              <HStack>
+              </HStack>
+            </Stack>
+          </Stack>
+        </Box>
+      </Stack>
+    </Container>
+  )
+}

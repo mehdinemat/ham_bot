@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react'
+import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+import { Stack } from '@chakra-ui/react'
+import MainLayout from '../src/components/ui/main-layout'
+import Main from './pages/cameras/main'
+import Entezami from './pages/cameras/entezami'
+import Mobile from './pages/cameras/mobile'
+import OutSide from './pages/cameras/outside'
+import Archive from './pages/archive'
+import Tagged from './pages/tags/tagged'
+import Frame from './pages/tags/frame'
+import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
+import { QueryParamProvider } from 'use-query-params';
+import { fetcher } from './components/lib/api'
+import { SWRConfig } from 'swr'
+import Login from './pages/login'
+import ProtectedRoute from './components/lib/protectedRoute'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+ 
+
+  return (
+    <BrowserRouter>
+      <QueryParamProvider adapter={ReactRouter6Adapter}>
+        <SWRConfig value={{ fetcher }}>
+          <Routes>
+            <Route path='/' element={<MainLayout />}>
+              <Route path='/' />
+              <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
+              <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
+              <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
+              <Route path='/outside' element={<ProtectedRoute><OutSide /></ProtectedRoute>} />
+              <Route path='/archive' element={<ProtectedRoute><Archive /></ProtectedRoute>} />
+              <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
+              <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
+            </Route>
+              <Route path='/login' element={<Login />} />
+          </Routes>
+        </SWRConfig>
+      </QueryParamProvider>
+    </BrowserRouter >
+  )
+}
+
+export default App

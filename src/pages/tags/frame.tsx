@@ -1,0 +1,77 @@
+import { Grid, HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import React, { useEffect, useState } from 'react'
+import CameraCard from '../../components/card/camera-card'
+import Pagination from '../../components/Pagination'
+import SubArchive from '../../components/ui/sub-archive'
+import SubLayout from '../../components/ui/sub-layout'
+import SubFrame from '../../components/ui/sub-frame'
+import FrameCard from '../../components/card/frame-card'
+import FaceCard from '../../components/card/face-card'
+import { useParams } from 'react-router-dom'
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import useSWR from 'swr'
+
+const Frame = () => {
+
+  const [params, setParams] = useState('')
+  const param = useParams()
+  const [filters, setFilters] = useQueryParams({
+    page: withDefault(NumberParam, 1),
+    agent_phone_number: withDefault(StringParam, ''),
+    agent_family: withDefault(StringParam, ''),
+    size: withDefault(NumberParam, 6),
+    detect: withDefault(BooleanParam, false)
+  })
+
+
+
+  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/analyze/agent_detection?${new URLSearchParams(params)}&video_id=${param?.id}${!filters.detect ? '&is_kandid=true' : '&is_kandid=false'}`, { refreshInterval: 5000 })
+
+
+  const handlePageChange = (pageNumber) => {
+    // setCurrentPage(pageNumber);
+    setFilters({ page: pageNumber })
+    // You can also fetch data from backend based on the selected page number
+  };
+
+  useEffect(() => {
+    setParams({
+      page: filters?.page,
+      agent_phone_number: filters?.agent_phone_number,
+      agent_family: filters?.agent_family,
+      size: filters?.size,
+      detect: filters?.detect
+    })
+  }, [filters])
+
+  return (
+    <VStack w={'100%'} h={'100%'}>
+      <HStack>
+        <SubFrame />
+        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
+
+          </HStack>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} height={'100%'}>
+            <SimpleGrid columns={[1, 1, 1]} spacing={8} w={'100%'}  >
+
+              {/* <FrameCard  /> */}
+              {
+                dataUser?.data?.map((item) => (
+                  <FaceCard item={item} />
+                ))
+              }
+            </SimpleGrid>
+            <Pagination currentPage={filters?.page}
+              totalPages={dataUser?.total_counts / 6 || 1}
+              onPageChange={handlePageChange}
+            />
+          </VStack>
+        </VStack>
+      </HStack>
+    </VStack>
+
+  )
+}
+
+export default Frame

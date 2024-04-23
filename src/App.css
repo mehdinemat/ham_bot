@@ -1,0 +1,144 @@
+#root {
+  margin: 0 auto;
+
+  text-align: center;
+  background-image: url('../public/back.jpg');
+  height: '100%';
+  /* Use viewport height to ensure it covers the full viewable area */
+  background-size: cover;
+  /* Cover ensures the background covers the entire container */
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.slick-center img {
+  transform: scale(1.7);
+  transition: transform 0.3s ease-in-out;
+}
+
+.slider-container .slick-slide img {
+  transition: transform 0.3s ease-in-out;
+  border: 1px solid white;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--chakra-radii-md);
+}
+
+.slider-container .slick-slide {
+  padding: 10px 30px;
+  /* This adds padding on the left and right of each slide */
+}
+
+.slider-container .slick-list {
+  margin: 0 -15px;
+  /* This negates the outer padding on the slider container to keep the edges flush */
+}
+
+.slider-container .slick-track,
+.slider-container .slick-list {
+  height: 100%;
+}
+
+.slider-container {
+  height: 100%;
+  /* This ensures the Stack takes the full height you set */
+}
+
+.slick-slider,
+.slick-list,
+.slick-track {
+  height: 100% !important;
+  /* Ensures slick components take the full height */
+}
+
+.slick-slide>div {
+  height: 100%;
+  /* Ensures each slide div takes the full height */
+}
+
+.slick-slide>div {
+  display: flex;
+  /* Enables flexbox layout */
+  justify-content: center;
+  /* Centers content horizontally */
+  align-items: center;
+  /* Centers content vertically */
+  height: 100%;
+  /* Ensures the div takes full height of the slide */
+}
+
+.slick-slide img {
+  height: 40% !important;
+  /* Ensures images stretch to the full height of the slide */
+  object-fit: cover;
+  /* Adjusts how images fit into their container */
+}
+
+.slick-list,
+.slick-track {
+  height: 100%;
+  padding-top: 70px;
+}
+
+@media (max-width: 1600px) {
+  .slick-slide>div {
+    padding: 15px; 
+  }
+  .slick-slide img {
+    height: 50% !important;
+    /* Ensures images stretch to the full height of the slide */
+    object-fit: cover;
+    /* Adjusts how images fit into their container */
+  }
+  .slick-list,
+.slick-track {
+  height: 100%;
+  padding-top: 20px;
+}
+.slider-container .slick-slide {
+  padding: 0 0px;
+  /* This adds padding on the left and right of each slide */
+}
+}
+
+
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}

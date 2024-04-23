@@ -1,0 +1,85 @@
+import { HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import React, { useEffect, useState } from 'react'
+import CameraCard from '../components/card/camera-card'
+import Pagination from '../components/Pagination'
+import SubArchive from '../components/ui/sub-archive'
+import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import useSWR from 'swr'
+
+const Archive = () => {
+
+  const [params, setParams] = useState('')
+  const limitPage = 9
+
+  const { data: dataArchive, isLoading, error, mutate } = useSWR(`/v1/camera_manager/archive_video?${new URLSearchParams(params)}`, { refreshInterval: 5000 })
+  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR('/v1/camera_manager/get_camera_id_to_name?all=true', { refreshInterval: 5000, populateCache: true })
+
+  const [filters, setFilters] = useQueryParams({
+    name: withDefault(StringParam, ''),
+    phone_number: withDefault(StringParam, ''),
+    cam_id: withDefault(StringParam, ''),
+    national_code: withDefault(StringParam, ''),
+    date: withDefault(StringParam, ''),
+    page: withDefault(StringParam, 1),
+    unseen: withDefault(BooleanParam, true),
+    deleted: withDefault(BooleanParam, false),
+    confirmed: withDefault(BooleanParam, false),
+    camera: withDefault(BooleanParam, false),
+    contention: withDefault(BooleanParam, false),
+    size: withDefault(StringParam, 6)
+  })
+
+  useEffect(() => {
+    setParams({
+      name: filters?.name,
+      phone_number: filters?.phone_number,
+      cam_id: filters?.cam_id,
+      national_code: filters?.national_code,
+      date: filters?.date,
+      page: filters?.page,
+      unseen: filters?.unseen,
+      deleted: filters?.deleted,
+      confirmed: filters?.confirmed,
+      camera: filters?.camera,
+      contention: filters?.contention,
+      size: filters?.size || 6
+    })
+  }, [filters])
+
+
+  const handlePageChange = (pageNumber) => {
+    // setCurrentPage(pageNumber);
+    setFilters({ page: pageNumber })
+    // You can also fetch data from backend based on the selected page number
+  };
+
+  return (
+    <HStack w={'100%'}>
+      <SubArchive />
+      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} w={'100%'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'}>
+        <HStack w={'100%'} justifyContent={'space-between'}>
+
+        </HStack>
+        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+          <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+            {
+              dataArchive?.data?.map((item) => (
+                <CameraCard type={'archive'} item={item} dataUser={dataUser} />
+              ))
+            }
+          </SimpleGrid>
+          {
+            (dataArchive?.total_count > 5) && <Pagination currentPage={parseInt(filters?.page)}
+              totalPages={(dataArchive?.total_count) / 6}
+              onPageChange={handlePageChange}
+              limitPage={6}
+            />
+          }
+        </VStack>
+      </VStack>
+    </HStack>
+
+  )
+}
+
+export default Archive
