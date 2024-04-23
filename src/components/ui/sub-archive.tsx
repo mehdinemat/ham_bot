@@ -1,7 +1,7 @@
 import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, Checkbox } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React, { useEffect, useState } from 'react'
-import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import { DebouncedInput } from '../base/input'
 import useSWR from 'swr'
 
@@ -21,7 +21,7 @@ const SubArchive = () => {
     confirmed: withDefault(BooleanParam, false),
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
-    limitPage: withDefault(StringParam, 9),
+    limitPage: withDefault(NumberParam, 9),
   })
 
   useEffect(() => {
