@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 export const baseUrl = 'https://api.d.aiengines.ir/camera_backend';
 
 axios.interceptors.request.use(function (config) {
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("tokencameratracker");
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -27,7 +27,7 @@ api.interceptors.response.use(response => {
 }, error => {
   if (error.response && error.response.status === 401) {
     // Redirect to login page
-    localStorage.removeItem('token')
+    localStorage.removeItem('tokencameratracker')
     history.push('/login');
     window.location.reload()
   }
