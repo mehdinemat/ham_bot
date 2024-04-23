@@ -112,6 +112,18 @@ const CameraCard = ({ type, item, dataUser, src, id }) => {
           </VStack>
 
         }
+        {
+          type == 'mobile' && <VStack w={'100%'} p={4}>
+            <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+              <Text color={'white'}>نام عامل:</Text>
+              <Text color={'white'}>{dataUser?.data?.[item]?.name} {`(${dataUser?.data?.[item]?.type})`}</Text>
+            </HStack>
+            <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+              <Text textColor={'gray.100'} fontSize={'xs'} >اطلاعات عامل:</Text>
+              <Text textColor={'gray.100'} fontSize={'xs'} pr={'10px'}>{dataUser?.data?.[item]?.phone_number + ' | ' + item}</Text>
+            </VStack>
+          </VStack>
+        }
       </CardBody>
     </Card>
   )

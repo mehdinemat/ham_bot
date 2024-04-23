@@ -17,6 +17,7 @@ const Mobile = () => {
   })
 
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
+  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
 
   const handlePageChange = (pageNumber) => {
     // setCurrentPage(pageNumber);
@@ -33,7 +34,7 @@ const Mobile = () => {
 
         </HStack>
         <VStack h={'100%'} justifyContent={'space-between'}>
-          <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               dataMobile?.map((item) => (
                 <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
