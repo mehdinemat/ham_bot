@@ -30,6 +30,7 @@ function App() {
         <SWRConfig value={{ fetcher }}>
           <Routes>
             <Route path='/' element={<MainLayout />}>
+            </Route>
               <Route path='/' />
               <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
               <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
@@ -37,7 +38,6 @@ function App() {
               <Route path='/archive' element={<ProtectedRoute><Archive /></ProtectedRoute>} />
               <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
               <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
-            </Route>
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>
