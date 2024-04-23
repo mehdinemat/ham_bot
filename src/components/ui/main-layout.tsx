@@ -19,7 +19,7 @@ const menuList = [
   { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline /> }
 ]
 
-const MainLayout = () => {
+const MainLayout = ({children}) => {
 
   const location = useLocation()
   const navigate = useNavigate()
@@ -95,7 +95,8 @@ const MainLayout = () => {
           {/* Add more items as needed */}
         </VStack>
       </Box >
-      <Outlet />
+      {children}
+      {/* <Outlet /> */}
     </Stack>
   )
 }

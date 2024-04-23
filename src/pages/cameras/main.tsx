@@ -8,6 +8,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import useWebSocket, { ReadyState } from "react-use-websocket"
 
 import useSWR from 'swr';
+import MainLayout from '../../components/ui/main-layout';
 
 const cams = [
   'cam-khz-2',
@@ -105,64 +106,67 @@ const Main = () => {
 
 
   return (
-    <HStack>
-      <SubLayout />
-      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
-        <HStack w={'100%'} justifyContent={'space-between'}>
-          <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
-          <HStack w={'100%'}>
-            <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-              <Link to={`/entezami`} >
-                مشاهده بیشتر
-              </Link>
-            </Text>
-            <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+    <MainLayout>
+      <HStack>
+        <SubLayout />
+        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
+            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
+            <HStack w={'100%'}>
+              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+                <Link to={`/entezami`} >
+                  مشاهده بیشتر
+                </Link>
+              </Text>
+              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+            </HStack>
           </HStack>
-        </HStack>
-        <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {
-            cams?.map((item) => (
-              <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
-            ))
-          }
-        </SimpleGrid>
-        <HStack w={'100%'} justifyContent={'space-between'}>
-          <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
-          <HStack w={'100%'}>
-            <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-              <Link to={`/mobile`} >
-                مشاهده بیشتر
-              </Link>
-            </Text>
-            <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+            {
+              cams?.map((item) => (
+                <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
+              ))
+            }
+          </SimpleGrid>
+          <HStack w={'100%'} justifyContent={'space-between'}>
+            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
+            <HStack w={'100%'}>
+              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+                <Link to={`/mobile`} >
+                  مشاهده بیشتر
+                </Link>
+              </Text>
+              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+            </HStack>
           </HStack>
-        </HStack>
-        <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {
-            dataMobile?.map((item) => (
-              <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
-            ))
-          }
-        </SimpleGrid>
-        <HStack w={'100%'} justifyContent={'space-between'}>
-          <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین خارجی</Text>
-          <HStack w={'100%'}>
-            <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-              <Link to={`/outside`} >
-                مشاهده بیشتر
-              </Link>
-            </Text>
-            <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} />
+          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+            {
+              dataMobile?.map((item) => (
+                <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+              ))
+            }
+          </SimpleGrid>
+          <HStack w={'100%'} justifyContent={'space-between'}>
+            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین خارجی</Text>
+            <HStack w={'100%'}>
+              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+                <Link to={`/outside`} >
+                  مشاهده بیشتر
+                </Link>
+              </Text>
+              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} />
+            </HStack>
           </HStack>
-        </HStack>
-        <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {Object.keys(cameras)?.map(camId =>
-            <CameraCard type={'external'} id={camId} />
+          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+            {Object.keys(cameras)?.map(camId =>
+              <CameraCard type={'external'} id={camId} />
 
-          )}
-        </SimpleGrid>
-      </VStack>
-    </HStack>
+            )}
+          </SimpleGrid>
+        </VStack>
+      </HStack>
+    </MainLayout>
+
 
   )
 }
