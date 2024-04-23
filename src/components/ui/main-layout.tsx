@@ -74,7 +74,7 @@ const MainLayout = ({children}) => {
             </ButtonGroup>
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'space-between'} w={'100%'} cursor={'pointer'} as={Link} to={item?.link}>
+                <HStack gap={0} justifyContent={'space-between'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link}`}>
                   <HStack alignItems={'center'} justifyContent={'center'}>
                     <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'20px'} />
                     <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'}>{item?.title}</Text>

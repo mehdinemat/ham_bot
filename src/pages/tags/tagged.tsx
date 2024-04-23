@@ -6,6 +6,7 @@ import SubArchive from '../../components/ui/sub-archive'
 import SubLayout from '../../components/ui/sub-layout'
 import { NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
+import MainLayout from '../../components/ui/main-layout'
 
 const Tagged = () => {
 
@@ -42,28 +43,31 @@ const Tagged = () => {
   };
 
   return (
-    <HStack>
-      <SubLayout />
-      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
-        <HStack w={'100%'} justifyContent={'space-between'}>
+    <MainLayout>
+      <HStack>
+        <SubLayout />
+        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
 
-        </HStack>
-        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-          <SimpleGrid columns={[2, 3, 3]} spacing={8} w={'100%'}  >
-            {
-              dataUserVidoe?.data?.map((item) => (
-                <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
+          </HStack>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+            <SimpleGrid columns={[2, 3, 3]} spacing={8} w={'100%'}  >
+              {
+                dataUserVidoe?.data?.map((item) => (
+                  <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
 
-              ))
-            }
-          </SimpleGrid>
-          <Pagination currentPage={filters?.page}
-            totalPages={(dataUserVidoe?.total_counts) / 6 || 1}
-            onPageChange={handlePageChange}
-          />
+                ))
+              }
+            </SimpleGrid>
+            <Pagination currentPage={filters?.page}
+              totalPages={(dataUserVidoe?.total_counts) / 6 || 1}
+              onPageChange={handlePageChange}
+            />
+          </VStack>
         </VStack>
-      </VStack>
-    </HStack>
+      </HStack>
+    </MainLayout>
+
 
   )
 }

@@ -45,90 +45,90 @@ const SubFrame = () => {
 
                 <Text textAlign={'start'} w={'100%'} mt={'20px'}>مرتب سازی براساس:</Text>
                 <HStack gap={0} w={'100%'}>
-                  <Button variant={'outline'} size={'sm'} borderLeftRadius={0} borderLeft={0} backgroundColor={filters?.detect ? 'blue.400' : ''}  color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ detect: true })}>فریم بر ثانیه</Button>
-                  <Button variant={'outline'} size={'sm'} borderRightRadius={0} borderRight={0} backgroundColor={filters?.detect ? '' : 'blue.400'} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ detect: false })}>چهره گرفته شده</Button>
+                  <Button variant={'outline'} size={'sm'} borderLeftRadius={0} borderLeft={0} backgroundColor={filters?.detect ? 'blue.400' : ''} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ detect: true, page: 1 })}>فریم بر ثانیه</Button>
+                  <Button variant={'outline'} size={'sm'} borderRightRadius={0} borderRight={0} backgroundColor={filters?.detect ? '' : 'blue.400'} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ detect: false, page: 1 })}>چهره گرفته شده</Button>
                 </HStack>
                 <HStack gap={0} w={'100%'}>
-                  {!filters?.detect && <Button variant={'outline'} size={'sm'} borderLeftRadius={0} borderLeft={0} backgroundColor={filters?.resolution ? '' : 'blue.400'} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ resolution: false })}>چهره عادی</Button>}
-                  {!filters?.detect && <Button variant={'outline'} size={'sm'} borderRightRadius={0} borderRight={0} backgroundColor={filters?.resolution ? 'blue.400' : ''} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ resolution: true })}>چهره با کیفیت</Button>}
-                </HStack>
-                <VStack w={'100%'} alignItems={'start'} mt={4}>
-                  <HStack>
-                    <Checkbox isChecked={filters?.gender} onChange={(e) => {
-                      if (e.target.checked) {
-                        setFilters({ gender: true })
-                      } else {
-                        setFilters({ gender: false })
-                      }
-                    }}  ></Checkbox>
-                    <Text fontSize={'xs'}>تشخیص جنسیت</Text>
-                  </HStack>
-                  <HStack>
-                    <Checkbox isChecked={filters?.hijab} onChange={(e) => {
-                      if (e.target.checked) {
-                        setFilters({ hijab: true })
-                      } else {
-                        setFilters({ hijab: false })
-                      }
-                    }} ></Checkbox>
-                    <Text fontSize={'xs'}>تشخیص نوع حجاب</Text>
-                  </HStack>
-                  <HStack w={'100%'}>
-                    <Accordion defaultIndex={[0]} allowMultiple w={'100%'} dir='rtl' border={0}>
-                      <AccordionItem borderTop={0} borderBottom={0}>
-                        <h2>
-                          <AccordionButton px={0} py={0} alignItems={'center'} justifyContent={'center'}>
-                            <Box>
-                              <Checkbox isChecked={(filters.alavi && filters?.findface)} onChange={(e) => {
-                                if (e.target.checked) { setFilters({ alavi: true, findface: true }) } else {
-                                  setFilters({ alavi: false, findface: false })
-                                }
-                              }} ></Checkbox>
-                            </Box>
-                            <Box as='span' flex='1' textAlign='right' mr={2} fontSize={'xs'} alignItems={'center'}>
-                              هویت
-                            </Box>
-                            <AccordionIcon fontSize={'30px'} />
-                          </AccordionButton>
-                        </h2>
-                        <AccordionPanel pb={4} pt={0} pr={2} as={Stack} gap={2}>
-                          <HStack>
-                            <Checkbox isChecked={filters?.alavi} onChange={(e) => {
-                              if (e.target.checked) {
-                                setFilters({ alavi: true })
-                              } else {
-                                setFilters({ alavi: false })
-                              }
-                            }}></Checkbox>
-                            <Text fontSize={'xs'}>مدل علوی</Text>
-                          </HStack>
-                          <HStack>
-                            <Checkbox isChecked={filters?.findface} onChange={(e) => {
-                              if (e.target.checked) {
-                                setFilters({ findface: true })
-                              } else {
-                                setFilters({ findface: false })
-                              }
-                            }}> </Checkbox>
-                            <Text fontSize={'xs'}>مدل پیدا کردن چهره</Text>
-                          </HStack>
-                        </AccordionPanel>
-                      </AccordionItem>
-                    </Accordion>
-                  </HStack>
+                  {!filters?.detect && <Button variant={'outline'} size={'sm'} borderLeftRadius={0} borderLeft={0} backgroundColor={filters?.resolution ? '' : 'blue.400'} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ resolution: false, page:1 })}>چهره عادی</Button>}
+                {!filters?.detect && <Button variant={'outline'} size={'sm'} borderRightRadius={0} borderRight={0} backgroundColor={filters?.resolution ? 'blue.400' : ''} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ resolution: true, page:1 })}>چهره با کیفیت</Button>}
+            </HStack>
+            <VStack w={'100%'} alignItems={'start'} mt={4}>
+              <HStack>
+                <Checkbox isChecked={filters?.gender} onChange={(e) => {
+                  if (e.target.checked) {
+                    setFilters({ gender: true })
+                  } else {
+                    setFilters({ gender: false })
+                  }
+                }}  ></Checkbox>
+                <Text fontSize={'xs'}>تشخیص جنسیت</Text>
+              </HStack>
+              <HStack>
+                <Checkbox isChecked={filters?.hijab} onChange={(e) => {
+                  if (e.target.checked) {
+                    setFilters({ hijab: true })
+                  } else {
+                    setFilters({ hijab: false })
+                  }
+                }} ></Checkbox>
+                <Text fontSize={'xs'}>تشخیص نوع حجاب</Text>
+              </HStack>
+              <HStack w={'100%'}>
+                <Accordion defaultIndex={[0]} allowMultiple w={'100%'} dir='rtl' border={0}>
+                  <AccordionItem borderTop={0} borderBottom={0}>
+                    <h2>
+                      <AccordionButton px={0} py={0} alignItems={'center'} justifyContent={'center'}>
+                        <Box>
+                          <Checkbox isChecked={(filters.alavi && filters?.findface)} onChange={(e) => {
+                            if (e.target.checked) { setFilters({ alavi: true, findface: true }) } else {
+                              setFilters({ alavi: false, findface: false })
+                            }
+                          }} ></Checkbox>
+                        </Box>
+                        <Box as='span' flex='1' textAlign='right' mr={2} fontSize={'xs'} alignItems={'center'}>
+                          هویت
+                        </Box>
+                        <AccordionIcon fontSize={'30px'} />
+                      </AccordionButton>
+                    </h2>
+                    <AccordionPanel pb={4} pt={0} pr={2} as={Stack} gap={2}>
+                      <HStack>
+                        <Checkbox isChecked={filters?.alavi} onChange={(e) => {
+                          if (e.target.checked) {
+                            setFilters({ alavi: true })
+                          } else {
+                            setFilters({ alavi: false })
+                          }
+                        }}></Checkbox>
+                        <Text fontSize={'xs'}>مدل علوی</Text>
+                      </HStack>
+                      <HStack>
+                        <Checkbox isChecked={filters?.findface} onChange={(e) => {
+                          if (e.target.checked) {
+                            setFilters({ findface: true })
+                          } else {
+                            setFilters({ findface: false })
+                          }
+                        }}> </Checkbox>
+                        <Text fontSize={'xs'}>مدل پیدا کردن چهره</Text>
+                      </HStack>
+                    </AccordionPanel>
+                  </AccordionItem>
+                </Accordion>
+              </HStack>
 
-                </VStack>
+            </VStack>
 
-              </VStack>
-            </TabPanel>
-            <TabPanel>
-              <p>two!</p>
-            </TabPanel>
-          </TabPanels>
-        </Tabs>
-      </VStack>
+          </VStack>
+        </TabPanel>
+        <TabPanel>
+          <p>two!</p>
+        </TabPanel>
+      </TabPanels>
+    </Tabs>
+      </VStack >
 
-    </Box>
+    </Box >
   )
 }
 

@@ -10,6 +10,7 @@ import FaceCard from '../../components/card/face-card'
 import { useParams } from 'react-router-dom'
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
+import MainLayout from '../../components/ui/main-layout'
 
 const Frame = () => {
 
@@ -45,31 +46,34 @@ const Frame = () => {
   }, [filters])
 
   return (
-    <VStack w={'100%'} h={'100%'}>
-      <HStack>
-        <SubFrame />
-        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
-          <HStack w={'100%'} justifyContent={'space-between'}>
+    <MainLayout>
+      <VStack w={'100%'} h={'100%'}>
+        <HStack>
+          <SubFrame />
+          <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
+            <HStack w={'100%'} justifyContent={'space-between'}>
 
-          </HStack>
-          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} height={'100%'}>
-            <SimpleGrid columns={[1, 1, 1]} spacing={8} w={'100%'}  >
+            </HStack>
+            <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} height={'100%'}>
+              <SimpleGrid columns={[1, 1, 1]} spacing={8} w={'100%'}  >
 
-              {/* <FrameCard  /> */}
-              {
-                dataUser?.data?.map((item) => (
-                  <FaceCard item={item} />
-                ))
-              }
-            </SimpleGrid>
-            <Pagination currentPage={filters?.page}
-              totalPages={dataUser?.total_counts / 6 || 1}
-              onPageChange={handlePageChange}
-            />
+                {/* <FrameCard  /> */}
+                {
+                  dataUser?.data?.map((item) => (
+                    <FaceCard item={item} />
+                  ))
+                }
+              </SimpleGrid>
+              <Pagination currentPage={filters?.page}
+                totalPages={dataUser?.total_counts / 6 || 1}
+                onPageChange={handlePageChange}
+              />
+            </VStack>
           </VStack>
-        </VStack>
-      </HStack>
-    </VStack>
+        </HStack>
+      </VStack>
+    </MainLayout>
+
 
   )
 }

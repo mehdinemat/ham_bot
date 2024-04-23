@@ -4,6 +4,7 @@ import Pagination from '../../components/Pagination'
 import SubLayout from '../../components/ui/sub-layout'
 import React, { useState, useRef, useEffect } from 'react'
 import useWebSocket, { ReadyState } from "react-use-websocket"
+import MainLayout from '../../components/ui/main-layout'
 const OutSide = () => {
   const handlePageChange = (pageNumber) => {
     // setCurrentPage(pageNumber);
@@ -81,27 +82,30 @@ const OutSide = () => {
   }
 
   return (
-    <HStack>
-      <SubLayout />
-      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
-        <HStack w={'100%'} justifyContent={'space-between'}>
-          <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین خارجی</Text>
+    <MainLayout>
+      <HStack>
+        <SubLayout />
+        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
+            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین خارجی</Text>
 
-        </HStack>
-        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-          <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
-            {Object.keys(cameras)?.map(camId =>
-              <CameraCard type={'external'} id={camId} />
+          </HStack>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+            <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+              {Object.keys(cameras)?.map(camId =>
+                <CameraCard type={'external'} id={camId} />
 
-            )}
-          </SimpleGrid>
-          {/* <Pagination currentPage={2}
+              )}
+            </SimpleGrid>
+            {/* <Pagination currentPage={2}
             totalPages={20}
             onPageChange={handlePageChange}
           /> */}
+          </VStack>
         </VStack>
-      </VStack>
-    </HStack>
+      </HStack>
+    </MainLayout>
+
   )
 }
 

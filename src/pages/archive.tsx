@@ -5,6 +5,7 @@ import Pagination from '../components/Pagination'
 import SubArchive from '../components/ui/sub-archive'
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
+import MainLayout from '../components/ui/main-layout'
 
 const Archive = () => {
 
@@ -54,30 +55,33 @@ const Archive = () => {
   };
 
   return (
-    <HStack w={'100%'}>
-      <SubArchive />
-      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} w={'100%'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'}>
-        <HStack w={'100%'} justifyContent={'space-between'}>
+    <MainLayout>
+      <HStack w={'100%'}>
+        <SubArchive />
+        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} w={'100%'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
 
-        </HStack>
-        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-          <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+          </HStack>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+            <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+              {
+                dataArchive?.data?.map((item) => (
+                  <CameraCard type={'archive'} item={item} dataUser={dataUser} />
+                ))
+              }
+            </SimpleGrid>
             {
-              dataArchive?.data?.map((item) => (
-                <CameraCard type={'archive'} item={item} dataUser={dataUser} />
-              ))
+              (dataArchive?.total_count > 5) && <Pagination currentPage={parseInt(filters?.page)}
+                totalPages={(dataArchive?.total_count) / 6}
+                onPageChange={handlePageChange}
+                limitPage={6}
+              />
             }
-          </SimpleGrid>
-          {
-            (dataArchive?.total_count > 5) && <Pagination currentPage={parseInt(filters?.page)}
-              totalPages={(dataArchive?.total_count) / 6}
-              onPageChange={handlePageChange}
-              limitPage={6}
-            />
-          }
+          </VStack>
         </VStack>
-      </VStack>
-    </HStack>
+      </HStack>
+    </MainLayout>
+
 
   )
 }

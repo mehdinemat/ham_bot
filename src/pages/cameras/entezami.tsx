@@ -4,6 +4,7 @@ import { IoIosArrowBack } from 'react-icons/io'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination'
 import SubLayout from '../../components/ui/sub-layout'
+import MainLayout from '../../components/ui/main-layout'
 
 const cams = [
   'cam-khz-2',
@@ -22,29 +23,32 @@ const Entezami = () => {
     // You can also fetch data from backend based on the selected page number
   };
   return (
-    <HStack>
-      <SubLayout />
+    <MainLayout>
+      <HStack>
+        <SubLayout />
 
-      <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
-        <HStack w={'100%'} justifyContent={'space-between'}>
-          <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
+        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
+            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
 
-        </HStack>
-        <VStack h={'100%'} justifyContent={'space-between'}>
-          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-            {
-              cams?.map((item) => (
-                <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
-              ))
-            }
-          </SimpleGrid>
-          {/* <Pagination currentPage={2}
+          </HStack>
+          <VStack h={'100%'} justifyContent={'space-between'}>
+            <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+              {
+                cams?.map((item) => (
+                  <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
+                ))
+              }
+            </SimpleGrid>
+            {/* <Pagination currentPage={2}
             totalPages={20}
             onPageChange={handlePageChange}
           /> */}
+          </VStack>
         </VStack>
-      </VStack>
-    </HStack>
+      </HStack>
+    </MainLayout>
+
   )
 }
 
