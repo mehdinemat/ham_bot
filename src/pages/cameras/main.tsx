@@ -79,7 +79,7 @@ const Main = () => {
         const el = document.getElementById(camId)
         if (el) {
           if (cameras[camId]?.play) {
-            el.src = URL.createObjectURL(blobObj)
+            // el.src = URL.createObjectURL(blobObj)
           }
         }
         // if(camId == "0C:B8:15:75:4C:1C"){
