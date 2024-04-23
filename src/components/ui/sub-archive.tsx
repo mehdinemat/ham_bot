@@ -22,7 +22,6 @@ const SubArchive = () => {
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
     limitPage: withDefault(StringParam, 9),
-    page: withDefault(StringParam, 1)
   })
 
   useEffect(() => {
