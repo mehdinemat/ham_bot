@@ -8,7 +8,7 @@ import MainLayout from '../../components/ui/main-layout'
 
 const cams = [
   'cam-khz-2',
-  '',
+  'cam-khz-3',
   '',
   '',
   '',

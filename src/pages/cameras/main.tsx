@@ -10,17 +10,19 @@ import useWebSocket, { ReadyState } from "react-use-websocket"
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
 
-const cams = [
-  'cam-khz-2',
-  '',
-  '',
-  '',
-  '',
-  '',
-  // 'cam-khz-4'
-]
+
 
 const Main = () => {
+
+  const cams = [
+    'cam-khz-2',
+    'cam-khz-3',
+    '',
+    '',
+    '',
+    '',
+    // 'cam-khz-4'
+  ]
 
   const [params, setParams] = useState(null)
 
