@@ -10,12 +10,12 @@ import useWebSocket, { ReadyState } from "react-use-websocket"
 import useSWR from 'swr';
 
 const cams = [
-  // 'cam-mz-ma',
-  // 'cam-mz-bs',
-  // 'cam-mz-bridge',
-  // 'cam-khz-1',
-  // 'cam-khz-2',
-  'cam-khz-3',
+  'cam-khz-2',
+  '',
+  '',
+  '',
+  '',
+  '',
   // 'cam-khz-4'
 ]
 
@@ -119,7 +119,7 @@ const Main = () => {
             <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
           </HStack>
         </HStack>
-        <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+        <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
           {
             cams?.map((item) => (
               <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
@@ -137,7 +137,7 @@ const Main = () => {
             <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
           </HStack>
         </HStack>
-        <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+        <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
           {
             dataMobile?.map((item) => (
               <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
@@ -155,7 +155,7 @@ const Main = () => {
             <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} />
           </HStack>
         </HStack>
-        <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+        <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
           {Object.keys(cameras)?.map(camId =>
             <CameraCard type={'external'} id={camId} />
 

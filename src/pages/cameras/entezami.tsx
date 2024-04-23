@@ -6,12 +6,12 @@ import Pagination from '../../components/Pagination'
 import SubLayout from '../../components/ui/sub-layout'
 
 const cams = [
-  // 'cam-mz-ma',
-  'cam-mz-bs',
-  'cam-mz-bridge',
-  'cam-khz-1',
   'cam-khz-2',
-  'cam-khz-3',
+  '',
+  '',
+  '',
+  '',
+  '',
   // 'cam-khz-4'
 ]
 
@@ -31,7 +31,7 @@ const Entezami = () => {
 
         </HStack>
         <VStack h={'100%'} justifyContent={'space-between'}>
-          <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               cams?.map((item) => (
                 <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />

@@ -64,7 +64,7 @@ const CameraCard = ({ type, item, dataUser, src, id }) => {
 
   return (
     <Card >
-      <CardBody p={0} as={VStack} backgroundColor={'#404099'}>
+      <CardBody p={0} as={VStack} backgroundColor={'#404099'} h={'50px'}>
         {type == 'entezami' && <Player1 auth={{ user: 'demo', pass: 'demo' }} src={src} />}
 
         {type == 'archive' && <ReactPlayer width={'100%'} onClickPreview stopOnUnmount controls url={cdn + item?._source?.media_path} />}
