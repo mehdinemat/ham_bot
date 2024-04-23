@@ -31,7 +31,6 @@ function App() {
           <Routes>
             <Route path='/' element={<MainLayout />}>
               <Route path='/' />
-              <Route path='/cameras' element={<Main />} />
               <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
               <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
               <Route path='/outside' element={<ProtectedRoute><OutSide /></ProtectedRoute>} />
@@ -39,6 +38,7 @@ function App() {
               <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
               <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             </Route>
+              <Route path='/cameras' element={<Main />} />
               <Route path='/login' element={<Login />} />
           </Routes>
         </SWRConfig>
