@@ -22,7 +22,7 @@ import ProtectedRoute from './components/lib/protectedRoute'
 function App() {
   const [count, setCount] = useState(0)
 
- 
+
 
   return (
     <BrowserRouter>
@@ -38,8 +38,8 @@ function App() {
               <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
               <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             </Route>
-              <Route path='/cameras' element={<Main />} />
-              <Route path='/login' element={<Login />} />
+            <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
+            <Route path='/login' element={<Login />} />
           </Routes>
         </SWRConfig>
       </QueryParamProvider>
