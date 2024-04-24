@@ -69,8 +69,8 @@ const FaceCard = ({ item }) => {
                 <Text color={'white'} fontSize={'xs'} pr={'10px'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
               </VStack>
               <HStack>
-                {filters.hijab && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
-                {filters.gender && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
+                {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
+                {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
               </HStack>
             </VStack>
 
@@ -168,12 +168,12 @@ const FaceCard = ({ item }) => {
                         borderRadius="md"
                       />
                       <HStack mt={'50px'}>
-                        <Text color={'white'} fontSize={'xs'}>نام:</Text>
                         <Text color={'white'} fontSize={'xs'}>{iden?.name}</Text>
+                        <Text color={'white'} fontSize={'xs'}>:نام</Text>
                       </HStack>
                       <HStack>
-                        <Text color={'white'} fontSize={'xs'}>اعتماد</Text>
                         <Text color={'white'} fontSize={'xs'}>{iden?.confidence}</Text>
+                        <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
                       </HStack>
                     </Box>
                   ))
