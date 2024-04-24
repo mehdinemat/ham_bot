@@ -31,11 +31,11 @@ const Mobile = () => {
       <HStack>
         <SubLayout />
         <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
-          <HStack w={'100%'} justifyContent={'space-between'}>
+          <HStack w={'100%'} justifyContent={'space-between'} w={'100%'} >
             <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین موبایل</Text>
 
           </HStack>
-          <VStack h={'100%'} justifyContent={'space-between'}>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {
                 dataMobile?.map((item) => (
