@@ -39,7 +39,7 @@ const Mobile = () => {
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {
                 dataMobile?.map((item) => (
-                  <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+                  dataUser?.data[item].type != 'camera' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
                 ))
               }
             </SimpleGrid>
