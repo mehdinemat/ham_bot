@@ -147,7 +147,7 @@ const FaceCard = ({ item }) => {
               height={'30px'} pt={'20px'}>
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
             </Stack>}
-            {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)">
+            {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)"  pt={'20px'}>
               <Slider {...settings} >
                 {console.log(item?.identification_result?.find((it) => (
                   it?.method == 'findface'
