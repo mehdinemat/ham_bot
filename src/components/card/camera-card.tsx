@@ -68,8 +68,7 @@ const CameraCard = ({ type, item, dataUser, src, id }) => {
         {type == 'entezami' && <Player1 auth={{ user: 'demo', pass: 'demo' }} src={src} />}
 
         {type == 'archive' && <ReactPlayer width={'100%'} onClickPreview stopOnUnmount controls url={cdn + item?._source?.media_path} />}
-
-        {type == 'mobile' && <Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
+        {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'external' && <img width={'300'} height={'230'} id={id} />
         }

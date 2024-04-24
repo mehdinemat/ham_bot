@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -58,52 +58,15 @@ const Main = () => {
   const [play1, setPlay1] = useState(false)
   const [cameras, setCameras] = useState({})
 
-  const { sendJsonMessage, getWebSocket, sendMessage, readyState } = useWebSocket('wss://api.d.aiengines.ir/camera/base/?authorization=ali110ali', {
-    onOpen: () => console.log('connected.'),
-    onClose: () => console.log('disconnected'),
-    shouldReconnect: (closeEvent) => true,
-    onMessage: async (msg) => {
-      if (msg.data) {
-
-        const arrayBuffer = msg.data;
-        const blobObj = new Blob([arrayBuffer])
-        const buf = await blobObj.arrayBuffer();
-        var uint8 = new Uint8Array(buf.slice(12, 18));
-        var camId = Array.from(uint8.slice(0)).map(function (byte) {
-          return ('00' + byte.toString(16)).slice(-2).toUpperCase();
-        }).join(':')
-
-        let camera = cameras[camId]
-        if (!camera && camId) {
-          camera = { play: true }
-          setCameras((prev) => ({ ...prev, [camId]: camera }))
-        }
-
-        const el = document.getElementById(camId)
-        if (el) {
-          if (cameras[camId]?.play) {
-            el.src = URL.createObjectURL(blobObj)
-          }
-        }
-        // if(camId == "0C:B8:15:75:4C:1C"){
-        //  play && (imgRef.current.src = URL.createObjectURL(blobObj))
-        // }else{
-        //  play1 && (imgRef1.current.src = URL.createObjectURL(blobObj))
-        // }
-      }
-      // play && (imgRef.current.src = URL.createObjectURL(blobObj))
-    }
-  });
-
-
-  useEffect(() => {
-    setTimeout(() => {
-      sendMessage('WEB_CLIENT')
-    }, 100)
-  }, [])
+  
 
 
 
+  const handleTogglePlay = (camId) => {
+    console.log(cameras, 'this is cam')
+    setCameras({ ...cameras, [camId]: { play: !cameras[camId].play } }
+    )
+  }
 
 
 
@@ -144,7 +107,7 @@ const Main = () => {
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               dataMobile?.map((item) => (
-                <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+                dataUser?.data[item].type != 'camera' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
               ))
             }
           </SimpleGrid>
@@ -160,10 +123,11 @@ const Main = () => {
             </HStack>
           </HStack>
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-            {Object.keys(cameras)?.map(camId =>
-              <CameraCard type={'external'} id={camId} />
-
-            )}
+          {
+              dataMobile?.map((item) => (
+                dataUser?.data[item].type != 'phone' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+              ))
+            }
           </SimpleGrid>
         </VStack>
       </HStack>
