@@ -1,16 +1,17 @@
-import { HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { Button, HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
 import React, { useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination';
 import SubLayout from '../../components/ui/sub-layout';
 import useSWR from 'swr';
-import { NumberParam, useQueryParams, withDefault } from 'use-query-params';
+import { NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import MainLayout from '../../components/ui/main-layout';
 
 const Mobile = () => {
 
   const [filters, setFilters] = useQueryParams({
-    page: withDefault(NumberParam, 1)
+    page: withDefault(NumberParam, 1),
+    toggle: withDefault(StringParam, 'false')
   })
 
   const [params, setParams] = useState({
