@@ -7,12 +7,12 @@ import SubLayout from '../../components/ui/sub-layout'
 import MainLayout from '../../components/ui/main-layout'
 
 const cams = [
+  'cam-khz-1',
   'cam-khz-2',
   'cam-khz-3',
-  '',
-  '',
-  '',
-  '',
+  'cam-khz-4',
+  'cam-mz-bridge',
+  'cam-mz-bs',
   // 'cam-khz-4'
 ]
 

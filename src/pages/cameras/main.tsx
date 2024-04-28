@@ -11,18 +11,16 @@ import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
 
 const cams = [
-  'cam-khz-3',
+  'cam-khz-1',
   'cam-khz-2',
-  '',
-  '',
-  '',
-  '',
+  'cam-khz-3',
+  'cam-khz-4',
+  'cam-mz-bridge',
+  'cam-mz-bs',
   // 'cam-khz-4'
 ]
 
 const Main = () => {
-
-
 
   const [params, setParams] = useState(null)
 
@@ -58,17 +56,11 @@ const Main = () => {
   const [play1, setPlay1] = useState(false)
   const [cameras, setCameras] = useState({})
 
-  
-
-
-
   const handleTogglePlay = (camId) => {
     console.log(cameras, 'this is cam')
     setCameras({ ...cameras, [camId]: { play: !cameras[camId].play } }
     )
   }
-
-
 
   return (
     <MainLayout>
@@ -89,7 +81,7 @@ const Main = () => {
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               cams?.map((item) => (
-                <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
+                <CameraCard type={'entezami'} src={`https://sat.aiengines.ir/hls/${item}.m3u8`} />
               ))
             }
           </SimpleGrid>
@@ -123,7 +115,7 @@ const Main = () => {
             </HStack>
           </HStack>
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
-          {
+            {
               dataMobile?.map((item) => (
                 dataUser?.data[item].type != 'phone' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
               ))
@@ -132,8 +124,6 @@ const Main = () => {
         </VStack>
       </HStack>
     </MainLayout>
-
-
   )
 }
 
