@@ -8,11 +8,7 @@ function Player1({ src, auth: { user, pass } = {} }) {
   const videoRef = useRef()
 
   return <ReactHlsPlayer
-    hlsConfig={{
-      xhrSetup: (xhr) => {
-        xhr.setRequestHeader('Authorization', 'Basic ' + btoa(user + ":" + pass))
-      }
-    }}
+   
     playerRef={videoRef}
     playsinline={true}
     controls={true}

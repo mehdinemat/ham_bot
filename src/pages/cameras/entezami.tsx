@@ -36,7 +36,7 @@ const Entezami = () => {
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {
                 cams?.map((item) => (
-                  <CameraCard type={'entezami'} src={`https://streamer.d.aiengines.ir/${item}/index.m3u8`} />
+                  <CameraCard type={'entezami'} src={`https://sat.aiengines.ir/hls/${item}.m3u8`} />
                 ))
               }
             </SimpleGrid>
