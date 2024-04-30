@@ -98,14 +98,14 @@ const FaceCard = ({ item }) => {
               alt='Green double couch with wooden legs'
               borderRadius='md'
             /></Link>}
-            {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'}>سوپر رزولوشن</Text>}
+            {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10}>سوپر رزولوشن</Text>}
           </GridItem>
           <GridItem area={'alavi'} px={'20px'}>
             {(!filters?.detect && !!filters?.alavi) && <Stack
               height={'30px'} pt={'20px'} pb={'10px'}>
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
             </Stack>}
-            {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)">
+            {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
               <Slider {...settings} >
                 {
                   item?.identification_result?.find((it) => (
@@ -114,10 +114,10 @@ const FaceCard = ({ item }) => {
                     <Box h="80%">
                       <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
                         <Image
-                          height="80%" // This makes the image take the full height of the Box
+                          height="100%" // This makes the image take the full height of the Box
                           border="1px"
                           borderColor="white"
-                          w="80%"
+                          w="100%"
                           fit="cover"
                           src={iden?.image_url}
                           alt="Green double couch with wooden legs"
@@ -125,12 +125,12 @@ const FaceCard = ({ item }) => {
                         />
                         <VStack gap={0}>
                           <HStack w={'100%'}>
-                            <Text color={'white'} w={'100%'} fontSize={'xs'}>علی </Text>
+                            <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
                             <Text color={'white'} fontSize={'xs'}>:نام</Text>
                           </HStack>
                           <HStack w={'100%'}>
-                            <Text color={'white'} w={'100%'} fontSize={'xs'}>علی </Text>
-                            <Text color={'white'} fontSize={'xs'}>:نام</Text>
+                            <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
+                            <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
                           </HStack>
                         </VStack>
                       </VStack>
@@ -142,12 +142,12 @@ const FaceCard = ({ item }) => {
             </Stack>}
 
           </GridItem>
-          <GridItem area={'find'} alignItems={'baseline'} px={'20px'}>
+          <GridItem area={'find'}  px={'20px'}>
             {(!filters?.detect && !!filters?.findface) && <Stack
-              height={'30px'} pt={'20px'}>
+              height={'30px'} pt={'20px'} pb={'10px'}>
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
             </Stack>}
-            {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)"  pt={'20px'}>
+            {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
               <Slider {...settings} >
                 {console.log(item?.identification_result?.find((it) => (
                   it?.method == 'findface'
@@ -156,25 +156,28 @@ const FaceCard = ({ item }) => {
                   item?.identification_result?.find((it) => (
                     it?.method == 'findface'
                   ))?.identities?.map((iden) => (
-                    <Box h="100%">
-                      <Image
-                        height="100%" // This makes the image take the full height of the Box
-                        border="1px"
-                        borderColor="white"
-                        w="100%"
-                        fit="cover"
-                        src={iden?.image_url}
-                        alt="Green double couch with wooden legs"
-                        borderRadius="md"
-                      />
-                      <HStack mt={'50px'}>
-                        <Text color={'white'} fontSize={'xs'}>{iden?.name}</Text>
-                        <Text color={'white'} fontSize={'xs'}>:نام</Text>
-                      </HStack>
-                      <HStack>
-                        <Text color={'white'} fontSize={'xs'}>{iden?.confidence}</Text>
-                        <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
-                      </HStack>
+                    <Box h="80%">
+                      <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
+                        <Image
+                          border="1px"
+                          borderColor="white"
+                          w="100%"
+                          fit="cover"
+                          src={iden?.image_url}
+                          alt="Green double couch with wooden legs"
+                          borderRadius="md"
+                        />
+                        <VStack gap={0}>
+                        <HStack w={'100%'}>
+                          <Text color={'white'} fontSize={'xs'}>{iden?.name}</Text>
+                          <Text color={'white'} fontSize={'xs'}>:نام</Text>
+                        </HStack>
+                        <HStack w={'100%'}>
+                          <Text color={'white'} fontSize={'xs'}>{iden?.confidence.toFixed(4)}</Text>
+                          <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
+                        </HStack>
+                        </VStack>
+                        </VStack>
                     </Box>
                   ))
                 }
