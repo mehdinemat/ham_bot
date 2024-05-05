@@ -1,7 +1,7 @@
 import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React from 'react'
-import { StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import { DebouncedInput } from '../../components/base/input'
 import { IoRefresh } from "react-icons/io5";
 
@@ -14,27 +14,30 @@ const SubLayout = () => {
     national_number: withDefault(StringParam, ''),
     city: withDefault(StringParam, ''),
     data: withDefault(StringParam, ''),
-    toggle: withDefault(StringParam, 'false')
+    toggle: withDefault(StringParam, 'false'),
+    option: withDefault(BooleanParam, 1)
   })
 
   return (
     <Box
       position="fixed"
-      right={'270px'}
-      top={8}
-      bottom={8}
-      borderRadius={'10px'}
+      right={filters?.option ? '250px' : '0px'}
+      top={0}
+      bottom={0}
+      borderRadius={'0'}
       width="220px"
       backgroundColor="#404099"
       padding="4"
       sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
       borderLeft={'1px'}
       overflowY={'scroll'}
+      zIndex={0}
+      transition={'.4s'}
     >
       <VStack w={'100%'} gap={'20px'}>
         <HStack>
           <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text>
-          <IconButton  onClick={e => setFilters({ toggle: (filters?.toggle == 'false' ? 'true' : 'false') })} icon={<IoRefresh />} fontSize={'20px'} color={'white'} _hover={{backgroundColor:'none'}}  variant={'ghost'}/>
+          <IconButton onClick={e => setFilters({ toggle: (filters?.toggle == 'false' ? 'true' : 'false') })} icon={<IoRefresh />} fontSize={'20px'} color={'white'} _hover={{ backgroundColor: 'none' }} variant={'ghost'} />
         </HStack>
         <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
           <TabList gap={'10px'}>

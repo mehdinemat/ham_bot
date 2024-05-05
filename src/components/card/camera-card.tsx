@@ -1,7 +1,7 @@
-import React from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast } from '@chakra-ui/react'
+import React, { useEffect, useState } from 'react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
-import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp } from "react-icons/io5";
+import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
 import { IoMdLocate } from "react-icons/io";
 import { Link } from 'react-router-dom';
@@ -34,8 +34,10 @@ const postRequest = (url, { arg: { id, ...data } }) => {
   })
 }
 
-const CameraCard = ({ type, item, dataUser, src, id }) => {
+const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
   const toast = useToast()
+  const [key, setKey] = useState(0); // key used to force re-render
+
   const { trigger: confirmArchive, isMutating: isConfirmArchive, isLoading: isConfirmDelete } = useMutation(`/v1/camera_manager/confirm_video`, createConfirm, {
     onSuccess: () => {
 
@@ -53,6 +55,16 @@ const CameraCard = ({ type, item, dataUser, src, id }) => {
       })
     }
   })
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      // Update the key to a new value, which changes the image src and forces reload
+      setKey(prevKey => prevKey + 1);
+    }, 5000); // 5000 milliseconds = 5 seconds
+
+    // Clear the timer if the component is unmounted to prevent memory leaks
+    return () => clearTimeout(timer);
+  }, [key]);
 
   const handleConfirm = (id) => {
     confirmArchive({ id })
@@ -73,7 +85,16 @@ const CameraCard = ({ type, item, dataUser, src, id }) => {
         {type == 'external' && <img width={'300'} height={'230'} id={id} />
         }
         {
-          type == 'tagged' && <video src={cdn + item?.proc_path} controls />
+          type == 'tagged' && <video src={cdn + item?.proc_path} controls height={'100px'} width={'100%'} />
+        }
+        {
+          type == 'image' && <Box position={'relative'}>
+            <Image src={`https://cdn.d.aiengines.ir/bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
+            <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
+              setFilters({ stream_id: item })
+              onOpen()
+            }} _hover={{ backgroundColor: 'none' }} _active={{backgroundColor:'none'}}/>
+          </Box>
         }
 
         {
@@ -112,7 +133,7 @@ const CameraCard = ({ type, item, dataUser, src, id }) => {
 
         }
         {
-          type == 'mobile' && <VStack w={'100%'} p={4}>
+          (type == 'mobile' || type == 'image') && <VStack w={'100%'} p={4}>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'white'}>نام عامل:</Text>
               <Text color={'white'}>{dataUser?.data?.[item]?.name} {`(${dataUser?.data?.[item]?.type})`}</Text>

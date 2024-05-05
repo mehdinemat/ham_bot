@@ -4,13 +4,14 @@ import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination';
 import SubLayout from '../../components/ui/sub-layout';
 import useSWR from 'swr';
-import { NumberParam, useQueryParams, withDefault } from 'use-query-params';
+import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params';
 import MainLayout from '../../components/ui/main-layout';
 
 const Outside = () => {
 
   const [filters, setFilters] = useQueryParams({
-    page: withDefault(NumberParam, 1)
+    page: withDefault(NumberParam, 1),
+    option: withDefault(BooleanParam, 0)
   })
 
   const [params, setParams] = useState({
@@ -30,7 +31,7 @@ const Outside = () => {
     <MainLayout>
       <HStack>
         <SubLayout />
-        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
+        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
           <HStack w={'100%'} justifyContent={'space-between'} w={'100%'} >
             <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین خارجی</Text>
 
@@ -39,7 +40,7 @@ const Outside = () => {
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {
                 dataMobile?.map((item) => (
-                  dataUser?.data[item].type != 'phone' &&  <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+                  dataUser?.data[item].type != 'phone' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
                 ))
               }
             </SimpleGrid>

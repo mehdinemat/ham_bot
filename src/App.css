@@ -11,6 +11,16 @@
   background-attachment: fixed;
 }
 
+.taggedBg {
+  background-image: url('../public/back.jpg');
+  height: '100%';
+  /* Use viewport height to ensure it covers the full viewable area */
+  background-size: cover;
+  /* Cover ensures the background covers the entire container */
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 .slick-center img {
   transform: scale(1.7);
   transition: transform 0.3s ease-in-out;
@@ -83,23 +93,26 @@
 
 @media (max-width: 1600px) {
   .slick-slide>div {
-    padding: 15px; 
+    padding: 15px;
   }
+
   .slick-slide img {
     height: 50% !important;
     /* Ensures images stretch to the full height of the slide */
     object-fit: cover;
     /* Adjusts how images fit into their container */
   }
+
   .slick-list,
-.slick-track {
-  height: 100%;
-  padding-top: 20px;
-}
-.slider-container .slick-slide {
-  padding: 0 0px;
-  /* This adds padding on the left and right of each slide */
-}
+  .slick-track {
+    height: 100%;
+    padding-top: 20px;
+  }
+
+  .slider-container .slick-slide {
+    padding: 0 0px;
+    /* This adds padding on the left and right of each slide */
+  }
 }
 
 

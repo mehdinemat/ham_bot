@@ -8,7 +8,6 @@ function Player1({ src, auth: { user, pass } = {} }) {
   const videoRef = useRef()
 
   return <ReactHlsPlayer
-   
     playerRef={videoRef}
     playsinline={true}
     controls={true}

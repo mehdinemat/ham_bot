@@ -18,6 +18,7 @@ import { fetcher } from './components/lib/api'
 import { SWRConfig } from 'swr'
 import Login from './pages/login'
 import ProtectedRoute from './components/lib/protectedRoute'
+import Camera from './pages/map/camera'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -31,13 +32,14 @@ function App() {
           <Routes>
             <Route path='/' element={<MainLayout />}>
             </Route>
-              <Route path='/' />
-              <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
-              <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
-              <Route path='/outside' element={<ProtectedRoute><OutSide /></ProtectedRoute>} />
-              <Route path='/archive' element={<ProtectedRoute><Archive /></ProtectedRoute>} />
-              <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
-              <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
+            <Route path='/' />
+            <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
+            <Route path='/camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} />
+            <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
+            <Route path='/outside' element={<ProtectedRoute><OutSide /></ProtectedRoute>} />
+            <Route path='/archive' element={<ProtectedRoute><Archive /></ProtectedRoute>} />
+            <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
+            <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>

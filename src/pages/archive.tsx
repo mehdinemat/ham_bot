@@ -27,7 +27,9 @@ const Archive = () => {
     confirmed: withDefault(BooleanParam, false),
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
-    size: withDefault(StringParam, 6)
+    size: withDefault(StringParam, 6),
+    option: withDefault(BooleanParam, 1)
+
   })
 
   useEffect(() => {
@@ -56,14 +58,13 @@ const Archive = () => {
 
   return (
     <MainLayout>
-      <HStack w={'100%'}>
+      <HStack w={'100%'} className='taggedBg'>
         <SubArchive />
-        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} w={'100%'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'}>
-          <HStack w={'100%'} justifyContent={'space-between'}>
+        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>          <HStack w={'100%'} justifyContent={'space-between'}>
 
-          </HStack>
+        </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <SimpleGrid columns={[2, 2, 2]} spacing={8} w={'100%'}  >
+            <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {
                 dataArchive?.data?.map((item) => (
                   <CameraCard type={'archive'} item={item} dataUser={dataUser} />

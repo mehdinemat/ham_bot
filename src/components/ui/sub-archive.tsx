@@ -22,6 +22,8 @@ const SubArchive = () => {
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
     limitPage: withDefault(NumberParam, 9),
+    option: withDefault(BooleanParam, 1)
+
   })
 
   useEffect(() => {
@@ -44,16 +46,18 @@ const SubArchive = () => {
   return (
     <Box
       position="fixed"
-      right={'270px'}
-      top={8}
-      bottom={8}
-      borderRadius={'10px'}
+      right={filters?.option ? '250px' : '0px'}
+      top={0}
+      bottom={0}
+      borderRadius={'0'}
       width="220px"
       backgroundColor="#404099"
       padding="4"
       sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
       borderLeft={'1px'}
       overflowY={'scroll'}
+      zIndex={0}
+      transition={'.4s'}
     >
       <VStack w={'100%'} gap={'20px'}>
         <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text>

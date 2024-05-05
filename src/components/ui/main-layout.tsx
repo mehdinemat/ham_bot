@@ -6,36 +6,48 @@ import { IoIosArrowDown } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
 import { useHistory, useLocation } from 'react-router-dom';
+import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
+import { FaFilter } from "react-icons/fa";
 
 const menuList = [
 
+  { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras' },
+  { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive' },
+  { title: 'فریم های آرشیو شده', link: 'archive1' },
+  { title: 'فیلم های برچسب خورده', icon: <IoPricetagOutline />, link: 'tagged' },
+  { title: 'فریم های برچسب خورده', link: 'tagged1' },
+  { title: 'بانک جامعه هدف', link: 'tagged2' },
+  { title: 'ارسال پیامک به جامعه هدف', link: 'tagged3' },
+  { title: 'تشکیل پرونده قضایی جامعه هدف', link: 'tagged4' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, hasArrow: true },
-  { title: 'مشاهده آنلاین', icon: <IoCameraOutline />, link: 'cameras' },
-  { title: 'آرشیو شده ها', icon: <IoAlbumsOutline />, link: 'archive' },
-  { title: 'برچسب خورده ها', icon: <IoPricetagOutline />, link: 'tagged' },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, hasArrow: true },
   { title: 'نمودار ها', icon: <IoAnalytics /> },
   { title: 'قوانین حجاب', icon: <IoAlertCircleOutline />, hasArrow: true },
   { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline /> }
 ]
 
-const MainLayout = ({children}) => {
+const MainLayout = ({ children }) => {
+
+  const [filters, setFilters] = useQueryParams({
+    option: withDefault(BooleanParam, 1),
+    setting: withDefault(BooleanParam, 0)
+  })
 
   const location = useLocation()
   const navigate = useNavigate()
 
-  const logoutHandle = e=>{
+  const logoutHandle = e => {
     localStorage.removeItem('tokencameratracker')
     navigate('/login')
   }
 
-  useEffect(()=>{
-   const token = localStorage.getItem('tokencameratracker')
+  useEffect(() => {
+    const token = localStorage.getItem('tokencameratracker')
 
-   if(!token){
-    navigate('/login')
-   }
-  },[navigate])
+    if (!token) {
+      navigate('/login')
+    }
+  }, [navigate])
 
 
   return (
@@ -51,10 +63,12 @@ const MainLayout = ({children}) => {
         sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
         borderLeft={'1px'}
         overflowY={'scroll'}
+        zIndex={99}
       >
         <HStack marginBottom="4" alignItems={'center'} justifyContent={'center'} >
           <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
           <Text fontSize="xl" color={'white'}>سامانه نظارت دوربین</Text>
+          <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton>
         </HStack>
         {console.log(location.pathname)}
         <VStack alignItems={'start'} justifyContent={'space-between'} w={'100%'} h={'90%'} >

@@ -1,12 +1,13 @@
-import { HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { Box, HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination'
 import SubArchive from '../../components/ui/sub-archive'
 import SubLayout from '../../components/ui/sub-layout'
-import { NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
+import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
 
 const Tagged = () => {
 
@@ -16,7 +17,8 @@ const Tagged = () => {
     phone_number: withDefault(StringParam, ''),
     id: withDefault(StringParam, ''),
     date: withDefault(StringParam, ''),
-    page: withDefault(NumberParam, 1)
+    page: withDefault(NumberParam, 1),
+    option: withDefault(BooleanParam, 1)
   })
 
   const [params, setParams] = useState('')
@@ -44,26 +46,23 @@ const Tagged = () => {
 
   return (
     <MainLayout>
-      <HStack>
+      <HStack className='taggedBg'>
         <SubLayout />
-        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
-          <HStack w={'100%'} justifyContent={'space-between'}>
-
-          </HStack>
-          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <SimpleGrid columns={[2, 3, 3]} spacing={8} w={'100%'}  >
+        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <Box as={ResponsiveMasonry} columnsCountBreakPoints={{ 350: 2, 700: 3, 1400: 3, 1900: 3 }} w={'100%'} padding={'20px'} >
+            <Box as={Masonry} p={4} gutter="12px">
               {
                 dataUserVidoe?.data?.map((item) => (
                   <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
 
                 ))
               }
-            </SimpleGrid>
-            <Pagination currentPage={filters?.page}
-              totalPages={(dataUserVidoe?.total_counts) / 6 || 1}
-              onPageChange={handlePageChange}
-            />
-          </VStack>
+            </Box>
+          </Box>
+          <Pagination currentPage={filters?.page}
+            totalPages={(dataUserVidoe?.total_counts) / 6 || 1}
+            onPageChange={handlePageChange}
+          />
         </VStack>
       </HStack>
     </MainLayout>

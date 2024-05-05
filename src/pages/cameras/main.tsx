@@ -1,14 +1,16 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
 import SubLayout from '../../components/ui/sub-layout';
-import { StringParam, useQueryParams, withDefault } from 'use-query-params';
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
 import useWebSocket, { ReadyState } from "react-use-websocket"
 
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
+import DrawerSetting from '../../components/DrawerSetting';
+import Player1 from '../../components/players';
 
 const cams = [
   'cam-khz-1',
@@ -24,6 +26,9 @@ const Main = () => {
 
   const [params, setParams] = useState(null)
 
+  const { isOpen, onClose, onOpen } = useDisclosure()
+  const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
+
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
 
@@ -33,7 +38,10 @@ const Main = () => {
     id: withDefault(StringParam, '') || '',
     national_number: withDefault(StringParam, '') || '',
     city: withDefault(StringParam, '') || '',
-    date: withDefault(StringParam, '') || ''
+    date: withDefault(StringParam, '') || '',
+    option: withDefault(BooleanParam, 1),
+    stream: withDefault(NumberParam, 0),
+    stream_id: withDefault(StringParam, '')
   })
 
   useEffect(() => {
@@ -43,7 +51,8 @@ const Main = () => {
       id: filters?.id,
       national_number: filters?.national_number,
       city: filters?.city,
-      date: filters?.date
+      date: filters?.date,
+
     })
   }, [filters])
 
@@ -62,11 +71,17 @@ const Main = () => {
     )
   }
 
+  useEffect(() => {
+    if (!isOpenModal) {
+      setFilters({ stream_id: '' })
+    }
+  }, [isOpenModal])
+
   return (
     <MainLayout>
       <HStack>
         <SubLayout />
-        <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
+        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
           <HStack w={'100%'} justifyContent={'space-between'}>
             <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
             <HStack w={'100%'}>
@@ -99,8 +114,8 @@ const Main = () => {
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               dataMobile?.map((item) => (
-                dataUser?.data[item].type != 'camera' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
-              ))
+                (dataUser?.data[item].type != 'camera') && filters?.stream ? <CameraCard type={'image'} item={item} dataUser={dataUser} setFilters={setFilters} onOpen={onOpenModal} /> : <CameraCard type={'mobile'} item={item} dataUser={dataUser} />))
+
             }
           </SimpleGrid>
           <HStack w={'100%'} justifyContent={'space-between'}>
@@ -123,6 +138,17 @@ const Main = () => {
           </SimpleGrid>
         </VStack>
       </HStack>
+      <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
+
+      <Modal isOpen={isOpenModal} onClose={onCloseModal}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalBody p={0}>
+            <Player1 src={`https://srhls.aiengines.ir/hls/${filters?.stream_id}.m3u8`} />
+          </ModalBody>
+
+        </ModalContent>
+      </Modal>
     </MainLayout>
   )
 }
