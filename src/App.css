@@ -1,6 +1,6 @@
 #root {
   margin: 0 auto;
-
+  direction: rtl;
   text-align: center;
   background-image: url('../public/back.jpg');
   height: '100%';
