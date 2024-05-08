@@ -8,22 +8,23 @@ import Eng from '../../../public/eng.png'
 import { useHistory, useLocation } from 'react-router-dom';
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
 import { FaFilter } from "react-icons/fa";
+import { AiOutlineBank } from "react-icons/ai";
 
 const menuList = [
 
-  { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras' },
-  { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive' },
-  { title: 'فریم های آرشیو شده', link: 'archive1' },
-  { title: 'فیلم های برچسب خورده', icon: <IoPricetagOutline />, link: 'tagged' },
-  { title: 'فریم های برچسب خورده', link: 'tagged1' },
-  { title: 'بانک جامعه هدف', link: 'tagged2' },
-  { title: 'ارسال پیامک به جامعه هدف', link: 'tagged3' },
-  { title: 'تشکیل پرونده قضایی جامعه هدف', link: 'tagged4' },
-  { title: 'نقشه دوربین ها', icon: <IoEarth />, hasArrow: true },
-  { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, hasArrow: true },
-  { title: 'نمودار ها', icon: <IoAnalytics /> },
-  { title: 'قوانین حجاب', icon: <IoAlertCircleOutline />, hasArrow: true },
-  { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline /> }
+  { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras' , status:true },
+  { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status:true },
+  { title: 'فریم های آرشیو شده', link: 'archive1', status:false },
+  { title: 'فیلم های برچسب خورده', icon: <IoPricetagOutline />, link: 'tagged', status:true },
+  { title: 'فریم های برچسب خورده', link: 'tagged1', status:false },
+  { title: 'بانک جامعه هدف', link: 'activity'  , icon: <AiOutlineBank />, status:true},
+  { title: 'ارسال پیامک به جامعه هدف', link: 'tagged3' , status:false},
+  { title: 'تشکیل پرونده قضایی جامعه هدف', link: 'tagged4' , status:false},
+  { title: 'نقشه دوربین ها', icon: <IoEarth /> , status:false},
+  { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline /> , status:false},
+  { title: 'نمودار ها', icon: <IoAnalytics /> , status:false},
+  { title: 'قوانین حجاب', icon: <IoAlertCircleOutline /> , status:false},
+  { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline />, status:false }
 ]
 
 const MainLayout = ({ children }) => {
@@ -67,18 +68,18 @@ const MainLayout = ({ children }) => {
       >
         <HStack marginBottom="4" alignItems={'center'} justifyContent={'center'} >
           <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
-          <Text fontSize="xl" color={'white'}>سامانه نظارت دوربین</Text>
+          <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>
           <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton>
         </HStack>
         {console.log(location.pathname)}
-        <VStack alignItems={'start'} justifyContent={'space-between'} w={'100%'} h={'90%'} >
+        <VStack alignItems={'start'} justifyContent={'space-between'}  h={'90%'} >
           {/* <InputGroup>
             <Input placeholder="جست و جو..." color={'white'} textColor={'white'} />
             <InputLeftElement pointerEvents='none'>
               <IoSearchOutline />
             </InputLeftElement>
           </InputGroup> */}
-          <VStack>
+          <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
             <ButtonGroup size='sm' isAttached variant='outline' w={'100%'} >
               <Button as={VStack} minH={'40px'} borderLeftRadius={0} borderColor={'gray'} w={'90%'} alignItems={'start'} _hover={{ backgroundColor: 'none' }} >
                 <Text color={'white'} >ادمین</Text>
@@ -88,9 +89,9 @@ const MainLayout = ({ children }) => {
             </ButtonGroup>
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'space-between'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link}`}>
-                  <HStack alignItems={'center'} justifyContent={'center'}>
-                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'20px'} />
+                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link}`} >
+                  <HStack alignItems={'center'} justifyContent={'start'} as={Button} background={'none'} _hover={{background:'none'}} isDisabled={!item?.status} pointerEvents={'none'}>
+                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'20px'} justifyContent={'start'} />
                     <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'}>{item?.title}</Text>
                   </HStack>
                   {

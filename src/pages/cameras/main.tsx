@@ -25,7 +25,6 @@ const cams = [
 const Main = () => {
 
   const [params, setParams] = useState(null)
-
   const { isOpen, onClose, onOpen } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
 

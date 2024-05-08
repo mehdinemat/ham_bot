@@ -10,6 +10,8 @@ import "slick-carousel/slick/slick-theme.css";
 import moment from 'jalali-moment';
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params';
 import { Link } from 'react-router-dom';
+import SliderComponent from '../../components/Slider'
+import SliderF from '../../components/SliderF'
 const settings = {
 
   infinite: false,
@@ -106,82 +108,18 @@ const FaceCard = ({ item }) => {
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
             </Stack>}
             {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
-              <Slider {...settings} >
-                {
-                  item?.identification_result?.find((it) => (
-                    it?.method == 'alavi'
-                  ))?.identities?.map((iden) => (
-                    <Box h="80%">
-                      <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
-                        <Image
-                          height="100%" // This makes the image take the full height of the Box
-                          border="1px"
-                          borderColor="white"
-                          w="100%"
-                          fit="cover"
-                          src={iden?.image_url}
-                          alt="Green double couch with wooden legs"
-                          borderRadius="md"
-                        />
-                        <VStack gap={0}>
-                          <HStack w={'100%'}>
-                            <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
-                            <Text color={'white'} fontSize={'xs'}>:نام</Text>
-                          </HStack>
-                          <HStack w={'100%'}>
-                            <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
-                            <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
-                          </HStack>
-                        </VStack>
-                      </VStack>
-                    </Box>
-                  ))
-                }
-
-              </Slider>
+              <SliderComponent item={item} settings={settings} />
             </Stack>}
 
           </GridItem>
-          <GridItem area={'find'}  px={'20px'}>
+          <GridItem area={'find'} px={'20px'}>
             {(!filters?.detect && !!filters?.findface) && <Stack
               height={'30px'} pt={'20px'} pb={'10px'}>
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
             </Stack>}
             {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
-              <Slider {...settings} >
-                {console.log(item?.identification_result?.find((it) => (
-                  it?.method == 'findface'
-                ))?.identities)}
-                {
-                  item?.identification_result?.find((it) => (
-                    it?.method == 'findface'
-                  ))?.identities?.map((iden) => (
-                    <Box h="80%">
-                      <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
-                        <Image
-                          border="1px"
-                          borderColor="white"
-                          w="100%"
-                          fit="cover"
-                          src={iden?.image_url}
-                          alt="Green double couch with wooden legs"
-                          borderRadius="md"
-                        />
-                        <VStack gap={0}>
-                        <HStack w={'100%'}>
-                          <Text color={'white'} fontSize={'xs'}>{iden?.name}</Text>
-                          <Text color={'white'} fontSize={'xs'}>:نام</Text>
-                        </HStack>
-                        <HStack w={'100%'}>
-                          <Text color={'white'} fontSize={'xs'}>{iden?.confidence.toFixed(4)}</Text>
-                          <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
-                        </HStack>
-                        </VStack>
-                        </VStack>
-                    </Box>
-                  ))
-                }
-              </Slider>
+              <SliderF item={item} settings={settings} />
+
             </Stack>}
           </GridItem>
 

@@ -1,0 +1,103 @@
+import { Box, HStack, Image, Text, VStack } from '@chakra-ui/react'
+import React from 'react'
+import Slider from "react-slick";
+
+const SliderComponent = ({ item, settings, type = false }) => {
+
+  console.log(item, 'this is item')
+
+  // const settings = {
+
+  //   infinite: false,
+  //   speed: 500,
+  //   slidesToShow: 2,
+  //   slidesToScroll: 1,
+  //   centerMode: true,
+  //   centerPadding: '40px',   // Adjusts the space around the centered item
+  //   focusOnSelect: true,
+  //   arrows: false,
+  //   variableWidth: false,
+  //   rtl: true,
+  // };
+
+  return (
+    !type ? <Slider {...settings} >
+      {
+        item?.identification_result?.find((it) => (
+          it?.method == 'alavi'
+        ))?.identities?.map((iden) => (
+          <Box h="80%">
+            {
+              console.log(iden, 'this is alavi')
+            }
+            <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
+              <Image
+                height="100%" // This makes the image take the full height of the Box
+                border="1px"
+                borderColor="white"
+                w="100%"
+                fit="cover"
+                src={iden?.image_url}
+                alt="Green double couch with wooden legs"
+                borderRadius="md"
+              />
+              <VStack gap={0}>
+                <HStack w={'100%'}>
+                  <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
+                  <Text color={'white'} fontSize={'xs'}>:نام</Text>
+                </HStack>
+                <HStack w={'100%'}>
+                  <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
+                  <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
+                </HStack>
+              </VStack>
+            </VStack>
+          </Box>
+        ))
+      }
+
+    </Slider> : <Slider {...settings} >
+      {
+        <Box h="80%">
+          <VStack justifyContent={'space-between'} h={'100%'} w={'100%'} gap={0}>
+            <HStack w={'100%'}>
+              <Image
+                height="100%" // This makes the image take the full height of the Box
+                border="1px"
+                borderColor="white"
+                w="100%"
+                fit="cover"
+                src={'https://cdn.d.aiengines.ir/' + item?.frame_url}
+                alt="Green double couch with wooden legs"
+                borderRadius="md"
+              />
+              <Image
+                height="40px" // This makes the image take the full height of the Box
+                border="1px"
+                borderColor="white"
+                w="40px" 
+                fit="cover"
+                src={'https://cdn.d.aiengines.ir/' + item?.face_url}
+                alt="Green double couch with wooden legs"
+                borderRadius="md"
+              />
+            </HStack>
+            <VStack gap={0}>
+              <HStack w={'100%'}>
+                {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text> */}
+                <Text color={'white'} fontSize={'xs'}>:نام</Text>
+              </HStack>
+              <HStack w={'100%'}>
+                {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text> */}
+                <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
+              </HStack>
+            </VStack>
+          </VStack>
+        </Box>
+      }
+
+    </Slider>
+  )
+}
+
+export default SliderComponent

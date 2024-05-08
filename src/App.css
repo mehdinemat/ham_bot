@@ -91,16 +91,14 @@
   padding-top: 70px;
 }
 
-@media (max-width: 1600px) {
+/* @media (max-width: 1600px) {
   .slick-slide>div {
     padding: 15px;
   }
 
   .slick-slide img {
     height: 50% !important;
-    /* Ensures images stretch to the full height of the slide */
     object-fit: cover;
-    /* Adjusts how images fit into their container */
   }
 
   .slick-list,
@@ -111,9 +109,8 @@
 
   .slider-container .slick-slide {
     padding: 0 0px;
-    /* This adds padding on the left and right of each slide */
   }
-}
+} */
 
 
 
