@@ -106,7 +106,7 @@ const MainLayout = ({ children }) => {
           <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'white'}>
             {/* <Text color={'white'}>انگلیسی</Text>
             <Image src='../../../public/eng.png' cursor={'pointer'} /> */}
-            <Image src='../../../public/iri.png' cursor={'pointer'} />
+            {/* <Image src='../../../public/iri.png' cursor={'pointer'} /> */}
             <Text color={'white'}>فارسی</Text>
           </HStack>
           {/* Add more items as needed */}
