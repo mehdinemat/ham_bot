@@ -1,0 +1,55 @@
+import React, { useEffect } from 'react'
+import { MapContainer, Marker, Popup, TileLayer, useMap, Polyline, Tooltip } from 'react-leaflet'
+import BasicMap from '../../components/map/BasicMap';
+import { useLocation, useParams } from "react-router-dom";
+import axios from 'axios';
+// import { BASE_URL } from '../api';
+import useSWR, { mutate } from 'swr';
+import { Box } from '@chakra-ui/react';
+// import api from '../lib/api';
+
+// const fetcher = url => axios.get(BASE_URL + url, {
+//   headers: {
+//     Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+//   }
+// }).then(res => res.data)
+
+const ShowLoc = ({id}) => {
+  console.log('this is true')
+  // const { data: dataCoordin, isLoading: isLoadingCoordin, error: errorCoordin } = useSWR(`/v1/camera_manager/camera_location?video_id=${id}`, { refreshInterval: 5000, populateCache: true })
+
+
+  const { data: dataMultiCoordi, isLoading: isLoadingMultiCoordi, error: errorMultiCoordi } = useSWR(id &&`/v1/camera_manager/find_video_from_identity?identity_id=${id}`)
+
+  const { data: dataCoordin2, isLoading: isLoadingCoordin2, error: errorCoordin2 } = useSWR(dataMultiCoordi?.data && `/v1/camera_manager/camera_location?video_id=${dataMultiCoordi?.data.toString()}`)
+
+
+
+  return (
+    <Box>
+     {
+        (dataCoordin2?.[0]?.location?.lon && <BasicMap center={[dataCoordin2?.[0]?.location?.lat, dataCoordin2?.[0]?.location?.lon]} zoom={Object.keys(dataCoordin2)?.length > 1 ? 10 : 20}>
+
+          {
+
+            dataCoordin2?.map((item) => (
+              <Marker
+                eventHandlers={{
+                }}
+                position={[item?.location?.lat, item?.location?.lon]}
+              >
+                <Tooltip >
+                  <span style={{ textAlign: 'right', width: '100%', display: 'flex' }}> : مختصات جغرافیایی  <br /> {`${item?.location?.lat} - ${item?.location?.lon}`}</span>
+                </Tooltip>
+              </Marker>
+            ))
+          }
+
+        </BasicMap>)
+        //35.7390767 and 51.4093442
+      }
+    </Box>
+  )
+}
+
+export default ShowLoc

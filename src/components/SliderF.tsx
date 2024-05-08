@@ -1,4 +1,4 @@
-import { Box, HStack, Image, Text, VStack } from '@chakra-ui/react'
+import { Box, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import Slider from "react-slick";
 
@@ -21,15 +21,15 @@ const SliderF = ({ item, settings }) => {
   // };
 
   return (
-    <Slider {...settings} >
+    item?.identification_result?.find((it) => (
+      it?.method == "findface"
+    ))?.identities.length > 0 ? 
+     <Slider {...settings} >
       {
         item?.identification_result?.find((it) => (
           it?.method == "findface"
         ))?.identities?.map((iden) => (
-          <Box h="80%">
-            {
-              console.log(iden, "findface")
-            }
+          <Box h="100%" w={'100%'}>
             <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
               <Image
                 height="100%" // This makes the image take the full height of the Box
@@ -56,7 +56,8 @@ const SliderF = ({ item, settings }) => {
         ))
       }
 
-    </Slider>
+    </Slider> :
+    <Stack  h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>
   )
 }
 

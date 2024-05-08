@@ -12,7 +12,7 @@
 }
 
 .taggedBg {
-  background-image: url('../public/back.jpg');
+  background-color: url('../public/back.jpg');
   height: '100%';
   /* Use viewport height to ensure it covers the full viewable area */
   background-size: cover;

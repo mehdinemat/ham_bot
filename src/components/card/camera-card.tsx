@@ -77,7 +77,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
   return (
     <Card >
       <CardBody p={0} as={VStack} backgroundColor={'#404099'} h={'50px'}>
-        {type == 'entezami' && <Player1 auth={{ user: 'demo', pass: 'demo' }} src={src} />}
+        {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'archive' && <ReactPlayer width={'100%'}  onClickPreview stopOnUnmount controls url={cdn + item?._source?.media_path} />}
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
@@ -99,13 +99,14 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
 
         {
           (type == 'archive' || type == 'tagged') && <VStack w={'100%'} p={4}>
+            <Text color={'white'}>{item?._source?.owner || item?.owner}</Text>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'white'}>نام عامل:</Text>
-              <Text color={'white'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name : dataUser?.data?.[item?.cam_id]?.name}</Text>
+              <Text color={'white'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || '' : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
             </HStack>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text textColor={'gray.100'} fontSize={'xs'} >اطلاعات عامل:</Text>
-              <Text textColor={'gray.100'} fontSize={'xs'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.phone_number + ' | ' + item?._source?.cam_id : (dataUser?.data?.[item?.cam_id]?.phone_number + ` (${dataUser?.data?.[item?.cam_id]?.type})`)}</Text>
+              <Text textColor={'gray.100'} fontSize={'xs'}>{type == 'archive' ? (dataUser?.data?.[item?._source?.cam_id]?.phone_number || '' + ' | ' + item?._source?.cam_id || '') : (dataUser?.data?.[item?.cam_id]?.phone_number || '' + ` (${dataUser?.data?.[item?.cam_id]?.type || ''})`)}</Text>
             </HStack>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'white'} fontSize={'xs'}>زمان بارگذاری:</Text>

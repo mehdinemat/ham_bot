@@ -1,30 +1,32 @@
 import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, VStack } from '@chakra-ui/react'
 import React, { useEffect } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline } from "react-icons/io5";
-import { IoIosArrowDown } from "react-icons/io";
+import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline } from "react-icons/io5";
+import { IoIosArrowDown, IoMdPricetags } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
 import { useHistory, useLocation } from 'react-router-dom';
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
 import { FaFilter } from "react-icons/fa";
-import { AiOutlineBank } from "react-icons/ai";
+import { AiOutlineBank, AiOutlineTag } from "react-icons/ai";
+import { FaCommentSms } from "react-icons/fa6";
 
 const menuList = [
 
-  { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras' , status:true },
-  { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status:true },
-  { title: 'فریم های آرشیو شده', link: 'archive1', status:false },
-  { title: 'فیلم های برچسب خورده', icon: <IoPricetagOutline />, link: 'tagged', status:true },
-  { title: 'فریم های برچسب خورده', link: 'tagged1', status:false },
-  { title: 'بانک جامعه هدف', link: 'activity'  , icon: <AiOutlineBank />, status:true},
-  { title: 'ارسال پیامک به جامعه هدف', link: 'tagged3' , status:false},
-  { title: 'تشکیل پرونده قضایی جامعه هدف', link: 'tagged4' , status:false},
-  { title: 'نقشه دوربین ها', icon: <IoEarth /> , status:false},
-  { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline /> , status:false},
-  { title: 'نمودار ها', icon: <IoAnalytics /> , status:false},
-  { title: 'قوانین حجاب', icon: <IoAlertCircleOutline /> , status:false},
-  { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline />, status:false }
+  { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
+  { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
+  { title: 'فریم های آرشیو شده', status: false, icon: <IoArchiveOutline />, },
+  { title: 'فیلم های برچسب خورده (جنسیت + حجاب _ فریم های برچسب خورده هویت) ', icon: <IoPricetagOutline />, link: 'tagged', status: true },
+  { title: `فریم های برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
+  { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: false, icon: <AiOutlineTag /> },
+  { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
+  { title: 'ارسال پیامک به جامعه هدف', status: false, icon: <FaCommentSms /> },
+  { title: 'تشکیل پرونده قضایی جامعه هدف', status: false, icon: <IoDocumentAttachOutline /> },
+  { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
+  { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
+  { title: 'نمودار ها', icon: <IoAnalytics />, status: false },
+  { title: 'قوانین حجاب', icon: <IoAlertCircleOutline />, status: false },
+  { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline />, status: false }
 ]
 
 const MainLayout = ({ children }) => {
@@ -72,7 +74,7 @@ const MainLayout = ({ children }) => {
           <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton>
         </HStack>
         {console.log(location.pathname)}
-        <VStack alignItems={'start'} justifyContent={'space-between'}  h={'90%'} >
+        <VStack alignItems={'start'} justifyContent={'space-between'} h={'90%'} >
           {/* <InputGroup>
             <Input placeholder="جست و جو..." color={'white'} textColor={'white'} />
             <InputLeftElement pointerEvents='none'>
@@ -89,10 +91,10 @@ const MainLayout = ({ children }) => {
             </ButtonGroup>
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link}`} >
-                  <HStack alignItems={'center'} justifyContent={'start'} as={Button} background={'none'} _hover={{background:'none'}} isDisabled={!item?.status} pointerEvents={'none'}>
-                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'20px'} justifyContent={'start'} />
-                    <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'}>{item?.title}</Text>
+                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}`} >
+                  <HStack gap={0} alignItems={'center'} w={'100%'} justifyContent={'start'} as={Button} background={'none'} _hover={{ background: 'none' }} isDisabled={!item?.status} pointerEvents={'none'}>
+                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'14px'} justifyContent={'start'} />
+                    <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'}>{item?.title}</Text>
                   </HStack>
                   {
                     item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />

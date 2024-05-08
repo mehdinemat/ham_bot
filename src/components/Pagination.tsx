@@ -1,9 +1,15 @@
-import { Button, HStack, Text } from '@chakra-ui/react';
+import { Button, HStack, Input, InputGroup, InputRightAddon, Text } from '@chakra-ui/react';
 import { IoArrowBackOutline, IoArrowForward } from "react-icons/io5";
 import convertToPersianNumber from './lib/convertPersianNumber';
+import { useState } from 'react';
+import { NumberParam, useQueryParams, withDefault } from 'use-query-params';
 
 const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, limitPage }) => {
   const pageNumbers = [];
+  const [filters, setFilters] = useQueryParams({
+    page: withDefault(NumberParam, 1)
+  })
+  const [page, setPage] = useState('')
   const maxPagesToShow = 5; // Adjust the number of pages to show
 
   for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) {
@@ -11,8 +17,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
   }
 
   return (
-    <HStack spacing={2} justify="start" >
-      <Text ml={4} color={'white'}>
+    <HStack spacing={2}  alignItems={'center'} justifyContent={'center'} >
+      <Text ml={4} color={'white'} w={'100px'} whiteSpace={'nowrap'}>
         صفحه {convertToPersianNumber(currentPage)} از {convertToPersianNumber(Math.round(totalPages))}
       </Text>
 
@@ -22,6 +28,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         backgroundColor={'#404099'}
         leftIcon={<IoArrowForward />}
         textColor={'white'}
+        w={'130px'}
       >
         قبلی
       </Button>
@@ -42,6 +49,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         key={Math.round(totalPages)}
         textColor={'white'}
         onClick={() => onPageChange(Math.round(totalPages))}
+        w={'130px'}
         backgroundColor={(currentPage === Math.round(totalPages)) ? 'white' : '#404099'}
         color={(currentPage === Math.round(totalPages)) ? 'black' : 'white'}
 
@@ -54,9 +62,14 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         backgroundColor={'#404099'}
         rightIcon={<IoArrowBackOutline />}
         textColor={'white'}
+        w={'130px'}
       >
         بعدی
       </Button>
+      <InputGroup>
+        <Input w={'60px'} onChange={e => setPage(e.target.value)} backgroundColor={'white'} textColor={'black'} />
+        <InputRightAddon onClick={e => setFilters({ page: page })} cursor={'pointer'}>رفتن</InputRightAddon>
+      </InputGroup>
     </HStack>
   );
 };

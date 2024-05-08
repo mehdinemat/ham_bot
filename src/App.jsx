@@ -20,6 +20,8 @@ import Login from './pages/login'
 import ProtectedRoute from './components/lib/protectedRoute'
 import Camera from './pages/map/camera'
 import Activity from './pages/activity'
+import ShowLoc from './pages/map/show_loc'
+import All from './pages/tags/all'
 function App() {
   const [count, setCount] = useState(0)
 
@@ -42,6 +44,8 @@ function App() {
             <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
+            <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
+            <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>
         </SWRConfig>

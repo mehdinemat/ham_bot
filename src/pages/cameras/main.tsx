@@ -30,6 +30,7 @@ const Main = () => {
 
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
+  const { data: dataEntezami } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
@@ -78,7 +79,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <HStack>
+      <HStack backgroundColor={'#00001C'}>
         <SubLayout />
         <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
           <HStack w={'100%'} justifyContent={'space-between'}>
@@ -94,8 +95,8 @@ const Main = () => {
           </HStack>
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
-              cams?.map((item) => (
-                <CameraCard type={'entezami'} src={`https://sat.aiengines.ir/hls/${item}.m3u8`} />
+              dataEntezami?.map((item) => (
+                <CameraCard type={'entezami'} item={item} />
               ))
             }
           </SimpleGrid>

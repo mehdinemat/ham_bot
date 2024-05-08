@@ -58,11 +58,12 @@ const Archive = () => {
 
   return (
     <MainLayout>
-      <HStack w={'100%'} className='taggedBg'>
+      <HStack w={'100%'} className='taggedBg'  backgroundColor={'#00001C'} >
         <SubArchive />
-        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>          <HStack w={'100%'} justifyContent={'space-between'}>
+        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <HStack w={'100%'} justifyContent={'space-between'}>
 
-        </HStack>
+          </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {

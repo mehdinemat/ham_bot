@@ -1,33 +1,59 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import BaseCard from '../components/activity/baseCard'
 import MainLayout from '../components/ui/main-layout'
 import { HStack, SimpleGrid, VStack } from '@chakra-ui/react'
-import { BooleanParam, useQueryParams, withDefault } from 'use-query-params'
+import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params'
 import SubLayout from '../components/ui/sub-layout'
 import useSWR from 'swr'
+import Pagination from '../components/Pagination'
 const Activity = () => {
+  const [windowSize, setWindowSize] = useState('')
   const [filters, setFilters] = useQueryParams({
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    page: withDefault(NumberParam, 1)
 
   })
+  const [videoIds, setVideoIds] = useState('')
+  const { data: dataUserList, isLoading: isLoadingUserList, error: errorUserList } = useSWR(`/v1/analyze/target_list_detection?page=${filters?.page}`)
+  const { data: userTarget, isLoading: isLoadingTarget, error: errorTarget } = useSWR(videoIds && `/v1/analyze/target_detection?target_id=${videoIds.toString()}`)
 
-  const { data: dataUserList, isLoading: isLoadingUserList, error: errorUserList } = useSWR(`/v1/analyze/target_list_detection?page=1`)
+  useEffect(() => {
+    setVideoIds(dataUserList?.data?.map((item) => (
+      item?.id
+    )))
+  }, [dataUserList])
 
+  useEffect(() => {
+    setWindowSize(window.innerWidth)
+    console.log(window.innerWidth)
+  }, [])
+
+  const handlePageChange = (pageNumber) => {
+    // setCurrentPage(pageNumber);
+    setFilters({ page: pageNumber })
+    // You can also fetch data from backend based on the selected page number
+  };
 
   return (
     <MainLayout>
-      <HStack className='taggedBg'>
+      <HStack className='taggedBg'  backgroundColor={'#00001C'}>
         <SubLayout />
         <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}} spacing={8} w={'100%'}  >
             {
-              dataUserList?.data?.map((item) => (
-
-                <BaseCard item={item} />
+              videoIds && dataUserList?.data?.map((item) => (
+                <BaseCard item={item} userTarget={userTarget?.data} />
               ))
             }
 
           </SimpleGrid>
+          {
+            (dataUserList?.total_counts > 5) && <Pagination currentPage={parseInt(filters?.page)}
+              totalPages={(dataUserList?.total_counts) / 10}
+              onPageChange={handlePageChange}
+              limitPage={6}
+            />
+          }
         </VStack>
       </HStack>
     </MainLayout>

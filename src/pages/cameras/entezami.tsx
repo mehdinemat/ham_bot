@@ -21,6 +21,7 @@ import SubLayout from '../../components/ui/sub-layout'
 import MainLayout from '../../components/ui/main-layout'
 import { IoSettingsOutline } from "react-icons/io5";
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params'
+import useSWR from 'swr'
 
 const cams = [
   'cam-khz-1',
@@ -35,8 +36,9 @@ const cams = [
 const Entezami = () => {
 
   const [filters, setFilters] = useQueryParams({
-    option: withDefault(BooleanParam, 1)  
+    option: withDefault(BooleanParam, 1)
   })
+  const { data: dataEntezami, isLoading, error } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
 
 
   const handlePageChange = (pageNumber) => {
@@ -57,8 +59,8 @@ const Entezami = () => {
           <VStack h={'100%'} w={'100%'} justifyContent={'space-between'}>
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {
-                cams?.map((item) => (
-                  <CameraCard type={'entezami'} src={`https://cdn-bavar.d.aiengines.ir/bvideo/azadi/2024-04/azadi_2024-04-28_22-58.ts`} />
+                dataEntezami?.map((item) => (
+                  <CameraCard type={'entezami'} item={item} />
                 ))
               }
             </SimpleGrid>

@@ -21,7 +21,9 @@ const Frame = () => {
     agent_phone_number: withDefault(StringParam, ''),
     agent_family: withDefault(StringParam, ''),
     size: withDefault(NumberParam, 6),
-    detect: withDefault(BooleanParam, false)
+    detect: withDefault(BooleanParam, false),
+    option: withDefault(BooleanParam, 1)
+
   })
 
 
@@ -50,7 +52,7 @@ const Frame = () => {
       <VStack w={'100%'} h={'100%'}>
         <HStack>
           <SubFrame />
-          <VStack marginRight={'500px'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} gap={'20px'} w={'100%'}>
+          <VStack marginRight={filters?.option ? '480px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} >
             <HStack w={'100%'} justifyContent={'space-between'}>
 
             </HStack>

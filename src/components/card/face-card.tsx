@@ -42,7 +42,7 @@ const FaceCard = ({ item }) => {
   })
 
   return (
-    <Card borderRadius={'5px'} w={'100%'} h={'100%'}>
+    <Card borderRadius={'5px'} w={'100%'} h={'100%'} backgroundColor={'#404099'}>
 
       <CardBody p={0} backgroundColor={'#404099'} borderRadius={'5px'} alignItems={'baseline'}>
         <Grid
@@ -108,7 +108,7 @@ const FaceCard = ({ item }) => {
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
             </Stack>}
             {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
-              <SliderComponent item={item} settings={settings} />
+              {item?.identification_result ? <SliderComponent item={item} settings={settings} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
             </Stack>}
 
           </GridItem>
@@ -118,7 +118,7 @@ const FaceCard = ({ item }) => {
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
             </Stack>}
             {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
-              <SliderF item={item} settings={settings} />
+              {item?.identification_result ? <SliderF item={item} settings={settings} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
 
             </Stack>}
           </GridItem>
