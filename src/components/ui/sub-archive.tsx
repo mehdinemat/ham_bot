@@ -98,7 +98,7 @@ const SubArchive = () => {
                         setFilters({ page: 1, confirmed: false })
                       }
                     }}></Checkbox>
-                    <Text>تایید نشده</Text>
+                    <Text>تایید شده</Text>
                   </HStack>
                   <HStack>
                     <Checkbox isChecked={(!!filters?.deleted)} size={'lg'} onChange={(e) => {

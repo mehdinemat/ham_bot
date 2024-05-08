@@ -307,7 +307,7 @@ function BasicMap(props) {
         <AiTwotoneSetting size={25} color="#fab209" />
       </button>
     </div>
-    <Box height="100vh" width="100%">
+    <Box height="100%" width="100%">
       <MapContainer
         ref={(map) => {
           mapRef.current = map;

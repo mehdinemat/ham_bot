@@ -6,6 +6,8 @@ import axios from 'axios';
 // import { BASE_URL } from '../api';
 import useSWR, { mutate } from 'swr';
 import { Box } from '@chakra-ui/react';
+import { IoAdd } from 'react-icons/io5';
+import { markerGrayCircle, markerGreenCircle } from '../../components/map/icons';
 // import api from '../lib/api';
 
 // const fetcher = url => axios.get(BASE_URL + url, {
@@ -14,26 +16,27 @@ import { Box } from '@chakra-ui/react';
 //   }
 // }).then(res => res.data)
 
-const ShowLoc = ({id}) => {
+const ShowLoc = ({ id }) => {
   console.log('this is true')
   // const { data: dataCoordin, isLoading: isLoadingCoordin, error: errorCoordin } = useSWR(`/v1/camera_manager/camera_location?video_id=${id}`, { refreshInterval: 5000, populateCache: true })
 
 
-  const { data: dataMultiCoordi, isLoading: isLoadingMultiCoordi, error: errorMultiCoordi } = useSWR(id &&`/v1/camera_manager/find_video_from_identity?identity_id=${id}`)
+  const { data: dataMultiCoordi, isLoading: isLoadingMultiCoordi, error: errorMultiCoordi } = useSWR(id && `/v1/camera_manager/find_video_from_identity?identity_id=${id}`)
 
   const { data: dataCoordin2, isLoading: isLoadingCoordin2, error: errorCoordin2 } = useSWR(dataMultiCoordi?.data && `/v1/camera_manager/camera_location?video_id=${dataMultiCoordi?.data.toString()}`)
 
 
 
   return (
-    <Box>
-     {
-        (dataCoordin2?.[0]?.location?.lon && <BasicMap center={[dataCoordin2?.[0]?.location?.lat, dataCoordin2?.[0]?.location?.lon]} zoom={Object.keys(dataCoordin2)?.length > 1 ? 10 : 20}>
+    <Box alignItems={'center'} justifyContent={'center'}>
+      {
+        (dataCoordin2?.[0]?.location?.lon && <BasicMap center={[dataCoordin2?.[0]?.location?.lat, dataCoordin2?.[0]?.location?.lon]} zoom={Object.keys(dataCoordin2)?.length > 1 ? 10 : 15}>
 
           {
 
             dataCoordin2?.map((item) => (
               <Marker
+                icon={markerGreenCircle }
                 eventHandlers={{
                 }}
                 position={[item?.location?.lat, item?.location?.lon]}
