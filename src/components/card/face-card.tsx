@@ -23,7 +23,7 @@ const settings = {
   focusOnSelect: true,
   arrows: false,
   variableWidth: false,
-  rtl: true,
+  rtl: false,
 };
 
 const cdn = 'https://cdn.d.aiengines.ir/'

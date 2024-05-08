@@ -11,6 +11,7 @@ const Archive = () => {
 
   const [params, setParams] = useState('')
   const limitPage = 9
+  const [windowSize, setWindowSize] = useState('')
 
   const { data: dataArchive, isLoading, error, mutate } = useSWR(`/v1/camera_manager/archive_video?${new URLSearchParams(params)}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR('/v1/camera_manager/get_camera_id_to_name?all=true', { refreshInterval: 5000, populateCache: true })
@@ -49,6 +50,11 @@ const Archive = () => {
     })
   }, [filters])
 
+  useEffect(() => {
+    setWindowSize(window.innerWidth)
+    console.log(window.innerWidth)
+  }, [])
+
 
   const handlePageChange = (pageNumber) => {
     // setCurrentPage(pageNumber);
@@ -65,7 +71,7 @@ const Archive = () => {
 
           </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+            <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}}  spacing={8} w={'100%'}  >
               {
                 dataArchive?.data?.map((item) => (
                   <CameraCard type={'archive'} item={item} dataUser={dataUser} />

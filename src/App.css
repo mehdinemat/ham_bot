@@ -91,9 +91,9 @@
   padding-top: 70px;
 }
 
-/* @media (max-width: 1600px) {
+@media (max-width: 1600px) {
   .slick-slide>div {
-    padding: 15px;
+    padding-right: 10px;
   }
 
   .slick-slide img {
@@ -110,7 +110,7 @@
   .slider-container .slick-slide {
     padding: 0 0px;
   }
-} */
+}
 
 
 
