@@ -1,4 +1,21 @@
-import { Box, Button, ButtonGroup, Card, CardBody, CardFooter, CardHeader, Divider, HStack, Heading, Image, Link, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
+import {
+  Box, Button, ButtonGroup, Card, CardBody, CardFooter, CardHeader, Divider, HStack, Heading, Image, Link, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack, Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+  useDisclosure, Table,
+  Thead,
+  Tbody,
+  Tfoot,
+  Tr,
+  Th,
+  Td,
+  TableCaption,
+  TableContainer,
+} from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import SliderComponent from '../Slider';
 import ShowLoc from '../../pages/map/show_loc';
@@ -8,6 +25,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
   const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
   const settings = {
 
@@ -74,7 +92,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           </HStack>
           <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
             <Button as={Link} textColor={'white'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)}>پرونده قضایی Pdf</Button>
-            <Button as={Link} textColor={'white'} variant={'outline'}>پرونده قضایی Html</Button>
+            <Button as={Link} textColor={'white'} variant={'outline'} onClick={onOpen}>پرونده قضایی Html</Button>
           </VStack>
         </HStack>
         <HStack >
@@ -145,6 +163,96 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           </Tabs>
         </Stack>
       </CardBody>
+      <Modal isOpen={isOpen} onClose={onClose} size={'4xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>پرونده قضایی</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <VStack w={'100%'} alignItems={'start'} >
+              <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}><Text fontWeight={'bold'}>بسمه تبارک و تعالی</Text></HStack>
+              <HStack><Text>مقام محترم قضایی</Text></HStack>
+              <HStack><Text>سلام علیکم</Text></HStack>
+              <HStack><Text>احتراما در راستای فصل .... ماده .... بند .... تبصره .... و فصل .... ماده .... بند .... تبصره .... قانون حجاب و عفاف </Text></HStack>
+              <HStack><Text>شخص با مشخصات</Text></HStack>
+              <HStack><Text>نام:</Text></HStack>
+              <HStack><Text>نام خانوادگی:</Text></HStack>
+              <HStack><Text>کد ملی:</Text></HStack>
+              <HStack><Text>شماره تلفن 1:</Text></HStack>
+              <HStack><Text>شماره تلفن 2:</Text></HStack>
+              <HStack><Text>شماره تلفن 3:</Text></HStack>
+              <HStack><Text>آدرس 1:</Text></HStack>
+              <HStack><Text>آدرس 2:</Text></HStack>
+              <HStack><Text>در موقیعت:</Text><Text>خیابان .... کوچه ....</Text></HStack>
+              <HStack><Text>به صورت کشف حجاب توسط ضابط به مشخصات:</Text></HStack>
+              <HStack><Text>نام:</Text></HStack>
+              <HStack><Text>نام خانوادگی:</Text></HStack>
+              <HStack><Text>کدملی:</Text></HStack>
+              <HStack><Text>شماره تلفن:</Text></HStack>
+              <HStack mb={'20px'}><Text>رویت گردیده و توسط دوربین نامبرده ثبت گردیده است  یا دوربین های انتظامی رویت گردیده است.</Text></HStack>
+              <HStack><Text>تصاویری که ضبط گردیده است به شرح ذیل است :</Text></HStack>
+
+              <Image src={'https://cdn.d.aiengines.ir/' + item?.frame_url} w={'100px'} mb={'20px'}/>
+              <HStack><Text>ضمنا فیلم ضبط شده در آدرس سرور ضابط (اطلاعات فراجا ) برای حضرتعالی به نام کاربری : .... و رمز: .... قابل رویت است .</Text></HStack>
+              <HStack><Text>ضمنان قبلا پیامک های هشدار در باره همین کشف حجاب به شرح ذیل برای نامبرده ارسال گردیده است .</Text></HStack>
+              <TableContainer>
+                <Table variant='simple'>
+                  <Thead>
+                    <Tr>
+                      <Th>ردیف</Th>
+                      <Th>تاریخ و ساعت ارسال پیامک</Th>
+                      <Th >وضعیت پیامک ارسال شده</Th>
+                      <Th>تاریخ و ساعت کشف حجاب</Th>
+                      <Th>مکان کشف حجاب</Th>
+                    </Tr>
+                  </Thead>
+                  <Tbody>
+                  </Tbody>
+                </Table>
+              </TableContainer>
+              <HStack my={'20px'}><Text>همچنین نامبرده دارای مستندات سوابق کشف حجاب به صورت ذیل می باشد</Text></HStack>
+              <TableContainer>
+                <Table variant='simple'>
+                  <Thead>
+                    <Tr>
+                      <Th>ردیف</Th>
+                      <Th>مکان کشف حجاب</Th>
+                      <Th >توسط</Th>
+                      <Th>تاریخ و ساعت </Th>
+                      <Th>تصاویر</Th>
+                      <Th>متسندات فیلمی</Th>
+                    </Tr>
+                  </Thead>
+                  <Tbody>
+                  </Tbody>
+                </Table>
+              </TableContainer>
+
+              <HStack my={'20px'}><Text>ضمنا نامبرده دارای سوابق قضایی در زمینه کشف حجاب به صورت ذیل می باشد</Text></HStack>
+
+              <TableContainer>
+                <Table variant='simple'>
+                  <Thead>
+                    <Tr>
+                      <Th>ردیف</Th>
+                      <Th>تاریخ و ساعت کشف حجاب</Th>
+                      <Th >مکان</Th>
+                      <Th>تاریخ ارسال پرونده به دادسرا </Th>
+                      <Th>شعبه</Th>
+                      <Th>قاضی</Th>
+                      <Th>حکم</Th>
+                    </Tr>
+                  </Thead>
+                  <Tbody>
+                  </Tbody>
+                </Table>
+              </TableContainer>
+
+            </VStack>
+          </ModalBody>
+
+        </ModalContent>
+      </Modal>
     </Card>
   )
 }
