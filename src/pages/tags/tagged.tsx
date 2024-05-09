@@ -49,7 +49,7 @@ const Tagged = () => {
       <HStack className='taggedBg'  backgroundColor={'#00001C'}>
         <SubLayout />
         <VStack marginRight={filters?.option ? '440px' : '250px'} transition={'.5s'}  px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <Box as={ResponsiveMasonry} columnsCountBreakPoints={{ 350: 2, 700: 2, 1400: 3, 1900: 3 }} w={'100%'} padding={'15px'} >
+          <Box as={ResponsiveMasonry} columnsCountBreakPoints={{ 350: 2, 700: 2, 1400: 3, 1900: 3 }} w={'100%'} padding={'10px'} >
             <Box as={Masonry} p={4} gutter="12px">
               {
                 dataUserVidoe?.data?.map((item) => (

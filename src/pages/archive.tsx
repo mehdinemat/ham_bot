@@ -71,7 +71,7 @@ const Archive = () => {
 
           </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}}  spacing={8} w={'100%'}  >
+            <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}}  spacing={4} w={'100%'}  >
               {
                 dataArchive?.data?.map((item) => (
                   <CameraCard type={'archive'} item={item} dataUser={dataUser} />
