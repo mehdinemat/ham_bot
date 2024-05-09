@@ -62,7 +62,7 @@ const Frame = () => {
                 {/* <FrameCard  /> */}
                 {
                   dataUser?.data?.map((item) => (
-                    <FaceCard item={item} />
+                    <FaceCard item={item} bts={false} />
                   ))
                 }
               </SimpleGrid>

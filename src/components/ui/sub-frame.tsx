@@ -16,6 +16,7 @@ const SubFrame = () => {
     option: withDefault(BooleanParam, 1),
     agent_phone_number: withDefault(StringParam, ''),
     agent_family: withDefault(StringParam, ''),
+    has_identity: withDefault(BooleanParam, false)
 
   })
 
@@ -79,6 +80,16 @@ const SubFrame = () => {
                       }
                     }} ></Checkbox>
                     <Text fontSize={'xs'}>تشخیص نوع حجاب</Text>
+                  </HStack>
+                  <HStack>
+                    <Checkbox isChecked={filters?.has_identity} onChange={(e) => {
+                      if (e.target.checked) {
+                        setFilters({ has_identity: true })
+                      } else {
+                        setFilters({ has_identity: false })
+                      }
+                    }} ></Checkbox>
+                    <Text fontSize={'xs'}>هویت دار</Text>
                   </HStack>
                   <HStack w={'100%'}>
                     <Accordion defaultIndex={[0]} allowMultiple w={'100%'} dir='rtl' border={0}>

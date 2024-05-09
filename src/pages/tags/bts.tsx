@@ -24,7 +24,9 @@ const Bts = () => {
     agent_family: withDefault(StringParam, ''),
     size: withDefault(NumberParam, 6),
     detect: withDefault(BooleanParam, false),
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    has_identity: withDefault(BooleanParam, false),
+    
 
   })
 
@@ -45,7 +47,8 @@ const Bts = () => {
       agent_phone_number: filters?.agent_phone_number,
       agent_family: filters?.agent_family,
       size: filters?.size,
-      detect: filters?.detect
+      detect: filters?.detect,
+      has_identity:filters?.has_identity
     })
   }, [filters])
 
@@ -68,7 +71,7 @@ const Bts = () => {
                 {/* <FrameCard  /> */}
                 {
                   dataUserVidoe?.data?.map((item) => (
-                    <FaceCard item={item} color={colors?.[getRandomInt(2)]} />
+                    <FaceCard item={item} color={colors?.[getRandomInt(2)]} bts={true} />
                   ))
                 }
               </SimpleGrid>

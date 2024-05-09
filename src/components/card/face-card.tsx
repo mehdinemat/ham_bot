@@ -29,7 +29,7 @@ const settings = {
 const cdn = 'https://cdn.d.aiengines.ir/'
 
 
-const FaceCard = ({ item, color }) => {
+const FaceCard = ({ item, color ,bts=false }) => {
 
   const [filters, setFilters] = useQueryParams({
     gender: withDefault(BooleanParam, false),
@@ -108,7 +108,7 @@ const FaceCard = ({ item, color }) => {
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
             </Stack>}
             {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
-              {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={true} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+              {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
             </Stack>}
 
           </GridItem>
@@ -118,7 +118,7 @@ const FaceCard = ({ item, color }) => {
               <Text color={'white'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
             </Stack>}
             {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
-              {item?.identification_result ? <SliderF item={item} settings={settings} bts={true} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+              {item?.identification_result ? <SliderF item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
 
             </Stack>}
           </GridItem>
