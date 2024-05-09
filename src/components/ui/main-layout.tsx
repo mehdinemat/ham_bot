@@ -73,7 +73,6 @@ const MainLayout = ({ children }) => {
           <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>
           <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton>
         </HStack>
-        {console.log(location.pathname)}
         <VStack alignItems={'start'} justifyContent={'space-between'} h={'90%'} >
           {/* <InputGroup>
             <Input placeholder="جست و جو..." color={'white'} textColor={'white'} />

@@ -81,7 +81,7 @@ const Main = () => {
     <MainLayout>
       <HStack backgroundColor={'#00001C'}>
         <SubLayout />
-        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
+        <VStack marginRight={filters?.option ? '470px' : '250px'} transition={'.5s'} paddingY={'10px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
           <HStack w={'100%'} justifyContent={'space-between'}>
             <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
             <HStack w={'100%'}>

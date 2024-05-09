@@ -17,7 +17,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
   }
 
   return (
-    <HStack spacing={2} alignItems={'center'} justifyContent={'center'} >
+    <HStack spacing={2} alignItems={'center'} justifyContent={'center'}  my={'20px'}>
       <Text ml={4} color={'white'} w={'100px'} whiteSpace={'nowrap'}>
         صفحه {convertToPersianNumber(currentPage)} از {convertToPersianNumber(Math.round(totalPages))}
       </Text>
