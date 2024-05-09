@@ -1,4 +1,4 @@
-import { Box, Button, ButtonGroup, Card, CardBody, CardFooter, CardHeader, Divider, HStack, Heading, Image, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, ButtonGroup, Card, CardBody, CardFooter, CardHeader, Divider, HStack, Heading, Image, Link, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import SliderComponent from '../Slider';
 import ShowLoc from '../../pages/map/show_loc';
@@ -99,8 +99,8 @@ const BaseCard = ({ item, userTarget }) => {
               <TabPanel>
                 <SliderComponent item={userTarget?.find((val) => (val.id == item?.video_id))} settings={settingsVid} type={'vid'} />
               </TabPanel>
-              <TabPanel>
-                <Box position={'relative'} w={'100%'} height={'250px'}>
+              <TabPanel  >
+                <Box position={'relative'} w={'100%'} height={'250px'} alignItems={'center'} justifyContent={'center'}>
                   <ShowLoc id={item?.id} />
                 </Box>
               </TabPanel>

@@ -17,7 +17,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
   }
 
   return (
-    <HStack spacing={2}  alignItems={'center'} justifyContent={'center'} >
+    <HStack spacing={2} alignItems={'center'} justifyContent={'center'} >
       <Text ml={4} color={'white'} w={'100px'} whiteSpace={'nowrap'}>
         صفحه {convertToPersianNumber(currentPage)} از {convertToPersianNumber(Math.round(totalPages))}
       </Text>
@@ -44,8 +44,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
           {convertToPersianNumber(number)}
         </Button>
       ))}
-      <Text color={'white'}>..</Text>
-      <Button
+      {totalPages > 5 && <Text color={'white'}>..</Text>}
+      {totalPages > 5 && <Button
         key={Math.round(totalPages)}
         textColor={'white'}
         onClick={() => onPageChange(Math.round(totalPages))}
@@ -55,7 +55,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
 
       >
         {convertToPersianNumber(Math.round(totalPages))}
-      </Button>
+      </Button>}
       {/* <Button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}

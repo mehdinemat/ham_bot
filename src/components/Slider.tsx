@@ -2,9 +2,9 @@ import { Box, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import Slider from "react-slick";
 
-const SliderComponent = ({ item, settings, type = 'base' }) => {
+const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '' }) => {
 
-console.log(item)
+  console.log(item)
 
   // const settings = {
 
@@ -54,6 +54,10 @@ console.log(item)
                     <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
                     <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
                   </HStack>
+                  {bts && <HStack w={'100%'}>
+                    <Box height={'15px'} width={'15px'} backgroundColor={color} borderRadius={'50px'}></Box>
+                    <Text color={'white'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
+                  </HStack>}
                 </VStack>
               </VStack>
             </Box>
@@ -105,31 +109,31 @@ console.log(item)
         {
 
 
-            <Box h="100%">
-              <VStack justifyContent={'space-between'} h={'50%'} w={'100%'} gap={0}>
+          <Box h="100%">
+            <VStack justifyContent={'space-between'} h={'50%'} w={'100%'} gap={0}>
+              <HStack w={'100%'}>
+
+                <Box
+                  as='video'
+                  height={'200px'}
+                  w={'100%'}
+                  src={'https://cdn.d.aiengines.ir/' + item?.proc_path}
+                  controls
+                />
+              </HStack>
+              <VStack gap={0}>
                 <HStack w={'100%'}>
-                
-                  <Box
-                    as='video'
-                    height={'200px'}
-                    w={'100%'}
-                    src={'https://cdn.d.aiengines.ir/' + item?.proc_path}
-                    controls
-                  />
+                  {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text> */}
+                  {/* <Text color={'white'} fontSize={'xs'}>:نام</Text> */}
                 </HStack>
-                <VStack gap={0}>
-                  <HStack w={'100%'}>
-                    {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text> */}
-                    {/* <Text color={'white'} fontSize={'xs'}>:نام</Text> */}
-                  </HStack>
-                  <HStack w={'100%'}>
-                    {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text> */}
-                    {/* <Text color={'white'} fontSize={'xs'}>:اعتماد</Text> */}
-                  </HStack>
-                </VStack>
+                <HStack w={'100%'}>
+                  {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text> */}
+                  {/* <Text color={'white'} fontSize={'xs'}>:اعتماد</Text> */}
+                </HStack>
               </VStack>
-            </Box>
- 
+            </VStack>
+          </Box>
+
         }
 
       </Slider>

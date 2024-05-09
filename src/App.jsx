@@ -22,6 +22,8 @@ import Camera from './pages/map/camera'
 import Activity from './pages/activity'
 import ShowLoc from './pages/map/show_loc'
 import All from './pages/tags/all'
+import Bts from './pages/tags/bts'
+import Info from './pages/send_message/info'
 function App() {
   const [count, setCount] = useState(0)
 
@@ -45,6 +47,8 @@ function App() {
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
+            <Route path='/sms' element={<ProtectedRoute><Info /></ProtectedRoute>} />
+            <Route path='/bts' element={<ProtectedRoute><Bts /></ProtectedRoute>} />
             <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>
