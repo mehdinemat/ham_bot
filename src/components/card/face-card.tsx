@@ -52,6 +52,7 @@ const FaceCard = ({ item }) => {
           templateColumns='repeat(6, 1fr)'
           gap={2}
           height={'100%'}
+          w={'100%'}
         >
           <GridItem area={'main'} as={Stack} position={'relative'} >
             <Image
@@ -59,13 +60,12 @@ const FaceCard = ({ item }) => {
               borderColor={'white'}
               w={'100%'}
               h={'100%'}
-              fit={'cover'}
               src={cdn + item?.frame_url}
               alt='Green double couch with wooden legs'
               borderRadius='md'
             />
             <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text color={'white'}>فریم {item?.track_id}</Text>
+              <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
               <VStack w={'100%'} alignItems={'start'}>
                 <Text color={'white'} fontSize={'xs'}>زمان:</Text>
                 <Text color={'white'} fontSize={'xs'} pr={'10px'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
@@ -82,7 +82,7 @@ const FaceCard = ({ item }) => {
               height={'100%'}
               border={'1px'}
               borderColor={'white'}
-              w={'50%'}
+              w={'70%'}
               fit={'cover'}
               src={`${cdn}${item?.face_url}`}
               alt='Green double couch with wooden legs'
@@ -94,13 +94,13 @@ const FaceCard = ({ item }) => {
               height={'100%'}
               border={'1px'}
               borderColor={'white'}
-              w={'50%'}
+              w={'70%'}
               fit={'cover'}
               src={`${cdn}${item?.sr_face_url}`}
               alt='Green double couch with wooden legs'
               borderRadius='md'
             /></Link>}
-            {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10}>سوپر رزولوشن</Text>}
+            {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
           </GridItem>
           <GridItem area={'alavi'} px={'20px'}>
             {(!filters?.detect && !!filters?.alavi) && <Stack
