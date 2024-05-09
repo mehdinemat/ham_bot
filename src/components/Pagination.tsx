@@ -56,7 +56,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
       >
         {convertToPersianNumber(Math.round(totalPages))}
       </Button>
-      <Button
+      {/* <Button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         backgroundColor={'#404099'}
@@ -65,7 +65,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         w={'130px'}
       >
         بعدی
-      </Button>
+      </Button> */}
       <InputGroup>
         <Input w={'60px'} onChange={e => setPage(e.target.value)} backgroundColor={'white'} textColor={'black'} />
         <InputRightAddon onClick={e => setFilters({ page: page })} cursor={'pointer'}>رفتن</InputRightAddon>
