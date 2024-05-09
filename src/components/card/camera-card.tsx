@@ -99,10 +99,10 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
 
         {
           (type == 'archive' || type == 'tagged') && <VStack w={'100%'} p={4}>
-            <Text color={'white'}>{item?._source?.owner || item?.owner}</Text>
+            {/* <Text color={'white'}>{item?._source?.owner || item?.owner}</Text> */}
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'white'}>نام عامل:</Text>
-              <Text color={'white'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || '' : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
+              <Text color={'white'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || item?._source?.owner || item?.owner : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
             </HStack>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text textColor={'gray.100'} fontSize={'xs'} >اطلاعات عامل:</Text>
