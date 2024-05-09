@@ -114,7 +114,7 @@ const Main = () => {
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               dataMobile?.map((item) => (
-                (dataUser?.data[item].type != 'camera') && filters?.stream ? <CameraCard type={'image'} item={item} dataUser={dataUser} setFilters={setFilters} onOpen={onOpenModal} /> : <CameraCard type={'mobile'} item={item} dataUser={dataUser} />))
+                (dataUser?.data[item].type == 'phone') && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />))
 
             }
           </SimpleGrid>
@@ -132,7 +132,7 @@ const Main = () => {
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
             {
               dataMobile?.map((item) => (
-                dataUser?.data[item].type != 'phone' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+                dataUser?.data[item].type == 'camera' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
               ))
             }
           </SimpleGrid>

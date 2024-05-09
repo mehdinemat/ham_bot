@@ -11,7 +11,7 @@ const Outside = () => {
 
   const [filters, setFilters] = useQueryParams({
     page: withDefault(NumberParam, 1),
-    option: withDefault(BooleanParam, 0)
+    option: withDefault(BooleanParam, 1)
   })
 
   const [params, setParams] = useState({
