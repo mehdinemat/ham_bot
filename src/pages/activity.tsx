@@ -38,8 +38,8 @@ const Activity = () => {
     <MainLayout>
       <HStack className='taggedBg'  backgroundColor={'#00001C'}>
         <SubLayout />
-        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}} spacing={8} w={'100%'}  >
+        <VStack marginRight={filters?.option ? '470px' : '250px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}} spacing={4} w={'100%'}  >
             {
               videoIds && dataUserList?.data?.map((item) => (
                 <BaseCard item={item} userTarget={userTarget?.data} />

@@ -61,7 +61,7 @@ const Bts = () => {
       <VStack w={'100%'} h={'100%'} backgroundColor={'#00001C'}>
         <HStack>
           <SubFrame />
-          <VStack marginRight={filters?.option ? '480px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} >
+          <VStack marginRight={filters?.option ? '470px' : '250px'} transition={'.5s'}  px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} >
             <HStack w={'100%'} justifyContent={'space-between'}>
 
             </HStack>
