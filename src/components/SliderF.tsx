@@ -2,9 +2,17 @@ import { Box, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import Slider from "react-slick";
 
+const colors = ['red', 'green']
+
+
 const SliderF = ({ item, settings, bts = false, color = '' }) => {
 
   console.log(item, 'this is item')
+
+  function getRandomInt(max) {
+    return Math.floor(Math.random() * max);
+  }
+
 
   // const settings = {
 
@@ -51,7 +59,7 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
                     <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
                   </HStack>
                   {bts && <HStack w={'100%'}>
-                    <Box height={'15px'} width={'15px'} backgroundColor={color} borderRadius={'50px'}></Box>
+                    <Box height={'15px'} width={'15px'} backgroundColor={colors?.[getRandomInt(2)]} borderRadius={'50px'}></Box>
                     <Text color={'white'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
                   </HStack>}
                 </VStack>
