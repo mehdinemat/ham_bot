@@ -175,28 +175,28 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <HStack><Text>سلام علیکم</Text></HStack>
               <HStack><Text>احتراما در راستای فصل .... ماده .... بند .... تبصره .... و فصل .... ماده .... بند .... تبصره .... قانون حجاب و عفاف </Text></HStack>
               <HStack><Text>شخص با مشخصات</Text></HStack>
-              <HStack><Text>نام:</Text></HStack>
-              <HStack><Text>نام خانوادگی:</Text></HStack>
-              <HStack><Text>کد ملی:</Text></HStack>
-              <HStack><Text>شماره تلفن 1:</Text></HStack>
-              <HStack><Text>شماره تلفن 2:</Text></HStack>
-              <HStack><Text>شماره تلفن 3:</Text></HStack>
-              <HStack><Text>آدرس 1:</Text></HStack>
-              <HStack><Text>آدرس 2:</Text></HStack>
-              <HStack><Text>در موقیعت:</Text><Text>خیابان .... کوچه ....</Text></HStack>
+              <HStack pr={'20px'}><Text>نام:</Text></HStack>
+              <HStack pr={'20px'}><Text>نام خانوادگی:</Text></HStack>
+              <HStack pr={'20px'}><Text>کد ملی:</Text></HStack>
+              <HStack pr={'20px'}><Text>شماره تلفن 1:</Text></HStack>
+              <HStack pr={'20px'}><Text>شماره تلفن 2:</Text></HStack>
+              <HStack pr={'20px'}><Text>شماره تلفن 3:</Text></HStack>
+              <HStack pr={'20px'}><Text>آدرس 1:</Text></HStack>
+              <HStack pr={'20px'}><Text>آدرس 2:</Text></HStack>
+              <HStack pr={'20px'}><Text>در موقیعت:</Text><Text>خیابان .... کوچه ....</Text></HStack>
               <HStack><Text>به صورت کشف حجاب توسط ضابط به مشخصات:</Text></HStack>
-              <HStack><Text>نام:</Text></HStack>
-              <HStack><Text>نام خانوادگی:</Text></HStack>
-              <HStack><Text>کدملی:</Text></HStack>
-              <HStack><Text>شماره تلفن:</Text></HStack>
+              <HStack pr={'20px'}><Text>نام:</Text></HStack>
+              <HStack pr={'20px'}><Text>نام خانوادگی:</Text></HStack>
+              <HStack pr={'20px'}><Text>کدملی:</Text></HStack>
+              <HStack pr={'20px'}><Text>شماره تلفن:</Text></HStack>
               <HStack mb={'20px'}><Text>رویت گردیده و توسط دوربین نامبرده ثبت گردیده است  یا دوربین های انتظامی رویت گردیده است.</Text></HStack>
               <HStack><Text>تصاویری که ضبط گردیده است به شرح ذیل است :</Text></HStack>
 
-              <Image src={'https://cdn.d.aiengines.ir/' + item?.frame_url} w={'100px'} mb={'20px'}/>
+              <Image src={'https://cdn.d.aiengines.ir/' + item?.frame_url} w={'100px'} mb={'20px'} />
               <HStack><Text>ضمنا فیلم ضبط شده در آدرس سرور ضابط (اطلاعات فراجا ) برای حضرتعالی به نام کاربری : .... و رمز: .... قابل رویت است .</Text></HStack>
               <HStack><Text>ضمنان قبلا پیامک های هشدار در باره همین کشف حجاب به شرح ذیل برای نامبرده ارسال گردیده است .</Text></HStack>
               <TableContainer>
-                <Table variant='simple'>
+                <Table >
                   <Thead>
                     <Tr>
                       <Th>ردیف</Th>
@@ -207,12 +207,33 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                     </Tr>
                   </Thead>
                   <Tbody>
+                    <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                    <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                    <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
                   </Tbody>
                 </Table>
               </TableContainer>
               <HStack my={'20px'}><Text>همچنین نامبرده دارای مستندات سوابق کشف حجاب به صورت ذیل می باشد</Text></HStack>
               <TableContainer>
-                <Table variant='simple'>
+                <Table >
                   <Thead>
                     <Tr>
                       <Th>ردیف</Th>
@@ -224,6 +245,38 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                     </Tr>
                   </Thead>
                   <Tbody>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
                   </Tbody>
                 </Table>
               </TableContainer>
@@ -231,7 +284,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <HStack my={'20px'}><Text>ضمنا نامبرده دارای سوابق قضایی در زمینه کشف حجاب به صورت ذیل می باشد</Text></HStack>
 
               <TableContainer>
-                <Table variant='simple'>
+                <Table >
                   <Thead>
                     <Tr>
                       <Th>ردیف</Th>
@@ -244,6 +297,33 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                     </Tr>
                   </Thead>
                   <Tbody>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
+                  <Tr>
+                      <Td></Td>
+                      <Td></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                      <Td ></Td>
+                    </Tr>
                   </Tbody>
                 </Table>
               </TableContainer>
