@@ -91,8 +91,8 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
             </VStack>
           </HStack>
           <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
-            <Button as={Link} textColor={'white'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)}>پرونده قضایی Pdf</Button>
-            <Button as={Link} textColor={'white'} variant={'outline'} onClick={onOpen}>پرونده قضایی Html</Button>
+            <Button as={Link} textColor={'white'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)} w={'150px'}>پرونده قضایی Pdf</Button>
+            <Button as={Link} textColor={'white'} variant={'outline'} onClick={onOpen} w={'150px'}>پرونده قضایی Html</Button>
           </VStack>
         </HStack>
         <HStack >
