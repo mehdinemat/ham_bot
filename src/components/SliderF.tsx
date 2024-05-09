@@ -40,7 +40,7 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
             <Box h="100%" w={'100%'}>
               <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
                 <Image
-                  height="100%" // This makes the image take the full height of the Box
+                  height="100%"
                   border="1px"
                   borderColor="white"
                   w="100%"

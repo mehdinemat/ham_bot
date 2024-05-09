@@ -91,8 +91,8 @@ const MainLayout = ({ children }) => {
             </ButtonGroup>
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}`} >
-                  <HStack gap={0} alignItems={'center'} w={'100%'} justifyContent={'start'} as={Button} background={'none'} _hover={{ background: 'none' }} isDisabled={!item?.status} pointerEvents={'none'}>
+                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}`}  borderRight={location.pathname != `/${item?.link}` ? 'none':'4px'} borderColor={'blue.400'} >
+                  <HStack gap={0} alignItems={'center'} w={'100%'} justifyContent={'start'} as={Button} background={'none'} _hover={{ background: 'none' }} isDisabled={!item?.status} pointerEvents={'none'}  >
                     <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'14px'} justifyContent={'start'} />
                     <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'}>{item?.title}</Text>
                   </HStack>
