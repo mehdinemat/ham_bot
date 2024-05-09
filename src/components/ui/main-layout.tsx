@@ -16,12 +16,12 @@ const menuList = [
   { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
   { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
   { title: 'فریم های آرشیو شده', status: false, icon: <IoArchiveOutline />, },
-  { title: 'فیلم های برچسب خورده (جنسیت + حجاب _ فریم های برچسب خورده هویت) ', icon: <IoPricetagOutline />, link: 'tagged', status: true },
+  { title: 'فیلم های برچسب خورده (جنسیت + حجاب) _ فریم های برچسب خورده هویت', icon: <IoPricetagOutline />, link: 'tagged', status: true },
   { title: `فریم های برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
-  { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag /> , link:'bts' },
+  { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
-  { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />  , link:'sms'},
-  { title: 'تشکیل پرونده قضایی جامعه هدف', status: true, icon: <IoDocumentAttachOutline />  , link:'file'},
+  { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />, link: 'sms' },
+  { title: 'تشکیل پرونده قضایی جامعه هدف', status: true, icon: <IoDocumentAttachOutline />, link: 'file' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },
@@ -90,7 +90,7 @@ const MainLayout = ({ children }) => {
             </ButtonGroup>
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}`}  borderRight={location.pathname != `/${item?.link}` ? 'none':'4px'} borderColor={'blue.400'} >
+                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} >
                   <HStack gap={0} alignItems={'center'} w={'100%'} justifyContent={'start'} as={Button} background={'none'} _hover={{ background: 'none' }} isDisabled={!item?.status} pointerEvents={'none'}  >
                     <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'14px'} justifyContent={'start'} />
                     <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'}>{item?.title}</Text>
