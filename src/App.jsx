@@ -24,6 +24,7 @@ import ShowLoc from './pages/map/show_loc'
 import All from './pages/tags/all'
 import Bts from './pages/tags/bts'
 import Info from './pages/send_message/info'
+import File from './pages/jud_file/file'
 function App() {
   const [count, setCount] = useState(0)
 
@@ -47,6 +48,7 @@ function App() {
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
+            <Route path='/file' element={<ProtectedRoute><File /></ProtectedRoute>} />
             <Route path='/sms' element={<ProtectedRoute><Info /></ProtectedRoute>} />
             <Route path='/bts' element={<ProtectedRoute><Bts /></ProtectedRoute>} />
             <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />

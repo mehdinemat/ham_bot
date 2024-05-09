@@ -21,7 +21,7 @@ const menuList = [
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag /> , link:'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
   { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />  , link:'sms'},
-  { title: 'تشکیل پرونده قضایی جامعه هدف', status: false, icon: <IoDocumentAttachOutline /> },
+  { title: 'تشکیل پرونده قضایی جامعه هدف', status: true, icon: <IoDocumentAttachOutline />  , link:'file'},
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },

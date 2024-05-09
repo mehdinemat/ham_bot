@@ -1,9 +1,13 @@
 import { Box, Button, ButtonGroup, Card, CardBody, CardFooter, CardHeader, Divider, HStack, Heading, Image, Link, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, VStack } from '@chakra-ui/react'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import SliderComponent from '../Slider';
 import ShowLoc from '../../pages/map/show_loc';
+import useSWR from 'swr';
 
-const BaseCard = ({ item, userTarget }) => {
+const BaseCard = ({ item, userTarget, fileJud = false }) => {
+
+  const [selectItemsPdf, setSelectedItemPdf] = useState('')
+  const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
 
   const settings = {
 
@@ -32,47 +36,65 @@ const BaseCard = ({ item, userTarget }) => {
     rtl: false,
   };
 
+  useEffect(() => {
+    console.log(dataPdf)
+    dataPdf?.urls?.map((item) => (
+      window.open(item)
+    ))
+    setSelectedItemPdf('')
+  }, [dataPdf])
+
+
+  const handleDownloadPdf = (id) => {
+    setSelectedItemPdf(id)
+  }
+
   return (
     <Card maxW='md' h={'600px'} backgroundColor="#404099">
-      {console.log(item)}
       <CardBody as={VStack} w={'100%'} alignItems={'start'}>
         <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
-          <Image
-            src={'https://cdn.d.aiengines.ir/' + item?.profile_url}
-            alt='Green double couch with wooden legs'
-            borderRadius='50%'
-            h={'50px'}
-            w={'50px'}
-          />
-          <VStack w={'100%'} alignItems={'start'} gap={0}>
-            <HStack gap={0}>
-              <Text fontWeight={'bold'} color={'white'}>نام:</Text>
-              <Text fontWeight={'bold'} color={'white'}>{item?.first_name}</Text>
-            </HStack>
-            <HStack gap={0}>
-              <Text color={'gray'} color={'white'}>نام خانوادگی:</Text>
-              <Text color={'gray'} color={'white'}>{item?.last_name}</Text>
-            </HStack>
+          <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
+            <Image
+              src={'https://cdn.d.aiengines.ir/' + item?.profile_url}
+              alt='Green double couch with wooden legs'
+              borderRadius='50%'
+              h={'50px'}
+              w={'50px'}
+            />
+            <VStack w={'100%'} alignItems={'start'} gap={0}>
+              <HStack gap={0}>
+                <Text fontWeight={'bold'} color={'white'}>نام:</Text>
+                <Text fontWeight={'bold'} color={'white'}>{item?.first_name}</Text>
+              </HStack>
+              <HStack gap={0}>
+                <Text color={'white'}>نام خانوادگی:</Text>
+                <Text color={'white'}>{item?.last_name}</Text>
+              </HStack>
+            </VStack>
+          </HStack>
+          <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
+            <Button as={Link} textColor={'white'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)}>پرونده قضایی Pdf</Button>
+            <Button as={Link} textColor={'white'} variant={'outline'}>پرونده قضایی Html</Button>
           </VStack>
         </HStack>
         <HStack >
-          <Text color={'gray'} fontSize={'sm'} color={'white'}>کد ملی:</Text>
+          <Text fontSize={'sm'} color={'white'}>کد ملی:</Text>
           <Text fontSize={'sm'} color={'white'}>{item?.national_number}</Text>
         </HStack>
         <HStack >
-          <Text color={'gray'} fontSize={'sm'} color={'white'}>تلفن(ها):</Text>
+          <Text fontSize={'sm'} color={'white'}>تلفن(ها):</Text>
           <Text fontSize={'sm'} color={'white'}>{item?.phone}</Text>
         </HStack>
         <HStack >
-          <Text color={'gray'} fontSize={'sm'} color={'white'}>آدرس منزل:</Text>
+          <Text fontSize={'sm'} color={'white'}>آدرس منزل:</Text>
           <Text fontSize={'sm'} color={'white'}>{item?.address}</Text>
         </HStack>
         <HStack >
-          <Text color={'gray'} fontSize={'sm'} color={'white'}>آدرس محل کار:</Text>
-          <Text fontSize={'sm'} color={'white'} color={'white'}>تهران،خیابان بهشتی </Text>
+          <Text fontSize={'sm'} color={'white'}>آدرس محل کار:</Text>
+          <Text fontSize={'sm'} color={'white'} >تهران،خیابان بهشتی </Text>
         </HStack>
         {/* <HStack >
-          <Text color={'gray'} fontSize={'sm'} color={'white'}>سوابق قضایی:</Text>
+          <Text  fontSize={'sm'} color={'white'}>سوابق قضایی:</Text>
           <Text fontSize={'sm'} >یکبار سابقه کشف حجاب </Text>
         </HStack> */}
         <Stack spacing='3' w={'100%'} borderColor={'gray.200'} p={2}>
