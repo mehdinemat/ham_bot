@@ -90,10 +90,10 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               </HStack>
             </VStack>
           </HStack>
-          <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
+         { fileJud && <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
             <Button as={Link} textColor={'white'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)} w={'150px'}>پرونده قضایی Pdf</Button>
             <Button as={Link} textColor={'white'} variant={'outline'} onClick={onOpen} w={'150px'}>پرونده قضایی Html</Button>
-          </VStack>
+          </VStack>}
         </HStack>
         <HStack >
           <Text fontSize={'sm'} color={'white'}>کد ملی:</Text>
