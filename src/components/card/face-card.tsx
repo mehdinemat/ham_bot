@@ -127,7 +127,7 @@ const FaceCard = ({ item, color, bts = false }) => {
           : <Grid
             templateAreas={`"main frame""main rezo"`}
             templateRows='repeat(2, 1fr)'
-            templateColumns='repeat(1, 1fr)'
+            templateColumns='repeat(2, 1fr)'
             gap={1}
             h={'300px'}
             w={'100%'}
@@ -135,13 +135,14 @@ const FaceCard = ({ item, color, bts = false }) => {
             <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
               <Image
                 border={'1px'}
-                borderColor={'white'}
+                borderColor={'gray'}
                 w={'100%'}
                 h={'100%'}
                 src={cdn + item?.frame_url}
                 borderRadius='md'
+                overflow={'hidden'}
               />
-              <Box position={'absolute'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+              <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
 
               <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
                 <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
@@ -159,7 +160,7 @@ const FaceCard = ({ item, color, bts = false }) => {
             <GridItem as={Stack} position={'relative'} h={'145px'} area={'frame'}>
               <Image
                 border={'1px'}
-                borderColor={'white'}
+                borderColor={'gray'}
                 w={'100%'}
                 h={'100%'}
                 fit={'fill'}
@@ -172,13 +173,14 @@ const FaceCard = ({ item, color, bts = false }) => {
               <Image
                 height={'100%'}
                 border={'1px'}
+                borderColor={'gray'}
                 w={'100%'}
                 fit={'fill'}
                 src={`${cdn}${item?.sr_face_url}`}
                 alt='Green double couch with wooden legs'
                 borderRadius='md'
               />
-              <Box position={'absolute'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+              <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
               {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
             </GridItem>}
 
