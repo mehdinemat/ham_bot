@@ -79,7 +79,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
       <CardBody as={VStack}  h={'50px'} p={2}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
-        {type == 'archive' && <ReactPlayer width={'100%'}  onClickPreview stopOnUnmount controls url={cdn + item?._source?.media_path} />}
+        {type == 'archive' && <ReactPlayer width={'100%'} height={'100%'}  stopOnUnmount controls url={cdn + item?._source?.media_path} />}
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'external' && <img width={'300'} height={'230'} id={id} />
