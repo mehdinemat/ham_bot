@@ -94,9 +94,9 @@ const MainLayout = ({ children }) => {
                       '.hover-text':{color:'black'}
                     },
                   }}
-                    _hover={filters?.menu ? { backgroundColor: 'white' } : { background: 'none' }} pl={filters?.menu &&'30px'}>
-                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!filters?.menu && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
-                    <Text display={filters?.menu ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
+                    _hover={filters?.menu ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={filters?.menu ?'10px':'0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : 'none'}>
+                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!filters?.menu && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
+                    <Text display={filters?.menu ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
                   </HStack>
                   {
                     item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
