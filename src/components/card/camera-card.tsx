@@ -79,7 +79,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
-        {type == 'archive' && <ReactPlayer width={'100%'} height={'100%'} stopOnUnmount controls url={cdn + item?._source?.media_path} />}
+        {type == 'archive' && <ReactPlayer width={'100%'} height={'auto'} stopOnUnmount controls url={cdn + item?._source?.media_path} />}
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'external' && <img width={'300'} height={'230'} id={id} />
@@ -98,38 +98,43 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         }
 
         {
-          (type == 'archive' || type == 'tagged') && <VStack w={'100%'} px={4}>
+          (type == 'archive' || type == 'tagged') && <VStack w={'100%'} px={4} h={'auto'} justifyContent={'space-between'}>
             {/* <Text color={'white'}>{item?._source?.owner || item?.owner}</Text> */}
-            <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text color={'black'}>نام عامل:</Text>
-              <Text color={'black'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || item?._source?.owner || item?.owner : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
-            </HStack>
-            <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
-              <Text textColor={'black'} fontSize={'xs'}>{type == 'archive' ? (dataUser?.data?.[item?._source?.cam_id]?.phone_number || '' + ' | ' + item?._source?.cam_id || '') : (dataUser?.data?.[item?.cam_id]?.phone_number || '' + ` (${dataUser?.data?.[item?.cam_id]?.type || ''})`)}</Text>
-            </HStack>
-            <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
-              <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.start_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-              {type == 'archive' && <Text color={'black'}>|</Text>}
-              {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
-              {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.end_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
-            </HStack>
-            {type != 'tagged' ? <HStack>
-              <Tooltip label={'پردازش سریع'}><IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handlePriority(item?._id)} /></Tooltip>
-              <Tooltip label={'تایید'}><IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handleConfirm(item?._id)} /></Tooltip>
-              <Tooltip label={'حذف'}><IconButton icon={<AiOutlineDelete />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
-              <IconButton icon={<IoDownloadOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => window.open(cdn + item?._source?.media_path)} />
-              <Tooltip label={'درگیری'}><IconButton icon={<IoBandageOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
-              <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'>
-                <Tooltip label={'مکان'}><IconButton icon={<IoMdLocate />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
-              </Link>
+            <VStack >
+              <VStack>
+                <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  <Text color={'black'}>نام عامل:</Text>
+                  <Text color={'black'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || item?._source?.owner || item?.owner : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
+                </HStack>
+                <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
+                  <Text textColor={'black'} fontSize={'xs'}>{type == 'archive' ? (dataUser?.data?.[item?._source?.cam_id]?.phone_number || '' + ' | ' + item?._source?.cam_id || '') : (dataUser?.data?.[item?.cam_id]?.phone_number || '' + ` (${dataUser?.data?.[item?.cam_id]?.type || ''})`)}</Text>
+                </HStack>
+                <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
+                  <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.start_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                  {type == 'archive' && <Text color={'black'}>|</Text>}
+                  {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
+                  {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.end_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
+                </HStack>
+              </VStack>
+              {type != 'tagged' ? <HStack>
+                <Tooltip label={'پردازش سریع'}><IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handlePriority(item?._id)} /></Tooltip>
+                <Tooltip label={'تایید'}><IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handleConfirm(item?._id)} /></Tooltip>
+                <Tooltip label={'حذف'}><IconButton icon={<AiOutlineDelete />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
+                <IconButton icon={<IoDownloadOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => window.open(cdn + item?._source?.media_path)} />
+                <Tooltip label={'درگیری'}><IconButton icon={<IoBandageOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
+                <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'>
+                  <Tooltip label={'مکان'}><IconButton icon={<IoMdLocate />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
+                </Link>
 
-            </HStack>
-              :
-              <Stack w={'100%'} alignItems={'center'} mt={'10px'}>
-                <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
-              </Stack>}
+              </HStack>
+
+                :
+                <Stack w={'100%'} alignItems={'center'} mt={'10px'}>
+                  <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
+                </Stack>}
+            </VStack>
           </VStack>
 
         }
