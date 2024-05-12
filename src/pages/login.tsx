@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  Card,
   Checkbox,
   Container,
   FormControl,
@@ -51,48 +52,49 @@ export default function Login() {
   }
 
   return (
-    <Container  py={{ base: '12', md: '24' }} px={{ base: '0', sm: '8' }} h={'100vh'} >
-      <Stack spacing="8" >
-        <Stack spacing="6">
-          <Stack spacing={{ base: '2', md: '3' }} textAlign="center">
-            <Heading size={{ base: 'xs', md: 'sm' }} color="white">ورود به اکانت</Heading>
-            <Text color="white">
-              ثبت نام نکرده اید؟ <Link href="#">ثبت نام</Link>
-            </Text>
-          </Stack>
-        </Stack>
-        <Box
-          py={{ base: '0', sm: '8' }}
-          px={{ base: '4', sm: '10' }}
-          bg={{ base: 'transparent', sm: '#404099' }}
-          boxShadow={{ base: 'none', sm: 'md' }}
-          borderRadius={{ base: 'none', sm: 'xl' }}
-        >
-          <Stack as={'form'} spacing="6" onSubmit={handleSubmit(handleSendForm)}>
-            <Stack spacing="5">
-              <FormControl>
-                <FormLabel htmlFor="email" color="white">نام کاربری</FormLabel>
-                <Input id="username" type="text" {...register('username')} color={'white'} />
-              </FormControl>
-              <FormControl>
-                <FormLabel htmlFor="email" color="white">رمز عبور</FormLabel>
-                <Input id="password" type="password" {...register('password')} color={'white'} />
-              </FormControl>
+    <Box backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
+      <Container py={{ base: '12', md: '24' }}  px={{ base: '0', sm: '8' }} h={'100vh'} >
+        <Stack spacing="8" as={Card} >
+          <Stack spacing="6">
+            <Stack spacing={{ base: '2', md: '3' }} textAlign="center">
+              <Heading size={{ base: 'xs', md: 'sm' }} color="white">ورود به اکانت</Heading>
+              <Text color="black">
+                ثبت نام نکرده اید؟ <Link href="#">ثبت نام</Link>
+              </Text>
             </Stack>
-            <HStack justify="space-between">
-              <Checkbox defaultChecked color="white">مرا بخاطر بسپار</Checkbox>
-              <Button variant="text" size="sm" color="white">
-                فراموشی رمز عبور؟
-              </Button>
-            </HStack>
-            <Stack spacing="6">
-              <Button type='submit'>ورود</Button>
-              <HStack>
+          </Stack>
+          <Box
+            py={{ base: '0', sm: '8' }}
+            px={{ base: '4', sm: '10' }}
+            boxShadow={{ base: 'none', sm: 'md' }}
+            borderRadius={{ base: 'none', sm: 'xl' }}
+          >
+            <Stack as={'form'} spacing="6" onSubmit={handleSubmit(handleSendForm)}>
+              <Stack spacing="5">
+                <FormControl>
+                  <FormLabel htmlFor="email" color="black">نام کاربری</FormLabel>
+                  <Input id="username" type="text" {...register('username')} color={'black'} />
+                </FormControl>
+                <FormControl>
+                  <FormLabel htmlFor="email" color="black">رمز عبور</FormLabel>
+                  <Input id="password" type="password" {...register('password')} color={'black'} />
+                </FormControl>
+              </Stack>
+              <HStack justify="space-between">
+                <Checkbox defaultChecked color="black">مرا بخاطر بسپار</Checkbox>
+                <Button variant="text" size="sm" color="black">
+                  فراموشی رمز عبور؟
+                </Button>
               </HStack>
+              <Stack spacing="6">
+                <Button type='submit'>ورود</Button>
+                <HStack>
+                </HStack>
+              </Stack>
             </Stack>
-          </Stack>
-        </Box>
-      </Stack>
-    </Container>
+          </Box>
+        </Stack>
+      </Container>
+    </Box>
   )
 }
