@@ -78,7 +78,7 @@ const FaceCard = ({ item, color, bts = false }) => {
               </VStack>
 
             </GridItem>
-            <GridItem as={Stack} position={'relative'} h={'145px'} area={'frame'}>
+            <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
               <Image
                 border={'1px'}
                 borderColor={'gray'}
@@ -90,7 +90,7 @@ const FaceCard = ({ item, color, bts = false }) => {
                 borderRadius='md'
               />
             </GridItem>
-            {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'145px'} area={'rezo'}>
+            {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
               <Image
                 height={'100%'}
                 border={'1px'}
