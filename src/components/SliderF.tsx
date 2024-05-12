@@ -69,7 +69,7 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
         }
 
       </Slider> :
-      <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>
+      <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>
   )
 }
 

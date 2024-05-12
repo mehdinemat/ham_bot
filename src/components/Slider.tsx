@@ -68,7 +68,7 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
           ))
         }
 
-      </Slider> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack> : type == 'pic' ? <Slider {...settings} >
+      </Slider> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack> : type == 'pic' ? <Slider {...settings} >
         {
           <Box h="80%">
             <VStack justifyContent={'space-between'} h={'200px'}w={'100%'} gap={0}>
