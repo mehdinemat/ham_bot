@@ -21,6 +21,8 @@ import {
   TableCaption,
   TableContainer,
   Input,
+  GridItem,
+  Skeleton,
 } from '@chakra-ui/react'
 import React, { useState } from 'react'
 import { IoIosArrowBack } from 'react-icons/io'
@@ -61,36 +63,80 @@ const Info = () => {
                 <Text color={'black'}>جست و جو:</Text>
                 <Input m={'20px'} w={'200px'} textColor={'black'} />
               </HStack>
-              <TableContainer w={'100%'}>
-                <Table variant='simple'>
-                  <Thead>
-                    <Tr>
-                      <Th textColor={'black'}>ردیف</Th>
-                      <Th textColor={'black'}>نام</Th>
-                      <Th textColor={'black'}>نام خانوادگی</Th>
-                      <Th textColor={'black'}>کدملی</Th>
-                      <Th textColor={'black'}>آدرس</Th>
-                      <Th textColor={'black'}>متن پیامک</Th>
-                      <Th textColor={'black'}>آدرس محل کار</Th>
-                      <Th textColor={'black'}>شماره تلفن</Th>
-                    </Tr>
-                  </Thead>
-                  <Tbody>
-                    {dataSms?.data && Object?.values(dataSms?.data)?.map((item, index) => (
+              {isLoading
+                ? <SimpleGrid columns={[2, 2, 1]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+                  {
+                  
+                      <GridItem w={'100%'}>
+                        <Skeleton
+                          height='50px'
+                          w={'100%'}
+                          borderRadius={'50px'}
+                        />
+                        <Skeleton
+                          my={2}
+                          height='20px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='20px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='20px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='20px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='20px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='10px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                      </GridItem>
+            
+                  }
+                </SimpleGrid>
+                : <TableContainer w={'100%'}>
+                  <Table variant='simple'>
+                    <Thead>
                       <Tr>
-                        <Td textColor={'black'}>{index + 1}</Td>
-                        <Td textColor={'black'}>{item?.first_name}</Td>
-                        <Td textColor={'black'}>{item?.last_name}</Td>
-                        <Td textColor={'black'}>{item?.national_number}</Td>
-                        <Td textColor={'black'}>{item?.address}</Td>
-                        <Td textColor={'black'}>پیامک کشف حجاب</Td>
-                        <Td textColor={'black'}>{item?.work_address}</Td>
-                        <Td textColor={'black'}>{item?.phone_number}</Td>
+                        <Th textColor={'black'}>ردیف</Th>
+                        <Th textColor={'black'}>نام</Th>
+                        <Th textColor={'black'}>نام خانوادگی</Th>
+                        <Th textColor={'black'}>کدملی</Th>
+                        <Th textColor={'black'}>آدرس</Th>
+                        <Th textColor={'black'}>متن پیامک</Th>
+                        <Th textColor={'black'}>آدرس محل کار</Th>
+                        <Th textColor={'black'}>شماره تلفن</Th>
                       </Tr>
-                    ))}
-                  </Tbody>
-                </Table>
-              </TableContainer>
+                    </Thead>
+                    <Tbody>
+                      {dataSms?.data && Object?.values(dataSms?.data)?.map((item, index) => (
+                        <Tr>
+                          <Td textColor={'black'}>{index + 1}</Td>
+                          <Td textColor={'black'}>{item?.first_name}</Td>
+                          <Td textColor={'black'}>{item?.last_name}</Td>
+                          <Td textColor={'black'}>{item?.national_number}</Td>
+                          <Td textColor={'black'}>{item?.address}</Td>
+                          <Td textColor={'black'}>پیامک کشف حجاب</Td>
+                          <Td textColor={'black'}>{item?.work_address}</Td>
+                          <Td textColor={'black'}>{item?.phone_number}</Td>
+                        </Tr>
+                      ))}
+                    </Tbody>
+                  </Table>
+                </TableContainer>}
             </VStack>
           </VStack>
 
