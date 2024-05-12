@@ -124,7 +124,7 @@ const Info = () => {
                     <Tbody>
                       {dataSms?.data && Object?.values(dataSms?.data)?.map((item, index) => (
                         <Tr>
-                          <Td textColor={'black'}>{index + 1}</Td>
+                          <Td textColor={'black'}>{((filters?.page - 1) * 10) + index + 1}</Td>
                           <Td textColor={'black'}>{item?.first_name}</Td>
                           <Td textColor={'black'}>{item?.last_name}</Td>
                           <Td textColor={'black'}>{item?.national_number}</Td>
