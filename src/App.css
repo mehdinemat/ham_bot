@@ -12,16 +12,16 @@
 }
 
 .slick-prev {
-  border: 2px solid rgb(128, 192, 235) !important;
-  border-radius: 5px;
-  left: 50px !important;
+  left: 10px !important;
   z-index: 99 !important;
+}
+.slick-prev.slick-disabled:before, .slick-next.slick-disabled:before {
+  color: rgb(101, 182, 236) !important;
+ opacity: 1 !important;
 }
 
 .slick-next {
-  border: 2px solid rgb(128, 192, 235) !important;
-  border-radius: 5px;
-  right: 50px !important;
+  right: 10px !important;
   z-index: 99 !important;
 }
 

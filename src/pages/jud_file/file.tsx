@@ -42,7 +42,6 @@ const File = () => {
 
   useEffect(() => {
     setWindowSize(window.innerWidth)
-    console.log(window.innerWidth)
   }, [])
 
   const handlePageChange = (pageNumber) => {
@@ -59,7 +58,7 @@ const File = () => {
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <HeaderPages filterButton={onOpen}  title={'فعالیت جامعه هدف'}/>
-          <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 5 : filters?.menu ? 3 : 4 }} spacing={4} overflow={'hidden'}>
+          <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 5 : filters?.menu ? 3 : 3 }} spacing={4} overflow={'hidden'}>
             {
               videoIds && dataUserList?.data?.map((item) => (
                 <BaseCard item={item} userTarget={userTarget?.data}  fileJud={true}/>

@@ -72,7 +72,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
   }
 
   return (
-    <Card maxW='sm' minH={'500px'} backgroundColor="white">
+    <Card maxW='lg' minH={'500px'} backgroundColor="white">
       <CardBody as={VStack} alignItems={'start'} p={2}>
         <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
