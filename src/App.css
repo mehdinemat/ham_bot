@@ -15,9 +15,11 @@
   left: 10px !important;
   z-index: 99 !important;
 }
-.slick-prev.slick-disabled:before, .slick-next.slick-disabled:before {
+
+.slick-prev.slick-disabled:before,
+.slick-next.slick-disabled:before {
   color: rgb(101, 182, 236) !important;
- opacity: 1 !important;
+  opacity: 1 !important;
 }
 
 .slick-next {
@@ -40,7 +42,7 @@
   transition: transform 0.3s ease-in-out;
 }
 
-.slick-track{
+.slick-track {
   margin-top: 50px !important;
 }
 
@@ -50,11 +52,11 @@
     padding-right: 10px;
   }
 
- 
-  .slick-track{
+
+  .slick-track {
     margin-top: 50px !important;
   }
-  
+
   /* .slick-list,
   .slick-track {
     height: 100%;

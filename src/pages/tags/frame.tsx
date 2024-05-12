@@ -62,7 +62,7 @@ const Frame = () => {
       <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
         <VStack w={'100%'} h={'100%'}>
         <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
-        <SimpleGrid columns={filters?.findface ?[2, 2, 1] :[2,2,4]} spacing={8} w={'100%'}>
+        <SimpleGrid columns={filters?.findface ?[2, 2, 1] :[2,2,4]} spacing={4} w={'100%'}>
           {
             dataUserVideo?.data?.map((item) => (
               <FaceCard item={item} />
@@ -71,7 +71,7 @@ const Frame = () => {
         </SimpleGrid>
         </VStack>
         <Pagination currentPage={filters?.page}
-          totalPages={dataUserVideo?.total_counts / 10}
+          totalPages={dataUserVideo?.total_counts / 6}
           onPageChange={handlePageChange}
         />
       </VStack>

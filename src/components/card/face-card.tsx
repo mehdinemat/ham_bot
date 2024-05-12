@@ -19,7 +19,7 @@ const settings = {
   slidesToShow: 1,
   slidesToScroll: 1,
   centerMode: true,
-  centerPadding:  window.innerWidth > 1500 ? window.innerWidth > 1650 ? window.innerWidth > 1750 ?window.innerWidth > 1850 ? window.innerWidth > 1950 ? window.innerWidth > 2050 ?'230px' :'220px'  :'200':'180px' :'160px' :'140':window.innerWidth > 1400 ?'110px' :window.innerWidth > 1300 ?'100px' :window.innerWidth > 1200 ? '90px':window.innerWidth > 1100 ?'80px': window.innerWidth > 1000 ? '65px': window.innerWidth > 900 ?'55px' : window.innerWidth > 800 ? '40px': window.innerWidth > 700 ?'30px' :'120px',   // Adjusts the space around the centered item
+  centerPadding: window.innerWidth > 1500 ? window.innerWidth > 1650 ? window.innerWidth > 1750 ? window.innerWidth > 1850 ? window.innerWidth > 1950 ? window.innerWidth > 2050 ? '230px' : '220px' : '200' : '180px' : '160px' : '140' : window.innerWidth > 1400 ? '110px' : window.innerWidth > 1300 ? '100px' : window.innerWidth > 1200 ? '90px' : window.innerWidth > 1100 ? '80px' : window.innerWidth > 1000 ? '65px' : window.innerWidth > 900 ? '55px' : window.innerWidth > 800 ? '40px' : window.innerWidth > 700 ? '30px' : '120px',   // Adjusts the space around the centered item
   focusOnSelect: true,
   arrows: false,
   variableWidth: false,
@@ -40,6 +40,10 @@ const FaceCard = ({ item, color, bts = false }) => {
     resolution: withDefault(BooleanParam, false)
 
   })
+
+  const handleRes = ({ url }) => {
+    window.open(url, '_blank')
+  }
 
   return (
     <Card backgroundColor="white">
@@ -100,6 +104,8 @@ const FaceCard = ({ item, color, bts = false }) => {
                 src={`${cdn}${item?.sr_face_url}`}
                 alt='Green double couch with wooden legs'
                 borderRadius='md'
+                cursor={'pointer'}
+                onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
               />
               <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
               {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
@@ -180,6 +186,8 @@ const FaceCard = ({ item, color, bts = false }) => {
                 src={`${cdn}${item?.sr_face_url}`}
                 alt='Green double couch with wooden legs'
                 borderRadius='md'
+                cursor={'pointer'}
+                 onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
               />
               <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
               {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
