@@ -98,7 +98,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         }
 
         {
-          (type == 'archive' || type == 'tagged') && <VStack w={'100%'} p={4}>
+          (type == 'archive' || type == 'tagged') && <VStack w={'100%'} px={4}>
             {/* <Text color={'white'}>{item?._source?.owner || item?.owner}</Text> */}
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'black'}>نام عامل:</Text>
@@ -127,8 +127,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
 
             </HStack>
               :
-              <Stack w={'100%'} alignItems={'end'}>
-                <Button variant={'outline'} color={'black'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
+              <Stack w={'100%'} alignItems={'center'} mt={'10px'}>
+                <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
               </Stack>}
           </VStack>
 
