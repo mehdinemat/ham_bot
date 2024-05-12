@@ -1,4 +1,4 @@
-import { Box, HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { Box, GridItem, HStack, SimpleGrid, Skeleton, Stack, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination'
@@ -57,14 +57,50 @@ const Tagged = () => {
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
 
-          <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
-            {
-              dataUserVidoe?.data?.map((item) => (
-                <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
+          {isLoadingVideo
+            ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+              {
+                Array(6).fill().map((item) => (
+                  <GridItem>
+                    <Skeleton
+                      height='150px'
+                      w={'100%'}
+                      borderRadius={'50px'}
+                    />
+                    <Skeleton
+                      my={2}
+                      height='10px'
+                      w={'100%'}
+                      borderRadius={'50px'} />
+                    <Skeleton
+                      my={2}
+                      height='10px'
+                      w={'100%'}
+                      borderRadius={'50px'} />
+                    <Skeleton
+                      my={2}
+                      height='10px'
+                      w={'100%'}
+                      borderRadius={'50px'} />
+                    <Stack w={'100%'} alignItems={'center'}>
+                    <Skeleton
+                      my={2}
+                      height='30px'
+                      w={'60%'}
+                      borderRadius={'50px'} />
+                    </Stack>
+                  </GridItem>
+                ))
+              }
+            </SimpleGrid>
+            : <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
+              {
+                dataUserVidoe?.data?.map((item) => (
+                  <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
 
-              ))
-            }
-          </SimpleGrid>
+                ))
+              }
+            </SimpleGrid>}
           <Pagination currentPage={filters?.page}
             totalPages={(dataUserVidoe?.total_counts) / 6}
             onPageChange={handlePageChange}

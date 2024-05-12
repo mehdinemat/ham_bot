@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -33,7 +33,7 @@ const Main = () => {
 
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
-  const { data: dataEntezami } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
+  const { data: dataEntezami, isLoading: isLoadingEntezami } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
@@ -83,12 +83,13 @@ const Main = () => {
 
   return (
     <MainLayout>
+
       <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
         {/* <SubLayout /> */}
         <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout />} />
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'}/>
+          <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} />
           <HStack w={'100%'} justifyContent={'space-between'}>
             <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
             <HStack w={'100%'}>
@@ -100,13 +101,27 @@ const Main = () => {
               <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
-          <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
-            {
-              dataEntezami?.map((item) => (
-                <CameraCard type={'entezami'} item={item} />
-              ))
-            }
-          </SimpleGrid>
+          {isLoadingEntezami
+            ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
+              {
+                Array(6).fill().map((item) => (
+                  <GridItem>
+                    <Skeleton
+                      height='150px'
+                      w={'100%'}
+                      borderRadius={'50px'}
+                    />
+                  </GridItem>
+                ))
+              }
+            </SimpleGrid>
+            : <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
+              {
+                dataEntezami?.map((item) => (
+                  <CameraCard type={'entezami'} item={item} />
+                ))
+              }
+            </SimpleGrid>}
           <HStack w={'100%'} justifyContent={'space-between'}>
             <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
             <HStack w={'100%'}>

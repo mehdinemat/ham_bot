@@ -1,4 +1,4 @@
-import { HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { GridItem, HStack, SimpleGrid, Skeleton, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../components/card/camera-card'
 import Pagination from '../components/Pagination'
@@ -74,13 +74,43 @@ const Archive = () => {
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : 3 }} spacing={4} w={'100%'}  >
-              {
-                dataArchive?.data?.map((item) => (
-                  <CameraCard type={'archive'} item={item} dataUser={dataUser} />
-                ))
-              }
-            </SimpleGrid>
+
+            {isLoading
+              ? <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
+                {
+                  Array(6).fill().map((item) => (
+                    <GridItem>
+                      <Skeleton
+                        height='150px'
+                        w={'100%'}
+                        borderRadius={'50px'}
+                      />
+                       <Skeleton
+                      my={2}
+                      height='10px'
+                      w={'100%'}
+                      borderRadius={'50px'} />
+                    <Skeleton
+                      my={2}
+                      height='10px'
+                      w={'100%'}
+                      borderRadius={'50px'} />
+                    <Skeleton
+                      my={2}
+                      height='10px'
+                      w={'100%'}
+                      borderRadius={'50px'} />
+                    </GridItem>
+                  ))
+                }
+              </SimpleGrid>
+              : <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : 3 }} spacing={4} w={'100%'}  >
+                {
+                  dataArchive?.data?.map((item) => (
+                    <CameraCard type={'archive'} item={item} dataUser={dataUser} />
+                  ))
+                }
+              </SimpleGrid>}
 
             <Pagination currentPage={parseInt(filters?.page)}
               totalPages={(dataArchive?.total_count) / 6}

@@ -1,4 +1,4 @@
-import { Grid, HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { Grid, GridItem, HStack, SimpleGrid, Skeleton, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination'
@@ -28,7 +28,7 @@ const All = () => {
     option: withDefault(BooleanParam, 1),
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
-    findface: withDefault(BooleanParam , false )
+    findface: withDefault(BooleanParam, false)
   })
 
 
@@ -61,14 +61,35 @@ const All = () => {
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'}>
-          <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
-          <SimpleGrid columns={filters?.findface ?[2, 2, 1] :[2,2,4]} spacing={4} w={'100%'}>
-            {
-              dataUserVidoe?.data?.map((item) => (
-                <FaceCard item={item} />
-              ))
-            }
-          </SimpleGrid>
+            <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
+            {isLoadingVideo
+              ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'600px'} paddingY={'20px'} px={'20px'}>
+                {
+                  Array(6).fill().map((item) => (
+                    <GridItem>
+                      <HStack w={'100%'} h={'100%'} alignItems={'start'}>
+                        <Skeleton
+                          height='100%'
+                          w={'100%'}
+                          borderRadius={'10px'}
+                        />
+                        <Skeleton
+                          height='50%'
+                          w={'50%'}
+                          borderRadius={'10px'}
+                        />
+                      </HStack>
+                    </GridItem>
+                  ))
+                }
+              </SimpleGrid>
+              : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [2, 2, 4]} spacing={4} w={'100%'}>
+                {
+                  dataUserVidoe?.data?.map((item) => (
+                    <FaceCard item={item} />
+                  ))
+                }
+              </SimpleGrid>}
           </VStack>
           <Pagination currentPage={filters?.page}
             totalPages={dataUserVidoe?.total_counts / 10}

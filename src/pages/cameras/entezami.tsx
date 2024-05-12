@@ -52,10 +52,10 @@ const Entezami = () => {
   };
   return (
     <MainLayout>
-      <HStack backgroundColor={'#f1f5f9'} >
+      <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} minH={'100vh'}>
         <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین انتظامی'} sidebar={<SubLayout />} />
 
-        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} h={'100%'}>
         <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین انتظامی'}/>
 
           <HStack w={'100%'} justifyContent={'space-between'}>
