@@ -74,8 +74,6 @@ const Archive = () => {
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
-          <HStack w={'100%'} justifyContent={'space-between'}>
-          </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
             <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : 3 }} spacing={4} w={'100%'}  >
               {

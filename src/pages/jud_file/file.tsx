@@ -67,13 +67,12 @@ const File = () => {
             }
 
           </SimpleGrid>
-          {
-            (dataUserList?.total_counts > 5) && <Pagination currentPage={parseInt(filters?.page)}
+      
+            <Pagination currentPage={parseInt(filters?.page)}
               totalPages={(dataUserList?.total_counts) / 10}
               onPageChange={handlePageChange}
               limitPage={6}
             />
-          }
         </VStack>
       </HStack>
     </MainLayout>

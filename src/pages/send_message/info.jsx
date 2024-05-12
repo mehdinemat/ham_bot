@@ -93,13 +93,13 @@ const Info = () => {
               </TableContainer>
             </VStack>
           </VStack>
-          {
-            (dataSms?.total_counts > 5) && <Pagination currentPage={parseInt(filters?.page)}
-              totalPages={(dataSms?.total_counts) / 10}
-              onPageChange={handlePageChange}
-              limitPage={6}
-            />
-          }
+
+          <Pagination currentPage={parseInt(filters?.page)}
+            totalPages={(dataSms?.total_counts) / 10}
+            onPageChange={handlePageChange}
+            limitPage={6}
+          />
+
         </VStack>
       </HStack>
     </MainLayout>

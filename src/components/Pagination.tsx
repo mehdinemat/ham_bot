@@ -67,7 +67,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         key={Math.round(totalPages)}
         textColor={'white'}
         onClick={() => onPageChange(Math.round(totalPages))}
-        
+
         color={(currentPage === Math.round(totalPages)) ? 'black' : 'black'}
         fontSize={'sm'}
       >

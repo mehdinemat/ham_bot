@@ -105,9 +105,9 @@ const MainLayout = ({ children }) => {
               ))
             }
           </VStack>
-          <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'black'}>
+          <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'black'} onClick={logoutHandle} cursor={'pointer'}>
             {filters?.menu && <Text color={'red'}>خروج از حساب </Text>}
-            <IconButton icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} variant={'ghost'} />
+            <IconButton icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} variant={'ghost'} _hover={{background:'none'}}/>
             {/* <Text color={'white'}>انگلیسی</Text>
             <Image src='../../../public/eng.png' cursor={'pointer'} /> */}
             {/* <Image src='../../../public/iri.png' cursor={'pointer'} /> */}
