@@ -76,7 +76,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
 
   return (
     <Card maxW='lg' backgroundColor="white">
-      <CardBody as={VStack} h={'50px'} p={2}>
+      <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'archive' && <ReactPlayer width={'100%'} height={'100%'} stopOnUnmount controls url={cdn + item?._source?.media_path} />}
@@ -85,7 +85,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         {type == 'external' && <img width={'300'} height={'230'} id={id} />
         }
         {
-          type == 'tagged' && <Box as='video' src={cdn + item?.proc_path} controls height={'250px'} width={'100%'} />
+          type == 'tagged' && <Box as='video' src={cdn + item?.proc_path} controls maxH={'200px'} width={'100%'} />
         }
         {
           type == 'image' && <Box position={'relative'}>
