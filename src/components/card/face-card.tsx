@@ -125,9 +125,9 @@ const FaceCard = ({ item, color, bts = false }) => {
             </GridItem>
           </Grid>
           : <Grid
-            templateAreas={`"main frame""main rezo"`}
-            templateRows='repeat(2, 1fr)'
-            templateColumns='repeat(2, 1fr)'
+            templateAreas={`"main main frame""main main rezo"`}
+            templateRows='repeat(3, 1fr)'
+            templateColumns='repeat(3, 1fr)'
             gap={1}
             h={'300px'}
             w={'100%'}
