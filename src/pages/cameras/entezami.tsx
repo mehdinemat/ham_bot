@@ -62,7 +62,7 @@ const Entezami = () => {
 
           </HStack>
           <VStack h={'100%'} w={'100%'} justifyContent={'space-between'}>
-            <SimpleGrid columns={[2, 2, 4]} spacing={8} w={'100%'}  >
+            <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
               {
                 dataEntezami?.map((item) => (
                   <CameraCard type={'entezami'} item={item} />

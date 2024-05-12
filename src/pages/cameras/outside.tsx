@@ -39,7 +39,7 @@ const Outside = () => {
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین خارجی'} />
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
-            <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+            <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
               {
                 dataMobile?.map((item) => (
                   dataUser?.data[item].type != 'phone' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />

@@ -100,7 +100,7 @@ const Main = () => {
               <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
-          <SimpleGrid columns={[2, 2, 4]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
             {
               dataEntezami?.map((item) => (
                 <CameraCard type={'entezami'} item={item} />
@@ -118,7 +118,7 @@ const Main = () => {
               <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
-          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
             {
               dataMobile?.map((item) => (
                 (dataUser?.data[item].type == 'phone') && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />))
@@ -136,7 +136,7 @@ const Main = () => {
               <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} />
             </HStack>
           </HStack>
-          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
             {
               dataMobile?.map((item) => (
                 dataUser?.data[item].type == 'camera' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />

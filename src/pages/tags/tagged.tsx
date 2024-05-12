@@ -57,7 +57,7 @@ const Tagged = () => {
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
 
-          <SimpleGrid columns={[2, 2, 4]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
             {
               dataUserVidoe?.data?.map((item) => (
                 <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
