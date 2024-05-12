@@ -55,7 +55,7 @@ const MainLayout = ({ children }) => {
 
 
   return (
-    <Stack h={'100vh'} overflowY={'auto'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} backgroundColor={'#f1f5f9'}>
+    <Stack h={'100vh'} overflowY={'auto'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} backgroundColor={'#f1f5f9'} >
       <Box
         position="fixed"
         right={0}

@@ -53,7 +53,7 @@ const File = () => {
 
   return (
     <MainLayout>
-      <HStack className='taggedBg' backgroundColor={'#f1f5f9'}>
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubLayout />} />
 

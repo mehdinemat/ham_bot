@@ -83,7 +83,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <HStack backgroundColor={'#f1f5f9'}>
+      <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundRepeat={'revert'}>
         {/* <SubLayout /> */}
         <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout />} />
 

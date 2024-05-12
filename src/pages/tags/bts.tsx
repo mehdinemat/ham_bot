@@ -55,7 +55,7 @@ const Bts = () => {
 
   return (
     <MainLayout>
-      <HStack className='taggedBg' backgroundColor={'#f1f5f9'}>
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         {/* <SubFrame /> */}
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
 

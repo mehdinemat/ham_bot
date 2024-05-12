@@ -50,7 +50,7 @@ const Tagged = () => {
 
   return (
     <MainLayout>
-      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} >
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         {/* <SubLayout /> */}
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubLayout />} />
 

@@ -50,7 +50,7 @@ const Info = () => {
   };
   return (
     <MainLayout>
-      <HStack className='taggedBg' backgroundColor={'#f1f5f9'}>
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         {/* <SubLayout /> */}
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'}>

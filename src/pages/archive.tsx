@@ -8,7 +8,6 @@ import useSWR from 'swr'
 import MainLayout from '../components/ui/main-layout'
 import FilterDrawer from '../components/FilterDrawer'
 import Headerpages from '../components/Headerpages'
-
 const Archive = () => {
 
   const [params, setParams] = useState('')
@@ -68,7 +67,7 @@ const Archive = () => {
 
   return (
     <MainLayout>
-      <HStack w={'100%'} className='taggedBg' backgroundColor={'#f1f5f9'} >
+      <HStack w={'100%'} className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} >
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubArchive />} />
 
