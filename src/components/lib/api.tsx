@@ -1,54 +1,47 @@
 import axios from 'axios';
-
-
 import history from './history'; // Import the custom history object
-import { useEffect } from 'react';
 
+// Base URL configured directly in the axios instance
 export const baseUrl = 'https://api.d.aiengines.ir/camera_backend';
 
-axios.interceptors.request.use(function (config) {
-  const token = localStorage.getItem("tokencameratracker");
+// Creating an axios instance with the base URL
+const api = axios.create({
+  baseURL: baseUrl,
+});
 
+// Request interceptor to add the Authorization token to request headers
+api.interceptors.request.use(config => {
+  const token = localStorage.getItem("tokencameratracker");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
-}, function (error) {
+}, error => {
   return Promise.reject(error);
 });
 
-const api = axios.create({
-  // Your Axios configuration
-});
-
+// Response interceptor for handling errors like 401 Unauthorized
 api.interceptors.response.use(response => {
-  // Response handling
   return response;
 }, error => {
   if (error.response && error.response.status === 401) {
-    // Redirect to login page
-    localStorage.removeItem('tokencameratracker')
+    localStorage.removeItem('tokencameratracker');
     history.push('/login');
-    window.location.reload()
+    window.location.reload();
   }
   return Promise.reject(error);
 });
 
-export default api;
-
+// Function to fetch data using the configured Axios instance
 export const fetcher = async (url) => {
-
-
-
   console.log('Fetcher is called');
   try {
-    const response = await axios.get(baseUrl + url);
+    const response = await api.get(url); // Use the relative URL since baseURL is configured
     return response.data;
   } catch (err) {
-    const error = new Error('An error occurred while fetching the data.');
-    // Ensure error handling accounts for possibility of err.response being undefined
-    error.info = err.response ? await err.response.data : 'No response received';
-    error.status = err.response ? err.response.status : 'No response';
-    throw error;
+    console.error('Error fetching data:', err);
+    throw err; // Re-throw the error for further handling
   }
 };
+
+export default api;

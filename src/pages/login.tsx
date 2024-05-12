@@ -51,8 +51,8 @@ export default function Login() {
   }
 
   return (
-    <Container maxW="lg" py={{ base: '12', md: '24' }} px={{ base: '0', sm: '8' }} h={'100vh'}>
-      <Stack spacing="8">
+    <Container  py={{ base: '12', md: '24' }} px={{ base: '0', sm: '8' }} h={'100vh'} >
+      <Stack spacing="8" >
         <Stack spacing="6">
           <Stack spacing={{ base: '2', md: '3' }} textAlign="center">
             <Heading size={{ base: 'xs', md: 'sm' }} color="white">ورود به اکانت</Heading>
