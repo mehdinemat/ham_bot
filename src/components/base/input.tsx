@@ -13,5 +13,5 @@ export const DebouncedInput = ({ value: initialValue, onChange = () => { }, debo
     return () => clearTimeout(timeout)
   }, [value])
 
-  return props?.Textarea ? <Textarea {...props} value={value} onChange={(e) => setValue(e.target.value)} /> : <Input {...props} value={value} onChange={(e) => setValue(e.target.value)} />
+  return props?.Textarea ? <Textarea color={'white'} {...props} value={value} onChange={(e) => setValue(e.target.value)} /> : <Input _placeholder={{color:'#ffffff' , opacity:'1'}} {...props} value={value} color={'white'} onChange={(e) => setValue(e.target.value)} />
 }

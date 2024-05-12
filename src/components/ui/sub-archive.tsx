@@ -70,7 +70,7 @@ const SubArchive = () => {
           <TabPanels >
             <TabPanel px={0}>
               <VStack >
-                <Input as={DebouncedInput} placeholder='نام و نام خانوادگی عامل' onChange={e => setFilters({ name: e })} />
+                <Input as={DebouncedInput} color={'white'} placeholder='نام و نام خانوادگی عامل' onChange={e => setFilters({ name: e })} />
                 <Input as={DebouncedInput} placeholder='شماره موبایل عامل' onChange={e => setFilters({ phone_number: e })} />
                 <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} />
                 <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} />
