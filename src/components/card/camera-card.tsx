@@ -75,8 +75,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
   }
 
   return (
-    <Card >
-      <CardBody p={0} as={VStack} backgroundColor={'#404099'} h={'50px'}>
+    <Card maxW='lg'  backgroundColor="white">
+      <CardBody as={VStack}  h={'50px'} p={2}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'archive' && <ReactPlayer width={'100%'}  onClickPreview stopOnUnmount controls url={cdn + item?._source?.media_path} />}
@@ -101,34 +101,34 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
           (type == 'archive' || type == 'tagged') && <VStack w={'100%'} p={4}>
             {/* <Text color={'white'}>{item?._source?.owner || item?.owner}</Text> */}
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text color={'white'}>نام عامل:</Text>
-              <Text color={'white'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || item?._source?.owner || item?.owner : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
+              <Text color={'black'}>نام عامل:</Text>
+              <Text color={'black'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || item?._source?.owner || item?.owner : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
             </HStack>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text textColor={'gray.100'} fontSize={'xs'} >اطلاعات عامل:</Text>
-              <Text textColor={'gray.100'} fontSize={'xs'}>{type == 'archive' ? (dataUser?.data?.[item?._source?.cam_id]?.phone_number || '' + ' | ' + item?._source?.cam_id || '') : (dataUser?.data?.[item?.cam_id]?.phone_number || '' + ` (${dataUser?.data?.[item?.cam_id]?.type || ''})`)}</Text>
+              <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
+              <Text textColor={'black'} fontSize={'xs'}>{type == 'archive' ? (dataUser?.data?.[item?._source?.cam_id]?.phone_number || '' + ' | ' + item?._source?.cam_id || '') : (dataUser?.data?.[item?.cam_id]?.phone_number || '' + ` (${dataUser?.data?.[item?.cam_id]?.type || ''})`)}</Text>
             </HStack>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text color={'white'} fontSize={'xs'}>زمان بارگذاری:</Text>
-              <Text color={'white'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.start_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-              {type == 'archive' && <Text color={'white'}>|</Text>}
-              {type == 'archive' && <Text color={'white'} fontSize={'xs'}>ثبت:</Text>}
-              {type == 'archive' && <Text color={'white'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.end_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
+              <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
+              <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.start_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+              {type == 'archive' && <Text color={'black'}>|</Text>}
+              {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
+              {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.end_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
             </HStack>
             {type != 'tagged' ? <HStack>
-              <IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "white"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} onClick={() => handlePriority(item?._id)} />
-              <IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "white"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} onClick={() => handleConfirm(item?._id)} />
-              <IconButton icon={<AiOutlineDelete />} color={'white'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
+              <IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "black"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} onClick={() => handlePriority(item?._id)} />
+              <IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "black"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} onClick={() => handleConfirm(item?._id)} />
+              <IconButton icon={<AiOutlineDelete />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
               <span onClick={() => window.open(cdn + item?._source?.media_path)}>
-                <IconButton icon={<IoDownloadOutline />} color={'white'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
+                <IconButton icon={<IoDownloadOutline />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
               </span>
-              <IconButton icon={<IoBandageOutline />} color={'white'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
-              <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'><IconButton icon={<IoMdLocate />} color={'white'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} /></Link>
+              <IconButton icon={<IoBandageOutline />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
+              <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'><IconButton icon={<IoMdLocate />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} /></Link>
 
             </HStack>
               :
               <Stack w={'100%'} alignItems={'end'}>
-                <Button variant={'outline'} color={'white'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
+                <Button variant={'outline'} color={'black'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
               </Stack>}
           </VStack>
 
@@ -136,12 +136,12 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
         {
           (type == 'mobile' || type == 'image') && <VStack w={'100%'} p={4}>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text color={'white'}>نام عامل:</Text>
-              <Text color={'white'}>{dataUser?.data?.[item]?.name} {`(${dataUser?.data?.[item]?.type})`}</Text>
+              <Text color={'black'}>نام عامل:</Text>
+              <Text color={'black'}>{dataUser?.data?.[item]?.name} {`(${dataUser?.data?.[item]?.type})`}</Text>
             </HStack>
             <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <Text textColor={'gray.100'} fontSize={'xs'} >اطلاعات عامل:</Text>
-              <Text textColor={'gray.100'} fontSize={'xs'} pr={'10px'}>{dataUser?.data?.[item]?.phone_number + ' | ' + item}</Text>
+              <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
+              <Text textColor={'black'} fontSize={'xs'} pr={'10px'}>{dataUser?.data?.[item]?.phone_number + ' | ' + item}</Text>
             </VStack>
           </VStack>
         }

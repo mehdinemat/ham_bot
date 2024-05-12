@@ -1,4 +1,4 @@
-import { Grid, HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { Grid, HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination'
@@ -11,8 +11,11 @@ import { useParams } from 'react-router-dom'
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
+import FilterDrawer from '../../components/FilterDrawer'
+import Headerpages from '../../components/Headerpages'
 
 const All = () => {
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
   const [params, setParams] = useState('')
   const param = useParams()
@@ -23,13 +26,14 @@ const All = () => {
     size: withDefault(NumberParam, 6),
     detect: withDefault(BooleanParam, false),
     option: withDefault(BooleanParam, 1),
-    has_identity: withDefault(BooleanParam, false)
-
+    has_identity: withDefault(BooleanParam, false),
+    menu: withDefault(BooleanParam, true),
+    findface: withDefault(BooleanParam , false )
   })
 
 
 
-  const { data: dataUserVidoe, isLoading: isLoadingVideo, error: errorUserVideo } = useSWR(`/v1/analyze/agent_detection?video_id=&${new URLSearchParams(params)}`)
+  const { data: dataUserVidoe, isLoading: isLoadingVideo, error: errorUserVideo } = useSWR(`/v1/analyze/agent_detection?video_id=&${new URLSearchParams(params)}&size=10`)
 
 
   const handlePageChange = (pageNumber) => {
@@ -45,37 +49,33 @@ const All = () => {
       agent_family: filters?.agent_family,
       size: filters?.size,
       detect: filters?.detect,
-      has_identity:filters?.has_identity
+      has_identity: filters?.has_identity
     })
   }, [filters])
 
   return (
     <MainLayout>
-      <VStack w={'100%'} h={'100%'}  backgroundColor={'#00001C'}>
-        <HStack>
-          <SubFrame />
-          <VStack marginRight={filters?.option ? '470px' : '250px'} transition={'.5s'}  px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} >
-            <HStack w={'100%'} justifyContent={'space-between'}>
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'}>
+        {/* <SubFrame /> */}
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
 
-            </HStack>
-            <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} height={'100%'}>
-              <SimpleGrid columns={[1, 1, 1]} spacing={8} w={'100%'}  >
-
-                {/* <FrameCard  /> */}
-                {
-                  dataUserVidoe?.data?.map((item) => (
-                    <FaceCard item={item} />
-                  ))
-                }
-              </SimpleGrid>
-              <Pagination currentPage={filters?.page}
-                totalPages={dataUserVidoe?.total_counts / 10}
-                onPageChange={handlePageChange}
-              />
-            </VStack>
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <VStack w={'100%'} h={'100%'}>
+          <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
+          <SimpleGrid columns={filters?.findface ?[2, 2, 1] :[2,2,4]} spacing={8} w={'100%'}>
+            {
+              dataUserVidoe?.data?.map((item) => (
+                <FaceCard item={item} />
+              ))
+            }
+          </SimpleGrid>
           </VStack>
-        </HStack>
-      </VStack>
+          <Pagination currentPage={filters?.page}
+            totalPages={dataUserVidoe?.total_counts / 10}
+            onPageChange={handlePageChange}
+          />
+        </VStack>
+      </HStack>
     </MainLayout>
 
 

@@ -1,4 +1,4 @@
-import { Box, HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { Box, HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination'
@@ -8,8 +8,11 @@ import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } f
 import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
 import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
+import FilterDrawer from '../../components/FilterDrawer'
+import Headerpages from '../../components/Headerpages'
 
 const Tagged = () => {
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
   const [filters, setFilters] = useQueryParams({
     size: withDefault(NumberParam, 6),
@@ -18,7 +21,8 @@ const Tagged = () => {
     id: withDefault(StringParam, ''),
     date: withDefault(StringParam, ''),
     page: withDefault(NumberParam, 1),
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    menu: withDefault(BooleanParam, true)
   })
 
   const [params, setParams] = useState('')
@@ -46,21 +50,23 @@ const Tagged = () => {
 
   return (
     <MainLayout>
-      <HStack className='taggedBg'  backgroundColor={'#00001C'}>
-        <SubLayout />
-        <VStack marginRight={filters?.option ? '440px' : '250px'} transition={'.5s'}  px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <Box as={ResponsiveMasonry} columnsCountBreakPoints={{ 350: 2, 700: 2, 1400: 3, 1900: 3 }} w={'100%'} padding={'10px'} >
-            <Box as={Masonry} p={4} gutter="12px">
-              {
-                dataUserVidoe?.data?.map((item) => (
-                  <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} >
+        {/* <SubLayout /> */}
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubLayout />} />
 
-                ))
-              }
-            </Box>
-          </Box>
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
+
+          <SimpleGrid columns={[2, 2, 4]} spacing={8} w={'100%'}  >
+            {
+              dataUserVidoe?.data?.map((item) => (
+                <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
+
+              ))
+            }
+          </SimpleGrid>
           <Pagination currentPage={filters?.page}
-            totalPages={(dataUserVidoe?.total_counts) / 6 || 1}
+            totalPages={(dataUserVidoe?.total_counts) / 6}
             onPageChange={handlePageChange}
           />
         </VStack>

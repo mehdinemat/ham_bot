@@ -21,21 +21,21 @@ const SubFrame = () => {
   })
 
   return (
-    <Box
-      position="fixed"
-      right={filters?.option ? '250px' : '0px'}
-      top={0}
-      bottom={0}
-      borderRadius={'0'}
-      width="220px"
-      backgroundColor="#404099"
-      padding="4"
-      sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
-      borderLeft={'1px'}
-      overflowY={'scroll'}
-      zIndex={0}
-      transition={'.4s'}
-    >
+    // <Box
+    //   position="fixed"
+    //   right={filters?.option ? '250px' : '0px'}
+    //   top={0}
+    //   bottom={0}
+    //   borderRadius={'0'}
+    //   width="220px"
+    //   backgroundColor="#404099"
+    //   padding="4"
+    //   sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
+    //   borderLeft={'1px'}
+    //   overflowY={'scroll'}
+    //   zIndex={0}
+    //   transition={'.4s'}
+    // >
       <VStack w={'100%'} gap={'20px'}>
         <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text>
         <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
@@ -146,7 +146,6 @@ const SubFrame = () => {
         </Tabs>
       </VStack >
 
-    </Box >
   )
 }
 

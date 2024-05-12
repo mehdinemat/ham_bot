@@ -1,4 +1,4 @@
-import { HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination';
@@ -6,17 +6,22 @@ import SubLayout from '../../components/ui/sub-layout';
 import useSWR from 'swr';
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params';
 import MainLayout from '../../components/ui/main-layout';
+import FilterDrawer from '../../components/FilterDrawer';
+import Headerpages from '../../components/Headerpages';
 
 const Outside = () => {
 
   const [filters, setFilters] = useQueryParams({
     page: withDefault(NumberParam, 1),
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    menu: withDefault(BooleanParam, true)
   })
 
   const [params, setParams] = useState({
     page: filters?.page
   })
+
+  const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
@@ -29,13 +34,10 @@ const Outside = () => {
 
   return (
     <MainLayout>
-      <HStack>
-        <SubLayout />
-        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
-          <HStack w={'100%'} justifyContent={'space-between'} w={'100%'} >
-            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین خارجی</Text>
-
-          </HStack>
+      <HStack backgroundColor={'#f1f5f9'}>
+        <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین خارجی'} sidebar={<SubLayout />} />
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین خارجی'} />
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
             <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
               {

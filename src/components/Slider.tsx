@@ -38,29 +38,29 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
             it?.method == 'alavi'
           ))?.identities?.map((iden) => (
             <Box h="80%">
-              <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
+              <VStack justifyContent={'space-between'} h={'200px'}  w={'100%'}>
                 <Image
-                  height="100%" // This makes the image take the full height of the Box
-                  border="1px"
-                  borderColor="white"
-                  w="100%"
-                  fit="cover"
-                  src={iden?.image_url}
-                  alt="Green double couch with wooden legs"
-                  borderRadius="md"
+                height="100px"
+                border="1px"
+                borderColor="gray.200"
+                w="80px"
+                fit="fill"
+                src={iden?.image_url}
+                alt="Green double couch with wooden legs"
+                borderRadius="md"
                 />
                 <VStack gap={0}>
                   <HStack w={'100%'}>
-                    <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
-                    <Text color={'white'} fontSize={'xs'}>:نام</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
+                    <Text color={'black'} fontSize={'xs'}>:نام</Text>
                   </HStack>
                   <HStack w={'100%'}>
-                    <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
-                    <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
+                    <Text color={'black'} fontSize={'xs'}>:اعتماد</Text>
                   </HStack>
                   {bts && <HStack w={'100%'}>
                     <Box height={'15px'} width={'15px'} backgroundColor={colors?.[getRandomInt(2)]} borderRadius={'50px'}></Box>
-                    <Text color={'white'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
+                    <Text color={'black'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
                   </HStack>}
                 </VStack>
               </VStack>
@@ -71,23 +71,23 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
       </Slider> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'white'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack> : type == 'pic' ? <Slider {...settings} >
         {
           <Box h="80%">
-            <VStack justifyContent={'space-between'} h={'100%'} w={'100%'} gap={0}>
+            <VStack justifyContent={'space-between'} h={'200px'}w={'100%'} gap={0}>
               <HStack w={'100%'}>
                 <Image
-                  height="90%" // This makes the image take the full height of the Box
-                  border="1px"
-                  borderColor="white"
-                  w="70%"
-                  fit="cover"
+                 height="150px"
+                 border="1px"
+                 borderColor="gray.200"
+                 w="120px"
+                 fit="fill"
                   src={'https://cdn.d.aiengines.ir/' + item?.frame_url}
                   alt="Green double couch with wooden legs"
                   borderRadius="md"
                 />
                 <Image
-                  height="40px" // This makes the image take the full height of the Box
+                  height="80px" // This makes the image take the full height of the Box
                   border="1px"
                   borderColor="white"
-                  w="40px"
+                  w="60px"
                   fit="cover"
                   src={'https://cdn.d.aiengines.ir/' + item?.face_url}
                   alt="Green double couch with wooden legs"

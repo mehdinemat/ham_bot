@@ -11,6 +11,20 @@
   background-attachment: fixed;
 }
 
+.slick-prev {
+  border: 2px solid rgb(128, 192, 235) !important;
+  border-radius: 5px;
+  left: 50px !important;
+  z-index: 99 !important;
+}
+
+.slick-next {
+  border: 2px solid rgb(128, 192, 235) !important;
+  border-radius: 5px;
+  right: 50px !important;
+  z-index: 99 !important;
+}
+
 .taggedBg {
   background-color: url('../public/back.jpg');
   height: '100%';
@@ -26,86 +40,26 @@
   transition: transform 0.3s ease-in-out;
 }
 
-.slider-container .slick-slide img {
-  transition: transform 0.3s ease-in-out;
-  border: 1px solid white;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--chakra-radii-md);
+.slick-track{
+  margin-top: 50px !important;
 }
 
-.slider-container .slick-slide {
-  padding: 10px 30px;
-  /* This adds padding on the left and right of each slide */
-}
-
-.slider-container .slick-list {
-  margin: 0 -15px;
-  /* This negates the outer padding on the slider container to keep the edges flush */
-}
-
-.slider-container .slick-track,
-.slider-container .slick-list {
-  height: 100%;
-}
-
-.slider-container {
-  height: 100%;
-  /* This ensures the Stack takes the full height you set */
-}
-
-.slick-slider,
-.slick-list,
-.slick-track {
-  height: 100% !important;
-  /* Ensures slick components take the full height */
-}
-
-.slick-slide>div {
-  height: 100%;
-  /* Ensures each slide div takes the full height */
-}
-
-.slick-slide>div {
-  display: flex;
-  /* Enables flexbox layout */
-  justify-content: center;
-  /* Centers content horizontally */
-  align-items: center;
-  /* Centers content vertically */
-  height: 100%;
-  /* Ensures the div takes full height of the slide */
-}
-
-.slick-slide img {
-  height: 40% !important;
-  /* Ensures images stretch to the full height of the slide */
-  object-fit: cover;
-  /* Adjusts how images fit into their container */
-}
-
-.slick-list,
-.slick-track {
-  height: 100%;
-  padding-top: 70px;
-}
 
 @media (max-width: 1600px) {
   .slick-slide>div {
     padding-right: 10px;
   }
 
-  .slick-slide img {
-    height: 50% !important;
-    object-fit: cover;
+ 
+  .slick-track{
+    margin-top: 50px !important;
   }
-
-  .slick-list,
+  
+  /* .slick-list,
   .slick-track {
     height: 100%;
     padding-top: 20px;
-  }
+  } */
 
   .slider-container .slick-slide {
     padding: 0 0px;

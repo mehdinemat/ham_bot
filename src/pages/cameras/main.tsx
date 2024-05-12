@@ -11,6 +11,8 @@ import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
 import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
+import Headerpages from '../../components/Headerpages';
+import FilterDrawer from '../../components/FilterDrawer';
 
 const cams = [
   'cam-khz-1',
@@ -26,6 +28,7 @@ const Main = () => {
 
   const [params, setParams] = useState(null)
   const { isOpen, onClose, onOpen } = useDisclosure()
+  const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
 
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
@@ -41,7 +44,8 @@ const Main = () => {
     date: withDefault(StringParam, '') || '',
     option: withDefault(BooleanParam, 1),
     stream: withDefault(NumberParam, 0),
-    stream_id: withDefault(StringParam, '')
+    stream_id: withDefault(StringParam, ''),
+    menu: withDefault(BooleanParam, true)
   })
 
   useEffect(() => {
@@ -79,21 +83,24 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <HStack backgroundColor={'#00001C'}>
-        <SubLayout />
-        <VStack marginRight={filters?.option ? '470px' : '250px'} transition={'.5s'} paddingY={'10px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} h={'100vh'} w={'100%'} gap={'20px'}>
+      <HStack backgroundColor={'#f1f5f9'}>
+        {/* <SubLayout /> */}
+        <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout />} />
+
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'}/>
           <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
+            <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
             <HStack w={'100%'}>
-              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} color={'#0F172A'}>
                 <Link to={`/entezami`} >
                   مشاهده بیشتر
                 </Link>
               </Text>
-              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
-          <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 4]} spacing={8} w={'100%'}  >
             {
               dataEntezami?.map((item) => (
                 <CameraCard type={'entezami'} item={item} />
@@ -101,14 +108,14 @@ const Main = () => {
             }
           </SimpleGrid>
           <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
+            <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
             <HStack w={'100%'}>
-              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+              <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
                 <Link to={`/mobile`} >
                   مشاهده بیشتر
                 </Link>
               </Text>
-              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
@@ -119,14 +126,14 @@ const Main = () => {
             }
           </SimpleGrid>
           <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین خارجی</Text>
+            <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین خارجی</Text>
             <HStack w={'100%'}>
-              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+              <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
                 <Link to={`/outside`} >
                   مشاهده بیشتر
                 </Link>
               </Text>
-              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'white'} fontSize={'20px'} />
+              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} />
             </HStack>
           </HStack>
           <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >

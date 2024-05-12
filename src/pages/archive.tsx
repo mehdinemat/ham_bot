@@ -1,4 +1,4 @@
-import { HStack, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../components/card/camera-card'
 import Pagination from '../components/Pagination'
@@ -6,12 +6,15 @@ import SubArchive from '../components/ui/sub-archive'
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import MainLayout from '../components/ui/main-layout'
+import FilterDrawer from '../components/FilterDrawer'
+import Headerpages from '../components/Headerpages'
 
 const Archive = () => {
 
   const [params, setParams] = useState('')
   const limitPage = 9
   const [windowSize, setWindowSize] = useState('')
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
   const { data: dataArchive, isLoading, error, mutate } = useSWR(`/v1/camera_manager/archive_video?${new URLSearchParams(params)}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR('/v1/camera_manager/get_camera_id_to_name?all=true', { refreshInterval: 5000, populateCache: true })
@@ -29,7 +32,8 @@ const Archive = () => {
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
     size: withDefault(StringParam, 6),
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    menu: withDefault(BooleanParam, true)
 
   })
 
@@ -64,14 +68,16 @@ const Archive = () => {
 
   return (
     <MainLayout>
-      <HStack w={'100%'} className='taggedBg'  backgroundColor={'#00001C'} >
-        <SubArchive />
-        <VStack marginRight={filters?.option ? '470px' : '250px'} transition={'.5s'}  px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <HStack w={'100%'} justifyContent={'space-between'}>
+      <HStack w={'100%'} className='taggedBg'  backgroundColor={'#f1f5f9'} >
+        
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubArchive />} />
 
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+        <Headerpages filterButton={onOpen}  title={'فیلم های آرشیو شده'}/>
+          <HStack w={'100%'} justifyContent={'space-between'}>
           </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 3: 2}}  spacing={4} w={'100%'}  >
+            <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4:3}}  spacing={4} w={'100%'}  >
               {
                 dataArchive?.data?.map((item) => (
                   <CameraCard type={'archive'} item={item} dataUser={dataUser} />

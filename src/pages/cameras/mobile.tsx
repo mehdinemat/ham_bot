@@ -9,18 +9,22 @@ import MainLayout from '../../components/ui/main-layout';
 import { IoSettingsOutline } from 'react-icons/io5';
 import DrawerSetting from '../../components/DrawerSetting'
 import Player1 from '../../components/players';
+import FilterDrawer from '../../components/FilterDrawer';
+import Headerpages from '../../components/Headerpages';
 const Mobile = () => {
 
   const { isOpen, onOpen, onClose } = useDisclosure();
   const btnRef = React.useRef();
   const { isOpen: isOpenModal, onOpen: onOpenModal, onClose: onCloseModal } = useDisclosure()
+  const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
   const [filters, setFilters] = useQueryParams({
     page: withDefault(NumberParam, 1),
     toggle: withDefault(StringParam, 'false'),
     stream: withDefault(NumberParam, 0),
     option: withDefault(BooleanParam, 1),
-    stream_id: withDefault(StringParam, '')
+    stream_id: withDefault(StringParam, ''),
+    menu: withDefault(BooleanParam, true)
 
   })
 
@@ -47,13 +51,11 @@ const Mobile = () => {
 
   return (
     <MainLayout>
-      <HStack>
-        <SubLayout />
-        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
-          <HStack w={'100%'} justifyContent={'space-between'} >
-            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین موبایل</Text>
+     <HStack backgroundColor={'#f1f5f9'}>
+     <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین موبایل'} sidebar={<SubLayout />} />
+     <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+     <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین موبایل'}/>
 
-          </HStack>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
             <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
               {

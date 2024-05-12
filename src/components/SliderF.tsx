@@ -36,31 +36,31 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
         {
           item?.identification_result?.find((it) => (
             it?.method == "findface"
-          ))?.identities?.map((iden) => (
-            <Box h="100%" w={'100%'}>
-              <VStack justifyContent={'space-between'} h={'100%'} w={'100%'}>
+          ))?.identities?.map((iden , index) => (
+            <Box h="100%" w={'100%'} key={index}>
+              <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
                 <Image
-                  height="100%"
+                  height="100px"
                   border="1px"
-                  borderColor="white"
-                  w="100%"
+                  borderColor="gray.200"
+                  w="80px"
                   fit="fill"
                   src={iden?.image_url}
                   alt="Green double couch with wooden legs"
                   borderRadius="md"
                 />
-                <VStack gap={0}>
+                <VStack gap={0} mt={'40px'}>
                   <HStack w={'100%'}>
-                    <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
-                    <Text color={'white'} fontSize={'xs'}>:نام</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
+                    <Text color={'black'} fontSize={'xs'}>:نام</Text>
                   </HStack>
                   <HStack w={'100%'}>
-                    <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
-                    <Text color={'white'} fontSize={'xs'}>:اعتماد</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
+                    <Text color={'black'} fontSize={'xs'} zIndex={99}>:اعتماد</Text>
                   </HStack>
                   {bts && <HStack w={'100%'}>
                     <Box height={'15px'} width={'15px'} backgroundColor={colors?.[getRandomInt(2)]} borderRadius={'50px'}></Box>
-                    <Text color={'white'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
+                    <Text color={'black'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
                   </HStack>}
                 </VStack>
               </VStack>

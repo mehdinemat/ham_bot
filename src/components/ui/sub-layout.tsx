@@ -19,26 +19,26 @@ const SubLayout = () => {
   })
 
   return (
-    <Box
-      position="fixed"
-      right={filters?.option ? '250px' : '0px'}
-      top={0}
-      bottom={0}
-      borderRadius={'0'}
-      width="220px"
-      backgroundColor="#404099"
-      padding="4"
-      sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
-      borderLeft={'1px'}
-      overflowY={'scroll'}
-      zIndex={0}
-      transition={'.4s'}
-    >
+    // <Box
+    //   position="fixed"
+    //   right={filters?.option ? '250px' : '0px'}
+    //   top={0}
+    //   bottom={0}
+    //   borderRadius={'0'}
+    //   width="220px"
+    //   backgroundColor="#404099"
+    //   padding="4"
+    //   sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
+    //   borderLeft={'1px'}
+    //   overflowY={'scroll'}
+    //   zIndex={0}
+    //   transition={'.4s'}
+    // >
       <VStack w={'100%'} gap={'20px'}>
-        <HStack>
+        {/* <HStack>
           <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text>
           <IconButton onClick={e => setFilters({ toggle: (filters?.toggle == 'false' ? 'true' : 'false') })} icon={<IoRefresh />} fontSize={'20px'} color={'white'} _hover={{ backgroundColor: 'none' }} variant={'ghost'} />
-        </HStack>
+        </HStack> */}
         <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
           <TabList gap={'10px'}>
             <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
@@ -64,7 +64,6 @@ const SubLayout = () => {
         </Tabs>
       </VStack>
 
-    </Box>
   )
 }
 

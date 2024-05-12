@@ -33,7 +33,8 @@ const MainLayout = ({ children }) => {
 
   const [filters, setFilters] = useQueryParams({
     option: withDefault(BooleanParam, 1),
-    setting: withDefault(BooleanParam, 0)
+    setting: withDefault(BooleanParam, 0),
+    menu: withDefault(BooleanParam, true ,true)
   })
 
   const location = useLocation()
@@ -54,26 +55,27 @@ const MainLayout = ({ children }) => {
 
 
   return (
-    <Stack h={'100vh'} w={'100vw'}>
+    <Stack h={'100vh'} overflowY={'auto'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} backgroundColor={'#f1f5f9'}>
       <Box
         position="fixed"
         right={0}
         top={0}
         bottom={0}
-        width="250px"
-        backgroundColor="#404099"
-        padding="4"
+        width={filters?.menu ? '250px' : '50px'}
+        backgroundColor="#0F172A"
+        alignItems={'center'}
+        justifyContent={'center'}
         sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
         borderLeft={'1px'}
         overflowY={'scroll'}
         zIndex={99}
       >
-        <HStack marginBottom="4" alignItems={'center'} justifyContent={'center'} >
+        <HStack marginBottom="10" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
           <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
-          <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>
-          <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton>
+          {filters?.menu && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
+          {/* <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton> */}
         </HStack>
-        <VStack alignItems={'start'} justifyContent={'space-between'} h={'90%'} >
+        <VStack alignItems={'center'} justifyContent={'space-between'} h={'92%'} w={'100%'} >
           {/* <InputGroup>
             <Input placeholder="جست و جو..." color={'white'} textColor={'white'} />
             <InputLeftElement pointerEvents='none'>
@@ -81,19 +83,20 @@ const MainLayout = ({ children }) => {
             </InputLeftElement>
           </InputGroup> */}
           <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-            <ButtonGroup size='sm' isAttached variant='outline' w={'100%'} >
-              <Button as={VStack} minH={'40px'} borderLeftRadius={0} borderColor={'gray'} w={'90%'} alignItems={'start'} _hover={{ backgroundColor: 'none' }} >
-                <Text color={'white'} >ادمین</Text>
-                <Text color={'gray.50'} fontSize={'12px'}>56324329dj20</Text>
-              </Button>
-              <IconButton aria-label='Add to friends' icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} />
-            </ButtonGroup>
+            {/* <ButtonGroup size='sm' isAttached variant='outline' w={'100%'} >
+            </ButtonGroup> */}
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} >
-                  <HStack gap={0} alignItems={'center'} w={'100%'} justifyContent={'start'} as={Button} background={'none'} _hover={{ background: 'none' }} isDisabled={!item?.status} pointerEvents={'none'}  >
-                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'14px'} justifyContent={'start'} />
-                    <Text color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'}>{item?.title}</Text>
+                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'}pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
+                  <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
+                    '&:hover': {
+                      '.hover-icon': { color: 'black' },
+                      '.hover-text':{color:'black'}
+                    },
+                  }}
+                    _hover={filters?.menu ? { backgroundColor: 'white' } : { background: 'none' }} pl={filters?.menu &&'30px'}>
+                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!filters?.menu && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
+                    <Text display={filters?.menu ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? '#2B92F0' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
                   </HStack>
                   {
                     item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
@@ -102,11 +105,13 @@ const MainLayout = ({ children }) => {
               ))
             }
           </VStack>
-          <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'white'}>
+          <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'black'}>
+            {filters?.menu && <Text color={'red'}>خروج از حساب </Text>}
+            <IconButton icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} variant={'ghost'} />
             {/* <Text color={'white'}>انگلیسی</Text>
             <Image src='../../../public/eng.png' cursor={'pointer'} /> */}
             {/* <Image src='../../../public/iri.png' cursor={'pointer'} /> */}
-            <Text color={'white'}>فارسی</Text>
+            {/* <Text color={'white'}>فارسی</Text> */}
           </HStack>
           {/* Add more items as needed */}
         </VStack>

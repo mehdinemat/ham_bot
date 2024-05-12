@@ -22,6 +22,8 @@ import MainLayout from '../../components/ui/main-layout'
 import { IoSettingsOutline } from "react-icons/io5";
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
+import FilterDrawer from '../../components/FilterDrawer'
+import Headerpages from '../../components/Headerpages'
 
 const cams = [
   'cam-khz-1',
@@ -34,9 +36,11 @@ const cams = [
 ]
 
 const Entezami = () => {
+  const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
   const [filters, setFilters] = useQueryParams({
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    menu: withDefault(BooleanParam, true)
   })
   const { data: dataEntezami, isLoading, error } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
 
@@ -48,16 +52,17 @@ const Entezami = () => {
   };
   return (
     <MainLayout>
-      <HStack>
-        <SubLayout />
+      <HStack backgroundColor={'#f1f5f9'}>
+        <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین انتظامی'} sidebar={<SubLayout />} />
 
-        <VStack marginRight={filters?.option ? '500px' : '250px'} transition={'.5s'} paddingY={'30px'} px={'20px'} overflowY={'scroll'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} h={'100vh'} gap={'20px'}>
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+        <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین انتظامی'}/>
+
           <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'white'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
 
           </HStack>
           <VStack h={'100%'} w={'100%'} justifyContent={'space-between'}>
-            <SimpleGrid columns={[2, 2, 3]} spacing={8} w={'100%'}  >
+            <SimpleGrid columns={[2, 2, 4]} spacing={8} w={'100%'}  >
               {
                 dataEntezami?.map((item) => (
                   <CameraCard type={'entezami'} item={item} />
