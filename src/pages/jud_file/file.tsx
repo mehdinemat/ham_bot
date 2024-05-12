@@ -58,7 +58,8 @@ const File = () => {
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubLayout />} />
 
-        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
+        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
           <HeaderPages filterButton={onOpen} title={'فعالیت جامعه هدف'} />
           {isLoadingUserList
             ? <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'} minH={'100vh'} paddingY={'20px'} px={'20px'}>
@@ -121,7 +122,7 @@ const File = () => {
               }
 
             </SimpleGrid>}
-
+                </VStack>
           <Pagination currentPage={parseInt(filters?.page)}
             totalPages={(dataUserList?.total_counts) / 10}
             onPageChange={handlePageChange}

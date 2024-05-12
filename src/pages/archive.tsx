@@ -71,12 +71,12 @@ const Archive = () => {
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubArchive />} />
 
-        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+          <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
 
             {isLoading
-              ? <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
+              ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : 3 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
                 {
                   Array(6).fill().map((item) => (
                     <GridItem>
@@ -112,13 +112,13 @@ const Archive = () => {
                 }
               </SimpleGrid>}
 
+
+          </VStack>
             <Pagination currentPage={parseInt(filters?.page)}
               totalPages={(dataArchive?.total_count) / 6}
               onPageChange={handlePageChange}
               limitPage={6}
             />
-
-          </VStack>
         </VStack>
       </HStack>
     </MainLayout>
