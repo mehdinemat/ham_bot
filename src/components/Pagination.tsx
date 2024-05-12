@@ -55,7 +55,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         {convertToPersianNumber(Math.round(totalPages))}
       </Button>} */}
       {/* <InputGroup w={'auto'}> */}
-      <Input as={DebouncedInput} w={'60px'} value={filters?.page} onChange={e => {
+      <Input as={DebouncedInput} w={'60px'} value={filters?.page} textAlign={'center'} onChange={e => {
         setPage(e)
         setFilters({ page: e })
       }

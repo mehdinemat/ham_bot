@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -34,7 +34,7 @@ const postRequest = (url, { arg: { id, ...data } }) => {
   })
 }
 
-const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
+const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
 
@@ -75,11 +75,11 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
   }
 
   return (
-    <Card maxW='lg'  backgroundColor="white">
-      <CardBody as={VStack}  h={'50px'} p={2}>
+    <Card maxW='lg' backgroundColor="white">
+      <CardBody as={VStack} h={'50px'} p={2}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
-        {type == 'archive' && <ReactPlayer width={'100%'} height={'100%'}  stopOnUnmount controls url={cdn + item?._source?.media_path} />}
+        {type == 'archive' && <ReactPlayer width={'100%'} height={'100%'} stopOnUnmount controls url={cdn + item?._source?.media_path} />}
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
 
         {type == 'external' && <img width={'300'} height={'230'} id={id} />
@@ -93,7 +93,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
             <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
               setFilters({ stream_id: item })
               onOpen()
-            }} _hover={{ backgroundColor: 'none' }} _active={{backgroundColor:'none'}}/>
+            }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
           </Box>
         }
 
@@ -116,14 +116,14 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters , onOpen }) => {
               {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.end_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
             </HStack>
             {type != 'tagged' ? <HStack>
-              <IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "black"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} onClick={() => handlePriority(item?._id)} />
-              <IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "black"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} onClick={() => handleConfirm(item?._id)} />
-              <IconButton icon={<AiOutlineDelete />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
-              <span onClick={() => window.open(cdn + item?._source?.media_path)}>
-                <IconButton icon={<IoDownloadOutline />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
-              </span>
-              <IconButton icon={<IoBandageOutline />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} />
-              <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'><IconButton icon={<IoMdLocate />} color={'black'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'25px'} /></Link>
+              <Tooltip label={'پردازش سریع'}><IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handlePriority(item?._id)} /></Tooltip>
+              <Tooltip label={'تایید'}><IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handleConfirm(item?._id)} /></Tooltip>
+              <Tooltip label={'حذف'}><IconButton icon={<AiOutlineDelete />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
+              <IconButton icon={<IoDownloadOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => window.open(cdn + item?._source?.media_path)} />
+              <Tooltip label={'درگیری'}><IconButton icon={<IoBandageOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
+              <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'>
+                <Tooltip label={'مکان'}><IconButton icon={<IoMdLocate />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
+              </Link>
 
             </HStack>
               :
