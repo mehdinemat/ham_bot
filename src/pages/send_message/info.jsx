@@ -66,45 +66,45 @@ const Info = () => {
               {isLoading
                 ? <SimpleGrid columns={[2, 2, 1]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
                   {
-                  
-                      <GridItem w={'100%'}>
-                        <Skeleton
-                          height='50px'
-                          w={'100%'}
-                          borderRadius={'50px'}
-                        />
-                        <Skeleton
-                          my={2}
-                          height='20px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                        <Skeleton
-                          my={2}
-                          height='20px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                        <Skeleton
-                          my={2}
-                          height='20px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                        <Skeleton
-                          my={2}
-                          height='20px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                        <Skeleton
-                          my={2}
-                          height='20px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                        <Skeleton
-                          my={2}
-                          height='10px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                      </GridItem>
-            
+
+                    <GridItem w={'100%'}>
+                      <Skeleton
+                        height='50px'
+                        w={'100%'}
+                        borderRadius={'50px'}
+                      />
+                      <Skeleton
+                        my={2}
+                        height='20px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='20px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='20px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='20px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='20px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                    </GridItem>
+
                   }
                 </SimpleGrid>
                 : <TableContainer w={'100%'}>
@@ -139,7 +139,6 @@ const Info = () => {
                 </TableContainer>}
             </VStack>
           </VStack>
-
           <Pagination currentPage={parseInt(filters?.page)}
             totalPages={(dataSms?.total_counts) / 10}
             onPageChange={handlePageChange}

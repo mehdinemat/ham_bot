@@ -27,7 +27,9 @@ export default function Login() {
   const navigate = useNavigate();
   const toast = useToast()
 
-  const { trigger: login, isMutating: isLogin, error, data } = useSWRMutation('/v1/users/login', loginRequest)
+  const { trigger: login, isMutating: isLogin, error, data } = useSWRMutation(`/v2/users/login`, loginRequest)
+
+
   const { register, setValue, getValues, handleSubmit } = useForm()
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export default function Login() {
 
   return (
     <Box backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
-      <Container py={{ base: '12', md: '24' }}  px={{ base: '0', sm: '8' }} h={'100vh'} >
+      <Container py={{ base: '12', md: '24' }} px={{ base: '0', sm: '8' }} h={'100vh'} >
         <Stack spacing="8" as={Card} >
           <Stack spacing="6">
             <Stack spacing={{ base: '2', md: '3' }} textAlign="center">

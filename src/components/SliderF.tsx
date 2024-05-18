@@ -13,21 +13,6 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
     return Math.floor(Math.random() * max);
   }
 
-
-  // const settings = {
-
-  //   infinite: false,
-  //   speed: 500,
-  //   slidesToShow: 2,
-  //   slidesToScroll: 1,
-  //   centerMode: true,
-  //   centerPadding: '40px',   // Adjusts the space around the centered item
-  //   focusOnSelect: true,
-  //   arrows: false,
-  //   variableWidth: false,
-  //   rtl: true,
-  // };
-
   return (
     item?.identification_result?.find((it) => (
       it?.method == "findface"
@@ -36,7 +21,7 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
         {
           item?.identification_result?.find((it) => (
             it?.method == "findface"
-          ))?.identities?.map((iden , index) => (
+          ))?.identities?.map((iden, index) => (
             <Box h="100%" w={'100%'} key={index}>
               <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
                 <Image

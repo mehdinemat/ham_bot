@@ -39,7 +39,6 @@ const DrawerSetting = ({ isOpen, onClose, onOpen, setFilters, filters }) => {
         </DrawerContent>
       </Drawer>
 
-      {/* The button is only shown when the drawer is closed to enable opening the drawer */}
       {!isOpen && (
         <IconButton
           aria-label="Open Menu"

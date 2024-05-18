@@ -26,7 +26,8 @@ import { IoInfinite } from 'react-icons/io5';
 const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
-  const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
+  // const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
+  const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v2/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
   const { isOpen, onOpen, onClose } = useDisclosure()
 
   const settings = {
@@ -36,14 +37,14 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
     slidesToShow: 2,
     slidesToScroll: 1,
     centerMode: false,
-    centerPadding:  window.innerWidth > 1500 ? window.innerWidth > 1650 ? window.innerWidth > 1750 ?window.innerWidth > 1850 ? window.innerWidth > 1950 ? window.innerWidth > 2050 ?'230px' :'220px'  :'200':'180px' :'160px' :'140':window.innerWidth > 1400 ?'110px' :window.innerWidth > 1300 ?'100px' :window.innerWidth > 1200 ? '90px':window.innerWidth > 1100 ?'80px': window.innerWidth > 1000 ? '65px': window.innerWidth > 900 ?'55px' : window.innerWidth > 800 ? '40px': window.innerWidth > 700 ?'30px' :'120px', 
+    centerPadding: window.innerWidth > 1500 ? window.innerWidth > 1650 ? window.innerWidth > 1750 ? window.innerWidth > 1850 ? window.innerWidth > 1950 ? window.innerWidth > 2050 ? '230px' : '220px' : '200' : '180px' : '160px' : '140' : window.innerWidth > 1400 ? '110px' : window.innerWidth > 1300 ? '100px' : window.innerWidth > 1200 ? '90px' : window.innerWidth > 1100 ? '80px' : window.innerWidth > 1000 ? '65px' : window.innerWidth > 900 ? '55px' : window.innerWidth > 800 ? '40px' : window.innerWidth > 700 ? '30px' : '120px',
     focusOnSelect: true,
     arrows: true,
     variableWidth: false,
     rtl: true,
   };
 
-  
+
   const settingsVid = {
 
     infinite: false,
@@ -158,8 +159,8 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                   </HStack>
                 </VStack>
               </TabPanel>
-              <TabPanel p={0}>
-                <SliderComponent item={userTarget?.find((val) => (val.id == item?.video_id))} settings={settingsVid} type={'vid'} />
+              <TabPanel p={0}>{console.log(userTarget, item)}
+                <SliderComponent item={userTarget?.find((val) => (val.elastic_id == item?.video_id))} settings={settingsVid} type={'vid'} />
                 <VStack h={'100%'} mt={'5px'}>
                   <HStack w={'100%'} alignItems={'center'} textAlign={'start'} dir='rtl' justifyContent={'center'}>
                     <Text fontSize={'sm'}>فریم</Text>

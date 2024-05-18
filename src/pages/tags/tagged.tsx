@@ -37,15 +37,11 @@ const Tagged = () => {
     })
   }, [filters])
 
-
-  const { data: dataUserVidoe, isLoading: isLoadingVideo, error: errorUserVideo } = useSWR(`/v1/analyze/get_video_by_id?${new URLSearchParams(params)}`, { refreshInterval: 5000 })
-  const { data: dataListUser, isLoading: isLoadingListUser, error: errorListUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true&${new URLSearchParams(params)}`, { refreshInterval: 5000, populateCache: true })
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`)
 
 
   const handlePageChange = (pageNumber) => {
-    // setCurrentPage(pageNumber);
     setFilters({ page: pageNumber })
-    // You can also fetch data from backend based on the selected page number
   };
 
   return (
@@ -54,56 +50,56 @@ const Tagged = () => {
         {/* <SubLayout /> */}
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubLayout />} />
 
-        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-          <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
-          {isLoadingVideo
-            ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
-              {
-                Array(6).fill().map((item) => (
-                  <GridItem>
-                    <Skeleton
-                      height='150px'
-                      w={'100%'}
-                      borderRadius={'50px'}
-                    />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'100%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'100%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'100%'}
-                      borderRadius={'50px'} />
-                    <Stack w={'100%'} alignItems={'center'}>
-                    <Skeleton
-                      my={2}
-                      height='30px'
-                      w={'60%'}
-                      borderRadius={'50px'} />
-                    </Stack>
-                  </GridItem>
-                ))
-              }
-            </SimpleGrid>
-            : <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
-              {
-                dataUserVidoe?.data?.map((item) => (
-                  <CameraCard type={'tagged'} item={item} dataUser={dataListUser} />
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+            <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
+            {isLoadingArchive
+              ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+                {
+                  Array(6).fill().map((item) => (
+                    <GridItem>
+                      <Skeleton
+                        height='150px'
+                        w={'100%'}
+                        borderRadius={'50px'}
+                      />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Stack w={'100%'} alignItems={'center'}>
+                        <Skeleton
+                          my={2}
+                          height='30px'
+                          w={'60%'}
+                          borderRadius={'50px'} />
+                      </Stack>
+                    </GridItem>
+                  ))
+                }
+              </SimpleGrid>
+              : <SimpleGrid columns={[1, 2, 3, 4]} spacing={4} w={'100%'}  >
+                {
+                  dataArchive1?.data?.map((item) => (
+                    <CameraCard type={'tagged'} item={item}  />
 
-                ))
-              }
-            </SimpleGrid>}
-            </VStack>
+                  ))
+                }
+              </SimpleGrid>}
+          </VStack>
           <Pagination currentPage={filters?.page}
-            totalPages={(dataUserVidoe?.total_counts) / 6}
+            totalPages={(dataArchive1?.total_counts) / 6}
             onPageChange={handlePageChange}
           />
         </VStack>

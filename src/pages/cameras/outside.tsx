@@ -8,7 +8,6 @@ import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-quer
 import MainLayout from '../../components/ui/main-layout';
 import FilterDrawer from '../../components/FilterDrawer';
 import Headerpages from '../../components/Headerpages';
-
 const Outside = () => {
 
   const [filters, setFilters] = useQueryParams({
@@ -22,14 +21,13 @@ const Outside = () => {
   })
 
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`http://192.168.10.37:8000/camera_backend/v2/stream/online_camera`)
 
   const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
   const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
 
   const handlePageChange = (pageNumber) => {
-    // setCurrentPage(pageNumber);
     setFilters({ page: pageNumber })
-    // You can also fetch data from backend based on the selected page number
   };
 
   return (
@@ -41,8 +39,8 @@ const Outside = () => {
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
             <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
               {
-                dataMobile?.map((item) => (
-                  dataUser?.data[item].type != 'phone' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+                dataCamera?.camera?.map((item) => (
+                  <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
                 ))
               }
             </SimpleGrid>
@@ -54,7 +52,6 @@ const Outside = () => {
         </VStack>
       </HStack>
     </MainLayout>
-
   )
 }
 

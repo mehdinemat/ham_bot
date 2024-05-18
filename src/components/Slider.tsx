@@ -3,25 +3,7 @@ import React from 'react'
 import Slider from "react-slick";
 
 const colors = ['red', 'green']
-
-
 const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '' }) => {
-
-  console.log(item)
-
-  // const settings = {
-
-  //   infinite: false,
-  //   speed: 500,
-  //   slidesToShow: 2,
-  //   slidesToScroll: 1,
-  //   centerMode: true,
-  //   centerPadding: '40px',   // Adjusts the space around the centered item
-  //   focusOnSelect: true,
-  //   arrows: false,
-  //   variableWidth: false,
-  //   rtl: true,
-  // };
 
   function getRandomInt(max) {
     return Math.floor(Math.random() * max);
@@ -38,16 +20,16 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
             it?.method == 'alavi'
           ))?.identities?.map((iden) => (
             <Box h="80%">
-              <VStack justifyContent={'space-between'} h={'200px'}  w={'100%'}>
+              <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
                 <Image
-                height="100px"
-                border="1px"
-                borderColor="gray.200"
-                w="80px"
-                fit="fill"
-                src={iden?.image_url}
-                alt="Green double couch with wooden legs"
-                borderRadius="md"
+                  height="100px"
+                  border="1px"
+                  borderColor="gray.200"
+                  w="80px"
+                  fit="fill"
+                  src={iden?.image_url}
+                  alt="Green double couch with wooden legs"
+                  borderRadius="md"
                 />
                 <VStack gap={0}>
                   <HStack w={'100%'}>
@@ -71,20 +53,20 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
       </Slider> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack> : type == 'pic' ? <Slider {...settings} >
         {
           <Box h="80%">
-            <VStack justifyContent={'space-between'} h={'200px'}w={'100%'} gap={0}>
+            <VStack justifyContent={'space-between'} h={'200px'} w={'100%'} gap={0}>
               <HStack w={'100%'}>
                 <Image
-                 height="150px"
-                 border="1px"
-                 borderColor="gray.200"
-                 w="120px"
-                 fit="fill"
+                  height="150px"
+                  border="1px"
+                  borderColor="gray.200"
+                  w="120px"
+                  fit="fill"
                   src={'https://cdn.d.aiengines.ir/' + item?.frame_url}
                   alt="Green double couch with wooden legs"
                   borderRadius="md"
                 />
                 <Image
-                  height="80px" // This makes the image take the full height of the Box
+                  height="80px"
                   border="1px"
                   borderColor="white"
                   w="60px"
@@ -96,12 +78,8 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
               </HStack>
               <VStack gap={0}>
                 <HStack w={'100%'}>
-                  {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text> */}
-                  {/* <Text color={'white'} fontSize={'xs'}>:نام</Text> */}
                 </HStack>
                 <HStack w={'100%'}>
-                  {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text> */}
-                  {/* <Text color={'white'} fontSize={'xs'}>:اعتماد</Text> */}
                 </HStack>
               </VStack>
             </VStack>
@@ -111,12 +89,9 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
       </Slider> :
       <Slider {...settings} >
         {
-
-
           <Box h="100%">
             <VStack justifyContent={'space-between'} h={'50%'} w={'100%'} gap={0}>
               <HStack w={'100%'}>
-
                 <Box
                   as='video'
                   height={'200px'}
@@ -127,17 +102,12 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
               </HStack>
               <VStack gap={0}>
                 <HStack w={'100%'}>
-                  {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text> */}
-                  {/* <Text color={'white'} fontSize={'xs'}>:نام</Text> */}
                 </HStack>
                 <HStack w={'100%'}>
-                  {/* <Text color={'white'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text> */}
-                  {/* <Text color={'white'} fontSize={'xs'}>:اعتماد</Text> */}
                 </HStack>
               </VStack>
             </VStack>
           </Box>
-
         }
 
       </Slider>

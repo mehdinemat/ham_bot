@@ -32,15 +32,19 @@ const Activity = () => {
     menu: withDefault(BooleanParam, true)
 
   })
+
   const [videoIds, setVideoIds] = useState('')
+
+  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}`)
+  const { data: userTarget } = useSWR(videoIds &&`/v2/analyze/find_video_from_process_frame?target_id=${videoIds.toString()}`)
+
   const { data: dataUserList, isLoading: isLoadingUserList, error: errorUserList } = useSWR(`/v1/analyze/target_list_detection?page=${filters?.page}`)
-  const { data: userTarget, isLoading: isLoadingTarget, error: errorTarget } = useSWR(videoIds && `/v1/analyze/target_detection?target_id=${videoIds.toString()}`)
 
   useEffect(() => {
-    setVideoIds(dataUserList?.data?.map((item) => (
+    setVideoIds(dataTarget?.data?.map((item) => (
       item?.id
     )))
-  }, [dataUserList])
+  }, [dataTarget])
 
   useEffect(() => {
     setWindowSize(window.innerWidth)
@@ -48,9 +52,7 @@ const Activity = () => {
   }, [])
 
   const handlePageChange = (pageNumber) => {
-    // setCurrentPage(pageNumber);
     setFilters({ page: pageNumber })
-    // You can also fetch data from backend based on the selected page number
   };
 
   return (
@@ -60,72 +62,72 @@ const Activity = () => {
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubLayout />} />
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-          <HeaderPages filterButton={onOpen} title={'فعالیت جامعه هدف'} />
-          {isLoadingUserList
-            ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} minH={'100vh'} paddingY={'20px'} px={'20px'}>
-              {
-                Array(6).fill().map((item) => (
-                  <GridItem>
-                    <HStack>
+          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
+            <HeaderPages filterButton={onOpen} title={'فعالیت جامعه هدف'} />
+            {isLoadingTarget
+              ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} minH={'100vh'} paddingY={'20px'} px={'20px'}>
+                {
+                  Array(6).fill().map((item) => (
+                    <GridItem>
+                      <HStack>
+                        <Skeleton
+                          height='50px'
+                          w={'50px'}
+                          borderRadius={'50px'}
+                        />
+                        <VStack w={'50%'} h={'100%'} >
+                          <Skeleton
+                            my={2}
+                            height='10px'
+                            w={'100%'}
+                            borderRadius={'50px'} />
+                          <Skeleton
+                            my={2}
+                            height='10px'
+                            w={'100%'}
+                            borderRadius={'50px'} />
+                        </VStack>
+                      </HStack>
                       <Skeleton
-                        height='50px'
-                        w={'50px'}
-                        borderRadius={'50px'}
-                      />
-                      <VStack w={'50%'} h={'100%'} >
-                        <Skeleton
-                          my={2}
-                          height='10px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                        <Skeleton
-                          my={2}
-                          height='10px'
-                          w={'100%'}
-                          borderRadius={'50px'} />
-                      </VStack>
-                    </HStack>
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'60%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'60%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'60%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'60%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='100px'
-                      w={'100%'}
-                      borderRadius={'10px'} />
-                  </GridItem>
-                ))
-              }
-            </SimpleGrid>
-            : <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 5 : filters?.menu ? 3 : 4 }} spacing={4} overflow={'hidden'}>
-              {
-                videoIds && dataUserList?.data?.map((item) => (
-                  <BaseCard item={item} userTarget={userTarget?.data} />
-                ))
-              }
+                        my={2}
+                        height='10px'
+                        w={'60%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'60%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'60%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'60%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='100px'
+                        w={'100%'}
+                        borderRadius={'10px'} />
+                    </GridItem>
+                  ))
+                }
+              </SimpleGrid>
+              : <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 5 : filters?.menu ? 3 : 4 }} spacing={4} overflow={'hidden'}>
+                {
+                  videoIds && dataTarget?.data?.map((item) => (
+                    <BaseCard item={item} userTarget={userTarget?.data} />
+                  ))
+                }
 
-            </SimpleGrid>}
-              </VStack>
+              </SimpleGrid>}
+          </VStack>
           <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataUserList?.total_counts) / 10}
+            totalPages={(dataTarget?.total_counts) / 10}
             onPageChange={handlePageChange}
             limitPage={6}
           />

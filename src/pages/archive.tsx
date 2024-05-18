@@ -15,8 +15,8 @@ const Archive = () => {
   const [windowSize, setWindowSize] = useState('')
   const { isOpen, onOpen, onClose } = useDisclosure()
 
-  const { data: dataArchive, isLoading, error, mutate } = useSWR(`/v1/camera_manager/archive_video?${new URLSearchParams(params)}`, { refreshInterval: 5000 })
-  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR('/v1/camera_manager/get_camera_id_to_name?all=true', { refreshInterval: 5000, populateCache: true })
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`)
+
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, ''),
@@ -60,9 +60,7 @@ const Archive = () => {
 
 
   const handlePageChange = (pageNumber) => {
-    // setCurrentPage(pageNumber);
     setFilters({ page: pageNumber })
-    // You can also fetch data from backend based on the selected page number
   };
 
   return (
@@ -71,12 +69,12 @@ const Archive = () => {
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubArchive />} />
 
-        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-          <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
+            <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
 
-            {isLoading
-              ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : 3 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+            {isLoadingArchive
+              ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
                 {
                   Array(6).fill().map((item) => (
                     <GridItem>
@@ -85,40 +83,40 @@ const Archive = () => {
                         w={'100%'}
                         borderRadius={'50px'}
                       />
-                       <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'100%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'100%'}
-                      borderRadius={'50px'} />
-                    <Skeleton
-                      my={2}
-                      height='10px'
-                      w={'100%'}
-                      borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
+                      <Skeleton
+                        my={2}
+                        height='10px'
+                        w={'100%'}
+                        borderRadius={'50px'} />
                     </GridItem>
                   ))
                 }
               </SimpleGrid>
-              : <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : 3 }} spacing={4} w={'100%'}  >
+              : <SimpleGrid columns={{ base: 1, md: 1, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'}  >
                 {
-                  dataArchive?.data?.map((item) => (
-                    <CameraCard type={'archive'} item={item} dataUser={dataUser} />
+                  dataArchive1?.data?.map((item) => (
+                    <CameraCard type={'archive'} item={item}  />
                   ))
                 }
               </SimpleGrid>}
 
 
           </VStack>
-            <Pagination currentPage={parseInt(filters?.page)}
-              totalPages={(dataArchive?.total_count) / 6}
-              onPageChange={handlePageChange}
-              limitPage={6}
-            />
+          <Pagination currentPage={parseInt(filters?.page)}
+            totalPages={(dataArchive1?.total_counts) / 6}
+            onPageChange={handlePageChange}
+            limitPage={6}
+          />
         </VStack>
       </HStack>
     </MainLayout>

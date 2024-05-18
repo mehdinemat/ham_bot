@@ -25,16 +25,6 @@ import useSWR from 'swr'
 import FilterDrawer from '../../components/FilterDrawer'
 import Headerpages from '../../components/Headerpages'
 
-const cams = [
-  'cam-khz-1',
-  'cam-khz-2',
-  'cam-khz-3',
-  'cam-khz-4',
-  'cam-mz-bridge',
-  'cam-mz-bs',
-  // 'cam-khz-4'
-]
-
 const Entezami = () => {
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
@@ -42,7 +32,7 @@ const Entezami = () => {
     option: withDefault(BooleanParam, 1),
     menu: withDefault(BooleanParam, true)
   })
-  const { data: dataEntezami, isLoading, error } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`)
 
 
   const handlePageChange = (pageNumber) => {
@@ -56,7 +46,7 @@ const Entezami = () => {
         <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین انتظامی'} sidebar={<SubLayout />} />
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} h={'100%'}>
-        <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین انتظامی'}/>
+          <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین انتظامی'} />
 
           <HStack w={'100%'} justifyContent={'space-between'}>
 
@@ -64,8 +54,8 @@ const Entezami = () => {
           <VStack h={'100%'} w={'100%'} justifyContent={'space-between'}>
             <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
               {
-                dataEntezami?.map((item) => (
-                  <CameraCard type={'entezami'} item={item} />
+                dataCamera?.police?.map((item) => (
+                  <CameraCard type={'entezami'} item={item?.camera_id} />
                 ))
               }
             </SimpleGrid>

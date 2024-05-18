@@ -25,20 +25,16 @@ const Mobile = () => {
     option: withDefault(BooleanParam, 1),
     stream_id: withDefault(StringParam, ''),
     menu: withDefault(BooleanParam, true)
-
   })
 
   const [params, setParams] = useState({
     page: filters?.page,
   })
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`)
 
-  const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
-  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
 
   const handlePageChange = (pageNumber) => {
-    // setCurrentPage(pageNumber);
     setFilters({ page: pageNumber })
-    // You can also fetch data from backend based on the selected page number
   };
 
   useEffect(() => {
@@ -47,28 +43,28 @@ const Mobile = () => {
     }
   }, [isOpenModal])
 
-
-
   return (
     <MainLayout>
-     <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} minH={'100vh'}>
-     <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین موبایل'} sidebar={<SubLayout />} />
-     <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-     <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین موبایل'}/>
+      <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} minH={'100vh'}>
+        <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های آنلاین موبایل'} sidebar={<SubLayout />} />
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
+        <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
 
-          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
+          <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین موبایل'} />
+
             <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
               {
-                dataMobile?.map((item) => (
-                  (dataUser?.data[item].type != 'camera') && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+                dataCamera?.phone?.map((item) => (
+                   <CameraCard type={'mobile'} item={item} />
                 ))
               }
             </SimpleGrid>
+          </VStack>
+
             <Pagination currentPage={1}
               totalPages={1}
               onPageChange={handlePageChange}
             />
-          </VStack>
         </VStack>
       </HStack>
       <DrawerSetting isOpen={isOpen} onClose={onClose} onOpen={onOpen} setFilters={setFilters} filters={filters} />
@@ -83,7 +79,6 @@ const Mobile = () => {
         </ModalContent>
       </Modal>
     </MainLayout>
-
   )
 }
 

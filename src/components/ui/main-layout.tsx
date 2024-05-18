@@ -15,7 +15,7 @@ const menuList = [
 
   { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
   { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
-  { title: 'فریم های آرشیو شده', status: false, icon: <IoArchiveOutline />, },
+  { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
   { title: 'فیلم های برچسب خورده (جنسیت + حجاب) _ فریم های برچسب خورده هویت', icon: <IoPricetagOutline />, link: 'tagged', status: true },
   { title: `فریم های برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
@@ -34,7 +34,7 @@ const MainLayout = ({ children }) => {
   const [filters, setFilters] = useQueryParams({
     option: withDefault(BooleanParam, 1),
     setting: withDefault(BooleanParam, 0),
-    menu: withDefault(BooleanParam, true ,true)
+    menu: withDefault(BooleanParam, true, true)
   })
 
   const location = useLocation()
@@ -61,7 +61,7 @@ const MainLayout = ({ children }) => {
         right={0}
         top={0}
         bottom={0}
-        width={filters?.menu ? '250px' : '50px'}
+        width={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'}
         backgroundColor="#0F172A"
         alignItems={'center'}
         justifyContent={'center'}
@@ -72,31 +72,25 @@ const MainLayout = ({ children }) => {
       >
         <HStack marginBottom="10" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
           <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
-          {filters?.menu && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
-          {/* <IconButton onClick={e => setFilters({ option: !filters?.option })} icon={<FaFilter />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }}></IconButton> */}
+          {(filters?.menu && window.innerWidth > 900) && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
+
         </HStack>
         <VStack alignItems={'center'} justifyContent={'space-between'} h={'92%'} w={'100%'} >
-          {/* <InputGroup>
-            <Input placeholder="جست و جو..." color={'white'} textColor={'white'} />
-            <InputLeftElement pointerEvents='none'>
-              <IoSearchOutline />
-            </InputLeftElement>
-          </InputGroup> */}
+
           <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-            {/* <ButtonGroup size='sm' isAttached variant='outline' w={'100%'} >
-            </ButtonGroup> */}
+
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'}pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
+                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
                   <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
                     '&:hover': {
                       '.hover-icon': { color: 'black' },
-                      '.hover-text':{color:'black'}
+                      '.hover-text': { color: 'black' }
                     },
                   }}
-                    _hover={filters?.menu ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={filters?.menu ?'10px':'0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : 'none'}>
-                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!filters?.menu && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
-                    <Text display={filters?.menu ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
+                    _hover={(filters?.menu && window.innerWidth > 900) ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={(filters?.menu && window.innerWidth > 900) ? '10px' : '0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : 'none'}>
+                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!(filters?.menu && window.innerWidth > 900) && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
+                    <Text display={(filters?.menu && window.innerWidth > 900) ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
                   </HStack>
                   {
                     item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
@@ -106,14 +100,9 @@ const MainLayout = ({ children }) => {
             }
           </VStack>
           <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'black'} onClick={logoutHandle} cursor={'pointer'}>
-            {filters?.menu && <Text color={'red'}>خروج از حساب </Text>}
-            <IconButton icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} variant={'ghost'} _hover={{background:'none'}}/>
-            {/* <Text color={'white'}>انگلیسی</Text>
-            <Image src='../../../public/eng.png' cursor={'pointer'} /> */}
-            {/* <Image src='../../../public/iri.png' cursor={'pointer'} /> */}
-            {/* <Text color={'white'}>فارسی</Text> */}
+            {(filters?.menu && window.innerWidth > 900) && <Text color={'red'}>خروج از حساب </Text>}
+            <IconButton icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} variant={'ghost'} _hover={{ background: 'none' }} />
           </HStack>
-          {/* Add more items as needed */}
         </VStack>
       </Box >
       {children}

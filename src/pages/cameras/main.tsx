@@ -5,24 +5,12 @@ import { Link, useParams } from "react-router-dom";
 import SubLayout from '../../components/ui/sub-layout';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
-import useWebSocket, { ReadyState } from "react-use-websocket"
-
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
 import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
-
-const cams = [
-  'cam-khz-1',
-  'cam-khz-2',
-  'cam-khz-3',
-  'cam-khz-4',
-  'cam-mz-bridge',
-  'cam-mz-bs',
-  // 'cam-khz-4'
-]
 
 const Main = () => {
 
@@ -31,9 +19,7 @@ const Main = () => {
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
 
-  const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
-  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
-  const { data: dataEntezami, isLoading: isLoadingEntezami } = useSWR(`/v1/camera_manager/online_police_camera_id`, { refreshInterval: 5000 })
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`)
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
@@ -60,20 +46,7 @@ const Main = () => {
     })
   }, [filters])
 
-
-  const imgRef = useRef()
-  const imgRef1 = useRef()
-  const canvasRef = useRef()
-
-  const [play, setPlay] = useState(false)
-  const [play1, setPlay1] = useState(false)
   const [cameras, setCameras] = useState({})
-
-  const handleTogglePlay = (camId) => {
-    console.log(cameras, 'this is cam')
-    setCameras({ ...cameras, [camId]: { play: !cameras[camId].play } }
-    )
-  }
 
   useEffect(() => {
     if (!isOpenModal) {
@@ -81,14 +54,17 @@ const Main = () => {
     }
   }, [isOpenModal])
 
+  useEffect(() => {
+    console.log(dataCamera)
+  }, [dataCamera])
+
   return (
     <MainLayout>
 
       <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
-        {/* <SubLayout /> */}
         <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout />} />
 
-        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} />
           <HStack w={'100%'} justifyContent={'space-between'}>
             <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
@@ -101,7 +77,7 @@ const Main = () => {
               <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
-          {isLoadingEntezami
+          {isLoadingCamera
             ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
               {
                 Array(6).fill().map((item) => (
@@ -115,10 +91,10 @@ const Main = () => {
                 ))
               }
             </SimpleGrid>
-            : <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
+            : <SimpleGrid columns={[1, 1, 2, 4]} spacing={4} w={'100%'}  >
               {
-                dataEntezami?.map((item) => (
-                  <CameraCard type={'entezami'} item={item} />
+                dataCamera?.police?.map((item) => (
+                  <CameraCard type={'entezami'} item={item?.camera_id} />
                 ))
               }
             </SimpleGrid>}
@@ -133,11 +109,10 @@ const Main = () => {
               <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
             </HStack>
           </HStack>
-          <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
+          <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
             {
-              dataMobile?.map((item) => (
-                (dataUser?.data[item].type == 'phone') && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />))
-
+              dataCamera?.phone?.map((item) => (
+                <CameraCard type={'mobile'} item={item} />))
             }
           </SimpleGrid>
           <HStack w={'100%'} justifyContent={'space-between'}>
@@ -153,8 +128,8 @@ const Main = () => {
           </HStack>
           <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
             {
-              dataMobile?.map((item) => (
-                dataUser?.data[item].type == 'camera' && <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
+              dataCamera?.camera?.map((item) => (
+                <CameraCard type={'mobile'} item={item} />
               ))
             }
           </SimpleGrid>
