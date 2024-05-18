@@ -29,7 +29,7 @@ const settings = {
 const cdn = 'https://cdn.d.aiengines.ir/'
 
 
-const FaceCard = ({ item, color, bts = false }) => {
+const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
 
   const [filters, setFilters] = useQueryParams({
     gender: withDefault(BooleanParam, false),
@@ -48,93 +48,11 @@ const FaceCard = ({ item, color, bts = false }) => {
   return (
     <Card backgroundColor="white">
       <CardBody as={VStack} alignItems={'center'} p={1}>
-        {filters?.findface
+        {onlyFrame
           ? <Grid
-            templateAreas={`"main main frame alavi alavi alavi find find find"
-                            "main main rezo alavi alavi alavi find find find"`}
-            templateRows='repeat(6, 1fr)'
-            templateColumns='repeat(9, 1fr)'
-            gap={1}
-            h={'300px'}
-            w={'100%'}
-          >
-            <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
-              <Image
-                border={'1px'}
-                borderColor={'gray'}
-                w={'100%'}
-                h={'100%'}
-                src={cdn + item?.frame_url}
-                borderRadius='md'
-              />
-              <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
-
-              <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
-                <VStack w={'100%'} alignItems={'start'}>
-                  {/* <Text color={'white'} fontSize={'xs'}>زمان:</Text> */}
-                  <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                </VStack>
-                <HStack>
-                  {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
-                  {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
-                </HStack>
-              </VStack>
-
-            </GridItem>
-            <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
-              <Image
-                border={'1px'}
-                borderColor={'gray'}
-                w={'100%'}
-                h={'100%'}
-                fit={'fill'}
-                src={`${cdn}${item?.face_url}`}
-                alt='Green double couch with wooden legs'
-                borderRadius='md'
-              />
-            </GridItem>
-            {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
-              <Image
-                height={'100%'}
-                border={'1px'}
-                borderColor={'gray'}
-                w={'100%'}
-                fit={'fill'}
-                src={`${cdn}${item?.sr_face_url}`}
-                alt='Green double couch with wooden legs'
-                borderRadius='md'
-                cursor={'pointer'}
-                onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
-              />
-              <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
-              {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
-            </GridItem>}
-            <GridItem area={'alavi'} px={'20px'}>
-              {(!filters?.detect && !!filters?.alavi) && <Stack
-                height={'30px'} pt={'20px'} pb={'10px'}>
-                <Text color={'black'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
-              </Stack>}
-              {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
-                {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
-              </Stack>}
-
-            </GridItem>
-            <GridItem area={'find'} px={'20px'}>
-              {(!filters?.detect && !!filters?.findface) && <Stack
-                height={'30px'} pt={'20px'} pb={'10px'}>
-                <Text color={'black'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
-              </Stack>}
-              {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
-                {item?.identification_result ? <SliderF item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
-
-              </Stack>}
-            </GridItem>
-          </Grid>
-          : <Grid
-            templateAreas={`"main main frame""main main rezo"`}
-            templateRows='repeat(3, 1fr)'
-            templateColumns='repeat(3, 1fr)'
+            templateAreas={`"main ""main "`}
+            templateRows='repeat(1, 1fr)'
+            templateColumns='repeat(1, 1fr)'
             gap={1}
             h={'300px'}
             w={'100%'}
@@ -164,39 +82,181 @@ const FaceCard = ({ item, color, bts = false }) => {
               </VStack>
 
             </GridItem>
-            <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
-              <Image
-                border={'1px'}
-                borderColor={'gray'}
-                w={'100%'}
-                h={'100%'}
-                fit={'fill'}
-                src={`${cdn}${item?.face_url}`}
-                alt='Green double couch with wooden legs'
-                borderRadius='md'
-              />
-            </GridItem>
-            {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
-              <Image
-                height={'100%'}
-                border={'1px'}
-                borderColor={'gray'}
-                w={'100%'}
-                fit={'fill'}
-                src={`${cdn}${item?.sr_face_url}`}
-                alt='Green double couch with wooden legs'
-                borderRadius='md'
-                cursor={'pointer'}
-                 onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
-              />
-              <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
-              {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
-            </GridItem>}
 
 
 
 
             {/* <GridItem area={'alavi'} px={'20px'}>
+        {(!filters?.detect && !!filters?.alavi) && <Stack
+          height={'30px'} pt={'20px'} pb={'10px'}>
+          <Text color={'black'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
+        </Stack>}
+        {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
+          {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+        </Stack>}
+
+      </GridItem> */}
+            {/* <GridItem area={'find'} px={'20px'}>
+        {(!filters?.detect && !!filters?.findface) && <Stack
+          height={'30px'} pt={'20px'} pb={'10px'}>
+          <Text color={'black'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
+        </Stack>}
+        {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
+          {item?.identification_result ? <SliderF item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+
+        </Stack>}
+      </GridItem> */}
+
+          </Grid>
+          : filters?.findface
+            ? <Grid
+              templateAreas={`"main main frame alavi alavi alavi find find find"
+                            "main main rezo alavi alavi alavi find find find"`}
+              templateRows='repeat(6, 1fr)'
+              templateColumns='repeat(9, 1fr)'
+              gap={1}
+              h={'300px'}
+              w={'100%'}
+            >
+              <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
+                <Image
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  h={'100%'}
+                  src={cdn + item?.frame_url}
+                  borderRadius='md'
+                />
+                <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+
+                <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
+                  <VStack w={'100%'} alignItems={'start'}>
+                    {/* <Text color={'white'} fontSize={'xs'}>زمان:</Text> */}
+                    <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                  </VStack>
+                  <HStack>
+                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
+                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
+                  </HStack>
+                </VStack>
+
+              </GridItem>
+              <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
+                <Image
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  h={'100%'}
+                  fit={'fill'}
+                  src={`${cdn}${item?.face_url}`}
+                  alt='Green double couch with wooden legs'
+                  borderRadius='md'
+                />
+              </GridItem>
+              {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
+                <Image
+                  height={'100%'}
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  fit={'fill'}
+                  src={`${cdn}${item?.sr_face_url}`}
+                  alt='Green double couch with wooden legs'
+                  borderRadius='md'
+                  cursor={'pointer'}
+                  onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
+                />
+                <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+                {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
+              </GridItem>}
+              <GridItem area={'alavi'} px={'20px'}>
+                {(!filters?.detect && !!filters?.alavi) && <Stack
+                  height={'30px'} pt={'20px'} pb={'10px'}>
+                  <Text color={'black'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
+                </Stack>}
+                {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
+                  {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+                </Stack>}
+
+              </GridItem>
+              <GridItem area={'find'} px={'20px'}>
+                {(!filters?.detect && !!filters?.findface) && <Stack
+                  height={'30px'} pt={'20px'} pb={'10px'}>
+                  <Text color={'black'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
+                </Stack>}
+                {(!filters?.detect && !!filters?.findface) && <Stack className="slider-container" h="calc(100% - 30px)" >
+                  {item?.identification_result ? <SliderF item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+
+                </Stack>}
+              </GridItem>
+            </Grid>
+            : <Grid
+              templateAreas={`"main main frame""main main rezo"`}
+              templateRows='repeat(3, 1fr)'
+              templateColumns='repeat(3, 1fr)'
+              gap={1}
+              h={'300px'}
+              w={'100%'}
+            >
+              <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
+                <Image
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  h={'100%'}
+                  src={cdn + item?.frame_url}
+                  borderRadius='md'
+                  overflow={'hidden'}
+                />
+                <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+
+                <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
+                  <VStack w={'100%'} alignItems={'start'}>
+                    {/* <Text color={'white'} fontSize={'xs'}>زمان:</Text> */}
+                    <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                  </VStack>
+                  <HStack>
+                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
+                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
+                  </HStack>
+                </VStack>
+
+              </GridItem>
+              <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
+                <Image
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  h={'100%'}
+                  fit={'fill'}
+                  src={`${cdn}${item?.face_url}`}
+                  alt='Green double couch with wooden legs'
+                  borderRadius='md'
+                />
+              </GridItem>
+              {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
+                <Image
+                  height={'100%'}
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  fit={'fill'}
+                  src={`${cdn}${item?.sr_face_url}`}
+                  alt='Green double couch with wooden legs'
+                  borderRadius='md'
+                  cursor={'pointer'}
+                  onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
+                />
+                <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+                {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
+              </GridItem>}
+
+
+
+
+              {/* <GridItem area={'alavi'} px={'20px'}>
             {(!filters?.detect && !!filters?.alavi) && <Stack
               height={'30px'} pt={'20px'} pb={'10px'}>
               <Text color={'black'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
@@ -206,7 +266,7 @@ const FaceCard = ({ item, color, bts = false }) => {
             </Stack>}
 
           </GridItem> */}
-            {/* <GridItem area={'find'} px={'20px'}>
+              {/* <GridItem area={'find'} px={'20px'}>
             {(!filters?.detect && !!filters?.findface) && <Stack
               height={'30px'} pt={'20px'} pb={'10px'}>
               <Text color={'black'} w={'100%'} textAlign={'start'} >مدل پیدا کردن چهره:</Text>
@@ -217,7 +277,7 @@ const FaceCard = ({ item, color, bts = false }) => {
             </Stack>}
           </GridItem> */}
 
-          </Grid>}
+            </Grid>}
       </CardBody>
     </Card>
   )

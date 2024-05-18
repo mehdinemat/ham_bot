@@ -65,11 +65,6 @@ const Archive = () => {
                           w={'100%'}
                           borderRadius={'10px'}
                         />
-                        <Skeleton
-                          height='50%'
-                          w={'50%'}
-                          borderRadius={'10px'}
-                        />
                       </HStack>
                     </GridItem>
                   ))
@@ -78,7 +73,7 @@ const Archive = () => {
               : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={4} w={'100%'}>
                 {
                   allFrame?.data?.map((item) => (
-                    <FaceCard item={item} />
+                    <FaceCard item={item} onlyFrame={true} />
                   ))
                 }
               </SimpleGrid>}
