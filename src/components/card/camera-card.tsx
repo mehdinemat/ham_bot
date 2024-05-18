@@ -103,73 +103,35 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     <Card maxW='lg' backgroundColor="white">
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
-
-        {type == 'archive' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?._source?.media_path} />}
-        {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
-
-        {type == 'external' && <img width={'300'} height={'230'} id={id} />
-        }
-        {
-          type == 'tagged' && <Box as='video' src={cdn + item?.proc_path} controls maxH={'300px'} width={'100%'} />
-        }
-        {
-          type == 'image' && <Box position={'relative'}>
-            <Image src={`https://cdn.d.aiengines.ir/bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
-            <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
-              setFilters({ stream_id: item })
-              onOpen()
-            }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
-          </Box>
-        }
-
-        {
-          (type == 'archive' || type == 'tagged') && <VStack w={'100%'} px={4} h={'auto'} justifyContent={'space-between'}>
-            {/* <Text color={'white'}>{item?._source?.owner || item?.owner}</Text> */}
+        {type == 'archive' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.media_path} />}
+        {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item?.camera_id}.m3u8`} />}
+        {type == 'external' && <img width={'300'} height={'230'} id={id} />}
+        {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.media_path} />}
+        {type == 'image' && <Box position={'relative'}>
+          <Image src={`https://cdn.d.aiengines.ir/bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
+          <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
+            setFilters({ stream_id: item })
+            onOpen()
+          }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
+        </Box>}
+        {(type == 'archive' || type == 'tagged') && <VStack w={'100%'} px={4} h={'auto'} justifyContent={'space-between'}>
+          <VStack w={'100%'}>
             <VStack w={'100%'}>
-              <VStack w={'100%'}>
-                <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                  <Text color={'black'}>نام عامل:</Text>
-                  <Text color={'black'}>{type == 'archive' ? dataUser?.data?.[item?._source?.cam_id]?.name || item?._source?.owner || item?.owner : dataUser?.data?.[item?.cam_id]?.name || ''}</Text>
-                </HStack>
-                <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                  <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
-                  <Text textColor={'black'} fontSize={'xs'}>{type == 'archive' ? (dataUser?.data?.[item?._source?.cam_id]?.phone_number || '' + ' | ' + item?._source?.cam_id || '') : (dataUser?.data?.[item?.cam_id]?.phone_number || '' + ` (${dataUser?.data?.[item?.cam_id]?.type || ''})`)}</Text>
-                </HStack>
-                <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                  <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
-                  <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.start_video_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                  {type == 'archive' && <Text color={'black'}>|</Text>}
-                  {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
-                  {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?._source?.end_video_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
-                </HStack>
-              </VStack>
-              {type != 'tagged' ? <VStack w={'100%'}>
-                <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2}>
-                  <Button fontSize={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority(item?._id)}> پردازش سریع</Button>{console.log(item?._source)}
-                  <Button fontSize={'sm'} leftIcon={<IoCheckmark color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?._id)} >تایید</Button>
-                  <Button fontSize={'sm'} leftIcon={<AiOutlineDelete />}>حذف</Button>
-                  <Button fontSize={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(cdn + item?._source?.media_path)}>دانلود</Button>
-                  <Button fontSize={'sm'} leftIcon={<IoBandageOutline />}>درگیری</Button>
-                  <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank' >
-                    <Button fontSize={'sm'} leftIcon={<IoMdLocate />} w={'100%'}>مکان</Button>
-                  </Link>
-                </Grid>
-
-                {/* <Tooltip label={'پردازش سریع'}><IconButton icon={<IoCheckmarkDoneSharp />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handlePriority(item?._id)} /></Tooltip>
-                <Tooltip label={'تایید'}><IconButton icon={<IoCheckmark />} color={`${(item._source.viewed_at && !item._source.deleted_at) ? "#1cd440" : "blue.500"}`} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => handleConfirm(item?._id)} /></Tooltip>
-                <Tooltip label={'حذف'}><IconButton icon={<AiOutlineDelete />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
-                <IconButton icon={<IoDownloadOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} onClick={() => window.open(cdn + item?._source?.media_path)} />
-                <Tooltip label={'درگیری'}><IconButton icon={<IoBandageOutline />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
-                <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank'>
-                  <Tooltip label={'مکان'}><IconButton icon={<IoMdLocate />} color={'blue.500'} variant={'ghost'} _hover={{ backgroundColor: 'none' }} fontSize={'xl'} /></Tooltip>
-                </Link> */}
-
-              </VStack>
-
-                :
-                <Stack w={'100%'} alignItems={'center'} mt={'10px'}>
-                  <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
-                </Stack>}
+              <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <Text color={'black'}>نام عامل:</Text>
+                <Text color={'black'}>{item?.name} {item?.family}</Text>
+              </HStack>
+              <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
+                <Text textColor={'black'} fontSize={'xs'}>{(item?.phone_number || '' + ' | ' + item?.bina_camera_id || '')}</Text>
+              </HStack>
+              <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
+                <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                {type == 'archive' && <Text color={'black'}>|</Text>}
+                {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
+                {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
+              </HStack>
             </VStack>
             {type != 'tagged' ? <VStack w={'100%'}>
               <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2}>
