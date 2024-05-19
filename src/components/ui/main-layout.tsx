@@ -70,7 +70,7 @@ const MainLayout = ({ children }) => {
         overflowY={'scroll'}
         zIndex={99}
       >
-        <HStack marginBottom="10" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
+        <HStack marginBottom="20px" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
           <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
           {(filters?.menu && window.innerWidth > 900) && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
 
