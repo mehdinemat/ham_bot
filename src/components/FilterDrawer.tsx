@@ -4,7 +4,7 @@ import SubLayout from './ui/sub-layout'
 import { IoAdd } from 'react-icons/io5'
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io'
 
-const FilterDrawer = ({ isOpen, onClose, title , sidebar }) => {
+const FilterDrawer = ({ isOpen, onClose, title, sidebar, hasFilter = true }) => {
   return (
     <Drawer
       isOpen={isOpen}
@@ -15,15 +15,15 @@ const FilterDrawer = ({ isOpen, onClose, title , sidebar }) => {
       <DrawerContent backgroundColor={'#0F172A'}>
         <DrawerCloseButton />
         <DrawerHeader textColor={'white'} as={HStack} justifyContent={'space-between'}>
-          <IoIosArrowBack fontSize={'20px'} onClick={onClose} cursor={'pointer'}/>
           <Text>{title}</Text>
+          <IoIosArrowBack fontSize={'20px'} onClick={onClose} cursor={'pointer'} />
         </DrawerHeader>
 
         <DrawerBody>
-         {sidebar}
+          {sidebar}
         </DrawerBody>
 
-       
+
       </DrawerContent>
     </Drawer>
   )

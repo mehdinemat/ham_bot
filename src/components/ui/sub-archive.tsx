@@ -22,7 +22,8 @@ const SubArchive = () => {
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
     limitPage: withDefault(NumberParam, 9),
-    option: withDefault(BooleanParam, 1)
+    option: withDefault(BooleanParam, 1),
+    show_police_camera: withDefault(BooleanParam, 0)
 
   })
 
@@ -39,7 +40,8 @@ const SubArchive = () => {
       confirmed: filters?.confirmed,
       camera: filters?.camera,
       contention: filters?.contention,
-      limitPage: filters?.limitPage || 9
+      limitPage: filters?.limitPage || 9,
+      show_police_camera: filters?.show_police_camera
     })
   }, [filters])
 
@@ -56,12 +58,23 @@ const SubArchive = () => {
             <VStack >
               <Input as={DebouncedInput} color={'white'} placeholder='نام و نام خانوادگی عامل' onChange={e => setFilters({ name: e })} />
               <Input as={DebouncedInput} placeholder='شماره موبایل عامل' onChange={e => setFilters({ phone_number: e })} />
-              <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} />
+              <Input as={DebouncedInput} placeholder='شناسه دوربین' onChange={e => setFilters({ cam_id: e })} />
               <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} />
               <Input as={DebouncedInput} placeholder='فیلتر تاریخ' onChange={e => setFilters({ national_number: e })} />
 
               <VStack w={'100%'} alignItems={'start'} mt={'5px'}>
                 <Text>نمایش دوربین ها براساس:</Text>
+                <HStack>
+                  <Checkbox size={'lg'} isChecked={(!!filters?.show_police_camera)} onChange={(e) => {
+                    if (e.target.checked) {
+                      setFilters({ page: 1, show_police_camera: true })
+                    }
+                    else {
+                      setFilters({ page: 1, show_police_camera: false })
+                    }
+                  }}></Checkbox>
+                  <Text>دوربین پلیس</Text>
+                </HStack>
                 <HStack>
                   <Checkbox size={'lg'} isChecked={(!!filters?.unseen)} onChange={(e) => {
                     if (e.target.checked) {

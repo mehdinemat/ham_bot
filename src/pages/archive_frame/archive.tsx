@@ -13,7 +13,7 @@ import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
 import FilterDrawer from '../../components/FilterDrawer'
 import Headerpages from '../../components/Headerpages'
-
+import SubArchiveFrame from '../../components/ui/sub-archive-frame'
 const Archive = () => {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [params, setParams] = useState('')
@@ -27,7 +27,10 @@ const Archive = () => {
     option: withDefault(BooleanParam, 1),
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
-    findface: withDefault(BooleanParam, false)
+    findface: withDefault(BooleanParam, false),
+    cam_id: withDefault(StringParam, ''),
+    national_number: withDefault(StringParam, ''),
+    city: withDefault(StringParam, ' ')
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -43,14 +46,17 @@ const Archive = () => {
       name: filters?.name,
       size: filters?.size,
       detect: filters?.detect,
-      has_identity: filters?.has_identity
+      has_identity: filters?.has_identity,
+      cam_id: filters?.cam_id,
+      national_number: filters?.national_number,
+      city: filters?.city
     })
   }, [filters])
 
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubArchiveFrame />} hasFilter={false} />
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'}>
             <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />

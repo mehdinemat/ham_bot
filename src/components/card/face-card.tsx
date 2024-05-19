@@ -1,5 +1,5 @@
-import React from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box } from '@chakra-ui/react'
+import React, { useState } from 'react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -12,6 +12,9 @@ import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-quer
 import { Link } from 'react-router-dom';
 import SliderComponent from '../../components/Slider'
 import SliderF from '../../components/SliderF'
+import useSWRMutation from 'swr/mutation';
+import { BASE_URL } from '../../api';
+import axios from 'axios';
 const settings = {
 
   infinite: false,
@@ -28,8 +31,29 @@ const settings = {
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
+const patchRequest = (url, { arg: { id, tag } }) => {
+  axios.patch(BASE_URL + url + (`?frame_id=${id}&labeled=${tag}`), null, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+}
+
 
 const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
+  const toast = useToast()
+
+  const { trigger, isLoading } = useSWRMutation(`/camera_backend/v2/analyze/adited_frame`, patchRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "برچسب با موفقیت ثبت شد  .",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  })
 
   const [filters, setFilters] = useQueryParams({
     gender: withDefault(BooleanParam, false),
@@ -41,8 +65,14 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
 
   })
 
+  const [tag, setTag] = useState("")
+
   const handleRes = ({ url }) => {
     window.open(url, '_blank')
+  }
+
+  const handleAddTag = (id, tag) => {
+    trigger({ id, tag })
   }
 
   return (
@@ -279,6 +309,21 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
 
             </Grid>}
       </CardBody>
+      {!onlyFrame && <CardFooter as={VStack} alignItems={'start'} p={2}>
+        <Text fontWeight={'bold'}>جنسیت:</Text>
+        <RadioGroup w={'100%'} as={HStack} justifyContent={'start'} alignItems={'start'} onChange={e => setTag(e)}>
+          <Grid templateColumns='repeat(2, 1fr)' w={'100%'} >
+            <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|بیحجاب" >زن-بی حجاب</Radio>
+            <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|حجاب-ناقص" >زن-ناقص حجاب</Radio>
+            <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|باحجاب">زن-حجاب</Radio>
+            <Radio as={GridItem} w={'100%'} size={'sm'} value="مرد|">مرد</Radio>
+            <Radio as={GridItem} w={'100%'} size={'sm'}>نامعلوم</Radio>
+          </Grid>
+        </RadioGroup>
+        <HStack justifyContent={'end'} w={'100%'}>
+          <Button onClick={e => handleAddTag(item?.id, tag)}>ارسال</Button>
+        </HStack>
+      </CardFooter>}
     </Card>
   )
 }

@@ -13,18 +13,26 @@ import useMutation from 'swr/mutation'
 import ReactPlayer from 'react-player';
 import Player1 from '../player1';
 import useSWR from 'swr';
+import { BASE_URL } from '../../api';
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) =>
-  axios.patch(url + (id ? `?videos_id=${id}` : ''), null, {
+  axios.patch(BASE_URL + url + (id ? `?video_id=${id}` : ''), null, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+
+const createConfirmContention = (url, { arg: { id, contention, ...data } = {} } = {}) =>
+  axios.patch(BASE_URL + url + (id ? `?video_id=${id}&is_contention=${contention}` : ''), null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
   })
 
 const postRequest = (url, { arg: { id, ...data } }) => {
-  axios.post(url + (id ? `?video_id=${id}` : ''), null, {
+  axios.post(BASE_URL + url + (id ? `?video_id=${id}` : ''), null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -32,7 +40,7 @@ const postRequest = (url, { arg: { id, ...data } }) => {
 }
 
 const deleteRequest = (url, { arg: { video_id } }) => {
-  return axios.patch(url, { video_id }, {
+  return axios.patch(BASE_URL + url + (video_id ? `?video_id=${video_id}` : ''), null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -43,7 +51,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
 
-  const { trigger: triggerDelete, isMutating: isMutatingDelete, isLoading: isLoadingDelete } = useMutation(`http://192.168.10.37:8000/camera_backend/v2/stream/delete_video`, deleteRequest, {
+  const { trigger: triggerDelete, isMutating: isMutatingDelete, isLoading: isLoadingDelete } = useMutation(`/camera_backend/v2/stream/delete_video`, deleteRequest, {
     onSuccess(data, key, config) {
       toast({
         title: 'موفق.',
@@ -55,7 +63,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     },
   })
 
-  const { trigger: confirmArchive, isMutating: isConfirmArchive, isLoading: isConfirmDelete } = useMutation(`http://192.168.10.37:8000/camera_backend/v2/stream/confirm_video`, createConfirm, {
+  const { trigger: confirmArchive, isMutating: isConfirmArchive, isLoading: isConfirmDelete } = useMutation(`/camera_backend/v2/stream/confirm_video`, createConfirm, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -66,8 +74,19 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
       })
     }
   })
+  const { trigger: contentionArchive, isMutating: isMutatingContention, isLoading: isLoadingContention } = useMutation(`/camera_backend/v2/stream/contention_video`, createConfirmContention, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "ویدئو ثبت شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  })
 
-  const { trigger: triggerPriority, isMutating: isMutatingPriority, isLoading: isLoadingPriority } = useMutation(`http://192.168.10.37:8000/camera_backend/v2/analyze/force_video_analyze`, postRequest, {
+  const { trigger: triggerPriority, isMutating: isMutatingPriority, isLoading: isLoadingPriority } = useMutation(`/camera_backend/v2/analyze/force_video_analyze`, postRequest, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -97,6 +116,11 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
   const handleDelete = e => {
     // console.log(e, 'this is e')
     triggerDelete({ video_id: e })
+  }
+
+  const handleContention = (e, contention) => {
+    console.log('this is contention')
+    contentionArchive({ id: e, contention })
   }
 
   return (
@@ -139,7 +163,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
                 <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} >تایید</Button>
                 <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)}>حذف</Button>
                 <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(cdn + item?.media_path)}>دانلود</Button>
-                <Button size={'sm'} leftIcon={<IoBandageOutline />}>درگیری</Button>
+                <Button size={'sm'} leftIcon={<IoBandageOutline />} onClick={e => handleContention(item?.id, `${item.contention ? "false" : "true"}`)}>درگیری</Button>
                 <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank' >
                   <Button size={'sm'} leftIcon={<IoMdLocate />} w={'100%'}>مکان</Button>
                 </Link>

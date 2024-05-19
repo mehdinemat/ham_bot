@@ -19,7 +19,7 @@ const Main = () => {
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`)
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`, null, { refreshInterval: 3000 })
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
@@ -42,7 +42,6 @@ const Main = () => {
       national_number: filters?.national_number,
       city: filters?.city,
       date: filters?.date,
-
     })
   }, [filters])
 
@@ -143,7 +142,6 @@ const Main = () => {
           <ModalBody p={0}>
             <Player1 src={`https://srhls.aiengines.ir/hls/${filters?.stream_id}.m3u8`} />
           </ModalBody>
-
         </ModalContent>
       </Modal>
     </MainLayout>

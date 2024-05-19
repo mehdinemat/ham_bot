@@ -1,4 +1,4 @@
-import { Button, HStack, IconButton, Input, InputGroup, InputRightAddon, Spinner, Text } from '@chakra-ui/react';
+import { Button, HStack, IconButton, Input, InputGroup, InputRightAddon, Spinner, Tag, Text } from '@chakra-ui/react';
 import { IoArrowBackOutline, IoArrowForward, IoPlaySkipBackOutline, IoPlaySkipForwardOutline } from "react-icons/io5";
 import convertToPersianNumber from './lib/convertPersianNumber';
 import { useState } from 'react';
@@ -38,7 +38,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
       } backgroundColor={'white'} textColor={'black'} fontSize={'sm'} />
 
       <Text>از</Text>
-      {totalPages ? <Text
+      <Text
         key={Math.round(totalPages)}
         textColor={'white'}
         onClick={() => onPageChange(Math.round(totalPages))}
@@ -46,8 +46,8 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         color={(currentPage === Math.round(totalPages)) ? 'black' : 'black'}
         fontSize={'sm'}
       >
-        {convertToPersianNumber(Math.round(totalPages))}
-      </Text> : <Spinner />}
+        {totalPages ? convertToPersianNumber(Math.round(totalPages)) : <Tag>-</Tag>}
+      </Text>
 
       <IconButton
         onClick={() => onPageChange(currentPage + 1)}
@@ -61,6 +61,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
       />
 
     </HStack>
+    
   );
 };
 

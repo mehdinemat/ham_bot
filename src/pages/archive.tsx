@@ -32,8 +32,8 @@ const Archive = () => {
     contention: withDefault(BooleanParam, false),
     size: withDefault(StringParam, 6),
     option: withDefault(BooleanParam, 1),
-    menu: withDefault(BooleanParam, true)
-
+    menu: withDefault(BooleanParam, true),
+    show_police_camera: withDefault(BooleanParam, 0)
   })
 
   useEffect(() => {
@@ -49,7 +49,8 @@ const Archive = () => {
       confirmed: filters?.confirmed,
       camera: filters?.camera,
       contention: filters?.contention,
-      size: filters?.size || 6
+      size: filters?.size || 6,
+      show_police_camera: filters?.show_police_camera
     })
   }, [filters])
 
@@ -105,7 +106,7 @@ const Archive = () => {
               : <SimpleGrid columns={{ base: 1, md: 1, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'}  >
                 {
                   dataArchive1?.data?.map((item) => (
-                    <CameraCard type={'archive'} item={item}  />
+                    <CameraCard type={'archive'} item={item} />
                   ))
                 }
               </SimpleGrid>}
