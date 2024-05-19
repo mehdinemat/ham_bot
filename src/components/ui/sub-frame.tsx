@@ -153,7 +153,7 @@ const SubFrame = () => {
                           <Text fontSize={'xs'}>مدل پیدا کردن چهره</Text>
                         </HStack>
                         <HStack>
-                          <Checkbox isChecked={filters?.findface} > </Checkbox>
+                          <Checkbox  > </Checkbox>
                           <Text fontSize={'xs'}>دانشگاه شاهرود</Text>
                         </HStack>
                       </AccordionPanel>

@@ -309,8 +309,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
 
             </Grid>}
       </CardBody>
-      {!onlyFrame && <CardFooter as={VStack} alignItems={'start'} p={2}>
-        <Text fontWeight={'bold'}>جنسیت:</Text>
+      {!onlyFrame && (!filters?.findface && !filters?.alavi) && <CardFooter as={VStack} alignItems={'start'} p={2}>
+        <Text fontWeight={'bold'}>برچسب:</Text>
         <RadioGroup w={'100%'} as={HStack} justifyContent={'start'} alignItems={'start'} onChange={e => setTag(e)}>
           <Grid templateColumns='repeat(2, 1fr)' w={'100%'} >
             <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|بیحجاب" >زن-بی حجاب</Radio>
