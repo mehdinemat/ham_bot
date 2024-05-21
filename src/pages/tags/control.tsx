@@ -87,7 +87,7 @@ const Control = () => {
               </SimpleGrid>
               : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={4} w={'100%'}>
                 {
-                dataTag &&  allFrame?.data?.map((item) => (
+                  dataTag && allFrame?.data?.map((item) => (
                     <FaceCard item={item} isTag={true} dataTag={dataTag} setDataTag={setDataTag} />
                   ))
                 }

@@ -42,7 +42,7 @@ const All = () => {
       agent_phone_number: filters?.agent_phone_number,
       name: filters?.name,
       size: filters?.size,
-      detect: filters?.detect,
+      detect: !filters?.detect,
       has_identity: filters?.has_identity
     })
   }, [filters])
