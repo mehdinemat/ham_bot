@@ -22,10 +22,11 @@ const SubFrame = () => {
 
   return (
     <VStack w={'100%'} gap={'20px'}>
-      <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text>
+      {/* <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text> */}
       <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
         <TabList gap={'10px'}>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
+          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>فیلترها</Tab>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>جامعه هدف</Tab>
         </TabList>
 
@@ -39,6 +40,11 @@ const SubFrame = () => {
               <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} size={'sm'} />
               <Input as={DebouncedInput} placeholder='استان یا شهرستان عامل' onChange={e => setFilters({ city: e })} size={'sm'} />
 
+
+            </VStack>
+          </TabPanel>
+          <TabPanel>
+            <VStack>
               <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
               <Text textAlign={'start'} w={'100%'} mr={4}>فریم:</Text>
               <VStack w={'100%'} alignItems={'start'} mr={6}>
@@ -70,16 +76,6 @@ const SubFrame = () => {
                   </HStack>
                 </RadioGroup>
               </VStack>
-
-              {/* <Text textAlign={'start'} w={'100%'} mt={'20px'}>مرتب سازی براساس:</Text>
-              <HStack gap={0} w={'100%'}>
-                <Button variant={'outline'} size={'sm'} borderLeftRadius={0} borderLeft={0} backgroundColor={filters?.detect ? 'blue.400' : ''} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ detect: true, page: 1 })}>همه</Button>
-                <Button variant={'outline'} size={'sm'} borderRightRadius={0} borderRight={0} backgroundColor={filters?.detect ? '' : 'blue.400'} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ detect: false, page: 1 })}>کاندید</Button>
-              </HStack> */}
-              {/* <HStack gap={0} w={'100%'}>
-                {!filters?.detect && <Button variant={'outline'} size={'sm'} borderLeftRadius={0} borderLeft={0} backgroundColor={filters?.resolution ? '' : 'blue.400'} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ resolution: false, page: 1 })}> عادی</Button>}
-                {!filters?.detect && <Button variant={'outline'} size={'sm'} borderRightRadius={0} borderRight={0} backgroundColor={filters?.resolution ? 'blue.400' : ''} color={'white'} w={'100%'} h={'29px'} onClick={e => setFilters({ resolution: true, page: 1 })}> با کیفیت</Button>}
-              </HStack> */}
               <VStack w={'100%'} alignItems={'start'}>
                 <Text>تشخیص ها:</Text>
                 <HStack mr={4}>
@@ -153,20 +149,18 @@ const SubFrame = () => {
                           <Text fontSize={'xs'}>مدل پیدا کردن چهره</Text>
                         </HStack>
                         <HStack>
-                          <Checkbox  > </Checkbox>
+                          <Checkbox> </Checkbox>
                           <Text fontSize={'xs'}>دانشگاه شاهرود</Text>
                         </HStack>
                       </AccordionPanel>
                     </AccordionItem>
                   </Accordion>
                 </HStack>
-
               </VStack>
-
             </VStack>
           </TabPanel>
           <TabPanel>
-            <p>two!</p>
+            <p>three!</p>
           </TabPanel>
         </TabPanels>
       </Tabs>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline } from "react-icons/io5";
@@ -40,7 +40,7 @@ const patchRequest = (url, { arg: { id, tag } }) => {
 }
 
 
-const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
+const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, dataTag, setDataTag }) => {
   const toast = useToast()
 
   const { trigger, isLoading } = useSWRMutation(`/camera_backend/v2/analyze/adited_frame`, patchRequest, {
@@ -74,6 +74,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
   const handleAddTag = (id, tag) => {
     trigger({ id, tag })
   }
+
+
+
 
   return (
     <Card backgroundColor="white">
@@ -309,9 +312,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
 
             </Grid>}
       </CardBody>
-      {!onlyFrame && (!filters?.findface && !filters?.alavi) && <CardFooter as={VStack} alignItems={'start'} p={2}>
+      {isTag && <CardFooter as={VStack} alignItems={'start'} p={2}>
         <Text fontWeight={'bold'}>برچسب:</Text>
-        <RadioGroup w={'100%'} as={HStack} justifyContent={'start'} alignItems={'start'} onChange={e => setTag(e)}>
+        <RadioGroup w={'100%'} as={HStack} justifyContent={'start'} alignItems={'start'} onChange={e => setDataTag(dataTag?.map((val) => (val?.id == item?.id ? { ...val, label: (e == 'زن|بیحجاب' ? 'بیحجاب' : e == 'زن|حجاب-ناقص' ? 'حجاب_ناقص' : e == 'زن|باحجاب' ? 'باحجاب' : e == "مرد|" && 'مرد') } : val)))} value={`${dataTag?.find((it) => (it.id == item?.id)).label == 'بیحجاب' ? "زن|بیحجاب" : dataTag?.find((it) => (it.id == item?.id)).label == 'حجاب_ناقص' ? 'زن|حجاب-ناقص' : dataTag?.find((it) => (it.id == item?.id)).label == 'باحجاب' ? 'زن|باحجاب' : dataTag?.find((it) => (it.id == item?.id)).label == 'مرد' && 'مرد|'}`}>
           <Grid templateColumns='repeat(2, 1fr)' w={'100%'} >
             <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|بیحجاب" >زن-بی حجاب</Radio>
             <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|حجاب-ناقص" >زن-ناقص حجاب</Radio>
@@ -320,9 +323,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false }) => {
             <Radio as={GridItem} w={'100%'} size={'sm'}>نامعلوم</Radio>
           </Grid>
         </RadioGroup>
-        <HStack justifyContent={'end'} w={'100%'}>
+        {/* <HStack justifyContent={'end'} w={'100%'}>
           <Button onClick={e => handleAddTag(item?.id, tag)}>ارسال</Button>
-        </HStack>
+        </HStack> */}
       </CardFooter>}
     </Card>
   )

@@ -39,7 +39,6 @@ const Tagged = () => {
 
   const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`)
 
-
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
   };
@@ -92,7 +91,7 @@ const Tagged = () => {
               : <SimpleGrid columns={[1, 2, 3, 4]} spacing={4} w={'100%'}  >
                 {
                   dataArchive1?.data?.map((item) => (
-                    <CameraCard type={'tagged'} item={item}  />
+                    <CameraCard type={'tagged'} item={item} />
 
                   ))
                 }

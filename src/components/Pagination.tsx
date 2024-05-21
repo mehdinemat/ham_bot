@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { NumberParam, useQueryParams, withDefault } from 'use-query-params';
 import { DebouncedInput } from './base/input';
 
-const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, limitPage }) => {
+const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, limitPage, hasSend = false }) => {
   const pageNumbers = [];
   const [filters, setFilters] = useQueryParams({
     page: withDefault(NumberParam, 1)
@@ -59,9 +59,9 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         _hover={{ background: 'none' }}
         fontSize={'sm'}
       />
-
+    <Button>ارسال</Button>
     </HStack>
-    
+
   );
 };
 

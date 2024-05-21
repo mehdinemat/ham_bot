@@ -26,6 +26,7 @@ import Bts from './pages/tags/bts'
 import Info from './pages/send_message/info'
 import File from './pages/jud_file/file'
 import ArchiveFrame from './pages/archive_frame/archive'
+import Control from './pages/tags/control'
 function App() {
   const [count, setCount] = useState(0)
 
@@ -49,6 +50,7 @@ function App() {
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
+            <Route path='/frame_control' element={<ProtectedRoute><Control /></ProtectedRoute>} />
             <Route path='/archive_frame' element={<ProtectedRoute><ArchiveFrame /></ProtectedRoute>} />
             <Route path='/file' element={<ProtectedRoute><File /></ProtectedRoute>} />
             <Route path='/sms' element={<ProtectedRoute><Info /></ProtectedRoute>} />
