@@ -109,8 +109,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                 </VStack>
                 <HStack>
-                  {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
-                  {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
+                  {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender || 'درصف برچسب'}</Text>}
+                  {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab || 'در صف برچسب'}</Text>}
                 </HStack>
               </VStack>
 
@@ -169,8 +169,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                   </VStack>
                   <HStack>
-                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
-                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
+                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender || 'در صف برچسب'}</Text>}
+                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab || 'در صف برچسب'}</Text>}
                   </HStack>
                 </VStack>
 
@@ -251,8 +251,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                   </VStack>
                   <HStack>
-                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender}</Text>}
-                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab}</Text>}
+                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_can : item?.gender || 'در صف برچسب'}</Text>}
+                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_can : item?.hijab || 'در صف برچسب'}</Text>}
                   </HStack>
                 </VStack>
 

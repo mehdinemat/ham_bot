@@ -4,6 +4,7 @@ import convertToPersianNumber from './lib/convertPersianNumber';
 import { useState } from 'react';
 import { NumberParam, useQueryParams, withDefault } from 'use-query-params';
 import { DebouncedInput } from './base/input';
+import { IoIosSend } from "react-icons/io";
 
 const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, limitPage, hasSend = false }) => {
   const pageNumbers = [];
@@ -59,7 +60,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
         _hover={{ background: 'none' }}
         fontSize={'sm'}
       />
-    <Button>ارسال</Button>
+      <Button rightIcon={<IoIosSend />}>ارسال</Button>
     </HStack>
 
   );
