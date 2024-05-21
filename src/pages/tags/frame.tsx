@@ -42,7 +42,7 @@ const Frame = () => {
       agent_phone_number: filters?.agent_phone_number,
       agent_family: filters?.agent_family,
       size: filters?.size,
-      detect: filters?.detect
+      detect: !filters?.detect
     })
   }, [filters])
 
