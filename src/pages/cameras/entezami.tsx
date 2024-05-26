@@ -26,6 +26,29 @@ import FilterDrawer from '../../components/FilterDrawer'
 import Headerpages from '../../components/Headerpages'
 import shahr from '../../shapefiles/shahr.json'
 import _ from 'lodash'
+
+
+const entezami = [
+  'cam-mz-bridge',
+  'cam-mz-bs',
+  'cam-khz-9',
+  'cam-khz-8',
+  'cam-khz-7',
+  'cam-khz-6',
+  'cam-khz-5',
+  'cam-khz-4',
+  'cam-khz-3',
+  'cam-khz-2',
+  'cam-khz-1',
+  'cam-khs-1',
+  'cam-kish-1',
+  'cam-kish-2',
+  'cam-kish-3',
+  'cam-kish-4',
+  'cam-kish-5',
+  'cam-kish-6',
+]
+
 const Entezami = () => {
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
@@ -54,8 +77,8 @@ const Entezami = () => {
           <VStack h={'100%'} w={'100%'} justifyContent={'space-between'}>
             <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
               {
-                dataCamera?.police?.map((item) => (
-                  <CameraCard type={'entezami'} item={item?.camera_id} />
+                Array(17)?.fill()?.map((item, index) => (
+                  <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
                 ))
               }
             </SimpleGrid>

@@ -26,7 +26,7 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
 
   function getOstanSet() {
     const ostanSet = {};
-    cityShapefile.features.map((feature) => {
+    cityShapefile?.features?.map((feature) => {
       ostanSet[feature.properties.Ostan_En] = {
         Ostan_En: feature.properties.Ostan_En,
         Ostan_Fa: feature.properties.Ostan_Fa,
@@ -97,7 +97,7 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
         </Box>
         <Box display={'flex'} flexDir={'column'} w={'100%'} textAlign={'right'} className="flex flex-col w-40 text-right">
           <Text fontSize={'medium'} p={2} className="font-medium p-2 vazir">فیلتر بر اساس استان</Text>
-          <Select p={1} className="p-1 vazir" color={'white'} onChange={e=>setFilters({city:e.target.value})}>
+          <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ city: e.target.value })}>
             <option value={"all"} style={{ background: '#1d2939' }}>همه</option>
             {Object.entries(getOstanSet()).map((entry) => {
               const [key, value] = entry;

@@ -12,6 +12,27 @@ import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
 
+const entezami = [
+  'cam-mz-bridge',
+  'cam-mz-bs',
+  'cam-khz-9',
+  'cam-khz-8',
+  'cam-khz-7',
+  'cam-khz-6',
+  'cam-khz-5',
+  'cam-khz-4',
+  'cam-khz-3',
+  'cam-khz-2',
+  'cam-khz-1',
+  'cam-khs-1',
+  'cam-kish-1',
+  'cam-kish-2',
+  'cam-kish-3',
+  'cam-kish-4',
+  'cam-kish-5',
+  'cam-kish-6',
+]
+
 const Main = () => {
 
   const [params, setParams] = useState(null)
@@ -91,9 +112,10 @@ const Main = () => {
               }
             </SimpleGrid>
             : <SimpleGrid columns={[1, 1, 2, 4]} spacing={4} w={'100%'}  >
+              {console.log(dataCamera?.police)}
               {
-                dataCamera?.police?.map((item) => (
-                  <CameraCard type={'entezami'} item={item?.camera_id} />
+                Array(12).fill()?.map((item, index) => (
+                  <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
                 ))
               }
             </SimpleGrid>}

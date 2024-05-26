@@ -47,6 +47,8 @@ const deleteRequest = (url, { arg: { video_id } }) => {
   })
 }
 
+
+
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
@@ -185,6 +187,12 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
             <Text textColor={'black'} fontSize={'xs'} pr={'10px'}>{item?.phone_number + ' | ' + item?.camera_id}</Text>
           </VStack>
         </VStack>}
+        {
+          (type == 'entezami') && <HStack w={'100%'} alignItems={'start'}>
+            {item && <Text>مکان:</Text>}
+            <Text>{item}</Text>
+          </HStack>
+        }
       </CardBody>
     </Card>
   )
