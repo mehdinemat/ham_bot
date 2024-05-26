@@ -78,21 +78,19 @@ const Camera = () => {
                                     const obj = entry[1];
                                     if (obj?.type == 'online') {
                                     }
-                                    const current_time = new Date().getTime();
-                                    const last_update_time = new Date(obj.updated_at).getTime();
+                                    // const current_time = new Date().getTime();
+                                    // const last_update_time = new Date(obj.updated_at).getTime();
 
                                     const [lat, lon] = obj.coordinates;
 
-                                    const is_online = current_time < last_update_time + (15 * 1000);
+                                    // const is_online = current_time < last_update_time + (15 * 1000);
 
-                                    const status = is_online ? CAMERA_STATUS.online : CAMERA_STATUS.offline;
 
-                                    const queryStatus = queryParams.get("status");
 
-                                    if (filters?.online != null) {
-                                        if (filters?.online == 'ofline' && obj?.type == 'online') return;
-                                        if (filters?.online == 'online' && obj?.type != 'online') return;
-                                    }
+                                    // if (filters?.online != null) {
+                                    //     if (filters?.online == 'ofline' && obj?.type == 'online') return;
+                                    //     if (filters?.online == 'online' && obj?.type != 'online') return;
+                                    // }
                                     return <Marker
                                         zIndexOffset={obj?.type === 'online' ? 1000 : 800}
                                         key={id}
