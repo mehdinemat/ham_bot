@@ -27,14 +27,14 @@ const CameraCityChropleth = (props) => {
     phone_number: withDefault(StringParam, '') || '',
     id: withDefault(StringParam, '') || '',
     national_number: withDefault(StringParam, '') || '',
-    city: withDefault(StringParam, '') || '',
+    city: withDefault(StringParam, 'all') || 'all',
     date: withDefault(StringParam, '') || '',
     option: withDefault(BooleanParam, 1),
     stream: withDefault(NumberParam, 0),
     stream_id: withDefault(StringParam, ''),
     menu: withDefault(BooleanParam, true),
     township: withDefault(StringParam, ''),
-    testdata: withDefault(NumberParam, 0)
+    testdata: withDefault(NumberParam, 1)
   })
 
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()

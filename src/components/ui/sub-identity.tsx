@@ -12,12 +12,12 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
     phone_number: withDefault(StringParam, ''),
     id: withDefault(StringParam, ''),
     national_number: withDefault(StringParam, ''),
-    city: withDefault(StringParam, ''),
+    city: withDefault(StringParam, 'all'),
     data: withDefault(StringParam, ''),
     toggle: withDefault(StringParam, 'false'),
     option: withDefault(BooleanParam, 1),
     township: withDefault(StringParam, ''),
-    testdata: withDefault(NumberParam, 0)
+    testdata: withDefault(NumberParam, 1)
   })
 
   useEffect(() => {
