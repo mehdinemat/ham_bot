@@ -87,10 +87,10 @@ const Camera = () => {
 
 
 
-                                    // if (filters?.online != null) {
-                                    //     if (filters?.online == 'ofline' && obj?.type == 'online') return;
-                                    //     if (filters?.online == 'online' && obj?.type != 'online') return;
-                                    // }
+                                    if (filters?.online != null) {
+                                        if (filters?.online == 'ofline' && obj?.type == 'online') return;
+                                        if (filters?.online == 'online' && obj?.type != 'online') return;
+                                    }
                                     return <Marker
                                         zIndexOffset={obj?.type === 'online' ? 1000 : 800}
                                         key={id}
