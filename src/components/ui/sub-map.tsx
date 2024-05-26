@@ -86,7 +86,7 @@ const SubMap = () => {
                 <option style={{ background: '#1d2939' }}>خراسان رضوی</option> */}
         </Select>
         <Select value={filters?.online} color={'white'} onChange={e => setFilters({ online: e.target.value })}>
-          <option value={'all'} style={{ background: '#1d2939' }}>همه</option>
+          <option value={'all'} style={{ background: '#1d2939' }}>وضعیت</option>
           <option value={'online'} style={{ background: '#1d2939' }}>آنلاین</option>
           <option value={'ofline'} style={{ background: '#1d2939' }}>آفلاین</option>
         </Select>

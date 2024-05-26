@@ -45,6 +45,7 @@ export default function useRasadCameraLocations() {
             cameras[obj.camera_id] = {
                 id: obj.camera_id,
                 user_id: obj.id,
+                type: 'ofline',
                 updated_at: new Date().getTime(),
                 coordinates: obj.last_location || obj.location_offline,
             }
