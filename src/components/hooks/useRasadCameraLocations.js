@@ -16,19 +16,21 @@ export default function useRasadCameraLocations() {
 
     function initOnlineUserData() {
         console.log(dataOnline?.data, 'this is online')
-        const list = dataOnline?.data;
-        if (list == null) return;
-        const newData = {};
-        list.map((obj) => {
-            newData[obj.camera_id] = {
-                id: obj.camera_id,
-                user_id: obj.id,
-                type: 'online',
-                updated_at: new Date().getTime(),
-                coordinates: obj.last_location || obj?.location_offline,
-            }
-        })
-        updateCameraLocations({ ...cameraLocationRef.current, ...newData });
+        setInterval(() => {
+            const list = dataOnline?.data;
+            if (list == null) return;
+            const newData = {};
+            list.map((obj) => {
+                newData[obj.camera_id] = {
+                    id: obj.camera_id,
+                    user_id: obj.id,
+                    type: 'online',
+                    updated_at: new Date().getTime(),
+                    coordinates: obj.last_location || obj?.location_offline,
+                }
+            })
+            updateCameraLocations({ ...cameraLocationRef.current, ...newData });
+        }, 5000);
     }
 
     useEffect(() => {
