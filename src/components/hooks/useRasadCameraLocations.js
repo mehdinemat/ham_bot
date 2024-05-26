@@ -14,13 +14,13 @@ export default function useRasadCameraLocations() {
         setCameraLocations(cameraLocationRef.current);
     }
 
-    function initOnlineUserData() {
+    useEffect(() => {
         console.log(dataOnline?.data, 'this is online')
         setInterval(() => {
             const list = dataOnline?.data;
-            if (list == null) return;
+            if (dataOnline?.data == null) return;
             const newData = {};
-            list.map((obj) => {
+            dataOnline?.data.map((obj) => {
                 newData[obj.camera_id] = {
                     id: obj.camera_id,
                     user_id: obj.id,
@@ -30,8 +30,10 @@ export default function useRasadCameraLocations() {
                 }
             })
             updateCameraLocations({ ...cameraLocationRef.current, ...newData });
-        }, 5000);
-    }
+        }, 3000);
+    }, [dataOnline?.data])
+
+
 
     useEffect(() => {
         console.log(dataAll?.data)
@@ -51,7 +53,7 @@ export default function useRasadCameraLocations() {
             }
         })
         updateCameraLocations(cameras);
-        initOnlineUserData();
+        // initOnlineUserData();
 
     }, [dataAll?.data])
 
