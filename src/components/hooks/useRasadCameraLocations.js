@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { getAllCameras, getOnlineUsers } from "../../api";
-import { NotificationController } from "../utils/notificationController";
+import useSWR from "swr";
 
 export default function useRasadCameraLocations() {
+
+    const { data: dataAll, isLoading: isLoadingAll } = useSWR(`/v2/stream/camera_manager?kind=all`)
+    const { data: dataOnline, isLoading: isLoadingOnline } = useSWR(`/v2/stream/camera_manager?kind=online&is_stuck_response=true`)
 
     const cameraLocationRef = useRef({});
     const [cameraLocations, setCameraLocations] = useState({});
@@ -10,54 +12,45 @@ export default function useRasadCameraLocations() {
     const updateCameraLocations = (state) => {
         cameraLocationRef.current = state;
         setCameraLocations(cameraLocationRef.current);
-
     }
 
     function initOnlineUserData() {
-        setInterval(() => {
-            getOnlineUsers().then(({ data }) => {
-                const list = data;
-                if (list == null) return;
-                const newData = {};
-                list.map((obj) => {
-                    newData[obj.cam_id] = {
-                        id: obj.cam_id,
-                        user_id: obj.user_id,
-                        updated_at: new Date().getTime(),
-                        coordinates: obj.location,
-                    }
-                })
-                updateCameraLocations({ ...cameraLocationRef.current, ...newData });
-            }).catch((e) => {
-                NotificationController.showError(e.message)
-            })
-        }, 5000)
+        console.log(dataOnline?.data, 'this is online')
+        const list = dataOnline?.data;
+        if (list == null) return;
+        const newData = {};
+        list.map((obj) => {
+            newData[obj.camera_id] = {
+                id: obj.camera_id,
+                user_id: obj.id,
+                type: 'online',
+                updated_at: new Date().getTime(),
+                coordinates: obj.last_location || obj?.location_offline,
+            }
+        })
+        updateCameraLocations({ ...cameraLocationRef.current, ...newData });
     }
 
     useEffect(() => {
-        getAllCameras()
-            .then(({ data }) => {
-                const list = data;
-                if (list == null) return;
-                const cameras = {};
-                list.map((obj) => {
-                    if (obj.location == null) {
-                        return;
-                    }
-                    cameras[obj.cam_id] = {
-                        id: obj.cam_id,
-                        user_id: obj.user_id,
-                        updated_at: obj.timestamp,
-                        coordinates: obj.location,
-                    }
-                })
-                updateCameraLocations(cameras);
-                initOnlineUserData();
-            })
-            .catch((e) => {
-                NotificationController.showError(e.message)
-            })
-    }, [])
+        console.log(dataAll?.data)
+        const list = dataAll?.data;
+        if (list == null) return;
+        const cameras = {};
+        list.map((obj) => {
+            if (obj.location_offline == null) {
+                return;
+            }
+            cameras[obj.camera_id] = {
+                id: obj.camera_id,
+                user_id: obj.id,
+                updated_at: new Date().getTime(),
+                coordinates: obj.last_location || obj.location_offline,
+            }
+        })
+        updateCameraLocations(cameras);
+        initOnlineUserData();
+
+    }, [dataAll?.data])
 
     useEffect(() => {
         const timeout = setTimeout(() => {

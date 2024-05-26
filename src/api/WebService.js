@@ -1,17 +1,19 @@
 import axios from "axios";
 
-const PYTHON_BASE_URL = process.env.REACT_APP_AI_ENGINE_BASE_URL;
+const PYTHON_BASE_URL = import.meta.env.VITE_AI_ENGINE_BASE_URL;
 
 class WebService {
   async getIdentityReport() {
     return await axios.get(`${PYTHON_BASE_URL}/camera_analyzer/get_identity_reports`);
   }
 
-  async getCameraReport(test = 0, start_date,  end_date) {
-    return await axios.get(`${PYTHON_BASE_URL}/camera_analyzer/get_Camera_reports`,{
-      params:{test,
+  async getCameraReport(test = 0, start_date, end_date) {
+    return await axios.get(`${PYTHON_BASE_URL}/camera_analyzer/get_Camera_reports`, {
+      params: {
+        test,
         start_date,
-        end_date,}
+        end_date,
+      }
     });
   }
 
@@ -26,7 +28,7 @@ class WebService {
     };
     // return await axios.get(`${PYTHON_BASE_URL}/get_chroplet`, { params })
     return await axios.get(
-      `${process.env.REACT_APP_AI_ENGINE_BASE_URL}/camera_analyzer/get_identity_chroplet`,
+      `${import.meta.env.VITE_AI_ENGINE_BASE_URL}/camera_analyzer/get_identity_chroplet`,
       { params }
     );
   }
@@ -59,7 +61,7 @@ class WebService {
     };
     // return await axios.get(`${PYTHON_BASE_URL}/get_chroplet`, { params })
     return await axios.get(
-      `${process.env.REACT_APP_AI_ENGINE_BASE_URL}/camera_analyzer/get_chroplet`,
+      `${import.meta.env.VITE_AI_ENGINE_BASE_URL}/camera_analyzer/get_chroplet`,
       { params }
     );
   }
@@ -75,7 +77,7 @@ class WebService {
     };
     // return await axios.get(`${PYTHON_BASE_URL}/get_chroplet`, { params })
     return await axios.get(
-      `${process.env.REACT_APP_AI_ENGINE_BASE_URL}/camera_analyzer/get_chroplet`,
+      `${import.meta.env.VITE_AI_ENGINE_BASE_URL}/camera_analyzer/get_chroplet`,
       { params }
     );
   }

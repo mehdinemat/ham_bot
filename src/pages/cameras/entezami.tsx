@@ -24,7 +24,8 @@ import { BooleanParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import FilterDrawer from '../../components/FilterDrawer'
 import Headerpages from '../../components/Headerpages'
-
+import shahr from '../../shapefiles/shahr.json'
+import _ from 'lodash'
 const Entezami = () => {
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
@@ -32,8 +33,7 @@ const Entezami = () => {
     option: withDefault(BooleanParam, 1),
     menu: withDefault(BooleanParam, true)
   })
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`)
-
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`)
 
   const handlePageChange = (pageNumber) => {
     // setCurrentPage(pageNumber);

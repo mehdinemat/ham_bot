@@ -19,7 +19,7 @@ const Main = () => {
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`, null, { refreshInterval: 3000 })
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, { refreshInterval: 3000 })
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',

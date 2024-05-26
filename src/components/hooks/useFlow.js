@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getFlowRoutingReport } from "../api";
+import { getFlowRoutingReport } from "../../api";
 
 function useFlow({ type, locations }) {
 
@@ -14,7 +14,7 @@ function useFlow({ type, locations }) {
 
     useEffect(() => {
         triggerApi();
-      }, [start_date, end_date]);
+    }, [start_date, end_date]);
 
     const findCenterFor = (key) => {
         try {
@@ -32,7 +32,7 @@ function useFlow({ type, locations }) {
         async function callApi() {
             setInProgress(true);
             try {
-                const { data } = await getFlowRoutingReport(type , 0 , tessellation , start_date, end_date  );
+                const { data } = await getFlowRoutingReport(type, 0, tessellation, start_date, end_date);
                 setFlowData(data.flow.map((flowData) => {
                     return {
                         ...flowData,

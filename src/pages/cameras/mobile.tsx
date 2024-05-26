@@ -30,7 +30,7 @@ const Mobile = () => {
   const [params, setParams] = useState({
     page: filters?.page,
   })
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/online_camera`)
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`)
 
 
   const handlePageChange = (pageNumber) => {

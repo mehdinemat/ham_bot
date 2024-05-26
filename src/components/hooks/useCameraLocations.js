@@ -7,18 +7,18 @@ export const CAMERA_STATUS = {
 
 export const PROVINCE = {
     fars: { name: "fars", center: [29.5926, 52.5836], zoom: 8 },
-    tehran: { name: "tehran", center: [35.7219, 51.3347], zoom: 8 },
-    semnan: { name: "semnan", center: [35.5767, 53.3949], zoom: 8 },
+    tehran: { name: "tehran", center: [35.7219, 51.3347], zoom: 10 },
+    semnan: { name: "semnan", center: [35.5767, 53.3949], zoom: 12 },
     qom: { name: "qom", center: [34.6977, 50.8456], zoom: 8 },
     razavi: { name: "razavi", center: [35.1020, 59.1042], zoom: 8 },
 }
 
 export const CITY = {
-    shiraz: { name: "shiraz", center: [29.5926, 52.5836], zoom: 11 },
-    karaj: { name: "karaj", center: [35.8439, 50.9715], zoom: 11 },
-    isfahan: { name: "isfahan", center: [32.6539, 51.6660], zoom: 11 },
-    qom: { name: "qom", center: [34.6416, 50.8746], zoom: 11 },
-    mashhad: { name: "mashhad", center: [36.2972, 59.6067], zoom: 11 },
+    shiraz: { name: "shiraz", center: [29.5926, 52.5836], zoom: 13 },
+    karaj: { name: "karaj", center: [35.8439, 50.9715], zoom: 13 },
+    isfahan: { name: "isfahan", center: [32.6539, 51.6660], zoom: 13 },
+    qom: { name: "qom", center: [34.6416, 50.8746], zoom: 13 },
+    mashhad: { name: "mashhad", center: [36.2972, 59.6067], zoom: 13 },
 
 }
 

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const useQueryParams = () => {
+const useQueryParams1 = () => {
     const [state, setState] = useState();
     const location = useLocation();
 
@@ -11,4 +11,4 @@ const useQueryParams = () => {
     return state;
 };
 
-export default useQueryParams;
+export default useQueryParams1;

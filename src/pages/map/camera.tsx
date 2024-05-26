@@ -1,18 +1,39 @@
-import { HStack, IconButton, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { HStack, IconButton, SimpleGrid, Stack, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useRef, useState } from 'react'
 import BasicMap from '../../components/map/BasicMap';
-import SubLayout from '../../components/ui/sub-layout'
+import SubMap from '../../components/ui/sub-map'
 import MainLayout from '../../components/ui/main-layout'
-import useQueryParams from '../../components/hooks/useQueryParams';
+import useQueryParams1 from '../../components/hooks/useQueryParams';
 import useRasadCameraLocations from '../../components/hooks/useRasadCameraLocations';
 import useLocationHistory from '../../components/hooks/useLocationHistory';
 import { Marker, Popup, Polyline } from 'react-leaflet';
 import useCameraLocations, { CAMERA_STATUS, CITY, PROVINCE } from '../../components/hooks/useCameraLocations';
 import { markerGrayCircle, markerGreenCircle } from '../../components/map/icons';
 import DatePicker from 'react-multi-date-picker';
+import FilterDrawer from '../../components/FilterDrawer';
+import Headerpages from '../../components/Headerpages';
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 
 const Camera = () => {
-    const queryParams = useQueryParams();
+
+    const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
+
+    const [filters, setFilters] = useQueryParams({
+        name: withDefault(StringParam, '') || '',
+        phone_number: withDefault(StringParam, '') || '',
+        id: withDefault(StringParam, '') || '',
+        national_number: withDefault(StringParam, '') || '',
+        city: withDefault(StringParam, '') || '',
+        date: withDefault(StringParam, '') || '',
+        option: withDefault(BooleanParam, 1),
+        stream: withDefault(NumberParam, 0),
+        stream_id: withDefault(StringParam, ''),
+        menu: withDefault(BooleanParam, true),
+        township: withDefault(StringParam, ''),
+        online: withDefault(StringParam, 'all')
+    })
+
+    const queryParams = useQueryParams1();
     const { cameraLocations } = useRasadCameraLocations();
     const { locationHistory, getLocationHistoryOf } = useLocationHistory();
 
@@ -38,75 +59,82 @@ const Camera = () => {
     if (queryParams == null) return <div></div>
 
     return (
-        <HStack >
-            <BasicMap
-                center={CITY[queryParams.get("city")]?.center || PROVINCE[queryParams.get("province")]?.center}
-                zoom={CITY[queryParams.get("city")]?.zoom || PROVINCE[queryParams.get("province")]?.zoom}
-            >
-                {
-                    Object.entries(cameraLocations).map((entry) => {
-                        const id = entry[0];
-                        const obj = entry[1];
+        <MainLayout>
+            <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
 
-                        const current_time = new Date().getTime();
-                        const last_update_time = new Date(obj.updated_at).getTime();
+                <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فعالیت نقطه ای دوربین ها'} sidebar={<SubMap />} />
+                <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} position={'relative'} >
+                    <Stack w={'100%'} pt={'20px'} position={'absolute'} zIndex={999} top={0} left={0}>
+                        <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} />
+                    </Stack>
+                    <HStack h={'100vh'} w={'100%'} position={'relative'}>
 
-                        const [lat, lon] = obj.coordinates;
+                        <BasicMap
+                            center={CITY[filters?.township]?.center || PROVINCE[filters?.city]?.center}
+                            zoom={CITY[filters?.township]?.zoom || PROVINCE[filters?.city]?.zoom}>
+                            {
+                                Object.entries(cameraLocations).map((entry) => {
+                                    const id = entry[0];
+                                    const obj = entry[1];
+                                    if (obj?.type == 'online') {
+                                    }
+                                    const current_time = new Date().getTime();
+                                    const last_update_time = new Date(obj.updated_at).getTime();
 
-                        const is_online = current_time < last_update_time + (15 * 1000);
+                                    const [lat, lon] = obj.coordinates;
 
-                        const status = is_online ? CAMERA_STATUS.online : CAMERA_STATUS.offline;
+                                    const is_online = current_time < last_update_time + (15 * 1000);
 
-                        const queryStatus = queryParams.get("status");
+                                    const status = is_online ? CAMERA_STATUS.online : CAMERA_STATUS.offline;
 
-                        if (queryStatus != null) {
-                            if (queryStatus == CAMERA_STATUS.online && !is_online) return;
-                            if (queryStatus == CAMERA_STATUS.offline && is_online) return;
-                        }
-                        return <Marker
+                                    const queryStatus = queryParams.get("status");
 
-                            position={[lat, lon]}
-                        >
-                            <Popup
-                                closeOnClick={false}
-                            >
-                                <div className='flex flex-col'>
-                                    <label className='p-1'>{`شناسه : ${id}`}</label>
-                                    <label className='p-1'>{`وضعیت : ${status}`}</label>
+                                    if (filters?.online != null) {
+                                        if (filters?.online == 'ofline' && obj?.type == 'online') return;
+                                        if (filters?.online == 'online' && obj?.type != 'online') return;
+                                    }
+                                    return <Marker
+                                        zIndexOffset={obj?.type === 'online' ? 1000 : 800}
+                                        key={id}
+                                        icon={obj?.type == 'online' ? markerGreenCircle : markerGrayCircle}
+                                        position={[lat, lon]}>
+                                        <Popup
+                                            closeOnClick={false}>
+                                            <div className='flex flex-col'>
+                                                <label className='p-1'>{`شناسه : ${id}`}</label>
+                                                <label className='p-1'>{`وضعیت : ${status}`}</label>
 
-                                    <div className="flex gap-1 items-center">
+                                                <div className="flex gap-1 items-center">
 
-                                        <DatePicker
-                                            id="end_date"
-                                            style={{ width: "120px" }}
-                                            onChange={(e) => handleChangeDate(e, "end")}
-                                            calendarPosition="bottom-right"
-                                        />
-                                        <label className='whitespace-pre'>تا تاریخ</label>
-                                        <DatePicker
-                                            id="start_date"
-                                            style={{ width: "120px" }}
-                                            onChange={(e) => handleChangeDate(e, "start")}
-                                            calendarPosition="bottom-right"
-                                        />
-                                        <label className='whitespace-pre'>از تاریخ</label>
-                                    </div>
-                                    <button
-                                        onClick={
-                                            (e) => handle_markerClick(obj.user_id)
-                                        }
-                                        className='bg-blue-600 active:bg-blue-300 p-1 my-2 rounded text-white'>{"نمایش تاریخچه"}</button>
-                                </div>
-                            </Popup>
-                        </Marker>
-                    })
-                }
-                {locationHistory?.length > 0 && <>
-                    <Polyline positions={locationHistory || []} weight={3} color={"#4a9eff"} />
-                    <SnakeOverlay positions={locationHistory || []} weight={7} />
-                </>}
-            </BasicMap>
-        </HStack>
+                                                    <DatePicker
+                                                        id="end_date"
+                                                        style={{ width: "120px" }}
+                                                        onChange={(e) => handleChangeDate(e, "end")}
+                                                        calendarPosition="bottom-right" />
+                                                    <label className='whitespace-pre'>تا تاریخ</label>
+                                                    <DatePicker
+                                                        id="start_date"
+                                                        style={{ width: "120px" }}
+                                                        onChange={(e) => handleChangeDate(e, "start")}
+                                                        calendarPosition="bottom-right" />
+                                                    <label className='whitespace-pre'>از تاریخ</label>
+                                                </div>
+                                                <button onClick={(e) => handle_markerClick(obj.user_id)} className='bg-blue-600 active:bg-blue-300 p-1 my-2 rounded text-white'>
+                                                    {"نمایش تاریخچه"}</button>
+                                            </div>
+                                        </Popup>
+                                    </Marker>
+                                })
+                            }
+                            {locationHistory?.length > 0 && <>
+                                <Polyline positions={locationHistory || []} weight={3} color={"#4a9eff"} />
+                                <SnakeOverlay positions={locationHistory || []} weight={7} />
+                            </>}
+                        </BasicMap>
+                    </HStack>
+                </VStack>
+            </HStack>
+        </MainLayout>
     )
 }
 

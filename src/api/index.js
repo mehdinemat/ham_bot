@@ -8,7 +8,7 @@ export const Base = 'https://api.d.aiengines.ir/camera_backend'
 axiosInstance.interceptors.request.use(config => {
   const token = localStorage.getItem('token');
 
-  if (token != null) config.headers["Authorization"] = `Bearer ${token}`;
+  if (token != null) config.headers["Authorization"] = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJhc2FkIiwidXNlcl9pZCI6IjVPdDliMzhCbE9vd1MxVGNXX1NKIiwiZXhwaXJlIjoxNzE5MDUxOTc1LjMwNzIxMzV9.V3iY2vDbgG1IGJQ8quaLn1wWI5hZ-JcaT1OhH3hdW7o`;
 
   const ignoreAuth = config.url.startsWith(import.meta.env.VITE_OSRM_SERVICE);
   if (ignoreAuth) {

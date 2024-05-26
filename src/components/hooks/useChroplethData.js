@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import webService from "../api/WebService";
+import webService from "../../api/WebService";
 
 export const CHROPLETH_CITY = "city";
 export const CHROPLETH_PROVINCE = "province";

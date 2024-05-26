@@ -19,7 +19,7 @@ import { useSearchParams } from 'react-router-dom';
 // }).then(res => res.data)
 
 const ShowLoc = ({ id }) => {
-  console.log('this is true')
+  console.log(id)
   // const { data: dataCoordin, isLoading: isLoadingCoordin, error: errorCoordin } = useSWR(`/v1/camera_manager/camera_location?video_id=${id}`, { refreshInterval: 5000, populateCache: true })
   const [isMapReady, setMapReady] = useState(false);
 

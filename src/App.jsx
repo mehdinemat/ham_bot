@@ -19,6 +19,7 @@ import { SWRConfig } from 'swr'
 import Login from './pages/login'
 import ProtectedRoute from './components/lib/protectedRoute'
 import Camera from './pages/map/camera'
+import OdPanel from './pages/map/routing-od'
 import Activity from './pages/activity'
 import ShowLoc from './pages/map/show_loc'
 import All from './pages/tags/all'
@@ -27,6 +28,8 @@ import Info from './pages/send_message/info'
 import File from './pages/jud_file/file'
 import ArchiveFrame from './pages/archive_frame/archive'
 import Control from './pages/tags/control'
+import CameraCityChropleth from './pages/map/city-identity'
+// import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
 
@@ -41,7 +44,7 @@ function App() {
             </Route>
             <Route path='/' />
             <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
-            <Route path='/camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} />
+            {/* <Route path='/camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} /> */}
             <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
             <Route path='/outside' element={<ProtectedRoute><OutSide /></ProtectedRoute>} />
             <Route path='/archive' element={<ProtectedRoute><Archive /></ProtectedRoute>} />
@@ -52,6 +55,9 @@ function App() {
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
             <Route path='/frame_control' element={<ProtectedRoute><Control /></ProtectedRoute>} />
             <Route path='/archive_frame' element={<ProtectedRoute><ArchiveFrame /></ProtectedRoute>} />
+            <Route path='/report_camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} />
+            <Route path='/routing-od' element={<ProtectedRoute><OdPanel type="identity" /></ProtectedRoute>} />
+            <Route path='/city-identity' element={<ProtectedRoute><CameraCityChropleth showHealthUi={true} /></ProtectedRoute>} />
             <Route path='/file' element={<ProtectedRoute><File /></ProtectedRoute>} />
             <Route path='/sms' element={<ProtectedRoute><Info /></ProtectedRoute>} />
             <Route path='/bts' element={<ProtectedRoute><Bts /></ProtectedRoute>} />
