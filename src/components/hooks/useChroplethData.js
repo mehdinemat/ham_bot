@@ -63,6 +63,7 @@ export default function useChroplethData({ chropleth, status }) {
         //   const hijabCategory = item.hijab;
         //   groupedData[hijabCategory].push(item);
         // });
+        console.log({ data: resData })
         setState({ data: resData });
         // if (filter == "All") {
         //   setState({ data: convertDataFormat(resData.data) });
@@ -79,6 +80,7 @@ export default function useChroplethData({ chropleth, status }) {
       })
       .catch(console.log);
   }, [start_date, end_date, testData]);
+
 
   return {
     chroplethData: state,

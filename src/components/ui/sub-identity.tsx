@@ -38,8 +38,9 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
   return (
     <VStack w={'100%'} gap={'20px'}>
       <VStack w={'100%'}>
-        <Box textAlign={'right'} display={'flex'} flexDir={'column'} className="text-right flex flex-col " w={'100%'}>
-          <RadioGroup onChange={e => setFilters({ testdata: e })} value={filters?.testdata.toString()}>
+        <Text>this is fortet</Text>
+        {/* <Box textAlign={'right'} display={'flex'} flexDir={'column'} className="text-right flex flex-col " w={'100%'}> */}
+        {/* <RadioGroup onChange={e => setFilters({ testdata: e })} value={filters?.testdata.toString()}>
             <Box textAlign={'right'} display={'flex'} flexDir={'column'} border={2} mb={1} className="text-right flex flex-col border-b-2 mb-1" >
               <HStack justifyContent={'space-between'} alignItems={'start'}>
                 <Text className="vazir px-2" color={'white'} >
@@ -57,8 +58,8 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
                 <Radio value={'0'} id="orginalData" />
               </HStack>
             </Box>
-          </RadioGroup>
-          <HStack justifyContent={'space-between'}>
+          </RadioGroup> */}
+        {/* <HStack justifyContent={'space-between'}>
             <Text className="vazir px-2" color={'white'}>کلی</Text>
             <input
               checked={filter_data == "All" ? true : false}
@@ -93,12 +94,12 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
               type="radio"
               onChange={(e) => setFilter("Healthy")}
             />
-          </HStack>
-        </Box>
+          </HStack> */}
+        {/* </Box> */}
         <Box display={'flex'} flexDir={'column'} w={'100%'} textAlign={'right'} className="flex flex-col w-40 text-right">
-          <Text fontSize={'medium'} p={2} className="font-medium p-2 vazir">فیلتر بر اساس استان</Text>
-          <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ city: e.target.value })}>
-            <option value={"all"} style={{ background: '#1d2939' }}>همه</option>
+          <Text fontSize={'medium'} className="font-medium p-2 vazir">فیلتر بر اساس استان</Text>
+          <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ city: e.target.value })} value={filters?.city}>
+            <option value={"all"} style={{ background: '#1d2939' }}>انتخاب استان</option>
             {Object.entries(getOstanSet()).map((entry) => {
               const [key, value] = entry;
               return (

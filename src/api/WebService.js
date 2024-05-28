@@ -19,32 +19,38 @@ class WebService {
 
   async getCitiesChroplethData(start_date, end_date, testData) {
     const params = {
-      shapefile: "city",
+      // shapefile: "city",
       // col_name: "Name_1_En",
-      test: testData,
-      start_date,
-      end_date,
+      // test: testData,
+      // start_date,
+      // end_date,
       // status,
     };
     // return await axios.get(`${PYTHON_BASE_URL}/get_chroplet`, { params })
     return await axios.get(
-      `${import.meta.env.VITE_AI_ENGINE_BASE_URL}/camera_analyzer/get_identity_chroplet`,
-      { params }
+      `${import.meta.env.VITE_AI_ENGINE_BASE_URL}/camera_backend/v2/stream/camera_number_manager?kind=all`, {
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+      }
+    }
     );
   }
   async getProvinceChroplethData(start_date, end_date, testData) {
     const params = {
       shapefile: "state",
       // col_name: "Name_1_En",
-      test: testData,
-      start_date,
-      end_date,
+      // test: testData,
+      // start_date,
+      // end_date,
       // status,
     };
     // return await axios.get(`${PYTHON_BASE_URL}/get_chroplet`, { params })
     return await axios.get(
-      `${PYTHON_BASE_URL}/camera_analyzer/get_identity_chroplet`,
-      { params }
+      `${import.meta.env.VITE_AI_ENGINE_BASE_URL}/camera_backend/v2/stream/camera_number_manager?kind=all`, {
+      headers: {
+        Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+      }
+    }
     );
   }
 

@@ -26,6 +26,7 @@ const Tagged = () => {
   })
 
   const [params, setParams] = useState('')
+
   useEffect(() => {
     setParams({
       size: filters?.size,

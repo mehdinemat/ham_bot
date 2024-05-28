@@ -9,7 +9,24 @@ import DatePicker from "react-multi-date-picker";
 import { BsCalendar2DateFill } from "react-icons/bs";
 import { useMemo } from "react";
 import { useLocation } from "react-router";
-import { Box, HStack, Select, Stack, Text, VStack, useDisclosure } from "@chakra-ui/react";
+import {
+  Box, HStack, Select, Stack, Text, VStack, useDisclosure, Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+  Button, Table,
+  Thead,
+  Tbody,
+  Tfoot,
+  Tr,
+  Th,
+  Td,
+  TableCaption,
+  TableContainer,
+} from "@chakra-ui/react";
 import MainLayout from "../../components/ui/main-layout";
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from "use-query-params";
 import Headerpages from "../../components/Headerpages";
@@ -55,8 +72,11 @@ const CameraCityChropleth = (props) => {
   const selection = useRef({
     selected_provice: "all",
   });
+  const { isOpen, onOpen, onClose } = useDisclosure()
 
   const [new_data, setNew_data] = useState([]);
+  const [onlineData, setOnlineData] = useState([])
+  const [countryStatis, setCountryStatis] = useState()
 
   const [filter_data, setFilter] = useState("All");
 
@@ -83,7 +103,9 @@ const CameraCityChropleth = (props) => {
 
   const handleFilter = () => {
     if (filter_data == "All") {
-      setNew_data(convertDataFormat(chroplethData.data.data));
+      setNew_data(convertDataFormat(chroplethData.data));
+      setOnlineData(convertDataFormat(chroplethData.data));
+
     }
     const groupedData = {
       "آسیب کم": [],
@@ -113,11 +135,17 @@ const CameraCityChropleth = (props) => {
 
   function convertDataFormat(data) {
     const newFormat = {};
-    data?.map((item) => {
-      newFormat[item.tile_ID] = { count: item.count, tile_ID: item.tile_ID };
-    });
+    console.log(Object?.values(data)?.[1]?.child && Object?.keys(Object?.values(data)?.[1]?.child)?.[0], 'thsi is data')
+    Object?.values(data)?.map((item, index) => {
+      newFormat[Object?.keys(Object?.values(data)?.[index]?.child)?.[0]] = { count: item?.number, tile_ID: Object?.values(data)?.[index]?.child ? Object?.keys(Object?.values(data)?.[index]?.child)?.[0] : '', child: item?.child }
+    })
+    return newFormat
+    // Object.values(data?.map((item, index) => {
+    //   console.log(Object.keys(data)?.[index])
+    //   newFormat[item.tile_ID] = { count: item.count, tile_ID: item.tile_ID };
+    // }));
 
-    return newFormat;
+    // return newFormat;
   }
 
   useMemo(() => {
@@ -148,18 +176,20 @@ const CameraCityChropleth = (props) => {
 
   const handle_EachFeature = (feature, layer) => {
     const shapefileKey = feature.properties.Name_1_En;
-
-    const count = new_data[shapefileKey]?.count || 0;
-
-    const r = count / chroplethData.data.total_count;
+    const shapeCityfileKey = feature.properties.Ostan_En;
+    const count = onlineData?.[shapefileKey]?.count || 0;
+    // const count = new_data[shapefileKey]?.count || 0;
+    console.log(onlineData?.[shapefileKey]?.count, shapefileKey, 'this is onlinedata')
+    const r = count / 206;
     const scale = chroma.scale(["#eeeeee", "#1250e0", FILL_COLOR]);
     layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: 1 });
     layer.on({
       click: (e) => {
-        openModal({
+        setCountryStatis({
           ...feature.properties,
-          count,
-        });
+          count, city: shapefileKey,
+        })
+        onOpen()
       },
     });
   };
@@ -207,7 +237,6 @@ const CameraCityChropleth = (props) => {
                   )}
                 />
               )}
-
               {/* <ChroplethModal isOpen={ui.modal_is_open} closeModal={closeModal}>
         <div class="flex flex-col" style={{ direction: "rtl" }}>
           <div class="overflow-x-auto sm:-mx-6 lg:-mx-8">
@@ -309,15 +338,43 @@ const CameraCityChropleth = (props) => {
               <Box
                 position={'absolute'} top={36} left={4} bg={'white'} shadow={1} border={1} borderColor={'gray'} p={2} rounded={'md'}
                 style={{ zIndex: 400 }}
-
                 className="absolute top-36 left-4 bg-white shadow border border-gray-300 p-2 rounded-md"
               >
-
               </Box>
             </BasicMap>
           </HStack>
         </VStack>
       </HStack>
+
+      <Modal isOpen={isOpen} onClose={onClose}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody>
+            <TableContainer>
+              <Table variant='simple'>
+                <Thead>
+                  <Tr>
+                    <Th>نام شهر</Th>
+                    <Th>تعداد</Th>
+                  </Tr>
+                </Thead>
+                <Tbody>
+                  <Tr>
+                    <Td>{countryStatis?.city}</Td>
+                    <Td>{countryStatis?.count}</Td>
+                  </Tr>
+                </Tbody>
+              </Table>
+            </TableContainer>
+          </ModalBody>
+          <ModalFooter>
+            <Button colorScheme='blue' mr={3} onClick={onClose}>
+              بستن
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
     </MainLayout >
   );
 };

@@ -29,6 +29,7 @@ import File from './pages/jud_file/file'
 import ArchiveFrame from './pages/archive_frame/archive'
 import Control from './pages/tags/control'
 import CameraCityChropleth from './pages/map/city-identity'
+import CameraCountryChropleth from './pages/map/country-identity'
 // import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
@@ -57,6 +58,7 @@ function App() {
             <Route path='/archive_frame' element={<ProtectedRoute><ArchiveFrame /></ProtectedRoute>} />
             <Route path='/report_camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} />
             <Route path='/routing-od' element={<ProtectedRoute><OdPanel type="identity" /></ProtectedRoute>} />
+            <Route path='/country-identity' element={<ProtectedRoute><CameraCountryChropleth showHealthUi={true} /></ProtectedRoute>} />
             <Route path='/city-identity' element={<ProtectedRoute><CameraCityChropleth showHealthUi={true} /></ProtectedRoute>} />
             <Route path='/file' element={<ProtectedRoute><File /></ProtectedRoute>} />
             <Route path='/sms' element={<ProtectedRoute><Info /></ProtectedRoute>} />

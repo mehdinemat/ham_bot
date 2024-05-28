@@ -25,6 +25,7 @@ const menuList = [
   { title: 'تشکیل پرونده قضایی جامعه هدف', status: true, icon: <IoDocumentAttachOutline />, link: 'file' },
   { title: 'گزارشات دوربین', icon: <IoEarth />, status: true, link: 'report_camera' },
   { title: 'نمایش حجم تردد بین مناطق شهری', icon: <IoEarth />, status: true, link: 'routing-od' },
+  { title: 'توزیع کشوری', icon: <IoEarth />, status: true, link: 'country-identity' },
   { title: 'توزیع استانی', icon: <IoEarth />, status: true, link: 'city-identity' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
