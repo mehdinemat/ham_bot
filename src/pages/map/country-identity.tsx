@@ -26,6 +26,7 @@ import {
   Td,
   TableCaption,
   TableContainer,
+  Tooltip,
 } from "@chakra-ui/react";
 import MainLayout from "../../components/ui/main-layout";
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from "use-query-params";
@@ -82,6 +83,7 @@ const CameraCountryChropleth = (props) => {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [countryStatis, setCountryStatis] = useState()
   const [filter_data, setFilter] = useState("All");
+  const [tooltipData, setTooltipData] = useState({ show: false, position: { x: 0, y: 0 }, content: '' });
 
   const [ui, setUi] = useState({
     modal_is_open: false,
@@ -180,8 +182,7 @@ const CameraCountryChropleth = (props) => {
   const handle_EachFeature = (feature, layer) => {
     const shapefileKey = feature.properties.name_en;
     const count = onlineData[shapefileKey]?.count || 0;
-
-    console.log(shapefileKey, onlineData[shapefileKey]?.count)
+    const tooltipContent = `استان: ${feature.properties.name_en}`;
     const r = count / 206;
 
     const scale = chroma.scale(["#eeeeee", "#1250e0", FILL_COLOR]);
@@ -190,10 +191,28 @@ const CameraCountryChropleth = (props) => {
       click: (e) => {
         setCountryStatis({
           ...feature.properties,
-          count,
+          count, online: data?.[shapefileKey]?.number
         })
         onOpen()
       },
+      mouseover: (event) => {
+        const layer = event.target;
+        layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: .7 });
+      
+      },
+      mouseout: (event) => {
+        const layer = event.target;
+        layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: 1 });
+       
+      },
+
+    });
+    layer.bindTooltip(tooltipContent, {
+      permanent: false,
+      direction: 'center',
+      offset: [0, -20],
+      opacity: 1,
+      className: 'leaflet-tooltip-custom'
     });
   };
 
@@ -360,12 +379,14 @@ const CameraCountryChropleth = (props) => {
                   <Tr>
                     <Th>نام شهر</Th>
                     <Th>تعداد</Th>
+                    <Th>تعداد آنلاین</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
                   <Tr>
                     <Td>{countryStatis?.name_fa}</Td>
                     <Td>{countryStatis?.count}</Td>
+                    <Td>{countryStatis?.online || 0}</Td>
                   </Tr>
                 </Tbody>
               </Table>

@@ -180,6 +180,9 @@ const CameraCityChropleth = (props) => {
     const shapefileKey = feature.properties.Name_1_En;
     const shapeCityfileKey = feature.properties.Ostan_En;
     const count = onlineData?.[shapefileKey]?.count || 0;
+
+    const tooltipContent = `شهر: ${feature.properties.Name_1_En}`;
+
     // const count = new_data[shapefileKey]?.count || 0;
     console.log(onlineData?.[shapefileKey]?.count, shapefileKey, 'this is onlinedata')
     const r = count / 190;
@@ -195,6 +198,24 @@ const CameraCityChropleth = (props) => {
         onOpen()
         event.originalEvent.stopPropagation();
       },
+      mouseover: (event) => {
+        const layer = event.target;
+        layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: 1 });
+      
+      },
+      mouseout: (event) => {
+        const layer = event.target;
+        layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: .7 });
+       
+      },
+    });
+
+    layer.bindTooltip(tooltipContent, {
+      permanent: false,
+      direction: 'center',
+      offset: [0, -20],
+      opacity: 1,
+      className: 'leaflet-tooltip-custom'
     });
   };
 
