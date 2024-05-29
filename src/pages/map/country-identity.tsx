@@ -33,6 +33,7 @@ import Headerpages from "../../components/Headerpages";
 import FilterDrawer from "../../components/FilterDrawer";
 import SubIdentity from "../../components/ui/sub-identity";
 import provinceShapefile from '../../shapefiles/ostan2.json'
+import useSWR from "swr";
 
 const FILL_COLOR = "#4278f5";
 const center = [32.1219, 56.3347];
@@ -54,6 +55,8 @@ const CameraCountryChropleth = (props) => {
     township: withDefault(StringParam, ''),
     testdata: withDefault(NumberParam, 1)
   })
+
+  const { data, isLoading } = useSWR(`/v2/stream/camera_number_manager?kind=online`)
 
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 

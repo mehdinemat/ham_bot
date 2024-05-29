@@ -1,4 +1,4 @@
-import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Select } from '@chakra-ui/react'
+import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Select, RadioGroup, Radio } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React from 'react'
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
@@ -85,11 +85,19 @@ const SubMap = () => {
                 <option style={{ background: '#1d2939' }}>قم</option>
                 <option style={{ background: '#1d2939' }}>خراسان رضوی</option> */}
         </Select>
-        <Select value={filters?.online} color={'white'} onChange={e => setFilters({ online: e.target.value })}>
+        <VStack w={'100%'} alignItems={'start'}>
+          <Text color={'white'}>وضعیت:</Text>
+          <RadioGroup as={VStack} color={'white'} pr={4} onChange={e => setFilters({ online: e })} value={filters?.online}>
+            <Radio w={'100%'} value='all'>همه</Radio>
+            <Radio w={'100%'} value='online'>آنلاین</Radio>
+            <Radio w={'100%'} value='ofline'>آفلاین</Radio>
+          </RadioGroup>
+        </VStack>
+        {/* <Select value={filters?.online} color={'white'} onChange={e => setFilters({ online: e.target.value })}>
           <option value={'all'} style={{ background: '#1d2939' }}>وضعیت</option>
           <option value={'online'} style={{ background: '#1d2939' }}>آنلاین</option>
           <option value={'ofline'} style={{ background: '#1d2939' }}>آفلاین</option>
-        </Select>
+        </Select> */}
         {/* <Input as={DebouncedInput} placeholder='نام و نام خانوادگی عامل' onChange={e => setFilters({ name: e })} />
               <Input as={DebouncedInput} placeholder='شماره موبایل عامل' onChange={e => setFilters({ phone_number: e })} />
               <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} />

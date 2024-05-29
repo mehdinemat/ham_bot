@@ -1,7 +1,7 @@
 import chroma from "chroma-js";
 import BasicMap from "../../components/map/BasicMap";
 import cityShapefile from "../../shapefiles/shahr.json";
-import { GeoJSON } from "react-leaflet";
+import { GeoJSON, Pane } from "react-leaflet";
 import useChroplethData, { CHROPLETH_CITY } from "../../components/hooks/useChroplethData";
 import { useEffect, useRef, useState } from "react";
 // import ChroplethModal from "../components/modal/ChroplethModal";
@@ -32,8 +32,10 @@ import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } f
 import Headerpages from "../../components/Headerpages";
 import FilterDrawer from "../../components/FilterDrawer";
 import SubIdentity from "../../components/ui/sub-identity";
+import provinceShapefile from '../../shapefiles/ostan2.json'
 
-const FILL_COLOR = "#4278f5";
+const FILL_COLOR = "blue";
+const FILL_COLOR2 = "green";
 const center = [32.1219, 56.3347];
 const zoom = 6;
 
@@ -180,18 +182,32 @@ const CameraCityChropleth = (props) => {
     const count = onlineData?.[shapefileKey]?.count || 0;
     // const count = new_data[shapefileKey]?.count || 0;
     console.log(onlineData?.[shapefileKey]?.count, shapefileKey, 'this is onlinedata')
-    const r = count / 206;
-    const scale = chroma.scale(["#eeeeee", "#1250e0", FILL_COLOR]);
+    const r = count / 190;
+    const scale = chroma.scale(["#eeeeee", "green", FILL_COLOR2]);
     layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: 1 });
     layer.on({
       click: (e) => {
+
         setCountryStatis({
           ...feature.properties,
           count, city: shapefileKey,
         })
         onOpen()
+        event.originalEvent.stopPropagation();
       },
     });
+  };
+
+  const handle_EachFeature2 = (feature, layer) => {
+    const shapefileKey = feature.properties.name_en;
+    const count = onlineData[shapefileKey]?.count || 0;
+
+    console.log(shapefileKey, onlineData[shapefileKey]?.count)
+    const r = count / 206;
+
+    const scale = chroma.scale(["white", "white", FILL_COLOR]);
+    layer.setStyle({ fillColor: scale(0).hex(), fillOpacity: 1 });
+
   };
 
   useEffect(() => {
@@ -224,19 +240,39 @@ const CameraCityChropleth = (props) => {
           <HStack h={'100vh'}>
             <BasicMap center={center} zoom={zoom}>
               {shapefileConfig.show_shapefiles && (
-                <GeoJSON
-                  pathOptions={{
-                    color: FILL_COLOR,
-                    weight: 1,
-                    opacity: 1,
-                  }}
-                  onEachFeature={handle_EachFeature}
-                  data={filterByProvince(
-                    cityShapefile,
-                    selection.current.selected_provice
-                  )}
-                />
+                <Pane name="geojson2" style={{ zIndex: 401 }}>
+                  <GeoJSON
+                    pathOptions={{
+                      color: FILL_COLOR,
+                      weight: 1.5,
+                      opacity: 1,
+                      fillOpacity: 1,
+
+                    }}
+                    onEachFeature={handle_EachFeature2}
+                    data={provinceShapefile}
+                  />
+                </Pane>
               )}
+
+              {shapefileConfig.show_shapefiles && (
+                <Pane name="geojson1" style={{ zIndex: 401 }}>
+                  <GeoJSON
+                    pathOptions={{
+                      color: FILL_COLOR2,
+                      weight: .4,
+                      opacity: 1, // No border opacity
+                      fillOpacity: .5
+                    }}
+                    onEachFeature={handle_EachFeature}
+                    data={filterByProvince(
+                      cityShapefile,
+                      selection.current.selected_provice
+                    )}
+                  />
+                </Pane>
+              )}
+
               {/* <ChroplethModal isOpen={ui.modal_is_open} closeModal={closeModal}>
         <div class="flex flex-col" style={{ direction: "rtl" }}>
           <div class="overflow-x-auto sm:-mx-6 lg:-mx-8">

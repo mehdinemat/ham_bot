@@ -3,8 +3,8 @@ import useSWR from "swr";
 
 export default function useRasadCameraLocations() {
 
-    const { data: dataAll, isLoading: isLoadingAll } = useSWR(`/v2/stream/camera_manager?kind=all`)
-    const { data: dataOnline, isLoading: isLoadingOnline } = useSWR(`/v2/stream/camera_manager?kind=online&is_stuck_response=true`)
+    const { data: dataAll, isLoading: isLoadingAll } = useSWR(`/v2/stream/camera_manager?kind=all`, null, { refreshInterval: 3000 })
+    const { data: dataOnline, isLoading: isLoadingOnline } = useSWR(`/v2/stream/camera_manager?kind=online&is_stuck_response=true`, null, { refreshInterval: 3000 })
 
     const cameraLocationRef = useRef({});
     const [cameraLocations, setCameraLocations] = useState({});
@@ -19,8 +19,10 @@ export default function useRasadCameraLocations() {
         setInterval(() => {
             const list = dataOnline?.data;
             if (dataOnline?.data == null) return;
+            console.log(dataOnline?.data)
             const newData = {};
             dataOnline?.data.map((obj) => {
+                console.log(obj)
                 newData[obj.camera_id] = {
                     id: obj.camera_id,
                     user_id: obj.id,
@@ -36,10 +38,10 @@ export default function useRasadCameraLocations() {
 
 
     useEffect(() => {
-        console.log(dataAll?.data)
         const list = dataAll?.data;
         if (list == null) return;
         const cameras = {};
+        console.log(dataAll?.data)
         list.map((obj) => {
             if (obj.location_offline == null) {
                 return;
@@ -55,7 +57,7 @@ export default function useRasadCameraLocations() {
         updateCameraLocations(cameras);
         // initOnlineUserData();
 
-    }, [dataAll?.data])
+    }, [isLoadingAll])
 
     useEffect(() => {
         const timeout = setTimeout(() => {
