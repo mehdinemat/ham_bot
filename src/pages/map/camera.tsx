@@ -1,4 +1,4 @@
-import { HStack, IconButton, SimpleGrid, Stack, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerOverlay, HStack, IconButton, SimpleGrid, Stack, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useRef, useState } from 'react'
 import BasicMap from '../../components/map/BasicMap';
 import SubMap from '../../components/ui/sub-map'
@@ -17,6 +17,8 @@ import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } f
 const Camera = () => {
 
     const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
+    const { isOpen: isOpenTable, onOpen: onOpenTable, onClose: onCloseTable } = useDisclosure()
+
 
     const [filters, setFilters] = useQueryParams({
         name: withDefault(StringParam, '') || '',
@@ -65,7 +67,7 @@ const Camera = () => {
                 <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فعالیت نقطه ای دوربین ها'} sidebar={<SubMap />} />
                 <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} position={'relative'} >
                     <Stack w={'100%'} pt={'20px'} position={'absolute'} zIndex={999} top={0} left={0}>
-                        <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} />
+                        <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} table={true} openTable={onOpenTable} />
                     </Stack>
                     <HStack h={'100vh'} w={'100%'} position={'relative'}>
 
@@ -132,6 +134,41 @@ const Camera = () => {
                     </HStack>
                 </VStack>
             </HStack>
+
+            <Drawer placement="left" onClose={onCloseTable} isOpen={isOpenTable} size={'xl'}>
+                <DrawerOverlay />
+                <DrawerContent>
+                    <DrawerHeader borderBottomWidth='1px'>اطلاعات</DrawerHeader>
+                    <DrawerBody>
+                        <TableContainer>
+                            <Table  variant='simple'>
+                                <Thead>
+                                    <Tr>
+                                        <Th>استان</Th>
+                                        <Th>شهر</Th>
+                                        <Th>آنلاین</Th>
+                                        <Th >آفلاین</Th>
+                                    </Tr>
+                                </Thead>
+                                <Tbody>
+                                    <Tr>
+                                        <Td>تهران</Td>
+                                        <Td></Td>
+                                        <Td>10</Td>
+                                        <Td >4</Td>
+                                    </Tr>
+                                    <Tr>
+                                        <Td>تهران</Td>
+                                        <Td>تهران</Td>
+                                        <Td>3</Td>
+                                        <Td >1</Td>
+                                    </Tr>
+                                </Tbody>
+                            </Table>
+                        </TableContainer>
+                    </DrawerBody>
+                </DrawerContent>
+            </Drawer>
         </MainLayout>
     )
 }

@@ -4,8 +4,10 @@ import { AiOutlineFilter } from "react-icons/ai";
 import { IoMenu, IoMagnet } from 'react-icons/io5';
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
 import { IoIosArrowForward } from "react-icons/io";
+import { FaTable } from "react-icons/fa";
 
-const Headerpages = ({ filterButton, title, filter = true }) => {
+const Headerpages = ({ filterButton, title, filter = true, table = false, openTable=false }) => {
+  
 
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true)
@@ -20,7 +22,15 @@ const Headerpages = ({ filterButton, title, filter = true }) => {
         <Text fontSize={'24px'}>{title}</Text>
       </HStack>
 
-     {filter && <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} mt={0} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={filterButton}>فیلتر و جستجو</Button>}
+      <HStack>
+        <HStack alignItems={'center'} textAlign={'center'}>
+          {
+            table && <IconButton icon={<FaTable />} backgroundColor={'#0F172A'} color={'white'} _hover={{ backgroundColor: 'none' }} onClick={openTable} />
+          }
+          {filter && <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={filterButton}>فیلتر و جستجو</Button>}
+        </HStack>
+
+      </HStack>
     </HStack>
   )
 }
