@@ -33,6 +33,7 @@ import Headerpages from "../../components/Headerpages";
 import FilterDrawer from "../../components/FilterDrawer";
 import SubIdentity from "../../components/ui/sub-identity";
 import provinceShapefile from '../../shapefiles/ostan2.json'
+import useSWR from "swr";
 
 const FILL_COLOR = "blue";
 const FILL_COLOR2 = "green";
@@ -55,6 +56,8 @@ const CameraCityChropleth = (props) => {
     township: withDefault(StringParam, ''),
     testdata: withDefault(NumberParam, 1)
   })
+
+  const { data, isLoading } = useSWR(`/v2/stream/camera_number_manager?kind=online`)
 
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
 
@@ -180,7 +183,7 @@ const CameraCityChropleth = (props) => {
     const shapefileKey = feature.properties.Name_1_En;
     const shapeCityfileKey = feature.properties.Ostan_En;
     const count = onlineData?.[shapefileKey]?.count || 0;
-
+    console.log(data?.[shapeCityfileKey]?.child?.[shapefileKey], shapeCityfileKey, 'this is data2')
     const tooltipContent = `شهر: ${feature.properties.Name_1_En}`;
 
     // const count = new_data[shapefileKey]?.count || 0;
@@ -193,7 +196,7 @@ const CameraCityChropleth = (props) => {
 
         setCountryStatis({
           ...feature.properties,
-          count, city: shapefileKey,
+          count, city: shapefileKey, online: data?.[shapeCityfileKey]?.child?.[shapefileKey]
         })
         onOpen()
         event.originalEvent.stopPropagation();
@@ -201,12 +204,11 @@ const CameraCityChropleth = (props) => {
       mouseover: (event) => {
         const layer = event.target;
         layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: 1 });
-      
       },
       mouseout: (event) => {
         const layer = event.target;
         layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: .7 });
-       
+
       },
     });
 
@@ -414,12 +416,14 @@ const CameraCityChropleth = (props) => {
                   <Tr>
                     <Th>نام شهر</Th>
                     <Th>تعداد</Th>
+                    <Th>آنلاین</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
                   <Tr>
                     <Td>{countryStatis?.city}</Td>
                     <Td>{countryStatis?.count}</Td>
+                    <Td>{countryStatis?.online || 0}</Td>
                   </Tr>
                 </Tbody>
               </Table>

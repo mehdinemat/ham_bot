@@ -24,6 +24,8 @@ import useFlow from "../../components/hooks/useFlow";
 
 import qomShapefile from "../../shapefiles/qom.json";
 import tehranShapefile from "../../shapefiles/tehran.json";
+import mashhadShapefile from '../../shapefiles/mashhad.json'
+import esfahanShapefile from '../../shapefiles/esfahan.json'
 import { useRef } from "react";
 import DatePicker from "react-multi-date-picker";
 import { BsCalendar2DateFill } from "react-icons/bs";
@@ -40,6 +42,12 @@ let qomLocations = qomShapefile.features.map((featuer) => {
 })
 
 let tehranLocations = tehranShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let mashhadLocations = mashhadShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let esfahanLocations = esfahanShapefile.features.map((featuer) => {
   return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
 })
 
@@ -139,6 +147,14 @@ function RenderMapContent(props) {
       case "tehran":
         locRef.current.data = [tehranShapefile];
         locRef.current.selectedLocation = tehranLocations
+        break;
+      case "mashhad":
+        locRef.current.data = [mashhadShapefile];
+        locRef.current.selectedLocation = mashhadLocations
+        break;
+      case "esfahan":
+        locRef.current.data = [esfahanShapefile];
+        locRef.current.selectedLocation = esfahanLocations
         break;
     }
     triggerApi(value);

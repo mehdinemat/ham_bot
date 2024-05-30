@@ -61,9 +61,11 @@ const SubOd = () => {
   return (
     <VStack w={'100%'} gap={'20px'}>
       <VStack w={'100%'}>
-        <Select p={1} w={'100%'} color={'white'} onChange={e => setFilters({ city: e.target.value })} className="p-1 vazir w-32">
+        <Select p={1} w={'100%'} color={'white'} onChange={e => setFilters({ city: e.target.value })} value={filters?.city} className="p-1 vazir w-32">
           <option value={"qom"} style={{ background: '#1d2939' }}>قم</option>
           <option value={"tehran"} style={{ background: '#1d2939' }}>تهران</option>
+          <option value={"mashhad"} style={{ background: '#1d2939' }}>مشهد</option>
+          <option value={"esfahan"} style={{ background: '#1d2939' }}>اصفهان</option>
         </Select>
 
       </VStack>
