@@ -21,7 +21,6 @@ const SubIdentity = ({ setFilter, filter_data, testData, showHealthUi, setTestDa
   })
 
   useEffect(() => {
-    console.log(testData)
   }, [testData])
 
   function getOstanSet() {

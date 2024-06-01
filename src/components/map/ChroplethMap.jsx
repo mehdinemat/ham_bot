@@ -21,7 +21,6 @@ const ChroplethMap = ({ data, ...props }) => {
 
     layer.on({
       click: (e) => {
-        console.log(feature);
         setParam({
           name: feature.properties.NAME_1,
           count: r.toFixed(2),

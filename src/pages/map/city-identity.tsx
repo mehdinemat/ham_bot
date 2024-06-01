@@ -150,13 +150,11 @@ const CameraCityChropleth = (props) => {
 
   function convertDataFormat(data) {
     const newFormat = {};
-    console.log(Object?.values(data)?.[1]?.child && Object?.keys(Object?.values(data)?.[1]?.child)?.[0], 'thsi is data')
     Object?.values(data)?.map((item, index) => {
       newFormat[Object?.keys(Object?.values(data)?.[index]?.child)?.[0]] = { count: item?.number, tile_ID: Object?.values(data)?.[index]?.child ? Object?.keys(Object?.values(data)?.[index]?.child)?.[0] : '', child: item?.child }
     })
     return newFormat
     // Object.values(data?.map((item, index) => {
-    //   console.log(Object.keys(data)?.[index])
     //   newFormat[item.tile_ID] = { count: item.count, tile_ID: item.tile_ID };
     // }));
 
@@ -193,11 +191,9 @@ const CameraCityChropleth = (props) => {
     const shapefileKey = feature.properties.Name_1_En;
     const shapeCityfileKey = feature.properties.Ostan_En;
     const count = onlineData?.[shapefileKey]?.count || 0;
-    console.log(data?.[shapeCityfileKey]?.child?.[shapefileKey], shapeCityfileKey, 'this is data2')
     const tooltipContent = `شهر: ${feature.properties.Name_1_En}`;
 
     // const count = new_data[shapefileKey]?.count || 0;
-    console.log(onlineData?.[shapefileKey]?.count, shapefileKey, 'this is onlinedata')
     const r = count / 190;
     const scale = chroma.scale(["#eeeeee", "green", FILL_COLOR2]);
     layer.setStyle({ fillColor: scale(r).hex(), fillOpacity: 1 });
@@ -235,7 +231,6 @@ const CameraCityChropleth = (props) => {
     const shapefileKey = feature.properties.name_en;
     const count = onlineData[shapefileKey]?.count || 0;
 
-    console.log(shapefileKey, onlineData[shapefileKey]?.count)
     const r = count / 206;
 
     const scale = chroma.scale(["white", "white", FILL_COLOR]);

@@ -112,7 +112,6 @@ const Main = () => {
               }
             </SimpleGrid>
             : <SimpleGrid columns={[1, 1, 2, 4]} spacing={4} w={'100%'}  >
-              {console.log(dataCamera?.police)}
               {
                 Array(12).fill()?.map((item, index) => (
                   <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />

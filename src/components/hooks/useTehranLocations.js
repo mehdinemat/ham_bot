@@ -19,8 +19,6 @@ const useTehranLocations = () => {
     const result = { ...state };
     getTehranOdDestResponse(id, year, month, type)
       .then(({ data }) => {
-        // console.log(data);
-        // console.log(state.route);
         // if (state.route == "origin_destination" || state.route == "destination") {
         result.odLinesDest = data;
         // } else {
@@ -28,15 +26,12 @@ const useTehranLocations = () => {
         // }
         getTehranOdOriginResponse(id, year, month, type)
           .then(({ data }) => {
-            // console.log(data);
             // if (state.route == "origin_destination" || state.route == "origin") {
             result.odLinesOrigin = data;
             // } else {
             //   result.odLinesOrigin = [];
-            //   console.log("sadadad");
             // }
 
-            console.log(result);
             setState(result);
           })
           .catch(console.log);

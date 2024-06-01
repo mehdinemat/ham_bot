@@ -52,7 +52,6 @@ export default function useChroplethData({ chropleth, status }) {
 
     getData()
       .then(({ data: resData }) => {
-        // console.log(resData);
         // const groupedData = {
         //   "آسیب کم": [],
         //   "آسیب زیاد": [],
@@ -63,7 +62,6 @@ export default function useChroplethData({ chropleth, status }) {
         //   const hijabCategory = item.hijab;
         //   groupedData[hijabCategory].push(item);
         // });
-        console.log({ data: resData })
         setState({ data: resData });
         // if (filter == "All") {
         //   setState({ data: convertDataFormat(resData.data) });
@@ -96,8 +94,6 @@ function convertDataFormat(data) {
   data.map((item) => {
     newFormat[item.tile_ID] = { count: item.count, tile_ID: item.tile_ID };
   });
-  console.log(data);
-  console.log(newFormat);
 
   return newFormat;
 }

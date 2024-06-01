@@ -53,10 +53,6 @@ const Control = () => {
   }, [allFrame])
 
 
-  useEffect(() => (
-    console.log(dataTag)
-  ), [dataTag])
-
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>

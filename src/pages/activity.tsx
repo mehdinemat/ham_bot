@@ -48,7 +48,6 @@ const Activity = () => {
 
   useEffect(() => {
     setWindowSize(window.innerWidth)
-    console.log(window.innerWidth)
   }, [])
 
   const handlePageChange = (pageNumber) => {

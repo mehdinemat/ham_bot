@@ -51,7 +51,6 @@ const RoutingMap = ({ data, ...props }) => {
 
   const handleChangeDate = (e, text) => {
     let date = e.format();
-    // console.log(date)
     if (text == "start") {
       set_start_date(date);
     } else {

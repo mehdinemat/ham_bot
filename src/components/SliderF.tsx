@@ -7,7 +7,6 @@ const colors = ['red', 'green']
 
 const SliderF = ({ item, settings, bts = false, color = '' }) => {
 
-  console.log(item, 'this is item')
 
   function getRandomInt(max) {
     return Math.floor(Math.random() * max);

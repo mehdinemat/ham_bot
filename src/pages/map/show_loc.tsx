@@ -19,12 +19,10 @@ import { useSearchParams } from 'react-router-dom';
 // }).then(res => res.data)
 
 const ShowLoc = ({ id }) => {
-  console.log(id)
   // const { data: dataCoordin, isLoading: isLoadingCoordin, error: errorCoordin } = useSWR(`/v1/camera_manager/camera_location?video_id=${id}`, { refreshInterval: 5000, populateCache: true })
   const [isMapReady, setMapReady] = useState(false);
 
   const [searchParams] = useSearchParams();
-  console.log(searchParams?.id)
   const { data: dataMultiCoordi, isLoading: isLoadingMultiCoordi, error: errorMultiCoordi } = useSWR((id || searchParams?.id) && `/v1/camera_manager/find_video_from_identity?identity_id=${id || searchParams?.id}`)
 
   const { data: dataCoordin2, isLoading: isLoadingCoordin2, error: errorCoordin2 } = useSWR(dataMultiCoordi?.data && `/v1/camera_manager/camera_location?video_id=${dataMultiCoordi?.data.toString()}`)

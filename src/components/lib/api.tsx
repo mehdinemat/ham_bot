@@ -34,7 +34,6 @@ api.interceptors.response.use(response => {
 
 // Function to fetch data using the configured Axios instance
 export const fetcher = async (url) => {
-  console.log('Fetcher is called');
   try {
     const response = await api.get(url); // Use the relative URL since baseURL is configured
     return response.data;

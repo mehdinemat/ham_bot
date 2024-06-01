@@ -13,12 +13,14 @@ import DatePicker from 'react-multi-date-picker';
 import FilterDrawer from '../../components/FilterDrawer';
 import Headerpages from '../../components/Headerpages';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
+import useSWR from 'swr';
 
 const Camera = () => {
 
     const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
     const { isOpen: isOpenTable, onOpen: onOpenTable, onClose: onCloseTable } = useDisclosure()
-
+    const { data, isLoading } = useSWR(`/v2/stream/camera_number_manager?kind=all`)
+    const { data: dataOnline, isLoading: isLoadingOnline } = useSWR(`/v2/stream/camera_number_manager?kind=online`)
 
     const [filters, setFilters] = useQueryParams({
         name: withDefault(StringParam, '') || '',
@@ -141,7 +143,7 @@ const Camera = () => {
                     <DrawerHeader borderBottomWidth='1px'>اطلاعات</DrawerHeader>
                     <DrawerBody>
                         <TableContainer>
-                            <Table  variant='simple'>
+                            <Table variant='simple'>
                                 <Thead>
                                     <Tr>
                                         <Th>استان</Th>
@@ -151,18 +153,29 @@ const Camera = () => {
                                     </Tr>
                                 </Thead>
                                 <Tbody>
-                                    <Tr>
-                                        <Td>تهران</Td>
-                                        <Td></Td>
-                                        <Td>10</Td>
-                                        <Td >4</Td>
-                                    </Tr>
-                                    <Tr>
-                                        <Td>تهران</Td>
-                                        <Td>تهران</Td>
-                                        <Td>3</Td>
-                                        <Td >1</Td>
-                                    </Tr>
+                                    {data && Object.keys(data)?.map((item) => (
+                                        <>
+                                            <Tr>
+                                                <Td>{item}</Td>
+                                                <Td></Td>
+                                                <Td >{dataOnline?.[item]?.number}</Td>
+                                                <Td>{data?.[item]?.number - (dataOnline?.[item]?.number || 0)}</Td>
+                                            </Tr>
+                                            {
+                                                Object.keys(data?.[item]?.child)?.map((it) => (
+                                                    <Tr>
+                                                        <Td>{item}</Td>
+                                                        <Td>{it}</Td>
+                                                        <Td >{dataOnline?.[item]?.child?.[it]}</Td>
+                                                        <Td>{data?.[item]?.child?.[it] - (dataOnline?.[item]?.child?.[it] || 0)}</Td>
+                                                    </Tr>
+                                                ))
+                                            }
+
+                                        </>
+                                        // data?.[item]
+                                    ))}
+
                                 </Tbody>
                             </Table>
                         </TableContainer>

@@ -56,7 +56,6 @@ const Archive = () => {
 
   useEffect(() => {
     setWindowSize(window.innerWidth)
-    console.log(window.innerWidth)
   }, [])
 
 

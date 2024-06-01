@@ -26,6 +26,9 @@ import qomShapefile from "../../shapefiles/qom.json";
 import tehranShapefile from "../../shapefiles/tehran.json";
 import mashhadShapefile from '../../shapefiles/mashhad.json'
 import esfahanShapefile from '../../shapefiles/esfahan.json'
+import babolShapefile from '../../shapefiles/babol.json'
+import shirazShapefile from '../../shapefiles/shiraz.json'
+import qazvinShapefile from '../../shapefiles/qazvin.json'
 import { useRef } from "react";
 import DatePicker from "react-multi-date-picker";
 import { BsCalendar2DateFill } from "react-icons/bs";
@@ -48,6 +51,15 @@ let mashhadLocations = mashhadShapefile.features.map((featuer) => {
   return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
 })
 let esfahanLocations = esfahanShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let babolLocation = babolShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let shirazLocation = shirazShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let qazvinLocation = qazvinShapefile.features.map((featuer) => {
   return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
 })
 
@@ -97,7 +109,7 @@ const OdPanel = (props) => {
             </HStack>
           </VStack>
         </HStack>
-        
+
       </MainLayout>
       {/* </LayoutMap> */}
     </>
@@ -157,12 +169,23 @@ function RenderMapContent(props) {
         locRef.current.data = [esfahanShapefile];
         locRef.current.selectedLocation = esfahanLocations
         break;
+      case "babol":
+        locRef.current.data = [babolShapefile];
+        locRef.current.selectedLocation = babolLocation
+        break;
+      case "shiraz":
+        locRef.current.data = [shirazShapefile];
+        locRef.current.selectedLocation = shirazLocation
+        break;
+      case "qazvin":
+        locRef.current.data = [qazvinShapefile];
+        locRef.current.selectedLocation = qazvinLocation
+        break;
     }
     triggerApi(value);
   }, [filters.city])
 
   const handle_markerClick = ({ center, featuer }) => {
-    // alert("X")
     loadOdLines(featuer);
   };
 

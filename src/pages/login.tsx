@@ -33,7 +33,6 @@ export default function Login() {
   const { register, setValue, getValues, handleSubmit } = useForm()
 
   useEffect(() => {
-    console.log(data)
     if (data?.data?.token) {
       localStorage.setItem('tokencameratracker', data?.data?.token)
       navigate("/archive");
@@ -49,7 +48,6 @@ export default function Login() {
   }, [data])
 
   const handleSendForm = (e) => {
-    console.log(e)
     login(e)
   }
 

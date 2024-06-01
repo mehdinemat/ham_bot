@@ -116,12 +116,10 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     triggerPriority({ id: e })
   }
   const handleDelete = e => {
-    // console.log(e, 'this is e')
     triggerDelete({ video_id: e })
   }
 
   const handleContention = (e, contention) => {
-    console.log('this is contention')
     contentionArchive({ id: e, contention })
   }
 

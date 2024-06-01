@@ -14,7 +14,6 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
       it?.method == 'alavi'
     ))?.identities.length > 0 ?
       <Slider {...settings} >
-        {console.log(item?.identification_result)}
         {
           item?.identification_result?.find((it) => (
             it?.method == 'alavi'

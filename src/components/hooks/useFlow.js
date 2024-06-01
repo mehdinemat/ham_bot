@@ -65,9 +65,7 @@ function useFlow({ type, locations }) {
         const odLinesOrigin = [];
 
         flowData.map(({ destination, origin, flow }) => {
-            // console.log(feature.properties);
             const key = feature.properties.INDEX25000;
-            console.log(feature.properties);
             // alert(JSON.stringify({
             //     key,
             //     destination,

@@ -60,7 +60,6 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
   };
 
   useEffect(() => {
-    console.log(dataPdf)
     dataPdf?.urls?.map((item) => (
       window.open(item)
     ))
@@ -159,7 +158,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                   </HStack>
                 </VStack>
               </TabPanel>
-              <TabPanel p={0}>{console.log(userTarget, item)}
+              <TabPanel p={0}>
                 <SliderComponent item={userTarget?.find((val) => (val.elastic_id == item?.video_id))} settings={settingsVid} type={'vid'} />
                 <VStack h={'100%'} mt={'5px'}>
                   <HStack w={'100%'} alignItems={'center'} textAlign={'start'} dir='rtl' justifyContent={'center'}>

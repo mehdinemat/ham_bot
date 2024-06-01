@@ -15,14 +15,11 @@ export default function useRasadCameraLocations() {
     }
 
     useEffect(() => {
-        console.log(dataOnline?.data, 'this is online')
         setInterval(() => {
             const list = dataOnline?.data;
             if (dataOnline?.data == null) return;
-            console.log(dataOnline?.data)
             const newData = {};
             dataOnline?.data.map((obj) => {
-                console.log(obj)
                 newData[obj.camera_id] = {
                     id: obj.camera_id,
                     user_id: obj.id,
@@ -41,7 +38,6 @@ export default function useRasadCameraLocations() {
         const list = dataAll?.data;
         if (list == null) return;
         const cameras = {};
-        console.log(dataAll?.data)
         list.map((obj) => {
             if (obj.location_offline == null) {
                 return;

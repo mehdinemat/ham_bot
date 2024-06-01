@@ -65,12 +65,10 @@ function BasicMap(props) {
     // if (centerRef.current[0] != null && centerRef.current[0][0] == props.center[0] && centerRef.current[0][1] == props.center[1]) return;
     const view = [props.center || [29.606022, 52.537804], props.zoom || 4];
     centerRef.current = view;
-    // console.log({view});
     mapRef.current.setView(...view);
   }, [props.center]);
 
   const handleTest = () => {
-    // console.log(params)
     // loadOdLines(params.id, params.year, params.month, params.type);
   };
 

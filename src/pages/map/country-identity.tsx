@@ -140,13 +140,11 @@ const CameraCountryChropleth = (props) => {
 
   function convertDataFormat(data) {
     const newFormat = {};
-    console.log(Object?.values(data)?.map((item, index) => (Object?.keys(data)?.[index])), 'thsi is data')
     Object?.values(data)?.map((item, index) => {
       newFormat[Object?.keys(data)?.[index]] = { count: item?.number, tile_ID: Object?.keys(data)?.[index] }
     })
     return newFormat
     // Object.values(data?.map((item, index) => {
-    //   console.log(Object.keys(data)?.[index])
     //   newFormat[item.tile_ID] = { count: item.count, tile_ID: item.tile_ID };
     // }));
 
