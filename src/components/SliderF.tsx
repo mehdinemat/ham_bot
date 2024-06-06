@@ -7,6 +7,7 @@ const colors = ['red', 'green']
 
 const SliderF = ({ item, settings, bts = false, color = '' }) => {
 
+  console.log(item, 'this is item')
 
   function getRandomInt(max) {
     return Math.floor(Math.random() * max);
@@ -22,7 +23,8 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
             it?.method == "findface"
           ))?.identities?.map((iden, index) => (
             <Box h="100%" w={'100%'} key={index}>
-              <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
+              <VStack justifyContent={'space-between'} h={'200px'} w={'100%'} borderRadius="md"
+                >
                 <Image
                   height="100px"
                   border="1px"
@@ -30,8 +32,12 @@ const SliderF = ({ item, settings, bts = false, color = '' }) => {
                   w="80px"
                   fit="fill"
                   src={iden?.image_url}
-                  alt="Green double couch with wooden legs"
-                  borderRadius="md"
+                  sx={{
+                    transition: 'transform 0.2s ease-in-out',
+                    '&:hover': {
+                      transform: 'scale(1.4)',  // 10% zoom on hover
+                    },
+                  }}
                 />
                 <VStack gap={0} mt={'40px'}>
                   <HStack w={'100%'}>

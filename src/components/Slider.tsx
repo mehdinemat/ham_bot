@@ -1,4 +1,4 @@
-import { Box, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react'
+import { Box, HStack, Image, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Stack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import Slider from "react-slick";
 
@@ -17,8 +17,8 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
         {
           item?.identification_result?.find((it) => (
             it?.method == 'alavi'
-          ))?.identities?.map((iden) => (
-            <Box h="80%">
+          ))?.identities?.map((iden , index) => (
+            <Box h="80%" key={index}>
               <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
                 <Image
                   height="100px"
@@ -29,6 +29,12 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
                   src={iden?.image_url}
                   alt="Green double couch with wooden legs"
                   borderRadius="md"
+                  sx={{
+                    transition: 'transform 0.2s ease-in-out',
+                    '&:hover': {
+                      transform: 'scale(1.4)',  // 10% zoom on hover
+                    },
+                  }}
                 />
                 <VStack gap={0}>
                   <HStack w={'100%'}>
