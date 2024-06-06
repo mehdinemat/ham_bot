@@ -29,6 +29,11 @@ import esfahanShapefile from '../../shapefiles/esfahan.json'
 import babolShapefile from '../../shapefiles/babol.json'
 import shirazShapefile from '../../shapefiles/shiraz.json'
 import qazvinShapefile from '../../shapefiles/qazvin.json'
+import zanjanShapefile from '../../shapefiles/zanjan.json'
+import oromieShapefile from '../../shapefiles/oromie.json'
+import kermanShapefile from '../../shapefiles/kerman.json'
+import yazdShapefile from '../../shapefiles/yazd.json'
+import hamedanShapefile from '../../shapefiles/hamedan.json'
 import { useRef } from "react";
 import DatePicker from "react-multi-date-picker";
 import { BsCalendar2DateFill } from "react-icons/bs";
@@ -60,6 +65,21 @@ let shirazLocation = shirazShapefile.features.map((featuer) => {
   return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
 })
 let qazvinLocation = qazvinShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let zanjanLocation = zanjanShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let oromieLocation = oromieShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let kermanLocation = kermanShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let yazdLocation = yazdShapefile.features.map((featuer) => {
+  return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
+})
+let hamedanLocation = hamedanShapefile.features.map((featuer) => {
   return { center: centerOf(featuer.geometry.coordinates[0]), featuer }
 })
 
@@ -180,6 +200,26 @@ function RenderMapContent(props) {
       case "qazvin":
         locRef.current.data = [qazvinShapefile];
         locRef.current.selectedLocation = qazvinLocation
+        break;
+      case "zanjan":
+        locRef.current.data = [zanjanShapefile];
+        locRef.current.selectedLocation = zanjanLocation
+        break;
+      case "oromie":
+        locRef.current.data = [oromieShapefile];
+        locRef.current.selectedLocation = oromieLocation
+        break;
+      case "kerman":
+        locRef.current.data = [kermanShapefile];
+        locRef.current.selectedLocation = kermanLocation
+        break;
+      case "yazd":
+        locRef.current.data = [yazdShapefile];
+        locRef.current.selectedLocation = yazdLocation
+        break;
+      case "hamedan":
+        locRef.current.data = [hamedanShapefile];
+        locRef.current.selectedLocation = hamedanLocation
         break;
     }
     triggerApi(value);

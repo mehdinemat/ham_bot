@@ -25,24 +25,12 @@ const SubFrame = () => {
       {/* <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text> */}
       <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
         <TabList gap={'10px'}>
-          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>فیلترها</Tab>
+          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>جامعه هدف</Tab>
         </TabList>
 
         <TabPanels >
-          <TabPanel px={0}>
-            <VStack >
-              <Text textAlign={'start'} w={'100%'} mt={'0px'}>جستجو:</Text>
-              <Input placeholder='نام و نام خانوادگی عامل' as={DebouncedInput} onChange={e => setFilters({ name: e })} size={'sm'} />
-              <Input placeholder='شماره موبایل عامل' as={DebouncedInput} onChange={e => setFilters({ agent_phone_number: e })} size={'sm'} />
-              <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} size={'sm'} />
-              <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} size={'sm'} />
-              <Input as={DebouncedInput} placeholder='استان یا شهرستان عامل' onChange={e => setFilters({ city: e })} size={'sm'} />
-
-
-            </VStack>
-          </TabPanel>
           <TabPanel>
             <VStack>
               <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
@@ -157,6 +145,18 @@ const SubFrame = () => {
                   </Accordion>
                 </HStack>
               </VStack>
+            </VStack>
+          </TabPanel>
+          <TabPanel px={0}>
+            <VStack >
+              <Text textAlign={'start'} w={'100%'} mt={'0px'}>جستجو:</Text>
+              <Input placeholder='نام و نام خانوادگی عامل' as={DebouncedInput} onChange={e => setFilters({ name: e })} size={'sm'} />
+              <Input placeholder='شماره موبایل عامل' as={DebouncedInput} onChange={e => setFilters({ agent_phone_number: e })} size={'sm'} />
+              <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} size={'sm'} />
+              <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} size={'sm'} />
+              <Input as={DebouncedInput} placeholder='استان یا شهرستان عامل' onChange={e => setFilters({ city: e })} size={'sm'} />
+
+
             </VStack>
           </TabPanel>
           <TabPanel>

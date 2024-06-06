@@ -69,6 +69,11 @@ const SubOd = () => {
           <option value={"babol"} style={{ background: '#1d2939' }}>بابل</option>
           <option value={"shiraz"} style={{ background: '#1d2939' }}>شیراز</option>
           <option value={"qazvin"} style={{ background: '#1d2939' }}>قزوین</option>
+          <option value={"zanjan"} style={{ background: '#1d2939' }}>زنجان</option>
+          <option value={"oromie"} style={{ background: '#1d2939' }}>ارومیه</option>
+          <option value={"kerman"} style={{ background: '#1d2939' }}>کرمان</option>
+          <option value={"yazd"} style={{ background: '#1d2939' }}>یزد</option>
+          <option value={"hamedan"} style={{ background: '#1d2939' }}>همدان</option>
         </Select>
 
       </VStack>

@@ -26,7 +26,7 @@ const settings = {
   focusOnSelect: true,
   arrows: false,
   variableWidth: false,
-  rtl: true,
+  rtl: false,
 };
 
 const cdn = 'https://cdn.d.aiengines.ir/'
@@ -143,8 +143,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </Grid>
           : filters?.findface
             ? <Grid
-              templateAreas={`"main main frame alavi alavi alavi find find find"
-                            "main main rezo alavi alavi alavi find find find"`}
+              templateAreas={`"main main frame find find find alavi alavi alavi"
+                            "main main rezo find find find alavi alavi alavi"`}
               templateRows='repeat(6, 1fr)'
               templateColumns='repeat(9, 1fr)'
               gap={1}
@@ -203,16 +203,6 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
               </GridItem>}
-              <GridItem area={'alavi'} px={'20px'}>
-                {(!filters?.detect && !!filters?.alavi) && <Stack
-                  height={'30px'} pt={'20px'} pb={'10px'}>
-                  <Text color={'black'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
-                </Stack>}
-                {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
-                  {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
-                </Stack>}
-
-              </GridItem>
               <GridItem area={'find'} px={'20px'}>
                 {(!filters?.detect && !!filters?.findface) && <Stack
                   height={'30px'} pt={'20px'} pb={'10px'}>
@@ -223,6 +213,17 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
                 </Stack>}
               </GridItem>
+              <GridItem area={'alavi'} px={'20px'}>
+                {(!filters?.detect && !!filters?.alavi) && <Stack
+                  height={'30px'} pt={'20px'} pb={'10px'}>
+                  <Text color={'black'} w={'100%'} textAlign={'start'} >مدل علوی:</Text>
+                </Stack>}
+                {(!filters?.detect && !!filters?.alavi) && <Stack className="slider-container" h="calc(100% - 30px)"  >
+                  {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+                </Stack>}
+
+              </GridItem>
+
             </Grid>
             : <Grid
               templateAreas={`"main main frame""main main rezo"`}

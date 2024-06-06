@@ -136,7 +136,6 @@ const Camera = () => {
                     </HStack>
                 </VStack>
             </HStack>
-
             <Drawer placement="left" onClose={onCloseTable} isOpen={isOpenTable} size={'xl'}>
                 <DrawerOverlay />
                 <DrawerContent>
@@ -149,7 +148,7 @@ const Camera = () => {
                                         <Th>استان</Th>
                                         <Th>شهر</Th>
                                         <Th>آنلاین</Th>
-                                        <Th >آفلاین</Th>
+                                        <Th>آفلاین</Th>
                                     </Tr>
                                 </Thead>
                                 <Tbody>
@@ -171,11 +170,8 @@ const Camera = () => {
                                                     </Tr>
                                                 ))
                                             }
-
                                         </>
-                                        // data?.[item]
                                     ))}
-
                                 </Tbody>
                             </Table>
                         </TableContainer>

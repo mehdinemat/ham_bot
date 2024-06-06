@@ -22,7 +22,9 @@ const Tagged = () => {
     date: withDefault(StringParam, ''),
     page: withDefault(NumberParam, 1),
     option: withDefault(BooleanParam, 1),
-    menu: withDefault(BooleanParam, true)
+    menu: withDefault(BooleanParam, true),
+    force_analyze: withDefault(BooleanParam, false),
+    sort_field: withDefault(StringParam, '')
   })
 
   const [params, setParams] = useState('')
@@ -34,7 +36,9 @@ const Tagged = () => {
       phone_number: filters?.phone_number || '',
       id: filters?.id || '',
       date: filters?.date || '',
-      page: filters?.page
+      page: filters?.page,
+      force_analyze: filters?.force_analyze || false,
+      sort_field: filters?.sort_field || 'created_at'
     })
   }, [filters])
 
