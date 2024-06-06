@@ -31,8 +31,9 @@ const createConfirmContention = (url, { arg: { id, contention, ...data } = {} } 
     }
   })
 
-const postRequest = (url, { arg: { id, ...data } }) => {
-  axios.post(BASE_URL + url + (id ? `?video_id=${id}` : ''), null, {
+const postRequest = (url, { arg: { media_path, sql_id, stream_id, ...data } }) => {
+  // console.log(media_path, sql_id, stream_id)
+  axios.post(BASE_URL + url + `?media_path=${media_path}&sql_id=${sql_id}&stream_id=${stream_id}`, null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -112,8 +113,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     confirmArchive({ id })
   }
 
-  const handlePriority = (e) => {
-    triggerPriority({ id: e })
+  const handlePriority = ({ media_path, sql_id, stream_id }) => {
+    triggerPriority({ media_path: media_path, sql_id: sql_id, stream_id: stream_id })
   }
   const handleDelete = e => {
     triggerDelete({ video_id: e })
@@ -159,7 +160,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
             </VStack>
             {type != 'tagged' ? <VStack w={'100%'}>
               <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2}>
-                <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority(item?.id)}> پردازش سریع</Button>
+                <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })}> پردازش سریع</Button>
                 <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} >تایید</Button>
                 <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)}>حذف</Button>
                 <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(cdn + item?.media_path)}>دانلود</Button>
