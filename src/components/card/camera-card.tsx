@@ -131,7 +131,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         {type == 'archive' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.media_path} />}
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item?.camera_id}.m3u8`} />}
         {type == 'external' && <img width={'300'} height={'230'} id={id} />}
-        {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.media_path} />}
+        {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.proc_path} />}
         {type == 'image' && <Box position={'relative'}>
           <Image src={`https://cdn.d.aiengines.ir/bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
           <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
