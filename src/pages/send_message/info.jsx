@@ -115,10 +115,11 @@ const Info = () => {
                         <Th textColor={'black'}>نام</Th>
                         <Th textColor={'black'}>نام خانوادگی</Th>
                         <Th textColor={'black'}>کدملی</Th>
-                        <Th textColor={'black'}>آدرس</Th>
+                        <Th textColor={'black'}>شماره تلفن</Th>
+                        <Th textColor={'black'}>آدرس منزل</Th>
                         <Th textColor={'black'}>متن پیامک</Th>
                         <Th textColor={'black'}>آدرس محل کار</Th>
-                        <Th textColor={'black'}>شماره تلفن</Th>
+                        <Th textColor={'black'}>تایید BTS</Th>
                       </Tr>
                     </Thead>
                     <Tbody>
@@ -128,10 +129,11 @@ const Info = () => {
                           <Td textColor={'black'}>{item?.first_name}</Td>
                           <Td textColor={'black'}>{item?.last_name}</Td>
                           <Td textColor={'black'}>{item?.national_number}</Td>
+                          <Td textColor={'black'}>{item?.phone_number}</Td>
                           <Td textColor={'black'}>{item?.address}</Td>
                           <Td textColor={'black'}>پیامک کشف حجاب</Td>
                           <Td textColor={'black'}>{item?.work_address}</Td>
-                          <Td textColor={'black'}>{item?.phone_number}</Td>
+                          <Td textColor={'black'}>true</Td>
                         </Tr>
                       ))}
                     </Tbody>
