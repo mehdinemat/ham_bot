@@ -27,8 +27,6 @@ const settings = {
   arrows: false,
   variableWidth: false,
   rtl: false,
-  swipe: false,
-  draggable: false
 };
 
 const cdn = 'https://cdn.d.aiengines.ir/'
