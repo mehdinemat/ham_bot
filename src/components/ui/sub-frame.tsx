@@ -105,8 +105,8 @@ const SubFrame = () => {
                         <AccordionButton px={0} py={0} alignItems={'center'} justifyContent={'center'}>
                           <Box>
                             <Checkbox isChecked={(filters.alavi && filters?.findface)} onChange={(e) => {
-                              if (e.target.checked) { setFilters({ alavi: true, findface: true }) } else {
-                                setFilters({ alavi: false, findface: false })
+                              if (e.target.checked) { setFilters({ alavi: true, findface: true, shahrood: true }) } else {
+                                setFilters({ alavi: false, findface: false, shahrood: false })
                               }
                             }} ></Checkbox>
                           </Box>
