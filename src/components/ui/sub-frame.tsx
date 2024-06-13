@@ -16,7 +16,8 @@ const SubFrame = () => {
     option: withDefault(BooleanParam, 1),
     agent_phone_number: withDefault(StringParam, ''),
     name: withDefault(StringParam, ''),
-    has_identity: withDefault(BooleanParam, false)
+    has_identity: withDefault(BooleanParam, false),
+    shahrood: withDefault(BooleanParam, false)
 
   })
 
@@ -137,7 +138,13 @@ const SubFrame = () => {
                           <Text fontSize={'xs'}>مدل پیدا کردن چهره</Text>
                         </HStack>
                         <HStack>
-                          <Checkbox> </Checkbox>
+                          <Checkbox isChecked={filters?.shahrood} onChange={(e) => {
+                            if (e.target.checked) {
+                              setFilters({ shahrood: true })
+                            } else {
+                              setFilters({ shahrood: false })
+                            }
+                          }}> </Checkbox>
                           <Text fontSize={'xs'}>دانشگاه شاهرود</Text>
                         </HStack>
                       </AccordionPanel>

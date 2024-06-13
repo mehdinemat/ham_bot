@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast , Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -12,6 +12,7 @@ import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-quer
 import { Link } from 'react-router-dom';
 import SliderComponent from '../../components/Slider'
 import SliderF from '../../components/SliderF'
+import SliderShahrood from '../../components/SliderShahrood'
 import useSWRMutation from 'swr/mutation';
 import { BASE_URL } from '../../api';
 import axios from 'axios';
@@ -61,7 +62,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
     findface: withDefault(BooleanParam, false),
     alavi: withDefault(BooleanParam, false),
     detect: withDefault(BooleanParam, false),
-    resolution: withDefault(BooleanParam, false)
+    resolution: withDefault(BooleanParam, false),
+    shahrood: withDefault(BooleanParam, false)
 
   })
 
@@ -144,11 +146,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           : filters?.findface
             ? <Grid
               templateAreas={`"main main frame find find find alavi alavi alavi"
-                            "main main rezo find find find alavi alavi alavi"`}
+                            "main main rezo find find find alavi alavi alavi"
+                            "shahrod shahrod shahrod shahrod2 shahrod2 shahrod2 shahrod3 shahrod3 shahrod3"`}
               templateRows='repeat(6, 1fr)'
               templateColumns='repeat(9, 1fr)'
               gap={1}
-              h={'300px'}
+              h={'600px'}
               w={'100%'}
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
@@ -222,6 +225,16 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   {item?.identification_result ? <SliderComponent item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
                 </Stack>}
 
+              </GridItem>
+              <GridItem area={'shahrod'} px={'20px'}>
+                {(!filters?.detect && !!filters?.shahrood) && <Stack
+                  height={'30px'} pt={'20px'} pb={'10px'}>
+                  <Text color={'black'} w={'100%'} textAlign={'start'} >مدل شاهرود:</Text>
+                </Stack>}
+                {(!filters?.detect && !!filters?.shahrood) && <Stack className="slider-container" h="calc(100% - 30px)" >
+                  {item?.identification_result ? <SliderShahrood item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+
+                </Stack>}
               </GridItem>
 
             </Grid>
