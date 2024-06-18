@@ -74,6 +74,20 @@ const SubOd = () => {
           <option value={"kerman"} style={{ background: '#1d2939' }}>کرمان</option>
           <option value={"yazd"} style={{ background: '#1d2939' }}>یزد</option>
           <option value={"hamedan"} style={{ background: '#1d2939' }}>همدان</option>
+          <option value={"semnan"} style={{ background: '#1d2939' }}>سمنان</option>
+          <option value={"kermanshah"} style={{ background: '#1d2939' }}>کرمانشاه</option>
+          <option value={"zahedan"} style={{ background: '#1d2939' }}>زاهدان</option>
+          <option value={"ahvaz"} style={{ background: '#1d2939' }}>اهواز</option>
+          <option value={"arak"} style={{ background: '#1d2939' }}>اراک</option>
+          <option value={"sari"} style={{ background: '#1d2939' }}>ساری</option>
+          <option value={"borojerd"} style={{ background: '#1d2939' }}>بروجرد</option>
+          <option value={"sabzvar"} style={{ background: '#1d2939' }}>سبزوار</option>
+          <option value={"kashan"} style={{ background: '#1d2939' }}>کاشان</option>
+          <option value={"rasht"} style={{ background: '#1d2939' }}>رشت</option>
+          <option value={"ilam"} style={{ background: '#1d2939' }}>ایلام</option>
+          <option value={"shahrkord"} style={{ background: '#1d2939' }}>شهرکرد</option>
+          <option value={"khoi"} style={{ background: '#1d2939' }}>خوی</option>
+          <option value={"bojnord"} style={{ background: '#1d2939' }}>بجنورد</option>
         </Select>
 
       </VStack>

@@ -15,7 +15,7 @@ function Player1({ src, auth: { user, pass } = {} }) {
     width={'100%'}
     onPlay={() => play(src, videoRef)}
     autoPlay={true}
-  />;
+  />
 }
 
 export default Player1;
