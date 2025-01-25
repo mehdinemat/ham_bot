@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
-import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause } from "react-icons/io5";
+import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
 import { IoMdLocate } from "react-icons/io";
 import { Link } from 'react-router-dom';
@@ -15,6 +15,7 @@ import Player1 from '../player1';
 import useSWR from 'swr';
 import { BASE_URL } from '../../api';
 import { FaArrowsRotate } from 'react-icons/fa6';
+import { FaGlasses, FaHatCowboy, FaPenAlt } from 'react-icons/fa';
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
@@ -260,9 +261,14 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
                 <Text color={'black'}>نام عامل:</Text>
                 <Text color={'black'}>{item?.name} {item?.family}</Text>
               </HStack>
-              <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+              <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
                 <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
                 <Text textColor={'black'} fontSize={'xs'}>{(item?.phone_number || '' + ' | ' + item?.bina_camera_id || '')}</Text>
+                {item?.device_info?.device_type == 'کلاه' ? <FaHatCowboy fontSize={'20px'} />
+                  : item?.device_info?.device_type == 'موبایل' ?
+                    <IoPhonePortraitOutline fontSize={'20px'} /> : item?.device_info?.device_type == 'ماژیک' ?
+                      <FaPenAlt fontSize={'20px'} /> : item?.device_info?.device_type == 'عینک' ?
+                        <FaGlasses fontSize={'20px'} /> : ''}
               </HStack>
               <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
                 <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
