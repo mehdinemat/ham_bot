@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid } from '@chakra-ui/react'
+import React, { useEffect, useRef, useState } from 'react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
-import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline } from "react-icons/io5";
+import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
 import { IoMdLocate } from "react-icons/io";
 import { Link } from 'react-router-dom';
@@ -14,6 +14,7 @@ import ReactPlayer from 'react-player';
 import Player1 from '../player1';
 import useSWR from 'swr';
 import { BASE_URL } from '../../api';
+import { FaArrowsRotate } from 'react-icons/fa6';
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
@@ -47,6 +48,7 @@ const deleteRequest = (url, { arg: { video_id } }) => {
     }
   })
 }
+
 
 
 
@@ -124,11 +126,123 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     contentionArchive({ id: e, contention })
   }
 
+
+
+  const videoRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volume, setVolume] = useState(1);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const [rotate, setRotate] = useState(item?.device_info?.rotate)
+
+  const handlePlayPause = () => {
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleVolumeChange = (e) => {
+    const volume = parseFloat(e.target.value);
+    videoRef.current.volume = volume;
+    setVolume(volume);
+  };
+
+  const handleSeek = (e) => {
+    console.log(e.target.value)
+    const time = parseFloat(e.target.value);
+    videoRef.current.seekTo(time * 60, 'seconds');
+
+    setCurrentTime(time * 60);
+  };
+
+  const handleTimeUpdate = () => {
+    setCurrentTime(videoRef.current.currentTime);
+  };
+
+  const handleDuration = (duration) => {
+    setDuration(duration);
+    console.log('Video duration:', duration);
+  };
+
+  const handlePlay = () => setIsPlaying(true);
+  const handlePause = () => setIsPlaying(false);
+
+  const handleRotate = () => {
+    setRotate(rotate + 90)
+  }
+
+  const handleProgress = (state) => {
+    setCurrentTime(state.playedSeconds);
+    console.log('Current time:', state.playedSeconds);
+  };
+
+  useEffect(() => {
+    console.log(duration, currentTime)
+  }, [duration, currentTime])
+
   return (
     <Card maxW='lg' backgroundColor="white">
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
         {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
-        {type == 'archive' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.media_path} />}
+        {type == 'archive' &&
+          <div style={{ position: 'relative', width: '300px', maxWidth: '500px', margin: '0 auto' }}>
+            <div
+              style={{
+                width: '100%',
+                height: 'auto',
+                transform: `rotate(${rotate}deg)`,
+                transformOrigin: 'center center',
+              }}
+            >
+              <ReactPlayer ref={videoRef} onProgress={handleProgress}
+                playing={isPlaying} onDuration={handleDuration} width={'300px'} height={'300px'} onTimeUpdate={handleTimeUpdate}
+
+                style={{ width: '100%', height: 'auto' }} url={cdn + item?.media_path} />
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginTop: '10px',
+              }}
+            >
+              <VStack w={'100%'}>
+
+                {/* <Slider min={0} max={duration} step={1} value={currentTime}>
+                  <SliderTrack bg='red.100'>
+                    <SliderFilledTrack bg='tomato' />
+                  </SliderTrack>
+                  <SliderThumb boxSize={6} />
+                  
+                </Slider> */}
+                <input
+                  type="range"
+                  min="0"
+                  max={duration * 60}
+                  value={currentTime}
+                  step="0.1"
+                />
+                <HStack w={'100%'} justifyContent={'space-between'} position={'relative'}>
+                  <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'}>{duration?.toFixed(2).replace('.', ':')}</Text>
+                  <HStack>
+                    {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} /> :
+                      <IconButton icon={<IoPause />} onClick={handlePause} />}
+                    <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} />
+                  </HStack>
+                  <Text fontWeight={'bold'} fontSize={'xs'}></Text>
+                </HStack>
+              </VStack>
+
+            </div>
+          </div>
+        }
+
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item?.camera_id}.m3u8`} />}
         {type == 'external' && <img width={'300'} height={'230'} id={id} />}
         {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.proc_path} />}

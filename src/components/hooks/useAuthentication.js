@@ -1,10 +1,10 @@
-import jwt from 'jwt-decode'
-import { login } from "../api";
-import { useDispatch, useSelector } from 'react-redux';
+import jwt from 'jwt-decode';
 import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
+import { login } from "../api";
 import { updateUserInfo } from '../redux/actions';
 import { NotificationController } from '../utils/notificationController';
-import { useNavigate } from 'react-router';
 
 export default function useAuthentication() {
 

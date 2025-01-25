@@ -5,14 +5,13 @@ import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, I
 import { IoIosArrowDown, IoMdPricetags } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
-import { useHistory, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
 import { FaFilter } from "react-icons/fa";
 import { AiOutlineBank, AiOutlineTag } from "react-icons/ai";
 import { FaCommentSms } from "react-icons/fa6";
 
 const menuList = [
-
   { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
   { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
   { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
@@ -35,7 +34,6 @@ const menuList = [
 ]
 
 const MainLayout = ({ children }) => {
-
   const [filters, setFilters] = useQueryParams({
     option: withDefault(BooleanParam, 1),
     setting: withDefault(BooleanParam, 0),
@@ -52,12 +50,10 @@ const MainLayout = ({ children }) => {
 
   useEffect(() => {
     const token = localStorage.getItem('tokencameratracker')
-
     if (!token) {
       navigate('/login')
     }
   }, [navigate])
-
 
   return (
     <Stack h={'100vh'} overflowY={'auto'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} backgroundColor={'#f1f5f9'} >
@@ -82,7 +78,6 @@ const MainLayout = ({ children }) => {
         <VStack alignItems={'center'} justifyContent={'space-between'} h={'92%'} w={'100%'} >
 
           <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-
             {
               menuList?.map((item) => (
                 <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
@@ -110,7 +105,6 @@ const MainLayout = ({ children }) => {
         </VStack>
       </Box >
       {children}
-      {/* <Outlet /> */}
     </Stack>
   )
 }
