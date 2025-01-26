@@ -186,6 +186,18 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     console.log(duration, currentTime)
   }, [duration, currentTime])
 
+  function toHHMMSS(totalSeconds) {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    const hoursString = hours.toString().padStart(2, '0');
+    const minutesString = minutes.toString().padStart(2, '0');
+    const secondsString = seconds.toString().padStart(2, '0');
+
+    return `${hoursString}:${minutesString}:${secondsString}`;
+  }
+
   return (
     <Card maxW='lg' backgroundColor="white">
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
@@ -214,14 +226,6 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
               }}
             >
               <VStack w={'100%'}>
-
-                {/* <Slider min={0} max={duration} step={1} value={currentTime}>
-                  <SliderTrack bg='red.100'>
-                    <SliderFilledTrack bg='tomato' />
-                  </SliderTrack>
-                  <SliderThumb boxSize={6} />
-                  
-                </Slider> */}
                 <input
                   type="range"
                   min="0"
@@ -230,7 +234,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
                   step="0.1"
                 />
                 <HStack w={'100%'} justifyContent={'space-between'} position={'relative'}>
-                  <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'}>{duration?.toFixed(2).replace('.', ':')}</Text>
+                  <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'}>{toHHMMSS(item?.duration)}</Text>
                   <HStack>
                     {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} /> :
                       <IconButton icon={<IoPause />} onClick={handlePause} />}
