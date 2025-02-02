@@ -229,7 +229,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
                 <input
                   type="range"
                   min="0"
-                  max={duration * 60}
+                  max={duration}
                   value={currentTime}
                   step="0.1"
                 />
