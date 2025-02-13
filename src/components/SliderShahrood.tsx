@@ -14,14 +14,11 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
   }
 
   return (
-    item?.identification_result?.find((it) => (
-      it?.method == "shahrood"
-    ))?.identities.length > 0 ?
+   true ?
       <Slider {...settings} >
         {
-          item?.identification_result?.find((it) => (
-            it?.method == "shahrood"
-          ))?.identities?.map((iden, index) => (
+          item?.identity?.map((iden , index) => ( 
+
             <Box h="100%" w={'100%'} key={index}>
               <VStack justifyContent={'space-between'} h={'200px'} w={'100%'} borderRadius="md"
                 >
@@ -31,7 +28,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                   borderColor="gray.200"
                   w="80px"
                   fit="fill"
-                  src={iden?.image_url}
+                  src={iden?.rokn_abadi?.face_urls?.[0]?.url}
                   sx={{
                     transition: 'transform 0.2s ease-in-out',
                     '&:hover': {
@@ -41,11 +38,11 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                 />
                 <VStack gap={0} mt={'40px'}>
                   <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.rokn_abadi?.name}</Text>
                     <Text color={'black'} fontSize={'xs'}>:نام</Text>
                   </HStack>
                   <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.rokn_abadi?.face_urls?.[0]?.conf?.toFixed(4)}</Text>
                     <Text color={'black'} fontSize={'xs'} zIndex={99}>:اعتماد</Text>
                   </HStack>
                   {bts && <HStack w={'100%'}>

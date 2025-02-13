@@ -17,7 +17,8 @@ const SubFrame = () => {
     agent_phone_number: withDefault(StringParam, ''),
     name: withDefault(StringParam, ''),
     has_identity: withDefault(BooleanParam, false),
-    shahrood: withDefault(BooleanParam, false)
+    shahrood: withDefault(BooleanParam, false),
+    rokn: withDefault(BooleanParam , false)
 
   })
 
@@ -104,9 +105,9 @@ const SubFrame = () => {
                       <h2>
                         <AccordionButton px={0} py={0} alignItems={'center'} justifyContent={'center'}>
                           <Box>
-                            <Checkbox isChecked={(filters.alavi && filters?.findface)} onChange={(e) => {
-                              if (e.target.checked) { setFilters({ alavi: true, findface: true, shahrood: true }) } else {
-                                setFilters({ alavi: false, findface: false, shahrood: false })
+                            <Checkbox isChecked={(filters?.rokn)} onChange={(e) => {
+                              if (e.target.checked) { setFilters({ alavi: true, findface: true, shahrood: true , rokn:true }) } else {
+                                setFilters({ alavi: false, findface: false, shahrood: false , rokn:false })
                               }
                             }} ></Checkbox>
                           </Box>
@@ -146,6 +147,16 @@ const SubFrame = () => {
                             }
                           }}> </Checkbox>
                           <Text fontSize={'xs'}>دانشگاه شاهرود</Text>
+                        </HStack>
+                        <HStack>
+                          <Checkbox isChecked={filters?.rokn} onChange={(e) => {
+                            if (e.target.checked) {
+                              setFilters({ rokn: true })
+                            } else {
+                              setFilters({ rokn: false })
+                            }
+                          }}> </Checkbox>
+                          <Text fontSize={'xs'}>رکن آبادی</Text>
                         </HStack>
                       </AccordionPanel>
                     </AccordionItem>
