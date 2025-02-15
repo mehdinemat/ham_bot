@@ -104,3 +104,7 @@
 .read-the-docs {
   color: #888;
 }
+
+.video-controls::-webkit-media-controls-fullscreen-button {
+  display: none;
+}

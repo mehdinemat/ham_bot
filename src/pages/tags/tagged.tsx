@@ -93,10 +93,10 @@ const Tagged = () => {
                   ))
                 }
               </SimpleGrid>
-              : <SimpleGrid columns={[1, 2, 3, 4]} spacing={4} w={'100%'}  >
+              : <SimpleGrid columns={[1, 2 , 3]} spacing={4} w={'100%'}  >
                 {
-                  dataArchive1?.data?.map((item) => (
-                    <CameraCard type={'tagged'} item={item} />
+                  dataArchive1?.data?.map((item , index) => (
+                    <CameraCard type={'tagged'} item={item} key={index + (6 * (filters?.page - 1))} />
 
                   ))
                 }

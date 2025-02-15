@@ -16,6 +16,7 @@ import useSWR from 'swr';
 import { BASE_URL } from '../../api';
 import { FaArrowsRotate } from 'react-icons/fa6';
 import { FaGlasses, FaHatCowboy, FaPenAlt } from 'react-icons/fa';
+import BoundingPlayer from '../player/boundingPlayer';
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
@@ -56,7 +57,7 @@ const deleteRequest = (url, { arg: { video_id } }) => {
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
-
+  console.log(item?.frames_labels_url)
   const { trigger: triggerDelete, isMutating: isMutatingDelete, isLoading: isLoadingDelete } = useMutation(`/camera_backend/v2/stream/delete_video`, deleteRequest, {
     onSuccess(data, key, config) {
       toast({
@@ -68,6 +69,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
       })
     },
   })
+
 
   const { trigger: confirmArchive, isMutating: isConfirmArchive, isLoading: isConfirmDelete } = useMutation(`/camera_backend/v2/stream/confirm_video`, createConfirm, {
     onSuccess: () => {
@@ -127,7 +129,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     contentionArchive({ id: e, contention })
   }
 
-
+ 
 
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -250,7 +252,13 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
 
         {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item?.camera_id}.m3u8`} />}
         {type == 'external' && <img width={'300'} height={'230'} id={id} />}
-        {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.proc_path} />}
+
+
+        {/* {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.proc_path} />} */}
+        {type == 'tagged' && <BoundingPlayer item={item} />}
+
+
+
         {type == 'image' && <Box position={'relative'}>
           <Image src={`https://cdn.d.aiengines.ir/bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
           <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
