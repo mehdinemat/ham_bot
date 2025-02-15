@@ -129,7 +129,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     contentionArchive({ id: e, contention })
   }
 
- 
+
 
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -224,27 +224,27 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                marginTop: '10px',
+                marginTop: '10px', width: '100%'
               }}
             >
-              <VStack w={'100%'}>
+              <HStack w={'100%'} justifyContent={'space-between'} position={'relative'}>
                 <input
                   type="range"
                   min="0"
                   max={duration}
                   value={currentTime}
                   step="0.1"
+                  style={{ width: '100%' }}
                 />
-                <HStack w={'100%'} justifyContent={'space-between'} position={'relative'}>
-                  <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'}>{toHHMMSS(item?.duration)}</Text>
+                <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'} right={'0px'}>{toHHMMSS(item?.duration)}</Text>
+                <HStack w={'100%'} justifyContent={'end'} position={'relative'} alignItems={'end'}>
                   <HStack>
                     {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} /> :
                       <IconButton icon={<IoPause />} onClick={handlePause} />}
                     <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} />
                   </HStack>
-                  <Text fontWeight={'bold'} fontSize={'xs'}></Text>
                 </HStack>
-              </VStack>
+              </HStack>
 
             </div>
           </div>
