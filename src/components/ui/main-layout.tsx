@@ -26,6 +26,7 @@ const menuList = [
   { title: 'نمایش حجم تردد بین مناطق شهری', icon: <IoEarth />, status: true, link: 'routing-od' },
   { title: 'توزیع کشوری_استانی', icon: <IoEarth />, status: true, link: 'country-identity' },
   { title: 'توزیع استانی_شهرستانی', icon: <IoEarth />, status: true, link: 'city-identity' },
+  { title: 'اضافه کردن دوربین', icon: <IoCamera />, status: true , link:'addstream' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },

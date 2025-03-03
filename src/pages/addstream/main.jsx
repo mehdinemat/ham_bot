@@ -1,0 +1,304 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import MainLayout from '../../components/ui/main-layout';
+import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Grid, GridItem, HStack, IconButton, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Select, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
+import WebSocketClient from '../../components/lib/webSocketClient'
+import LoadingDots from '../../components/utils/LoadingDots'
+import Zoom from 'react-medium-image-zoom'
+import Player from '../../components/players'
+import useSWR from 'swr';
+import {
+  Table,
+  Thead,
+  Tbody,
+  Tfoot,
+  Tr,
+  Th,
+  Td,
+  TableCaption,
+  TableContainer, useDisclosure,
+  ModalFooter,
+} from '@chakra-ui/react'
+import { IoAdd, IoPencil, IoTrash } from 'react-icons/io5';
+import { useForm } from 'react-hook-form';
+import useMutation from 'swr/mutation'
+import Iran from '../../../public/Iran.json'
+import _ from 'lodash';
+import { baseUrl } from '../../components/lib/api';
+import axios from 'axios';
+import Pagination from '../../components/Pagination';
+
+const postRequest = (url, { arg }) => {
+  return axios.post(baseUrl + url, arg, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+}
+
+const deleteRequest = (url, { arg }) => {
+  return axios.delete(baseUrl + url + arg, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+}
+
+const updateRequest = (url, { arg: { id, ...data } }) => {
+
+  return axios.put(baseUrl + url + id, data, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+  // return axios.put(baseUrl + url + arg)
+}
+
+const Main = () => {
+
+  const toast = useToast()
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [imageSrc, setImageSrc] = useState('');
+  const [isImageLoaded, setIsImageLoaded] = useState(false);
+  const [edit, setEdit] = useState('')
+
+  const [filters, setFilters] = useQueryParams({
+    menu: withDefault(BooleanParam, true),
+    province: withDefault(StringParam, ''),
+    page: withDefault(NumberParam, 1)
+  });
+
+  const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
+
+  const { isOpen, onOpen, onClose } = useDisclosure()
+
+  const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
+
+  const { data: dataCamera, isLoading, mutate } = useSWR('/v2/stream/')
+
+  const { trigger: triggerDeleteCamera, isLoading: isLoadingDeleteCamera } = useMutation('/v2/stream/', deleteRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "دوربین با موفقیت حذف شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      mutate()
+    }
+  })
+
+  const { trigger: triggerCameraUpdate, isLoading: isLoadingUpdate } = useMutation('/v2/stream/', updateRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "دوربین با موفقیت ویرایش شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      mutate()
+      onClose()
+    }
+  })
+
+  const { trigger: cameraTrigger, isMutating: isCameraMutating, isLoading: isCameraLoading } = useMutation(`/v2/stream/`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "دوربین با موفقیت اضافه شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      mutate()
+      onClose()
+    }
+  })
+
+  const handleImageClick = (src) => {
+    setImageSrc(src);
+    setIsModalOpen(true);
+    setIsImageLoaded(false); // Reset loading state for new image
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleImageLoad = () => {
+    setIsImageLoaded(true); // Set to true once the image has loaded
+  };
+
+  const handleAddCamera = (e) => {
+    cameraTrigger(e)
+  }
+  const handleEditRequest = (e) => {
+    triggerCameraUpdate({ ...e, id: edit?.id })
+  }
+
+  const handleRemoveCamera = (id) => {
+    triggerDeleteCamera(id)
+  }
+
+  const handleEditCamera = (item) => {
+    setEdit(item)
+    setValue('stream_url', item?.stream_url)
+    setValue('city', item?.city)
+    setValue('province', item?.province)
+    setValue('quality', item?.quality)
+    setValue('name_1', item?.name_1)
+    setValue('name_2', item?.name_2)
+    onOpen()
+  }
+
+  useEffect(() => {
+    if (!isOpen) {
+      reset()
+      setEdit('')
+    }
+  }, [isOpen])
+
+  useEffect(() => {
+    console.log(_.groupBy(Iran, 'province'))
+  }, [Iran])
+
+  useEffect(() => {
+    setFilters({ province: watch('province') })
+  }, [watch('province')])
+
+  const handlePageChange = () => {
+    setFilters({ page: e })
+  }
+
+  return (
+    <MainLayout>
+      <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <HStack w={'100%'} justifyContent={'end'} >
+            <Button rightIcon={<IoAdd />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={onOpen}>افزودن دروبین</Button>
+          </HStack>
+          <Card w={'100%'}>
+            <TableContainer w={'100%'}>
+              <Table variant='simple'>
+                <Thead>
+                  <Tr>
+                    <Th>ردیف</Th>
+                    <Th>URL</Th>
+                    <Th >آدرس</Th>
+                    <Th >کیفیت</Th>
+                    <Th >فعال</Th>
+                    <Th ></Th>
+                  </Tr>
+                </Thead>
+                <Tbody>
+                  {
+                    dataCamera?.map((item, index) => (
+                      <Tr>
+                        <Td>{index + 1}</Td>
+                        <Td>{item?.stream_url}</Td>
+                        <Td></Td>
+                        <Td></Td>
+                        <Td>
+                          <Checkbox isChecked={item?.status} onChange={e => {
+                            if (e.target.checked) {
+                              triggerCameraUpdate({ status: true, id: item?.id })
+                            } else {
+                              triggerCameraUpdate({ status: false, id: item?.id })
+                            }
+                          }}></Checkbox>
+                        </Td>
+                        <Td >
+                          <HStack>
+                            <IconButton icon={<IoPencil />} onClick={e => handleEditCamera(item)} />
+                            <IconButton icon={<IoTrash />} colorScheme='red' onClick={e => handleRemoveCamera(item?.id)} />
+                          </HStack>
+                        </Td>
+                      </Tr>
+                    ))
+                  }
+                </Tbody>
+              </Table>
+            </TableContainer>
+          </Card>
+          <Pagination currentPage={parseInt(filters?.page)}
+            totalPages={1}
+            onPageChange={handlePageChange}
+            limitPage={6}
+          />
+        </VStack>
+      </HStack>
+
+
+      <Modal isOpen={isOpen} onClose={onClose}>
+        <ModalOverlay />
+        <ModalContent as={'form'} onSubmit={handleSubmit(edit ? handleEditRequest : handleAddCamera)}>
+          <ModalHeader>
+            {
+              edit
+                ? <Text>ویرایش دوربین</Text>
+                :
+                <Text>افزودن دوربین</Text>
+            }
+          </ModalHeader>
+          <ModalCloseButton />
+          <ModalBody >
+
+            <VStack w={'100%'} alignItems={'start'} >
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>URL:</Text>
+                <Textarea  {...register('stream_url')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>استان:</Text>
+                <Select  {...register('province')} w={'200px'}>
+                  {
+                    Object.keys(IranList)?.map((item) => (
+                      <option value={item}>{item}</option>
+                    ))
+                  }
+                </Select>
+              </HStack>
+              <HStack >
+                <Text fontWeight={'bold'} w={'100px'}>شهر:</Text>
+                {
+                  <Select  {...register('city')} w={'200px'}>
+                    {
+                      IranList?.[filters?.province]?.map((item) => (
+                        <option value={item?.city}>{item?.city}</option>
+                      ))
+                    }
+                  </Select>
+                }
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>عنوان1:</Text>
+                <Input {...register('name_1')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>عنوان2:</Text>
+                <Input {...register('name_2')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>کیفیت دوربین:</Text>
+                <Input {...register('quality')} w={'200px'} />
+              </HStack>
+            </VStack>
+
+          </ModalBody>
+
+          <ModalFooter>
+            <Button colorScheme='blue' mr={3} type='submit'>
+              ثبت
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+    </MainLayout>
+  );
+}
+
+export default Main;
