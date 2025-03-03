@@ -1,7 +1,7 @@
 import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, VStack } from '@chakra-ui/react'
 import React, { useEffect } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline } from "react-icons/io5";
+import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera } from "react-icons/io5";
 import { IoIosArrowDown, IoMdPricetags } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
