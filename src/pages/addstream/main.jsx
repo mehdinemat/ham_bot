@@ -2,10 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
 import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Grid, GridItem, HStack, IconButton, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Select, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
-import WebSocketClient from '../../components/lib/webSocketClient'
-import LoadingDots from '../../components/utils/LoadingDots'
-import Zoom from 'react-medium-image-zoom'
-import Player from '../../components/players'
+
 import useSWR from 'swr';
 import {
   Table,
