@@ -158,9 +158,7 @@ const Main = () => {
     }
   }, [isOpen])
 
-  useEffect(() => {
-    console.log(_.groupBy(Iran, 'province'))
-  }, [Iran])
+ 
 
   useEffect(() => {
     setFilters({ province: watch('province') })
@@ -183,7 +181,8 @@ const Main = () => {
                 <Thead>
                   <Tr>
                     <Th>ردیف</Th>
-                    <Th>URL</Th>
+                    <Th w={'100px'} whiteSpace={'normal'}>URL</Th>
+                    <Th w={'100px'} whiteSpace={'normal'}>آدرس hls</Th>
                     <Th >آدرس</Th>
                     <Th >کیفیت</Th>
                     <Th >فعال</Th>
@@ -195,8 +194,9 @@ const Main = () => {
                     dataCamera?.map((item, index) => (
                       <Tr>
                         <Td>{index + 1}</Td>
-                        <Td>{item?.stream_url}</Td>
-                        <Td></Td>
+                        <Td w={'200px'} whiteSpace={'normal'}wordBreak="break-all" >{item?.stream_url}</Td>
+                        <Td w={'200px'} whiteSpace={'normal'}wordBreak="break-all" ></Td>
+                        <Td>{item?.province}_{item?.city}_{item?.name_1}</Td>
                         <Td></Td>
                         <Td>
                           <Checkbox isChecked={item?.status} onChange={e => {
