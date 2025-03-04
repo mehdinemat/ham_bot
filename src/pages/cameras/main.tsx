@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -42,6 +42,9 @@ const Main = () => {
 
   const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, { refreshInterval: 3000 })
 
+  const { data: dataCameraStream, isLoading, mutate } = useSWR('/v2/stream/')
+
+
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
     phone_number: withDefault(StringParam, '') || '',
@@ -78,6 +81,10 @@ const Main = () => {
     console.log(dataCamera)
   }, [dataCamera])
 
+  const handleAddLiveStream = () => {
+    console.log('slama man hastam')
+  }
+
   return (
     <MainLayout>
 
@@ -89,7 +96,7 @@ const Main = () => {
           <HStack w={'100%'} justifyContent={'space-between'}>
             <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
             <HStack w={'100%'}>
-              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} color={'#0F172A'}>
+              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} >
                 <Link to={`/entezami`} >
                   مشاهده بیشتر
                 </Link>
@@ -113,8 +120,9 @@ const Main = () => {
             </SimpleGrid>
             : <SimpleGrid columns={[1, 1, 2, 4]} spacing={4} w={'100%'}  >
               {
-                Array(12).fill()?.map((item, index) => (
-                  <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
+                dataCameraStream?.map((item, index) => (
+                  <CameraCard type={'entezami'} item={item} />
+                  // <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
                 ))
               }
             </SimpleGrid>}

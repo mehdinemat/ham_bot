@@ -17,6 +17,7 @@ import { BASE_URL } from '../../api';
 import { FaArrowsRotate } from 'react-icons/fa6';
 import { FaGlasses, FaHatCowboy, FaPenAlt } from 'react-icons/fa';
 import BoundingPlayer from '../player/boundingPlayer';
+import { FaDisplay } from "react-icons/fa6";
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
@@ -51,6 +52,16 @@ const deleteRequest = (url, { arg: { video_id } }) => {
   })
 }
 
+const updateRequest = (url, { arg: { id, ...data } }) => {
+
+  return axios.put(baseUrl + url + id, data, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+  // return axios.put(baseUrl + url + arg)
+}
+
 
 
 
@@ -68,6 +79,20 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         isClosable: true,
       })
     },
+  })
+
+  const { trigger: triggerCameraUpdate, isLoading: isLoadingUpdate } = useMutation('/v2/stream/', updateRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "دوربین با موفقیت ویرایش شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      mutate()
+      onClose()
+    }
   })
 
 
@@ -200,10 +225,21 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     return `${hoursString}:${minutesString}:${secondsString}`;
   }
 
+  const handleAddStream = (item, status) => {
+    triggerCameraUpdate({ is_streaming: !status, id: item?.id })
+    if (!status) {
+      localStorage.setItem("live_stream", item?.id)
+    }
+  }
+
   return (
     <Card maxW='lg' backgroundColor="white">
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
-        {type == 'entezami' && < Player src={`https://srhls.aiengines.ir/hls/${item}.m3u8`} />}
+        {type == 'entezami' && <VStack>
+          <Player src={`https://srhls.aiengines.ir/hls/${item?.id}.m3u8`} />
+          <Button colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />}>پردازش برخط</Button>
+        </VStack>
+        }
         {type == 'archive' &&
           <div style={{ position: 'relative', width: '300px', maxWidth: '500px', margin: '0 auto' }}>
             <div
@@ -320,8 +356,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         </VStack>}
         {
           (type == 'entezami') && <HStack w={'100%'} alignItems={'start'}>
-            {item && <Text>مکان:</Text>}
-            <Text>{item}</Text>
+            {/* {item && <Text>مکان:</Text>} */}
+            {/* <Text>{item}</Text> */}
           </HStack>
         }
       </CardBody>

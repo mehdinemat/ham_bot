@@ -31,6 +31,7 @@ import ArchiveFrame from './pages/archive_frame/archive'
 import Control from './pages/tags/control'
 import CameraCityChropleth from './pages/map/city-identity'
 import CameraCountryChropleth from './pages/map/country-identity'
+import Stream from './pages/stream/main'
 // import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
@@ -53,6 +54,7 @@ function App() {
             <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
             <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
+            <Route path='/stream' element={<ProtectedRoute><Stream /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
             <Route path='/frame_control' element={<ProtectedRoute><Control /></ProtectedRoute>} />
