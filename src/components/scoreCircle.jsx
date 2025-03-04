@@ -16,7 +16,7 @@ const ScoreCircles = ({ score }) => {
     fillColor = "green.500";
   } else if (score >= 70) {
     filledCount = 4;
-    fillColor = "green.200";
+    fillColor = "green.400";
   } else if (score >= 66) {
     filledCount = 3;
     fillColor = "yellow.500";
