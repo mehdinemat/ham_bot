@@ -236,7 +236,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
     <Card maxW='lg' backgroundColor="white">
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
         {type == 'entezami' && <VStack>
-          <Player src={`https://srhls.aiengines.ir/hls/${item?.id}.m3u8`} />
+          <Player src={item?.hls_url} />
           <Button colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />}>پردازش برخط</Button>
         </VStack>
         }

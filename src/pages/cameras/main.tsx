@@ -11,6 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
+import { IoRefresh } from 'react-icons/io5';
 
 const entezami = [
   'cam-mz-bridge',
@@ -43,6 +44,9 @@ const Main = () => {
   const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, { refreshInterval: 3000 })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR('/v2/stream/')
+  const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
+    refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
+  })
 
 
   const [filters, setFilters] = useQueryParams({
@@ -85,6 +89,10 @@ const Main = () => {
     console.log('slama man hastam')
   }
 
+  const handleCLickRefresh = () => {
+    mutateUpdate()
+  }
+
   return (
     <MainLayout>
 
@@ -94,7 +102,11 @@ const Main = () => {
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} />
           <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین انتظامی</Text>
+            <HStack>
+              <Text color={'#0F172A'} w={'200px'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین</Text>
+              <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
+            </HStack>
+
             <HStack w={'100%'}>
               <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} >
                 <Link to={`/entezami`} >
