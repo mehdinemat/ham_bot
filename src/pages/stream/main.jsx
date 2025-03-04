@@ -136,10 +136,9 @@ const Main = () => {
                     <Text fontWeight={'bold'}>ویدئو آنلاین</Text>
                   </HStack>
 
-                  {console.log(dataCameraStream?.[0].hls_url)}
                   <Box w={'95%'} height={'200px'}>
-                    {/* <Player src={`${dataCameraStream?.[0].hls_url}.m3u8`} /> */}
-                    <Player src={`https://srhls.aiengines.ir/live/test.m3u8`} />
+                    <Player src={`${dataCameraStream?.[0].hls_url}.m3u8`} />
+                    {/* <Player src={`https://srhls.aiengines.ir/live/test.m3u8`} /> */}
                   </Box>
                 </CardBody>
               </Card>
