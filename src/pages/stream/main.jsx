@@ -229,6 +229,8 @@ const Main = () => {
                           }
                         }}></Checkbox>
                         <Text color={'black'} textAlign={'start'}>{item?.name_1}</Text>
+                        <Text >{item?.name_2}</Text>
+
                         <MdOutlineVideoCameraFront color='black' />
                       </HStack>
                     ))
