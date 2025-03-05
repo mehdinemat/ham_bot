@@ -43,7 +43,7 @@ const Main = () => {
 
   const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, { refreshInterval: 3000 })
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR('/v2/stream/')
+  const { data: dataCameraStream, isLoading, mutate } = useSWR('/v2/stream/?status=true')
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
