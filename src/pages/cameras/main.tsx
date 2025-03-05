@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -12,6 +12,7 @@ import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
 import { IoRefresh } from 'react-icons/io5';
+import Pagination from '../../components/Pagination'
 
 const entezami = [
   'cam-mz-bridge',
@@ -59,7 +60,8 @@ const Main = () => {
     option: withDefault(BooleanParam, 1),
     stream: withDefault(NumberParam, 0),
     stream_id: withDefault(StringParam, ''),
-    menu: withDefault(BooleanParam, true)
+    menu: withDefault(BooleanParam, true),
+    entezami_page: withDefault(NumberParam, 1)
   })
 
   useEffect(() => {
@@ -93,6 +95,10 @@ const Main = () => {
     mutateUpdate()
   }
 
+  const handleEntezamiPageChange = (e) => {
+    setFilters({ entezami_page: e })
+  }
+
   return (
     <MainLayout>
 
@@ -102,77 +108,109 @@ const Main = () => {
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} />
           <HStack w={'100%'} justifyContent={'space-between'}>
-            <HStack>
-              <Text color={'#0F172A'} w={'200px'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین</Text>
-              <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
-            </HStack>
 
-            <HStack w={'100%'}>
-              <Text color={'white'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} >
-                <Link to={`/entezami`} >
-                  مشاهده بیشتر
-                </Link>
-              </Text>
-              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
-            </HStack>
-          </HStack>
-          {isLoadingCamera
-            ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
-              {
-                Array(6).fill().map((item) => (
-                  <GridItem>
-                    <Skeleton
-                      height='150px'
-                      w={'100%'}
-                      borderRadius={'50px'}
+
+            <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
+              <TabList>
+                <Tab>دوربین های آنلاین انتظامی</Tab>
+                <Tab>دوربین های آنلاین موبایل</Tab>
+                <Tab>دوربین های آنلاین خارجی</Tab>
+              </TabList>
+
+              <TabPanels>
+                <TabPanel>
+                  <HStack mb={'20px'}>
+                    {/* <Text color={'#0F172A'} w={'200px'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین</Text> */}
+                    <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
+
+                    <HStack w={'100%'}>
+                      <Text color={'black'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} >
+                        <Link to={`/entezami`} >
+                          مشاهده بیشتر
+                        </Link>
+                      </Text>
+                      <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+                    </HStack>
+
+                  </HStack>
+
+                  {isLoadingCamera
+                    ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
+                      {
+                        Array(6).fill().map((item) => (
+                          <GridItem>
+                            <Skeleton
+                              height='150px'
+                              w={'100%'}
+                              borderRadius={'50px'}
+                            />
+                          </GridItem>
+                        ))
+                      }
+                    </SimpleGrid>
+                    : <SimpleGrid columns={[1, 1, 2, 4]} spacing={4} w={'100%'}  >
+                      {
+                        dataCameraStream?.data?.map((item, index) => (
+                          <CameraCard type={'entezami'} item={item} mutate={mutate} />
+                          // <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
+                        ))
+                      }
+                    </SimpleGrid>}
+
+                  <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'20px'}>
+                    <Pagination currentPage={filters?.entezami_page}
+                      totalPages={Math.ceil(dataCameraStream?.total) / 10}
+                      onPageChange={handleEntezamiPageChange}
                     />
-                  </GridItem>
-                ))
-              }
-            </SimpleGrid>
-            : <SimpleGrid columns={[1, 1, 2, 4]} spacing={4} w={'100%'}  >
-              {
-                dataCameraStream?.map((item, index) => (
-                  <CameraCard type={'entezami'} item={item} />
-                  // <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
-                ))
-              }
-            </SimpleGrid>}
-          <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین موبایل</Text>
-            <HStack w={'100%'}>
-              <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-                <Link to={`/mobile`} >
-                  مشاهده بیشتر
-                </Link>
-              </Text>
-              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
-            </HStack>
+                  </HStack>
+
+                </TabPanel>
+                <TabPanel>
+
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <HStack w={'100%'}>
+                      <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+                        <Link to={`/mobile`} >
+                          مشاهده بیشتر
+                        </Link>
+                      </Text>
+                      <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
+                    </HStack>
+                  </HStack>
+                  <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
+                    {
+                      dataCamera?.phone?.map((item) => (
+                        <CameraCard type={'mobile'} item={item} />))
+                    }
+                  </SimpleGrid>
+                </TabPanel>
+                <TabPanel>
+
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <HStack w={'100%'}>
+                      <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
+                        <Link to={`/outside`} >
+                          مشاهده بیشتر
+                        </Link>
+                      </Text>
+                      <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} />
+                    </HStack>
+                  </HStack>
+                  <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
+                    {
+                      dataCamera?.camera?.map((item) => (
+                        <CameraCard type={'mobile'} item={item} />
+                      ))
+                    }
+                  </SimpleGrid>
+                </TabPanel>
+              </TabPanels>
+            </Tabs>
+
           </HStack>
-          <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
-            {
-              dataCamera?.phone?.map((item) => (
-                <CameraCard type={'mobile'} item={item} />))
-            }
-          </SimpleGrid>
-          <HStack w={'100%'} justifyContent={'space-between'}>
-            <Text color={'#0F172A'} w={'100%'} textAlign={'start'} fontSize={'22px'} mt={'20px'}>دوربین های آنلاین خارجی</Text>
-            <HStack w={'100%'}>
-              <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-                <Link to={`/outside`} >
-                  مشاهده بیشتر
-                </Link>
-              </Text>
-              <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} />
-            </HStack>
-          </HStack>
-          <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
-            {
-              dataCamera?.camera?.map((item) => (
-                <CameraCard type={'mobile'} item={item} />
-              ))
-            }
-          </SimpleGrid>
+
+
+
         </VStack>
       </HStack>
       <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />

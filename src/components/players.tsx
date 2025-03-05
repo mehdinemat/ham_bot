@@ -2,17 +2,20 @@ import { useContext, useRef } from 'react';
 import { PlayerContext } from './lib/player_context';
 
 import ReactHlsPlayer from 'react-hls-player';
+import { Box } from '@chakra-ui/react';
 
-function Player1({ src, auth: { user, pass } = {} }) {
+function Player1({ src, auth: { user, pass } = {}, width = '100%' }) {
   const { play } = useContext(PlayerContext);
   const videoRef = useRef()
 
   return <ReactHlsPlayer
     playerRef={videoRef}
-    playsinline={true}
+    playsInline={true}
     controls={true}
     src={src}
-    width={'100%'}
+    width={width}
+    height="100%"
+    style={{ objectFit: 'cover' }} // or 'contain' based on your needs
     onPlay={() => play(src, videoRef)}
     autoPlay={true}
   />

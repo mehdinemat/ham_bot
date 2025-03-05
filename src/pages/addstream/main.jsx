@@ -158,7 +158,7 @@ const Main = () => {
     }
   }, [isOpen])
 
- 
+
 
   useEffect(() => {
     setFilters({ province: watch('province') })
@@ -191,12 +191,12 @@ const Main = () => {
                 </Thead>
                 <Tbody>
                   {
-                    dataCamera?.map((item, index) => (
+                    dataCamera?.data?.map((item, index) => (
                       <Tr>
                         <Td>{index + 1}</Td>
-                        <Td w={'200px'} whiteSpace={'normal'}wordBreak="break-all" >{item?.stream_url}</Td>
-                        <Td w={'200px'} whiteSpace={'normal'}wordBreak="break-all" ></Td>
-                        <Td>{item?.province}_{item?.city}_{item?.name_1}</Td>
+                        <Td w={'200px'} whiteSpace={'normal'} wordBreak="break-all" >{item?.stream_url}</Td>
+                        <Td w={'200px'} whiteSpace={'normal'} wordBreak="break-all" >{item?.hls_url}</Td>
+                        <Td>{item?.province}_{item?.city}_{item?.name_1}_{item?.name_2}</Td>
                         <Td></Td>
                         <Td>
                           <Checkbox isChecked={item?.status} onChange={e => {
@@ -221,7 +221,7 @@ const Main = () => {
             </TableContainer>
           </Card>
           <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={1}
+            totalPages={Math.ceil(dataCamera?.total / 10)}
             onPageChange={handlePageChange}
             limitPage={6}
           />

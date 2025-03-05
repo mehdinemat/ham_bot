@@ -65,7 +65,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 
 
 
-const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
+const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate }) => {
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
   console.log(item?.frames_labels_url)
@@ -91,7 +91,6 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
         isClosable: true,
       })
       mutate()
-      onClose()
     }
   })
 
@@ -235,9 +234,20 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen }) => {
   return (
     <Card maxW='lg' backgroundColor="white">
       <CardBody as={VStack} h={'50px'} p={2} height={'100%'} justifyContent={'space-between'}>
-        {type == 'entezami' && <VStack>
+        {type == 'entezami' && <VStack h={'100%'}>
           <Player src={item?.hls_url} />
-          <Button colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />}>پردازش برخط</Button>
+          <VStack w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'space-between'}>
+            <VStack w={'100%'} alignItems={'start'}>
+              <Text fontWeight={'bold'}>{item?.name_1}</Text>
+              <HStack>
+                <Text>آدرس: </Text>
+                <Text>{item?.province} , {item?.city}</Text>
+              </HStack>
+            </VStack>
+            <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
+            <Button colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />}>پردازش برخط</Button>
+            </HStack>
+          </VStack>
         </VStack>
         }
         {type == 'archive' &&
