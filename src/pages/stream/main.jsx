@@ -164,7 +164,7 @@ const Main = () => {
               </VStack>
             </GridItem>
             <GridItem w={'100%'} colSpan={5}>
-              <Box as={VStack} justifyContent={'start'} w={'95%'} height={'calc( 100vh - 100px )'} overflowY={'scroll'} padding={'20px'}>
+              <Box as={VStack} justifyContent={'start'} w={'95%'} height={'calc( 100vh - 100px )'} overflowY={'scroll'} >
                 <VStack w={'100%'} alignItems={'center'}>
                   {/* <HStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} mb={'40px'}>
                     <HStack>
@@ -220,7 +220,7 @@ const Main = () => {
                 <UnorderedList display={'flex'} alignItems={'start'} w={'100%'} flexDirection={'column'} styleType="''" margin={0} gap={2}>
                   {
                     dataCameraStream2?.data?.map((item) => (
-                      <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'}>
+                      <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e=>setFilters({camera_selected:item?.id})}>
                         <Checkbox isChecked={filters?.camera_selected == item?.id} onChange={e => {
                           if (e.target.checked) {
                             setFilters({ camera_selected: item?.id })

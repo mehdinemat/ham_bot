@@ -18,6 +18,7 @@ import { MdOutlineVideoCameraFront } from 'react-icons/md';
 import useMutation from 'swr/mutation'
 import axios from 'axios';
 import { baseUrl } from '../../components/lib/api';
+import Player from '../../components/players'
 
 const entezami = [
   'cam-mz-bridge',
@@ -72,6 +73,7 @@ const Main = () => {
     page: withDefault(NumberParam, 1),
     search: withDefault(StringParam, ''),
     camera_selected: withDefault(StringParam, '1'),
+    selected_camera: withDefault(StringParam, '')
 
   })
 
@@ -187,14 +189,20 @@ const Main = () => {
                         ))
                       }
                     </SimpleGrid>
-                    : <SimpleGrid columns={[1, 1, 2, 3]} spacing={4} w={'100%'}  >
-                      {
-                        dataCameraStream?.data?.map((item, index) => (
-                          <CameraCard type={'entezami'} item={item} mutate={mutate} />
-                          // <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
-                        ))
-                      }
-                    </SimpleGrid>}
+                    :
+                    <VStack w={'100%'} >
+                      {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
+                      <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='700px' />
+                      <SimpleGrid columns={[1, 1, 2, 3]} spacing={4} w={'100%'} mt={'40px'}>
+                        {
+                          dataCameraStream?.data?.map((item, index) => (
+                            <CameraCard type={'entezami'} item={item} mutate={mutate} />
+                            // <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
+                          ))
+                        }
+                      </SimpleGrid>
+                    </VStack>
+                  }
 
                   <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'20px'}>
                     <Pagination currentPage={filters?.page}
@@ -255,15 +263,46 @@ const Main = () => {
               <IoSearch /></InputRightElement>
           </InputGroup>
           <UnorderedList>
+
+            {/* <Stack spacing={2}>
+              {dataCameraStream2?.data?.map(item => (
+                <Box
+                  key={item.id}
+                  p={2}
+                  shadow="sm"
+                  mt={'10px'}
+                  cursor={'pointer'}
+                  borderWidth="1px"
+                  borderRadius="lg"
+                  _hover={{ shadow: "lg" }}
+                  transition="all 0.2s"
+                >
+                  <Heading fontSize="lg" mb={2}>
+                    {item?.name_1}
+                  </Heading>
+                  <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
+                    <Text fontWeight="semibold" color="teal.500" mb={1}>
+                      {item?.name_2}
+                    </Text>
+                    <MdOutlineVideoCameraFront />
+                  </HStack>
+                  <Text color="gray.600">
+                    item.info
+                  </Text>
+                </Box>
+              ))}
+            </Stack> */}
+
             {
               dataCameraStream2?.data?.map((item) => (
-                <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'}>
-                  <Checkbox isChecked={item?.is_streaming} onChange={e => {
+                <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e => setFilters({ selected_camera: item?.id })}>
+                  <Checkbox isChecked={filters?.selected_camera == item?.id} onChange={e => {
                     if (e.target.checked) {
-                      console.log('slam')
-                      handleAddStream(item, item?.is_streaming)
+                      setFilters({ selected_camera: item?.id })
+                      // handleAddStream(item, item?.is_streaming)
                     } else {
-                      handleAddStream(item, item?.is_streaming)
+                      setFilters({ selected_camera: undefined })
+                      // handleAddStream(item, item?.is_streaming)
                     }
                   }}></Checkbox>
                   <VStack w={'100%'} alignItems={'start'}>
