@@ -239,6 +239,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate
           <VStack w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'space-between'}>
             <VStack w={'100%'} alignItems={'start'}>
               <Text fontWeight={'bold'}>{item?.name_1}</Text>
+              <Text fontWeight={'bold'}>{item?.name_2}</Text>
               <HStack>
                 <Text>آدرس: </Text>
                 <Text>{item?.province} , {item?.city}</Text>
