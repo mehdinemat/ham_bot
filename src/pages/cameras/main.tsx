@@ -79,7 +79,7 @@ const Main = () => {
 
   const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, { refreshInterval: 3000 })
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}`)
+  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}`)
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
@@ -138,8 +138,13 @@ const Main = () => {
 
   const handleAddStream = (item, status) => {
     triggerCameraUpdate({ is_streaming: !status, id: item?.id })
-
   }
+
+  useEffect(() => {
+    if (dataCameraStream?.data) {
+      setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id })
+    }
+  }, [dataCameraStream?.data])
 
 
   return (

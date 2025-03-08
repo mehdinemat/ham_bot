@@ -43,8 +43,8 @@ const Main = () => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
-    }
-  })
+    } , refreshInterval:false , revalidateIfStale:false , revalidateOnFocus:false  
+  } ,)
   const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=true&search_param=${filters?.search || ''}`)
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
@@ -67,6 +67,12 @@ const Main = () => {
   const handlePageChange = (e) => {
     setFilters({ page: e })
   }
+
+  useEffect(()=>{
+    if(dataCameraStream?.data){
+      setFilters({camera_selected:dataCameraStream?.data?.[0]?.id})
+    }
+  },[dataCameraStream?.data])
 
   return (
     <MainLayout>
