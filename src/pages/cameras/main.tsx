@@ -149,21 +149,26 @@ const Main = () => {
         <HStack as={GridItem} colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
           {/* <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout />} /> */}
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'space-between'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
+          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'space-between'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
               <TabList>
-                <Tab>دوربین های آنلاین انتظامی</Tab>
-                <Tab>دوربین های آنلاین موبایل</Tab>
-                <Tab>دوربین های آنلاین خارجی</Tab>
+                <HStack w={'100%'} justifyContent={'space-between'}>
+                  <HStack>
+                    <Tab>دوربین های آنلاین انتظامی</Tab>
+                    <Tab>دوربین های آنلاین موبایل</Tab>
+                    <Tab>دوربین های آنلاین خارجی</Tab>
+                  </HStack>
+                  <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
+                </HStack>
               </TabList>
 
               <TabPanels>
-                <TabPanel>
+                <TabPanel p={0}>
                   <HStack mb={'20px'}>
                     {/* <Text color={'#0F172A'} w={'200px'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین</Text> */}
-                    <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
-
+                    {/* <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} /> */}
+                    {/* 
                     <HStack w={'100%'}>
                       <Text color={'black'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} >
                         <Link to={`/entezami`} >
@@ -171,7 +176,7 @@ const Main = () => {
                         </Link>
                       </Text>
                       <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
-                    </HStack>
+                    </HStack> */}
 
                   </HStack>
 
@@ -206,7 +211,7 @@ const Main = () => {
 
                   <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'20px'}>
                     <Pagination currentPage={filters?.page}
-                      totalPages={Math.ceil(dataCameraStream?.total) / 6}
+                      totalPages={Math.ceil(dataCameraStream?.total) / 3}
                       onPageChange={handleEntezamiPageChange}
                     />
                   </HStack>
@@ -215,14 +220,14 @@ const Main = () => {
                 <TabPanel>
 
                   <HStack w={'100%'} justifyContent={'space-between'}>
-                    <HStack w={'100%'}>
+                    {/* <HStack w={'100%'}>
                       <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
                         <Link to={`/mobile`} >
                           مشاهده بیشتر
                         </Link>
                       </Text>
                       <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
-                    </HStack>
+                    </HStack> */}
                   </HStack>
                   <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
                     {
@@ -234,14 +239,14 @@ const Main = () => {
                 <TabPanel>
 
                   <HStack w={'100%'} justifyContent={'space-between'}>
-                    <HStack w={'100%'}>
+                    {/* <HStack w={'100%'}>
                       <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
                         <Link to={`/outside`} >
                           مشاهده بیشتر
                         </Link>
                       </Text>
                       <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} />
-                    </HStack>
+                    </HStack> */}
                   </HStack>
                   <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
                     {

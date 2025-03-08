@@ -165,7 +165,7 @@ const Main = () => {
             </GridItem>
             <GridItem w={'100%'} colSpan={5}>
               <Box as={VStack} justifyContent={'start'} w={'95%'} height={'calc( 100vh - 100px )'} overflowY={'scroll'} >
-                <VStack w={'100%'} alignItems={'center'}>
+                <VStack w={'100%'} alignItems={'center'} mt={'40px'}>
                   {/* <HStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} mb={'40px'}>
                     <HStack>
                       <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} />
