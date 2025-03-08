@@ -246,7 +246,7 @@ const Main = () => {
             <VStack w={'100%'} alignItems={'start'} >
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>URL:</Text>
-                <Textarea  {...register('stream_url')} w={'200px'} />
+                <Textarea  {...register('stream_url')} w={'200px'} isDisabled={edit} />
               </HStack>
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>استان:</Text>
@@ -287,7 +287,7 @@ const Main = () => {
           </ModalBody>
 
           <ModalFooter>
-            <Button colorScheme='blue' mr={3} type='submit'>
+            <Button colorScheme='blue' mr={3} type='submit' isLoading={isCameraMutating}>
               ثبت
             </Button>
           </ModalFooter>
