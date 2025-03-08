@@ -202,7 +202,7 @@ const Main = () => {
                     :
                     <VStack w={'100%'} >
                       {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
-                      <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='700px' />
+                      <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='500px' />
                       <SimpleGrid columns={[1, 1, 2, 3]} spacing={4} w={'100%'} mt={'40px'}>
                         {
                           dataCameraStream?.data?.map((item, index) => (
