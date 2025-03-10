@@ -24,8 +24,8 @@ import { DebouncedInput } from '../../components/base/input';
 const Main = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [imageSrc, setImageSrc] = useState('');
+  const [firstFetching, setFirstFetching] = useState(false)
   const [isImageLoaded, setIsImageLoaded] = useState(false); // Track image loading state
-
   const { onOpen: onOpenFilter, isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
 
   const [filters, setFilters] = useQueryParams({
@@ -33,7 +33,8 @@ const Main = () => {
     camera_selected: withDefault(StringParam, '1'),
     page: withDefault(NumberParam, 1),
     menu: withDefault(BooleanParam, true),
-    search: withDefault(StringParam, '')
+    search: withDefault(StringParam, ''),
+    number_camera: withDefault(NumberParam, 1)
 
   });
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}`, null, { refreshInterval: 1000 })
@@ -43,8 +44,8 @@ const Main = () => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
-    } , refreshInterval:false , revalidateIfStale:false , revalidateOnFocus:false  
-  } ,)
+    }, refreshInterval: false, revalidateIfStale: false, revalidateOnFocus: false
+  },)
   const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=true&search_param=${filters?.search || ''}`)
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
@@ -68,11 +69,23 @@ const Main = () => {
     setFilters({ page: e })
   }
 
-  useEffect(()=>{
-    if(dataCameraStream?.data){
-      setFilters({camera_selected:dataCameraStream?.data?.[0]?.id})
+  useEffect(() => {
+    if (dataCameraStream?.data && !firstFetching) {
+      setFirstFetching(true)
+      setFilters({ camera_selected: dataCameraStream?.data?.[0]?.id })
     }
-  },[dataCameraStream?.data])
+  }, [dataCameraStream?.data])
+
+
+  useEffect(() => {
+    setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 })
+  }, [filters?.camera_selected])
+
+  useEffect(() => {
+    if (filters?.search) {
+      setFilters({ page: 1 })
+    }
+  }, [filters?.search])
 
   return (
     <MainLayout>
@@ -225,13 +238,13 @@ const Main = () => {
                 </InputGroup>
                 <UnorderedList display={'flex'} alignItems={'start'} w={'100%'} flexDirection={'column'} styleType="''" margin={0} gap={2}>
                   {
-                    dataCameraStream2?.data?.map((item) => (
-                      <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e=>setFilters({camera_selected:item?.id})}>
+                    dataCameraStream2?.data?.map((item, index) => (
+                      <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}>
                         <Checkbox isChecked={filters?.camera_selected == item?.id} onChange={e => {
                           if (e.target.checked) {
-                            setFilters({ camera_selected: item?.id })
+                            // setFilters({ camera_selected: item?.id })
                           } else {
-                            setFilters({ camera_selected: undefined })
+                            // setFilters({ camera_selected: undefined })
                           }
                         }}></Checkbox>
                         <VStack w={'100%'} alignItems={'start'}>
