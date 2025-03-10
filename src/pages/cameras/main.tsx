@@ -54,6 +54,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 const Main = () => {
 
   const [params, setParams] = useState(null)
+  const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
@@ -73,7 +74,8 @@ const Main = () => {
     page: withDefault(NumberParam, 1),
     search: withDefault(StringParam, ''),
     camera_selected: withDefault(StringParam, '1'),
-    selected_camera: withDefault(StringParam, '')
+    selected_camera: withDefault(StringParam, ''),
+    number_camera: withDefault(NumberParam, 0)
 
   })
 
@@ -120,13 +122,6 @@ const Main = () => {
     }
   }, [isOpenModal])
 
-  useEffect(() => {
-    console.log(dataCamera)
-  }, [dataCamera])
-
-  const handleAddLiveStream = () => {
-    console.log('slama man hastam')
-  }
 
   const handleCLickRefresh = () => {
     mutateUpdate()
@@ -136,15 +131,23 @@ const Main = () => {
     setFilters({ page: e })
   }
 
-  const handleAddStream = (item, status) => {
-    triggerCameraUpdate({ is_streaming: !status, id: item?.id })
-  }
 
   useEffect(() => {
-    if (dataCameraStream?.data) {
+    if (dataCameraStream?.data && !firstFetching) {
+      setFirstFetching(true)
       setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id })
     }
   }, [dataCameraStream?.data])
+
+  useEffect(() => {
+    setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 })
+  }, [filters?.selected_camera])
+
+  useEffect(() => {
+    if (filters?.search) {
+      setFilters({ selected_camera: dataCameraStream2?.data?.[0]?.id, page: 1 })
+    }
+  }, [filters?.search])
 
 
   return (
@@ -274,44 +277,15 @@ const Main = () => {
           </InputGroup>
           <UnorderedList>
 
-            {/* <Stack spacing={2}>
-              {dataCameraStream2?.data?.map(item => (
-                <Box
-                  key={item.id}
-                  p={2}
-                  shadow="sm"
-                  mt={'10px'}
-                  cursor={'pointer'}
-                  borderWidth="1px"
-                  borderRadius="lg"
-                  _hover={{ shadow: "lg" }}
-                  transition="all 0.2s"
-                >
-                  <Heading fontSize="lg" mb={2}>
-                    {item?.name_1}
-                  </Heading>
-                  <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
-                    <Text fontWeight="semibold" color="teal.500" mb={1}>
-                      {item?.name_2}
-                    </Text>
-                    <MdOutlineVideoCameraFront />
-                  </HStack>
-                  <Text color="gray.600">
-                    item.info
-                  </Text>
-                </Box>
-              ))}
-            </Stack> */}
-
             {
-              dataCameraStream2?.data?.map((item) => (
-                <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e => setFilters({ selected_camera: item?.id })}>
+              dataCameraStream2?.data?.map((item, index) => (
+                <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e => setFilters({ selected_camera: item?.id, number_camera: index + 1 })}>
                   <Checkbox isChecked={filters?.selected_camera == item?.id} onChange={e => {
                     if (e.target.checked) {
-                      setFilters({ selected_camera: item?.id })
+                      // setFilters({ selected_camera: item?.id })
                       // handleAddStream(item, item?.is_streaming)
                     } else {
-                      setFilters({ selected_camera: undefined })
+                      // setFilters({ selected_camera: undefined })
                       // handleAddStream(item, item?.is_streaming)
                     }
                   }}></Checkbox>
@@ -326,6 +300,7 @@ const Main = () => {
                   </VStack>
                 </HStack>
               ))
+
             }
           </UnorderedList>
 
