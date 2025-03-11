@@ -66,6 +66,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate }) => {
+  console.log(item)
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
   console.log(item?.frames_labels_url)
@@ -297,7 +298,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate
           </div>
         }
 
-        {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/hls/${item?.camera_id}.m3u8`} />}
+        {type == 'mobile' && < Player src={`https://srhls.aiengines.ir/live/${item?.camera_id}.m3u8`} />}
         {type == 'external' && <img width={'300'} height={'230'} id={id} />}
 
 
