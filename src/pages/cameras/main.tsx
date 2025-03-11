@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -19,6 +19,7 @@ import useMutation from 'swr/mutation'
 import axios from 'axios';
 import { baseUrl } from '../../components/lib/api';
 import Player from '../../components/players'
+import { MdOutlineResetTv } from "react-icons/md";
 
 const entezami = [
   'cam-mz-bridge',
@@ -86,6 +87,9 @@ const Main = () => {
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
+  const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
+    refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
+  })
 
   const { trigger: triggerCameraUpdate, isLoading: isLoadingUpdateProcess } = useMutation('/v2/stream/', updateRequest, {
     onSuccess: () => {
@@ -122,9 +126,11 @@ const Main = () => {
     }
   }, [isOpenModal])
 
-
   const handleCLickRefresh = () => {
     mutateUpdate()
+  }
+  const handleClickResetStream = () => {
+    mutateReset()
   }
 
   const handleEntezamiPageChange = (e) => {
@@ -167,7 +173,14 @@ const Main = () => {
                     <Tab>دوربین های آنلاین موبایل</Tab>
                     <Tab>دوربین های آنلاین خارجی</Tab>
                   </HStack>
-                  <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
+                  <HStack>
+                    <Tooltip label='رفرش'>
+                      <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
+                    </Tooltip>
+                    <Tooltip label='ریست'>
+                      <IconButton icon={<MdOutlineResetTv />} colorScheme='blue' onClick={e => handleClickResetStream()} />
+                    </Tooltip>
+                  </HStack>
                 </HStack>
               </TabList>
 
