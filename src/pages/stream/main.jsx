@@ -194,17 +194,17 @@ const Main = () => {
                   </HStack> */}
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
-                 <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
-                 <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${dataCameraStream?.data?.find((it) => (
+                 <Box height={'300px'}>
+                 <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`https://srhls.aiengines.ir/hls/${dataCameraStream?.data?.find((it) => (
                     it?.id == filters?.camera_selected
-                  ))?.hls_url}`} />
+                  ))?.id}.m3u8`} />
                  </Box>
                 </VStack>
                 <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'20px'} h={'200px'} w={'100%'} alignItems={'start'} justifyContent={'start'} >
                   {
                     dataCameraStream?.data?.map((item) => (
                       <VStack as={GridItem} h={'100%'} width={'100%'} alignItems={'start'} justifyContent={'space-between'}>
-                        <Player src={item?.hls_url} width='200px' />
+                        <Player src={`https://srhls.aiengines.ir/hls/${item?.id}.m3u8`} width='200px' />
                         <VStack w={'100%'} h={'100%'} alignItems={'end'} justifyContent={'end'}>
                           <VStack w={'100%'} alignItems={'start'} gap={0}>
                             <Text fontWeight={'bold'}>{item?.name_1}</Text>
