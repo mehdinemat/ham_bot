@@ -65,7 +65,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 
 
 
-const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate }) => {
+const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
   console.log(item)
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
@@ -247,7 +247,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate
               </HStack>
             </VStack>
             <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
-            <Button colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />}>پردازش برخط</Button>
+              <Button colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />}>پردازش برخط</Button>
             </HStack>
           </VStack>
         </VStack>
@@ -265,7 +265,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen , mutate
               <ReactPlayer ref={videoRef} onProgress={handleProgress}
                 playing={isPlaying} onDuration={handleDuration} width={'300px'} height={'300px'} onTimeUpdate={handleTimeUpdate}
 
-                style={{ width: '100%', height: 'auto' }} url={cdn + item?.media_path} />
+                style={{ width: '100%', height: 'auto' }} url={item?.media_path} />
             </div>
             <div
               style={{
