@@ -57,6 +57,10 @@ const Main = () => {
   const [params, setParams] = useState(null)
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
+
+  const [streamCheck, setStreamCheck] = useState(0)
+  const [streamList, setStreamList] = useState([])
+
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
   const toast = useToast()
@@ -80,7 +84,16 @@ const Main = () => {
 
   })
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, { refreshInterval: 3000 })
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, {
+    refreshInterval: 5000, onSuccess: (data) => {
+      if (streamList?.length <= data?.phone?.length || streamCheck >= 2) {
+        setStreamList(data?.phone)
+        setStreamCheck(0)
+      } else {
+        setStreamCheck(streamCheck + 1)
+      }
+    }
+  },)
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}`)
@@ -218,9 +231,9 @@ const Main = () => {
                     :
                     <VStack w={'100%'} >
                       {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
-                     <Box height={'400px'}>
-                     <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='500px' />
-                     </Box>
+                      <Box height={'400px'}>
+                        <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='500px' />
+                      </Box>
                       <SimpleGrid columns={[1, 1, 2, 3]} spacing={4} w={'100%'} mt={'40px'}>
                         {
                           dataCameraStream?.data?.map((item, index) => (
@@ -254,7 +267,7 @@ const Main = () => {
                   </HStack>
                   <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
                     {
-                      dataCamera?.phone?.map((item) => (
+                      streamList?.map((item) => (
                         <CameraCard type={'mobile'} item={item} />))
                     }
                   </SimpleGrid>
