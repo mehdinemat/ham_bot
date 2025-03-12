@@ -38,7 +38,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                 />
                 <VStack gap={0} mt={'40px'}>
                   <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.rokn_abadi?.name}</Text>
+                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.rokn_abadi?.name?.substring(0,10)}</Text>
                     <Text color={'black'} fontSize={'xs'}>:نام</Text>
                   </HStack>
                   <HStack w={'100%'}>

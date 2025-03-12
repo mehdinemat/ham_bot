@@ -146,8 +146,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </Grid>
           : filters?.findface
             ? <Grid
-              templateAreas={`"main main frame find find find alavi alavi alavi"
-                            "main main rezo find find find alavi alavi alavi"
+              templateAreas={`"main main frame find find find find find alavi"
+                            "main main rezo find find find find find alavi"
                             "shahrod shahrod shahrod shahrod2 shahrod2 shahrod2 shahrod3 shahrod3 shahrod3"`}
               templateRows='repeat(6, 1fr)'
               templateColumns='repeat(9, 1fr)'
