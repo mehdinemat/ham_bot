@@ -194,9 +194,11 @@ const Main = () => {
                   </HStack> */}
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
-                  <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`https://srhls.aiengines.ir/hls/${dataCameraStream?.data?.find((it) => (
+                 <Box height={'500px'}>
+                 <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`https://srhls.aiengines.ir/hls/${dataCameraStream?.data?.find((it) => (
                     it?.id == filters?.camera_selected
                   ))?.id}.m3u8`} />
+                 </Box>
                 </VStack>
                 <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'20px'} h={'200px'} w={'100%'} alignItems={'start'} justifyContent={'start'} >
                   {
