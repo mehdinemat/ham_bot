@@ -30,6 +30,7 @@ const settings = {
   rtl: false,
 };
 
+
 const cdn = 'https://cdn.d.aiengines.ir/'
 
 const patchRequest = (url, { arg: { id, tag } }) => {
