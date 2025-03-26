@@ -152,12 +152,12 @@ const Main = () => {
                               <Text fontSize={'sm'}>{item?._source?.best_match?.id}</Text>
                             </HStack>
                             <HStack>
-                              <Text fontWeight={'bold'} fontSize={'sm'} w={'100px'} textAlign={'start'}>شناسه ترک:</Text>
+                              <Text fontWeight={'bold'} fontSize={'sm'} w={'60px'} textAlign={'start'}>شناسه ترک:</Text>
                               <Text fontSize={'sm'}>{item?._source?.track_id}</Text>
                             </HStack>
 
-                            <HStack>
-                              <Text fontWeight={'bold'} fontSize={'sm'} w={'100px'} textAlign={'start'}>شناسه هویت:</Text>
+                            <HStack alignItems={'start'} justifyContent={'start'}>
+                              <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>شناسه هویت:</Text>
                               <Text fontSize={'sm'}>{
                                 _.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')
 
@@ -167,7 +167,7 @@ const Main = () => {
                           <HStack pl={'10px'} pr={'7px'} w={'100%'} justifyContent={'space-between'} >
                             <HStack w={'100%'}>
                               <IoTime color='gray' />
-                              <Text fontSize={'sm'}>{convertToPersianNumber(moment(item?._source?.created_at).format('HH:mm:ss'))}</Text>
+                              <Text fontSize={'sm'}>{convertToPersianNumber(moment(item?._source?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                             </HStack>
                           </HStack>
                           <VStack w={'100%'} alignItems={'start'}>
