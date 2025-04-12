@@ -15,6 +15,7 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%' }) {
     src={src}
     width={width}
     height="100%"
+    muted={true}
     style={{ objectFit: 'cover' }} // or 'contain' based on your needs
     onPlay={() => play(src, videoRef)}
     autoPlay={true}
