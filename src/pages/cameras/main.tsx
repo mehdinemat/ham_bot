@@ -86,7 +86,7 @@ const Main = () => {
 
   const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, {
     refreshInterval: 5000, onSuccess: (data) => {
-      if (streamList?.length <= data?.phone?.length || streamCheck >= 2) {
+      if (streamList?.length <= data?.phone?.length || streamCheck >= 5) {
         setStreamList(data?.phone)
         setStreamCheck(0)
       } else {
