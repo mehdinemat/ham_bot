@@ -17,13 +17,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22 # or whatever Node version you need
-          cache: 'npm'  # Enable npm cache automatically based on package-lock.json
+          cache: 'yarn'  # Enable npm cache automatically based on package-lock.json
 
       - name: Install dependencies
-        run: npm ci -f
+        run: yarn install --frozen-lockfile
 
       - name: Build Vite project
-        run: npm run build
+        run: yarn build
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
