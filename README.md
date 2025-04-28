@@ -27,7 +27,22 @@ Clone the project:
 
 ```bash
 git clone https://git.d.aiengines.ir/bi/camera2.git
+
 cd camera2
+
+npm install
+# or
+yarn install
+# or
+pnpm install
+
+## 💻 Running the Project
+
+npm run dev
+
+##🏗️ Building for Production
+
+npm run build
 
 ## 🔧 Runtime Configuration
 
