@@ -41,5 +41,6 @@ jobs:
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
+          context: /workspace/bina/front
           push: true
           tags: ${{ secrets.REGISTRY_URL }}/bina/front:latest
