@@ -1,46 +1,50 @@
 import axios from 'axios';
-import history from './history'; // Import the custom history object
+import history from './history';
+import { getConfig } from '../../config';
 
-// Base URL configured directly in the axios instance
-export const baseUrl = 'https://api.d.aiengines.ir/camera_backend';
+let apiInstance = null;
 
-// Creating an axios instance with the base URL
-const api = axios.create({
-  baseURL: baseUrl,
-});
+export const baseUrl = 'sgsfg'
 
-// Request interceptor to add the Authorization token to request headers
-api.interceptors.request.use(config => {
-  const token = localStorage.getItem("tokencameratracker");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+export function getApi() {
+  if (!apiInstance) {
+    const baseUrl = getConfig('API_BASE_URL');
+
+    apiInstance = axios.create({
+      baseURL: baseUrl,
+    });
+
+    // Request interceptor to add token
+    apiInstance.interceptors.request.use(
+      config => {
+        const token = localStorage.getItem('tokencameratracker');
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+      },
+      error => Promise.reject(error)
+    );
+
+    // Response interceptor to handle 401
+    apiInstance.interceptors.response.use(
+      response => response,
+      error => {
+        if (error.response && error.response.status === 401) {
+          localStorage.removeItem('tokencameratracker');
+          history.push('/login');
+          window.location.reload();
+        }
+        return Promise.reject(error);
+      }
+    );
   }
-  return config;
-}, error => {
-  return Promise.reject(error);
-});
 
-// Response interceptor for handling errors like 401 Unauthorized
-api.interceptors.response.use(response => {
-  return response;
-}, error => {
-  if (error.response && error.response.status === 401) {
-    localStorage.removeItem('tokencameratracker');
-    history.push('/login');
-    window.location.reload();
-  }
-  return Promise.reject(error);
-});
+  return apiInstance;
+}
 
-// Function to fetch data using the configured Axios instance
 export const fetcher = async (url) => {
-  try {
-    const response = await api.get(url); // Use the relative URL since baseURL is configured
-    return response.data;
-  } catch (err) {
-    console.error('Error fetching data:', err);
-    throw err; // Re-throw the error for further handling
-  }
+  const api = getApi(); // Make sure config is already loaded
+  const response = await api.get(url);
+  return response.data;
 };
-
-export default api;

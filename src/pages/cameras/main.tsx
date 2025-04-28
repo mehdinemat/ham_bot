@@ -17,9 +17,10 @@ import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
 import useMutation from 'swr/mutation'
 import axios from 'axios';
-import { baseUrl } from '../../components/lib/api';
+import { baseUrl, fetcher } from '../../components/lib/api';
 import Player from '../../components/players'
 import { MdOutlineResetTv } from "react-icons/md";
+import { Base } from '../../api';
 
 const entezami = [
   'cam-mz-bridge',
@@ -84,7 +85,7 @@ const Main = () => {
 
   })
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, null, {
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, fetcher, {
     refreshInterval: 5000, onSuccess: (data) => {
       if (streamList?.length <= data?.phone?.length || streamCheck >= 5) {
         setStreamList(data?.phone)
@@ -98,13 +99,13 @@ const Main = () => {
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}`)
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
-    refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
+    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
   const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
-    refreshInterval: false, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
+    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { trigger: triggerCameraUpdate, isLoading: isLoadingUpdateProcess } = useMutation('/v2/stream/', updateRequest, {
+  const { trigger: triggerCameraUpdate } = useMutation('/v2/stream/', updateRequest, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -183,8 +184,8 @@ const Main = () => {
                 <HStack w={'100%'} justifyContent={'space-between'}>
                   <HStack>
                     <Tab>دوربین های آنلاین انتظامی</Tab>
-                    <Tab>دوربین های آنلاین موبایل</Tab>
-                    <Tab>دوربین های آنلاین خارجی</Tab>
+                    <Tab>دوربین های آنلاین موبایل و خارجی</Tab>
+                    {/* <Tab>دوربین های آنلاین خارجی</Tab> */}
                   </HStack>
                   <HStack>
                     <Tooltip label='رفرش'>
@@ -256,42 +257,31 @@ const Main = () => {
                 <TabPanel>
 
                   <HStack w={'100%'} justifyContent={'space-between'}>
-                    {/* <HStack w={'100%'}>
-                      <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-                        <Link to={`/mobile`} >
-                          مشاهده بیشتر
-                        </Link>
-                      </Text>
-                      <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
-                    </HStack> */}
+
                   </HStack>
-                  <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
-                    {
-                      streamList?.map((item) => (
-                        <CameraCard type={'mobile'} item={item} />))
-                    }
-                  </SimpleGrid>
+                  <VStack >
+                    <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
+                      {
+                        streamList?.map((item) => (
+                          <CameraCard type={'mobile'} item={item} />))
+                      }
+                    </SimpleGrid>
+                    <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
+                      {
+                        dataCamera?.camera?.map((item) => (
+                          <CameraCard type={'mobile'} item={item} />
+                        ))
+                      }
+                    </SimpleGrid>
+                  </VStack>
                 </TabPanel>
-                <TabPanel>
+                {/* <TabPanel>
 
                   <HStack w={'100%'} justifyContent={'space-between'}>
-                    {/* <HStack w={'100%'}>
-                      <Text color={'#0F172A'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'}>
-                        <Link to={`/outside`} >
-                          مشاهده بیشتر
-                        </Link>
-                      </Text>
-                      <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} />
-                    </HStack> */}
+                  
                   </HStack>
-                  <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
-                    {
-                      dataCamera?.camera?.map((item) => (
-                        <CameraCard type={'mobile'} item={item} />
-                      ))
-                    }
-                  </SimpleGrid>
-                </TabPanel>
+            
+                </TabPanel> */}
               </TabPanels>
             </Tabs>
 

@@ -4,8 +4,13 @@ import App from './App.jsx'
 import './index.css'
 import { ChakraProvider } from '@chakra-ui/react'
 import { theme } from './components/theme'
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <ChakraProvider theme={theme}>
-    <App />
-  </ChakraProvider>
-)
+import { loadConfig } from './config.jsx'
+
+loadConfig().then(() => {
+  console.log('[CONFIG LOADED]');
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    <ChakraProvider theme={theme}>
+      <App />
+    </ChakraProvider>
+  )
+});

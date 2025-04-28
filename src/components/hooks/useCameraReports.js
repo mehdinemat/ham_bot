@@ -1,11 +1,10 @@
-import { BASE_URL } from '../api';
 import axios from 'axios';
 import { useEffect, useState } from "react";
-import webService from "../api/WebService";
 import useSWR from 'swr';
+import { BASE_URL } from '../api';
+import webService from "../api/WebService";
 
 const useCameraReports = () => {
-
 
   const fetcher = url => axios.get(BASE_URL + url, {
     headers: {
@@ -18,18 +17,18 @@ const useCameraReports = () => {
   const [test, setTest] = useState(0);
   const [start_date, set_start_date] = useState();
   const [end_date, set_end_date] = useState();
-  
+
 
   useEffect(() => {
     webService
-      .getCameraReport(test ,start_date, end_date )
+      .getCameraReport(test, start_date, end_date)
       .then(({ data }) => {
         setReports(data);
       })
       .catch(console.log);
-  }, [test,start_date, end_date])
+  }, [test, start_date, end_date])
 
-  return { reports, test, setTest, set_start_date, set_end_date ,onlines:data};
+  return { reports, test, setTest, set_start_date, set_end_date, onlines: data };
 };
 
 export default useCameraReports;
