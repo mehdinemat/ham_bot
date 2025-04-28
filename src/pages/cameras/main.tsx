@@ -21,6 +21,7 @@ import { baseUrl, fetcher } from '../../components/lib/api';
 import Player from '../../components/players'
 import { MdOutlineResetTv } from "react-icons/md";
 import { Base } from '../../api';
+import { getConfig } from '../../config';
 
 const entezami = [
   'cam-mz-bridge',
@@ -330,7 +331,8 @@ const Main = () => {
         <ModalOverlay />
         <ModalContent>
           <ModalBody p={0}>
-            <Player1 src={`https://srhls.aiengines.ir/hls/${filters?.stream_id}.m3u8`} />
+          
+            <Player1 src={`${getConfig('API_BASE_URL_HLS')}${filters?.stream_id}.m3u8`} />
           </ModalBody>
         </ModalContent>
       </Modal>

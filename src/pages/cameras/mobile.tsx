@@ -11,6 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting'
 import Player1 from '../../components/players';
 import FilterDrawer from '../../components/FilterDrawer';
 import Headerpages from '../../components/Headerpages';
+import { getConfig } from '../../config';
 const Mobile = () => {
 
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -73,7 +74,7 @@ const Mobile = () => {
         <ModalOverlay />
         <ModalContent>
           <ModalBody p={0}>
-            <Player1 src={`https://srhls.aiengines.ir/hls/${filters?.stream_id}.m3u8`} />
+            <Player1 src={`${getConfig('API_BASE_URL_HLS')}${filters?.stream_id}.m3u8`} />
           </ModalBody>
 
         </ModalContent>
