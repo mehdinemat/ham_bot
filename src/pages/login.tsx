@@ -27,7 +27,7 @@ export default function Login() {
   const navigate = useNavigate();
   const toast = useToast()
 
-  const { trigger: login, isMutating: isLogin, error, data } = useSWRMutation(`/v2/users/login`, loginRequest)
+  const { trigger: login, isMutating: isLogin, error, data } = useSWRMutation(`v2/users/login`, loginRequest )
 
 
   const { register, setValue, getValues, handleSubmit } = useForm()

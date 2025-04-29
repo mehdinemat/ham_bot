@@ -1,14 +1,14 @@
 import axios from 'axios';
 import history from './history';
-import { getConfig } from '../../config';
+import { config } from '../../config';
 
 let apiInstance = null;
 
-export const baseUrl = 'sgsfg'
+export const baseUrl = config?.API_BASE_URL
 
 export function getApi() {
   if (!apiInstance) {
-    const baseUrl = getConfig('API_BASE_URL');
+    const baseUrl = config?.API_BASE_URL
 
     apiInstance = axios.create({
       baseURL: baseUrl,

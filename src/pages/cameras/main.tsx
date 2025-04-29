@@ -17,12 +17,11 @@ import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
 import useMutation from 'swr/mutation'
 import axios from 'axios';
-import { baseUrl, fetcher } from '../../components/lib/api';
+import { baseUrl } from '../../components/lib/api';
 import Player from '../../components/players'
 import { MdOutlineResetTv } from "react-icons/md";
 import { Base } from '../../api';
-import { getConfig } from '../../config';
-
+import { config } from '../../config';
 const entezami = [
   'cam-mz-bridge',
   'cam-mz-bs',
@@ -86,7 +85,7 @@ const Main = () => {
 
   })
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, fetcher, {
+  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, {
     refreshInterval: 5000, onSuccess: (data) => {
       if (streamList?.length <= data?.phone?.length || streamCheck >= 5) {
         setStreamList(data?.phone)
@@ -332,7 +331,7 @@ const Main = () => {
         <ModalContent>
           <ModalBody p={0}>
           
-            <Player1 src={`${getConfig('API_BASE_URL_HLS')}${filters?.stream_id}.m3u8`} />
+            <Player1 src={`${config?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
           </ModalBody>
         </ModalContent>
       </Modal>

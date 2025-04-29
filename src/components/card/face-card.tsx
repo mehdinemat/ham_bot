@@ -16,6 +16,7 @@ import SliderShahrood from '../../components/SliderShahrood'
 import useSWRMutation from 'swr/mutation';
 import { BASE_URL } from '../../api';
 import axios from 'axios';
+import { config } from '../../config';
 const settings = {
 
   infinite: false,
@@ -100,7 +101,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 borderColor={'gray'}
                 w={'100%'}
                 h={'100%'}
-                src={cdn + item?.frame_url}
+                src={config?.CDN_BASE_URL + item?.frame_url}
                 borderRadius='md'
                 overflow={'hidden'}
               />
@@ -162,7 +163,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   borderColor={'gray'}
                   w={'100%'}
                   h={'100%'}
-                  src={cdn + item?.frame_url}
+                  src={config?.CDN_BASE_URL + item?.frame_url}
                   borderRadius='md'
                 />
                 <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
@@ -187,7 +188,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   w={'100%'}
                   h={'100%'}
                   fit={'fill'}
-                  src={`${cdn}${item?.face_url}`}
+                  src={`${config?.CDN_BASE_URL}${item?.face_url}`}
                   alt='Green double couch with wooden legs'
                   borderRadius='md'
                 />
@@ -199,11 +200,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   borderColor={'gray'}
                   w={'100%'}
                   fit={'fill'}
-                  src={`${cdn}${item?.sr_face_url}`}
+                  src={`${config?.CDN_BASE_URL}${item?.sr_face_url}`}
                   alt='Green double couch with wooden legs'
                   borderRadius='md'
                   cursor={'pointer'}
-                  onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
+                  onClick={e => handleRes({ url: `${config?.CDN_BASE_URL}${item?.sr_face_url}` })}
                 />
                 <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
@@ -264,7 +265,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   borderColor={'gray'}
                   w={'100%'}
                   h={'100%'}
-                  src={cdn + item?.frame_url}
+                  src={config?.CDN_BASE_URL + item?.frame_url}
                   borderRadius='md'
                   overflow={'hidden'}
                 />
@@ -290,7 +291,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   w={'100%'}
                   h={'100%'}
                   fit={'fill'}
-                  src={`${cdn}${item?.face_url}`}
+                  src={`${config?.CDN_BASE_URL}${item?.face_url}`}
                   alt='Green double couch with wooden legs'
                   borderRadius='md'
                 />
@@ -302,11 +303,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   borderColor={'gray'}
                   w={'100%'}
                   fit={'fill'}
-                  src={`${cdn}${item?.sr_face_url}`}
+                  src={`${config?.CDN_BASE_URL}${item?.sr_face_url}`}
                   alt='Green double couch with wooden legs'
                   borderRadius='md'
                   cursor={'pointer'}
-                  onClick={e => handleRes({ url: `${cdn}${item?.sr_face_url}` })}
+                  onClick={e => handleRes({ url: `${config?.CDN_BASE_URL}${item?.sr_face_url}` })}
                 />
                 <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}

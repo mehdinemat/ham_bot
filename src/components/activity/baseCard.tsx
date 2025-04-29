@@ -22,6 +22,7 @@ import ShowLoc from '../../pages/map/show_loc';
 import useSWR from 'swr';
 import convertToPersianNumber from '../lib/convertPersianNumber';
 import { IoInfinite } from 'react-icons/io5';
+import { config } from '../../config';
 
 const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
@@ -77,7 +78,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
         <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
             <Image
-              src={'https://cdn.d.aiengines.ir/' + item?.profile_url}
+              src={config?.CDN_BASE_URL + item?.profile_url}
               alt='Green double couch with wooden legs'
               borderRadius='50%'
               h={'50px'}
@@ -222,7 +223,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <HStack mb={'20px'}><Text>رویت گردیده و توسط دوربین نامبرده ثبت گردیده است  یا دوربین های انتظامی رویت گردیده است.</Text></HStack>
               <HStack><Text>تصاویری که ضبط گردیده است به شرح ذیل است :</Text></HStack>
 
-              <Image src={'https://cdn.d.aiengines.ir/' + item?.frame_url} w={'100px'} mb={'20px'} />
+              <Image src={config?.CDN_BASE_URL + item?.frame_url} w={'100px'} mb={'20px'} />
               <HStack><Text>ضمنا فیلم ضبط شده در آدرس سرور ضابط (اطلاعات فراجا ) برای حضرتعالی به نام کاربری : .... و رمز: .... قابل رویت است .</Text></HStack>
               <HStack><Text>ضمنان قبلا پیامک های هشدار در باره همین کشف حجاب به شرح ذیل برای نامبرده ارسال گردیده است .</Text></HStack>
               <TableContainer>
