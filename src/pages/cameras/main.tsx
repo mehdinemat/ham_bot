@@ -21,7 +21,7 @@ import { baseUrl } from '../../components/lib/api';
 import Player from '../../components/players'
 import { MdOutlineResetTv } from "react-icons/md";
 import { Base } from '../../api';
-import { config } from '../../config';
+import { getConfig } from '../../config';
 const entezami = [
   'cam-mz-bridge',
   'cam-mz-bs',
@@ -331,7 +331,7 @@ const Main = () => {
         <ModalContent>
           <ModalBody p={0}>
           
-            <Player1 src={`${config?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
+            <Player1 src={`${getConfig()?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
           </ModalBody>
         </ModalContent>
       </Modal>

@@ -11,7 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting'
 import Player1 from '../../components/players';
 import FilterDrawer from '../../components/FilterDrawer';
 import Headerpages from '../../components/Headerpages';
-import { config } from '../../config';
+import { getConfig } from '../../config';
 const Mobile = () => {
 
   const { isOpen, onOpen, onClose } = useDisclosure();
@@ -74,7 +74,7 @@ const Mobile = () => {
         <ModalOverlay />
         <ModalContent>
           <ModalBody p={0}>
-            <Player1 src={`${config?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
+            <Player1 src={`${getConfig()?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
           </ModalBody>
 
         </ModalContent>

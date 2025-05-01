@@ -24,6 +24,7 @@ import Activity from './pages/activity'
 import ShowLoc from './pages/map/show_loc'
 import All from './pages/tags/all'
 import AddStream from './pages/addstream/main'
+import AddIdentity from './pages/addidentity/main'
 import Bts from './pages/tags/bts'
 import Info from './pages/send_message/info'
 import File from './pages/jud_file/file'
@@ -35,8 +36,6 @@ import Stream from './pages/stream/main'
 // import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
-
-
 
   return (
     <BrowserRouter>
@@ -67,6 +66,7 @@ function App() {
             <Route path='/sms' element={<ProtectedRoute><Info /></ProtectedRoute>} />
             <Route path='/bts' element={<ProtectedRoute><Bts /></ProtectedRoute>} />
             <Route path='/addstream' element={<ProtectedRoute><AddStream /></ProtectedRoute>} />
+            <Route path='/addidentity' element={<ProtectedRoute><AddIdentity /></ProtectedRoute>} />
             <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>

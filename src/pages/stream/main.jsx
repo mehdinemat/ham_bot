@@ -20,7 +20,7 @@ import { IoIosArrowForward } from 'react-icons/io';
 import { AiOutlineFilter } from 'react-icons/ai';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
 import { DebouncedInput } from '../../components/base/input';
-import { config } from '../../config';
+import { getConfig } from '../../config';
 
 const Main = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -121,9 +121,9 @@ const Main = () => {
                             <Image
                               borderRadius={'5px'}
                               cursor={'pointer'}
-                              src={config?.CDN_BASE_URL + item?._source?.face_url}
+                              src={getConfig()?.CDN_BASE_URL + item?._source?.face_url}
                               width={'100px'} h={'100px'}
-                              onClick={() => handleImageClick(config?.CDN_BASE_URL + item?._source?.body_url)}
+                              onClick={() => handleImageClick(getConfig()?.CDN_BASE_URL + item?._source?.body_url)}
                             // onLoad={handleImageLoad} 
                             // opacity={isImageLoaded ? 1 : 0} 
                             // transition="opacity 0.4s ease-in-out" 
@@ -195,17 +195,17 @@ const Main = () => {
                   </HStack> */}
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
-                 <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
-                 <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${config?.HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
-                    it?.id == filters?.camera_selected
-                  ))?.id}.m3u8`} />
-                 </Box>
+                  <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
+                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${getConfig()?.HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
+                      it?.id == filters?.camera_selected
+                    ))?.id}.m3u8`} />
+                  </Box>
                 </VStack>
                 <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'20px'} h={'200px'} w={'100%'} alignItems={'start'} justifyContent={'start'} >
                   {
                     dataCameraStream?.data?.map((item) => (
                       <VStack as={GridItem} h={'100%'} width={'100%'} alignItems={'start'} justifyContent={'space-between'}>
-                        <Player src={`${config?.HLS_BASE_URL}${item?.id}.m3u8`} width='200px' />
+                        <Player src={`${getConfig()?.HLS_BASE_URL}${item?.id}.m3u8`} width='200px' />
                         <VStack w={'100%'} h={'100%'} alignItems={'end'} justifyContent={'end'}>
                           <VStack w={'100%'} alignItems={'start'} gap={0}>
                             <Text fontWeight={'bold'}>{item?.name_1}</Text>

@@ -1,14 +1,14 @@
 import axios from 'axios';
 import history from './history';
-import { config } from '../../config';
+import { getConfig } from '../../config';
 
 let apiInstance = null;
-
-export const baseUrl = config?.API_BASE_URL
+  console.log(getConfig())
+export const baseUrl = getConfig()?.API_BASE_URL
 
 export function getApi() {
   if (!apiInstance) {
-    const baseUrl = config?.API_BASE_URL
+    const baseUrl = getConfig()?.API_BASE_URL
 
     apiInstance = axios.create({
       baseURL: baseUrl,

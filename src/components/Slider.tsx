@@ -1,7 +1,7 @@
 import { Box, HStack, Image, Popover, PopoverArrow, PopoverBody, PopoverContent, PopoverTrigger, Stack, Text, VStack } from '@chakra-ui/react'
 import React from 'react'
 import Slider from "react-slick";
-import { config } from '../config';
+import { getConfig } from '../config';
 
 const colors = ['red', 'green']
 const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '' }) => {
@@ -67,7 +67,7 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
                   borderColor="gray.200"
                   w="120px"
                   fit="fill"
-                  src={config?.CDN_BASE_URL + item?.frame_url}
+                  src={getConfig()?.CDN_BASE_URL + item?.frame_url}
                   alt="Green double couch with wooden legs"
                   borderRadius="md"
                 />
@@ -77,7 +77,7 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
                   borderColor="white"
                   w="60px"
                   fit="cover"
-                  src={config?.CDN_BASE_URL + item?.face_url}
+                  src={getConfig()?.CDN_BASE_URL + item?.face_url}
                   alt="Green double couch with wooden legs"
                   borderRadius="md"
                 />
@@ -102,7 +102,7 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
                   as='video'
                   height={'200px'}
                   w={'100%'}
-                  src={config?.CDN_BASE_URL + item?.proc_path}
+                  src={getConfig()?.CDN_BASE_URL + item?.proc_path}
                   controls
                 />
               </HStack>

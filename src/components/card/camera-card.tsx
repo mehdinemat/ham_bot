@@ -19,7 +19,7 @@ import { FaGlasses, FaHatCowboy, FaPenAlt } from 'react-icons/fa';
 import BoundingPlayer from '../player/boundingPlayer';
 import { FaDisplay } from "react-icons/fa6";
 import _, { replace } from 'lodash';
-import { config } from '../../config';
+import { getConfig } from '../../config';
 
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) =>
@@ -266,7 +266,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               <ReactPlayer ref={videoRef} onProgress={handleProgress}
                 playing={isPlaying} onDuration={handleDuration} width={'300px'} height={'300px'} onTimeUpdate={handleTimeUpdate}
 
-                style={{ width: '100%', height: 'auto' }} url={config?.CDN_BASE_URL + _?.replace(item?.media_path, config?.CDN_BASE_URL, '')} />
+                style={{ width: '100%', height: 'auto' }} url={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} />
             </div>
             <div
               style={{
@@ -299,7 +299,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           </div>
         }
 
-        {type == 'mobile' && < Player src={`${config?.API_HSL}${item?.camera_id}.m3u8`} />}
+        {type == 'mobile' && < Player src={`${getConfig()?.API_HSL}${item?.camera_id}.m3u8`} />}
         {type == 'external' && <img width={'300'} height={'230'} id={id} />}
 
 
@@ -309,7 +309,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
 
 
         {type == 'image' && <Box position={'relative'}>
-          <Image src={config?.CDN_BASE_URL + `bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
+          <Image src={getConfig()?.CDN_BASE_URL + `bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
           <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
             setFilters({ stream_id: item })
             onOpen()
@@ -344,7 +344,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })}> پردازش سریع</Button>
                 <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} >تایید</Button>
                 <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)}>حذف</Button>
-                <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(config?.CDN_BASE_URL + item?.media_path)}>دانلود</Button>
+                <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(getConfig()?.CDN_BASE_URL + item?.media_path)}>دانلود</Button>
                 <Button size={'sm'} leftIcon={<IoBandageOutline />} onClick={e => handleContention(item?.id, `${item.contention ? "false" : "true"}`)}>درگیری</Button>
                 <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank' >
                   <Button size={'sm'} leftIcon={<IoMdLocate />} w={'100%'}>مکان</Button>

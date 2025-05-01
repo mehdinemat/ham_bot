@@ -1,7 +1,10 @@
-export let config = {};
-
+let config = {};
 
 export async function loadConfig() {
-  const response = await fetch('/config.json');
-  config = await response.json();
+  const res = await fetch('/config.json');
+  config = await res.json();
+}
+
+export function getConfig() {
+  return config;
 }
