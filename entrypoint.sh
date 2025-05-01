@@ -3,7 +3,8 @@
 cat <<EOF > /usr/share/nginx/html/config.json
 {
   "API_URL": "${API_URL}",
-  "OTHER_ENV_VAR": "${OTHER_ENV_VAR}"
+  "HLS_BASE_URL": "${HLS_BASE_URL}",
+  "CDN_BASE_URL": "${CDN_BASE_URL}"
 }
 EOF
 
