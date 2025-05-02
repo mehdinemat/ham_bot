@@ -7,7 +7,7 @@ import { IoMdLocate } from "react-icons/io";
 import { Link } from 'react-router-dom';
 import Player from '../players'
 import moment from 'jalali-moment';
-import { baseUrl } from '../lib/api';
+import { getApi } from '../lib/api';
 import axios from 'axios';
 import useMutation from 'swr/mutation'
 import ReactPlayer from 'react-player';
@@ -53,16 +53,15 @@ const deleteRequest = (url, { arg: { video_id } }) => {
   })
 }
 
-const updateRequest = (url, { arg: { id, ...data } }) => {
+const updateRequest = async (url, { arg: { id, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
 
-  return axios.put(baseUrl + url + id, data, {
+  return api.put(url + id, data, {
     headers: {
-      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
-    }
-  })
-  // return axios.put(baseUrl + url + arg)
-}
-
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker'),
+    },
+  });
+};
 
 
 

@@ -17,11 +17,16 @@ import axios from 'axios'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import useSWRMutation from 'swr/mutation'
-import { baseUrl } from '../components/lib/api'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from '@chakra-ui/react'
+import { getApi } from '../components/lib/api'
 
-const loginRequest = (url, { arg: { username, password } }) => axios.post(baseUrl + url, { username, password })
+
+const loginRequest = (url, { arg: { username, password } }) => 
+  {
+    const api = getApi(); // getApi uses getConfig() safely
+    return api.post( url, { username, password })
+  }
 
 export default function Login() {
   const navigate = useNavigate();

@@ -2,34 +2,37 @@ import axios from 'axios';
 import history from './history';
 import { getConfig } from '../../config';
 
-let apiInstance = null;
-  console.log(getConfig())
-export const baseUrl = getConfig()?.API_BASE_URL
+let apiInstance: any = null;
+console.log(getConfig())
 
 export function getApi() {
-  if (!apiInstance) {
-    const baseUrl = getConfig()?.API_BASE_URL
+  const config = getConfig();
 
+  if (!config?.API_BASE_URL) {
+    throw new Error('API base URL is not loaded. Ensure loadConfig() is awaited before using getApi().');
+  }
+
+  if (!apiInstance) {
     apiInstance = axios.create({
-      baseURL: baseUrl,
+      baseURL: config.API_BASE_URL,
     });
 
     // Request interceptor to add token
     apiInstance.interceptors.request.use(
-      config => {
+      (config: any) => {
         const token = localStorage.getItem('tokencameratracker');
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
       },
-      error => Promise.reject(error)
+      (error: any) => Promise.reject(error)
     );
 
-    // Response interceptor to handle 401
+    // Response interceptor to handle 401 errors
     apiInstance.interceptors.response.use(
-      response => response,
-      error => {
+      (response: any) => response,
+      (error: any) => {
         if (error.response && error.response.status === 401) {
           localStorage.removeItem('tokencameratracker');
           history.push('/login');
@@ -43,8 +46,9 @@ export function getApi() {
   return apiInstance;
 }
 
-export const fetcher = async (url) => {
-  const api = getApi(); // Make sure config is already loaded
+// Generic fetcher using the API instance
+export const fetcher = async (url: string) => {
+  const api = getApi(); // Assumes config has already been loaded
   const response = await api.get(url);
   return response.data;
 };

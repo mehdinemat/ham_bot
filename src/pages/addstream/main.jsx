@@ -21,12 +21,14 @@ import { useForm } from 'react-hook-form';
 import useMutation from 'swr/mutation'
 import Iran from '../../../public/Iran.json'
 import _ from 'lodash';
-import { baseUrl } from '../../components/lib/api';
+import { getApi } from '../../components/lib/api';
 import axios from 'axios';
 import Pagination from '../../components/Pagination';
 
 const postRequest = (url, { arg }) => {
-  return axios.post(baseUrl + url, arg, {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  return api.post(url, arg, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -34,7 +36,9 @@ const postRequest = (url, { arg }) => {
 }
 
 const deleteRequest = (url, { arg }) => {
-  return axios.delete(baseUrl + url + arg, {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  return api.delete( url + arg, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -42,8 +46,10 @@ const deleteRequest = (url, { arg }) => {
 }
 
 const updateRequest = (url, { arg: { id, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
 
-  return axios.put(baseUrl + url + id, data, {
+
+  return api.put( url + id, data, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
