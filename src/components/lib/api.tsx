@@ -8,13 +8,13 @@ console.log(getConfig())
 export function getApi() {
   const config = getConfig();
 
-  if (!config?.API_BASE_URL) {
+  if (!config?.API_URL) {
     throw new Error('API base URL is not loaded. Ensure loadConfig() is awaited before using getApi().');
   }
 
   if (!apiInstance) {
     apiInstance = axios.create({
-      baseURL: config.API_BASE_URL,
+      baseURL: config.API_URL,
     });
 
     // Request interceptor to add token
