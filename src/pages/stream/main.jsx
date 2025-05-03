@@ -196,7 +196,7 @@ const Main = () => {
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
                   <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
-                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${getConfig()?.HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
+                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
                       it?.id == filters?.camera_selected
                     ))?.id}.m3u8`} />
                   </Box>
@@ -205,7 +205,7 @@ const Main = () => {
                   {
                     dataCameraStream?.data?.map((item) => (
                       <VStack as={GridItem} h={'100%'} width={'100%'} alignItems={'start'} justifyContent={'space-between'}>
-                        <Player src={`${getConfig()?.HLS_BASE_URL}${item?.id}.m3u8`} width='200px' />
+                        <Player src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${item?.id}.m3u8`} width='200px' />
                         <VStack w={'100%'} h={'100%'} alignItems={'end'} justifyContent={'end'}>
                           <VStack w={'100%'} alignItems={'start'} gap={0}>
                             <Text fontWeight={'bold'}>{item?.name_1}</Text>
