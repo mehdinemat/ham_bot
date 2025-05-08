@@ -1,7 +1,7 @@
 import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, VStack } from '@chakra-ui/react'
 import React, { useEffect } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera } from "react-icons/io5";
+import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson } from "react-icons/io5";
 import { IoIosArrowDown, IoMdPricetags } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
@@ -27,7 +27,8 @@ const menuList = [
   { title: 'نمایش حجم تردد بین مناطق شهری', icon: <IoEarth />, status: true, link: 'routing-od' },
   { title: 'توزیع کشوری_استانی', icon: <IoEarth />, status: true, link: 'country-identity' },
   { title: 'توزیع استانی_شهرستانی', icon: <IoEarth />, status: true, link: 'city-identity' },
-  { title: 'اضافه کردن دوربین', icon: <IoCamera />, status: true , link:'addstream' },
+  { title: 'اضافه کردن دوربین', icon: <IoCamera />, status: true, link: 'addstream' },
+  { title: 'اضافه کردن هویت', icon: <IoPerson />, status: true, link: 'addidentity' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },

@@ -17,7 +17,7 @@ import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
 import useMutation from 'swr/mutation'
 import axios from 'axios';
-import { baseUrl } from '../../components/lib/api';
+import { getApi } from '../../components/lib/api';
 import Player from '../../components/players'
 import { MdOutlineResetTv } from "react-icons/md";
 import { Base } from '../../api';
@@ -44,8 +44,9 @@ const entezami = [
 ]
 
 const updateRequest = (url, { arg: { id, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
 
-  return axios.put(baseUrl + url + id, data, {
+  return api.put(url + id, data, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }

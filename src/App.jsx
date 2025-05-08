@@ -33,9 +33,22 @@ import Control from './pages/tags/control'
 import CameraCityChropleth from './pages/map/city-identity'
 import CameraCountryChropleth from './pages/map/country-identity'
 import Stream from './pages/stream/main'
+import { isConfigLoaded } from './config'
 // import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
+  const [ready, setReady] = useState(isConfigLoaded());
+  useEffect(() => {
+    if (!isConfigLoaded()) {
+      const check = setInterval(() => {
+        if (isConfigLoaded()) {
+          clearInterval(check);
+          setReady(true);
+        }
+      }, 50);
+    }
+  }, []);
+  if (!ready) return <div>Loading configuration...</div>;
 
   return (
     <BrowserRouter>

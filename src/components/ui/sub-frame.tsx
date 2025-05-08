@@ -18,8 +18,9 @@ const SubFrame = () => {
     name: withDefault(StringParam, ''),
     has_identity: withDefault(BooleanParam, false),
     shahrood: withDefault(BooleanParam, false),
-    rokn: withDefault(BooleanParam , false)
-
+    rokn: withDefault(BooleanParam, false),
+    national_number: withDefault(StringParam, ''),
+    city: withDefault(StringParam, ''),
   })
 
   return (
@@ -106,8 +107,8 @@ const SubFrame = () => {
                         <AccordionButton px={0} py={0} alignItems={'center'} justifyContent={'center'}>
                           <Box>
                             <Checkbox isChecked={(filters?.rokn)} onChange={(e) => {
-                              if (e.target.checked) { setFilters({ alavi: true, findface: true, shahrood: true , rokn:true }) } else {
-                                setFilters({ alavi: false, findface: false, shahrood: false , rokn:false })
+                              if (e.target.checked) { setFilters({ alavi: true, findface: true, shahrood: true, rokn: true }) } else {
+                                setFilters({ alavi: false, findface: false, shahrood: false, rokn: false })
                               }
                             }} ></Checkbox>
                           </Box>
