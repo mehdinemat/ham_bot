@@ -2,37 +2,36 @@ import axios from 'axios';
 import history from './history';
 import { getConfig } from '../../config';
 
-let apiInstance: any = null;
-console.log(getConfig())
+let apiInstance = null;
 
 export function getApi() {
   const config = getConfig();
-
-  if (!config?.API_URL) {
+  if (!config?.API_BASE_URL) {
     throw new Error('API base URL is not loaded. Ensure loadConfig() is awaited before using getApi().');
   }
 
+  console.log(config.API_BASE_URL)
   if (!apiInstance) {
     apiInstance = axios.create({
-      baseURL: config.API_URL,
+      baseURL: config.API_BASE_URL,
     });
 
     // Request interceptor to add token
     apiInstance.interceptors.request.use(
-      (config: any) => {
+      (config) => {
         const token = localStorage.getItem('tokencameratracker');
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
       },
-      (error: any) => Promise.reject(error)
+      (error) => Promise.reject(error)
     );
 
     // Response interceptor to handle 401 errors
     apiInstance.interceptors.response.use(
-      (response: any) => response,
-      (error: any) => {
+      (response) => response,
+      (error) => {
         if (error.response && error.response.status === 401) {
           localStorage.removeItem('tokencameratracker');
           history.push('/login');

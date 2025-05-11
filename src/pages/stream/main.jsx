@@ -196,7 +196,8 @@ const Main = () => {
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
                   <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
-                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={getConfig()?.PROCESSED_HLS_BASE_URL + dataCameraStream?.data?.find((it) => (
+                  
+                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={dataCameraStream?.data?.find((it) => (
                       it?.id == filters?.camera_selected
                     ))?.hls_url} />
                   </Box>

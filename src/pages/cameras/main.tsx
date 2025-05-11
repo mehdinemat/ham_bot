@@ -55,7 +55,6 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 }
 
 const Main = () => {
-
   const [params, setParams] = useState(null)
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
