@@ -1,5 +1,5 @@
 import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, VStack } from '@chakra-ui/react'
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson } from "react-icons/io5";
 import { IoIosArrowDown, IoMdPricetags } from "react-icons/io";
@@ -28,7 +28,7 @@ const menuList = [
   { title: 'توزیع کشوری_استانی', icon: <IoEarth />, status: true, link: 'country-identity' },
   { title: 'توزیع استانی_شهرستانی', icon: <IoEarth />, status: true, link: 'city-identity' },
   { title: 'اضافه کردن دوربین', icon: <IoCamera />, status: true, link: 'addstream' },
-  { title: 'اضافه کردن هویت', icon: <IoPerson />, status: true, link: 'addidentity' },
+  { title: 'مدیریت کاربران', icon: <IoPerson />, status: true, link: 'settings' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },
@@ -42,6 +42,7 @@ const MainLayout = ({ children }) => {
     setting: withDefault(BooleanParam, 0),
     menu: withDefault(BooleanParam, true, true)
   })
+  const [isAdmin, setIsAdmin] = useState('')
 
   const location = useLocation()
   const navigate = useNavigate()
@@ -57,6 +58,20 @@ const MainLayout = ({ children }) => {
       navigate('/login')
     }
   }, [navigate])
+
+  useEffect(() => {
+    setIsAdmin(localStorage.getItem('account_role'))
+  }, [])
+
+  const safeParse = (input) => {
+    try {
+      return JSON.parse(input || '[]'); // Default to an empty array
+    } catch (error) {
+      return [];
+    }
+  };
+
+
 
   return (
     <Stack h={'100vh'} overflowY={'auto'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} backgroundColor={'#f1f5f9'} >
@@ -83,7 +98,11 @@ const MainLayout = ({ children }) => {
           <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
             {
               menuList?.map((item) => (
-                <HStack gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
+                <HStack 
+                cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 'pointer' : 'not-allowed'}
+                pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 'auto' : 'none'}
+                opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 1 : 0.4}
+                gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
                   <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
                     '&:hover': {
                       '.hover-icon': { color: 'black' },
