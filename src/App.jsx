@@ -33,6 +33,7 @@ import Control from './pages/tags/control'
 import CameraCityChropleth from './pages/map/city-identity'
 import CameraCountryChropleth from './pages/map/country-identity'
 import Stream from './pages/stream/main'
+import Settings from './pages/settings/index'
 import { isConfigLoaded } from './config'
 // import Camera from './pages/report/camera'
 function App() {
@@ -81,6 +82,7 @@ function App() {
             <Route path='/addstream' element={<ProtectedRoute><AddStream /></ProtectedRoute>} />
             {/* <Route path='/addidentity' element={<ProtectedRoute><AddIdentity /></ProtectedRoute>} /> */}
             <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />
+            <Route path='/settings' element={<ProtectedRoute><Settings /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>
         </SWRConfig>

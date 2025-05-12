@@ -40,6 +40,7 @@ export default function Login() {
   useEffect(() => {
     if (data?.data?.token) {
       localStorage.setItem('tokencameratracker', data?.data?.token)
+      localStorage.setItem('account_role', data?.data?.role)
       navigate("/archive");
     } else if (data) {
       toast({
