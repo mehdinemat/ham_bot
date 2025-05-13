@@ -298,7 +298,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           </div>
         }
 
-        {type == 'mobile' && < Player src={`${getConfig()?.API_HSL}${item?.camera_id}.m3u8`} />}
+        {type == 'mobile' && < Player src={`${getConfig()?.HLS_BASE_LIVE}${item?.camera_id}.m3u8`} />}
         {type == 'external' && <img width={'300'} height={'230'} id={id} />}
 
 
