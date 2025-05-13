@@ -6,7 +6,7 @@ cat <<EOF > /usr/share/nginx/html/config.json
   "HLS_BASE_URL": "${HLS_BASE_URL}",
   "CDN_BASE_URL": "${CDN_BASE_URL}",
   "PROCESSED_HLS_BASE_URL": "${PROCESSED_HLS_BASE_URL}",
-  "HLS_BASE_LIVE": "${HLS_BASE_LIVE}",
+  "HLS_BASE_LIVE": "${HLS_BASE_LIVE}"
 }
 EOF
 
