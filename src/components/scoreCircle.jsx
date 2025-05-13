@@ -5,25 +5,22 @@ const ScoreCircles = ({ score }) => {
   let fillColor = "white";
 
   // Determine the number of circles to fill and their color based on the score.
-  if (score >= 90) {
+  if (score >= 81) {
     filledCount = 6;
     fillColor = "green.500";
-  } else if (score >= 78) {
-    filledCount = 6;
-    fillColor = "green.500";
-  } else if (score >= 74) {
+  } else if (score >= 77) {
     filledCount = 5;
     fillColor = "green.500";
-  } else if (score >= 70) {
+  } else if (score >= 74) {
     filledCount = 4;
-    fillColor = "green.400";
-  } else if (score >= 66) {
+    fillColor = "green.500";
+  } else if (score >= 71) {
     filledCount = 3;
-    fillColor = "yellow.500";
-  } else if (score >= 60  ) {
+    fillColor = "green.400";
+  } else if (score >= 68) {
     filledCount = 2;
-    fillColor = "red.500";
-  } else if (score < 60  ) {
+    fillColor = "yellow.500";
+  } else if (score < 68  ) {
     filledCount = 1;
     fillColor = "red.500";
   }
