@@ -147,6 +147,18 @@ const Main = () => {
                             {item?._source?.hijab_class && <Divider orientation='vertical' />}
                             <Text fontSize={'sm'}>{item?._source?.hijab_class}</Text>
                           </HStack>
+                          <HStack mx={2} >
+                            <IoPerson />
+                            <Text fontSize={'sm'} fontWeight={'bold'}>{item?._source?.gender2_class}</Text>
+                            {item?._source?.hijab2_class && <Divider orientation='vertical' />}
+                            <Text fontSize={'sm'}>{item?._source?.hijab2_class}</Text>
+                          </HStack>
+                          {/* <HStack mx={2} mt={'10px'}>
+                            <IoPerson />
+                            <Text fontSize={'sm'} fontWeight={'bold'}>{item?._source?.gender_class}</Text>
+                            {item?._source?.hijab_class && <Divider orientation='vertical' />}
+                            <Text fontSize={'sm'}>{item?._source?.hijab_class}</Text>
+                          </HStack> */}
                           <VStack w={'100%'} alignItems={'start'}>
                             <HStack>
                               <Text fontWeight={'bold'} fontSize={'sm'} w={'100px'} textAlign={'start'}>شناسه:</Text>
@@ -196,7 +208,7 @@ const Main = () => {
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
                   <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
-                  
+
                     <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={dataCameraStream?.data?.find((it) => (
                       it?.id == filters?.camera_selected
                     ))?.hls_url} />
