@@ -138,7 +138,6 @@ const Main = () => {
                             // opacity={isImageLoaded ? 1 : 0} 
                             // transition="opacity 0.2s ease-in-out" 
                             />
-                            
                           </HStack>
                         </GridItem>
                         <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} borderBottom={'1px'} borderBottomColor={'gray.200'} py={'5px'}>
@@ -197,7 +196,7 @@ const Main = () => {
                   {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
 
                   <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
-                  
+
                     <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={dataCameraStream?.data?.find((it) => (
                       it?.id == filters?.camera_selected
                     ))?.hls_url} />
