@@ -138,6 +138,7 @@ const Main = () => {
                             // opacity={isImageLoaded ? 1 : 0} 
                             // transition="opacity 0.2s ease-in-out" 
                             />
+                            
                           </HStack>
                         </GridItem>
                         <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} borderBottom={'1px'} borderBottomColor={'gray.200'} py={'5px'}>
