@@ -147,6 +147,12 @@ const Main = () => {
                             {item?._source?.hijab_class && <Divider orientation='vertical' />}
                             <Text fontSize={'sm'}>{item?._source?.hijab_class}</Text>
                           </HStack>
+                          <HStack mx={2} >
+                            <IoPerson />
+                            <Text fontSize={'sm'} fontWeight={'bold'}>{item?._source?.gender2_class}</Text>
+                            {item?._source?.hijab2_class && <Divider orientation='vertical' />}
+                            <Text fontSize={'sm'}>{item?._source?.hijab2_class}</Text>
+                          </HStack>
                           <VStack w={'100%'} alignItems={'start'}>
                             <HStack>
                               <Text fontWeight={'bold'} fontSize={'sm'} w={'100px'} textAlign={'start'}>شناسه:</Text>
