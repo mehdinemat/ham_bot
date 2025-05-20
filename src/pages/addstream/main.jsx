@@ -38,7 +38,7 @@ const postRequest = (url, { arg }) => {
 const deleteRequest = (url, { arg }) => {
   const api = getApi(); // getApi uses getConfig() safely
 
-  return api.delete( url + arg, {
+  return api.delete(url + arg, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -49,7 +49,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
   const api = getApi(); // getApi uses getConfig() safely
 
 
-  return api.put( url + id, data, {
+  return api.put(url + id, data, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -61,10 +61,14 @@ const Main = () => {
 
   const toast = useToast()
 
+  const { isOpen: isOpenDelete, onOpen: onOpenDelete, onClose: onCloseDelete } = useDisclosure()
+
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [imageSrc, setImageSrc] = useState('');
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const [edit, setEdit] = useState('')
+  const [deleteItem, setDeleteItem] = useState('')
 
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
@@ -89,6 +93,7 @@ const Main = () => {
         duration: 9000,
         isClosable: true,
       })
+      onCloseDelete()
       mutate()
     }
   })
@@ -143,8 +148,17 @@ const Main = () => {
   }
 
   const handleRemoveCamera = (id) => {
-    triggerDeleteCamera(id)
+    onOpenDelete()
+    setDeleteItem(id)
   }
+  const handleDeleteClick = () => {
+    triggerDeleteCamera(deleteItem)
+  }
+  useEffect(() => {
+    if (!isOpenDelete) {
+      setDeleteItem('')
+    }
+  }, [isOpenDelete])
 
   const handleEditCamera = (item) => {
     setEdit(item)
@@ -295,6 +309,24 @@ const Main = () => {
           <ModalFooter>
             <Button colorScheme='blue' mr={3} type='submit' isLoading={isCameraMutating}>
               ثبت
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      <Modal isOpen={isOpenDelete} onClose={onCloseDelete}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>حذف</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody fontWeight={'bold'}>
+            آیا دوربین حذف شود؟
+          </ModalBody>
+
+          <ModalFooter gap={'2px'}>
+            <Button variant='outline' onClick={onCloseDelete}>بستن</Button>
+            <Button colorScheme='red' mr={3} onClick={e => handleDeleteClick()} >
+              حذف
             </Button>
           </ModalFooter>
         </ModalContent>
