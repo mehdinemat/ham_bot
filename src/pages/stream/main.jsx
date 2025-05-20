@@ -146,6 +146,8 @@ const Main = () => {
                                 w={'100px'} h={'100px'}
                                 transition="transform 0.5s ease"
                                 transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'}
+                                onClick={() => handleImageClick(item?._source?.best_match?.url)}
+
                               // onClick={() => handleImageClick('http://media.istockphoto.com/id/1335941248/photo/shot-of-a-handsome-young-man-standing-against-a-grey-background.jpg?s=1024x1024&w=is&k=20&c=82oh6AmEb8LFipL3cE0gZwu4t45sT5G3386m82MHz6k=')}
                               // onLoad={handleImageLoad} 
                               // opacity={isImageLoaded ? 1 : 0} 
