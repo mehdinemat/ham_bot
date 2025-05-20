@@ -14,7 +14,7 @@ import ScoreCircles from '../../components/scoreCircle'
 import FilterDrawer from '../../components/FilterDrawer';
 import StreamList from '../../components/ui/strem-list';
 import Headerpages from '../../components/Headerpages';
-import { FaDisplay } from 'react-icons/fa6';
+import { FaDisplay, FaRotate } from 'react-icons/fa6';
 import Pagination from '../../components/Pagination';
 import { IoIosArrowForward } from 'react-icons/io';
 import { AiOutlineFilter } from 'react-icons/ai';
@@ -27,6 +27,10 @@ const Main = () => {
   const [imageSrc, setImageSrc] = useState('');
   const [firstFetching, setFirstFetching] = useState(false)
   const [isImageLoaded, setIsImageLoaded] = useState(false); // Track image loading state
+  const [rotations, setRotations] = useState({});
+
+
+
   const { onOpen: onOpenFilter, isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
 
   const [filters, setFilters] = useQueryParams({
@@ -88,6 +92,12 @@ const Main = () => {
     }
   }, [filters?.search])
 
+  const handleRotate = (id) => {
+    setRotations(prev => ({
+      ...prev,
+      [id]: !prev[id], // Toggle rotation per image ID
+    }));
+  };
   return (
     <MainLayout>
       <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های درحال پردازش'} sidebar={<StreamList data={dataCameraStream2?.data} filters={filters} setFilters={setFilters} />} />
@@ -128,16 +138,23 @@ const Main = () => {
                             // opacity={isImageLoaded ? 1 : 0} 
                             // transition="opacity 0.4s ease-in-out" 
                             />
-                            <Image
-                              borderRadius={'5px'}
-                              cursor={'pointer'}
-                              src={item?._source?.best_match?.url}
-                              w={'100px'} h={'100px'}
-                            // onClick={() => handleImageClick('http://media.istockphoto.com/id/1335941248/photo/shot-of-a-handsome-young-man-standing-against-a-grey-background.jpg?s=1024x1024&w=is&k=20&c=82oh6AmEb8LFipL3cE0gZwu4t45sT5G3386m82MHz6k=')}
-                            // onLoad={handleImageLoad} 
-                            // opacity={isImageLoaded ? 1 : 0} 
-                            // transition="opacity 0.2s ease-in-out" 
-                            />
+                            <HStack alignItems={'start'} position={'relative'}>
+                              <Image
+                                borderRadius={'5px'}
+                                cursor={'pointer'}
+                                src={item?._source?.best_match?.url}
+                                w={'100px'} h={'100px'}
+                                transition="transform 0.5s ease"
+                                transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'}
+                              // onClick={() => handleImageClick('http://media.istockphoto.com/id/1335941248/photo/shot-of-a-handsome-young-man-standing-against-a-grey-background.jpg?s=1024x1024&w=is&k=20&c=82oh6AmEb8LFipL3cE0gZwu4t45sT5G3386m82MHz6k=')}
+                              // onLoad={handleImageLoad} 
+                              // opacity={isImageLoaded ? 1 : 0} 
+                              // transition="opacity 0.2s ease-in-out" 
+                              />
+                              <IconButton icon={<FaRotate />} position={'absolute'} variant={'ghost'} left={0}
+                                onClick={() => handleRotate(item._id)}
+                              />
+                            </HStack>
                           </HStack>
                          
                         </GridItem>
