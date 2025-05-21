@@ -56,9 +56,9 @@ function App() {
       <QueryParamProvider adapter={ReactRouter6Adapter}>
         <SWRConfig value={{ fetcher }}>
           <Routes>
-            <Route path='/' element={<MainLayout />}>
+            <Route path='/' element={<ProtectedRoute><Main /></ProtectedRoute>}>
             </Route>
-            <Route path='/' />
+            <Route path='/' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
             {/* <Route path='/camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} /> */}
             <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
