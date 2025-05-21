@@ -173,6 +173,7 @@ const Main = () => {
                             <Text fontSize={'sm'} fontWeight={'bold'}>{item?._source?.gender2_class}</Text>
                             {item?._source?.hijab2_class && <Divider orientation='vertical' />}
                             <Text fontSize={'sm'}>{item?._source?.hijab2_class}</Text>
+                            <Text fontSize={'sm'}>{item?._source?.gender2_conf.toFixed(3)}</Text>
                           </HStack>
                           {/* <HStack mx={2} mt={'10px'}>
                             <IoPerson />
@@ -230,9 +231,10 @@ const Main = () => {
 
                   <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
 
-                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={dataCameraStream?.data?.find((it) => (
+
+                    <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
                       it?.id == filters?.camera_selected
-                    ))?.hls_url} />
+                    ))?.id}.m3u8`} />
                   </Box>
                 </VStack>
                 <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'20px'} h={'200px'} w={'100%'} alignItems={'start'} justifyContent={'start'} >
