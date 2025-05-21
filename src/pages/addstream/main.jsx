@@ -291,11 +291,11 @@ const Main = () => {
                 }
               </HStack>
               <HStack>
-                <Text fontWeight={'bold'} w={'100px'}>عنوان1:</Text>
+                <Text fontWeight={'bold'} w={'100px'}>گروه:</Text>
                 <Input {...register('name_1')} w={'200px'} />
               </HStack>
               <HStack>
-                <Text fontWeight={'bold'} w={'100px'}>عنوان2:</Text>
+                <Text fontWeight={'bold'} w={'100px'}>نام دوربین:</Text>
                 <Input {...register('name_2')} w={'200px'} />
               </HStack>
               <HStack>
