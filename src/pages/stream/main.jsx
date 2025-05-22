@@ -162,7 +162,7 @@ const Main = () => {
                         </GridItem>
 
                         <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} borderBottom={'1px'} borderBottomColor={'gray.200'} py={'5px'}>
-                          <HStack mx={2} mt={'10px'} color={item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red'}>
+                          <HStack mx={2} mt={'10px'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>
                             <IoPerson />
                             <Text fontSize={'sm'} fontWeight={'bold'} >{item?._source?.gender_class}</Text>
                             <Text fontSize={'sm'}>({item?._source?.body_conf?.toFixed(3)})</Text>
@@ -171,7 +171,7 @@ const Main = () => {
                             <Text fontSize={'sm'} >{item?._source?.hijab_class}</Text>
                             {item?._source?.hijab_class && <Text fontSize={'sm'}>({item?._source?.body_conf?.toFixed(3)})</Text>}
                           </HStack>
-                          <HStack mx={2} color={item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red'}>
+                          <HStack mx={2} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>
                             <IoPerson />
                             <Text fontSize={'sm'} fontWeight={'bold'} >{item?._source?.gender2_class}</Text>
                             {item?._source?.hijab2_class && <Text fontSize={'sm'}>({item?._source?.gender2_conf?.toFixed(3)})</Text>}
