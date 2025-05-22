@@ -172,7 +172,6 @@ const Main = () => {
                             <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab_class}</Text>
 
                             {item?._source?.hijab_class && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>}
-
                           </HStack>
                           {item?._source?.gender2_class && <HStack mx={2} >
                             <IoPerson />
