@@ -226,15 +226,15 @@ const Main = () => {
 
                                     }</Text>
                                   </HStack>
-                                  <HStack alignItems={'start'} justifyContent={'start'} color={(item?._source?.temp_similar_to == item?._source?.temp_similar_to) && 'blue'}>
+                                  <HStack alignItems={'start'} justifyContent={'start'} color={(item?._source?.temp_similar_to === item?._source?.temp_unique_id) && 'blue'}>
                                     <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>شناسه یکتا:</Text>
                                     <Text fontSize={'sm'}>{
                                       item?._source?.temp_unique_id
 
                                     }</Text>
                                   </HStack>
-                                  <HStack alignItems={'start'} justifyContent={'start'} color={(item?._source?.temp_similar_to == item?._source?.temp_similar_to) && 'blue'}>
-                                    <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>شناسه یکتا 2:</Text>
+                                  <HStack alignItems={'start'} justifyContent={'start'} color={(item?._source?.temp_similar_to === item?._source?.temp_unique_id) && 'blue'}>
+                                    <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>مشابه به:</Text>
                                     <Text fontSize={'sm'}>{
                                       item?._source?.temp_similar_to && item?._source?.temp_similar_to
                                     }</Text>
