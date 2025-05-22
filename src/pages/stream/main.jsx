@@ -337,7 +337,6 @@ const Main = () => {
           </ModalBody>
         </ModalContent>
       </Modal>
-
     </MainLayout>
   );
 }
