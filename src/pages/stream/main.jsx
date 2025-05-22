@@ -115,10 +115,10 @@ const Main = () => {
                 <Text fontWeight={'bold'}>تصاویر شناسایی شده</Text>
                 {/* <LoadingDots /> */}
               </HStack>
-              <Tabs onChange={e=>setFilters({unique: e})} variant='soft-rounded' colorScheme='blue' w={'100%'} h={'calc( 100vh - 150px )'} >
+              <Tabs onChange={e=>setFilters({unique: !e})} variant='soft-rounded' colorScheme='blue' w={'100%'} h={'calc( 100vh - 150px )'} >
                 <TabList>
-                  <Tab>همه</Tab>
                   <Tab>منحصر به فرد</Tab>
+                  <Tab>همه</Tab>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 150px )'} overflowY={'scroll'} overflowX={'hidden'}>
                   <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 150px )'} templateColumns='repeat(3, 1fr)' borderBottom={'1px'} borderColor={'gray.200'} padding={'5px'}>
