@@ -122,7 +122,6 @@ const Activity = () => {
                     <BaseCard item={item} userTarget={userTarget?.data} />
                   ))
                 }
-
               </SimpleGrid>}
           </VStack>
           <Pagination currentPage={parseInt(filters?.page)}
