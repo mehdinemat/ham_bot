@@ -35,8 +35,8 @@ const Activity = () => {
 
   const [videoIds, setVideoIds] = useState('')
 
-  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}`)
-  const { data: userTarget } = useSWR(videoIds &&`/v2/analyze/find_video_from_process_frame?target_id=${videoIds.toString()}`)
+  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}`, { refreshInterval: 2000 })
+  const { data: userTarget } = useSWR(videoIds && `/v2/analyze/find_video_from_process_frame?target_id=${videoIds.toString()}`)
 
   const { data: dataUserList, isLoading: isLoadingUserList, error: errorUserList } = useSWR(`/v1/analyze/target_list_detection?page=${filters?.page}`)
 

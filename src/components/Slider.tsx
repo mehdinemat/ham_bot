@@ -2,6 +2,8 @@ import { Box, HStack, Image, Popover, PopoverArrow, PopoverBody, PopoverContent,
 import React from 'react'
 import Slider from "react-slick";
 import { getConfig } from '../config';
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
 
 const colors = ['red', 'green']
 const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '' }) => {
@@ -18,7 +20,7 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
         {
           item?.identification_result?.find((it) => (
             it?.method == 'alavi'
-          ))?.identities?.map((iden , index) => (
+          ))?.identities?.map((iden, index) => (
             <Box h="80%" key={index}>
               <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
                 <Image
@@ -61,26 +63,32 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
           <Box h="80%">
             <VStack justifyContent={'space-between'} h={'200px'} w={'100%'} gap={0}>
               <HStack w={'100%'}>
-                <Image
-                  height="150px"
-                  border="1px"
-                  borderColor="gray.200"
-                  w="120px"
-                  fit="fill"
-                  src={getConfig()?.CDN_BASE_URL + item?.frame_url}
-                  alt="Green double couch with wooden legs"
-                  borderRadius="md"
-                />
-                <Image
-                  height="80px"
-                  border="1px"
-                  borderColor="white"
-                  w="60px"
-                  fit="cover"
-                  src={getConfig()?.CDN_BASE_URL + item?.face_url}
-                  alt="Green double couch with wooden legs"
-                  borderRadius="md"
-                />
+                <Zoom >
+                  <Image
+                    height="150px"
+                    border="1px"
+                    borderColor="gray.200"
+                    w="120px"
+                    fit="cover"
+                    src={getConfig()?.CDN_BASE_URL + item?.frame_url}
+                    alt="Green double couch with wooden legs"
+                    borderRadius="md"
+                  />
+                </Zoom>
+                <Zoom >
+
+                  <Image
+                    height="80px"
+                    border="1px"
+                    borderColor="white"
+                    w="60px"
+                    fit="cover"
+                    src={getConfig()?.CDN_BASE_URL + item?.face_url}
+                    alt="Green double couch with wooden legs"
+                    borderRadius="md"
+                  />
+                </Zoom>
+
               </HStack>
               <VStack gap={0}>
                 <HStack w={'100%'}>

@@ -23,7 +23,8 @@ import useSWR from 'swr';
 import convertToPersianNumber from '../lib/convertPersianNumber';
 import { IoInfinite } from 'react-icons/io5';
 import { getConfig } from '../../config';
-
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
 const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
