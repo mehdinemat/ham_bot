@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Text, UnorderedList, useDisclosure, VStack } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Tab, TabList, TabPanel, TabPanels, Tabs, Text, UnorderedList, useDisclosure, VStack } from '@chakra-ui/react';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -39,10 +39,11 @@ const Main = () => {
     page: withDefault(NumberParam, 1),
     menu: withDefault(BooleanParam, true),
     search: withDefault(StringParam, ''),
-    number_camera: withDefault(NumberParam, 1)
+    number_camera: withDefault(NumberParam, 1),
+    unique: withDefault(StringParam, 'false')
 
   });
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}`, null, { refreshInterval: 1000 })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: 1000 })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=true&limit=3&page=${filters?.page}`, null, {
     onSuccess: (data) => {
@@ -114,115 +115,133 @@ const Main = () => {
                 <Text fontWeight={'bold'}>تصاویر شناسایی شده</Text>
                 {/* <LoadingDots /> */}
               </HStack>
-
-              <VStack w={'100%'} h={'calc( 100vh - 150px )'} overflowY={'scroll'} overflowX={'hidden'}>
-                <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 150px )'} templateColumns='repeat(3, 1fr)' borderBottom={'1px'} borderColor={'gray.200'} padding={'5px'}>
-                  {
-                    dataStream?.map((item) => (
-                      <>
-                        <GridItem colSpan={3} borderColor={'gray.200'} my={2}>
-                          <HStack mb={'10px'}>
-                            <Text fontWeight={'bold'} w={'100px'} textAlign={'start'}>شناسه:</Text>
-                            <Text fontWeight={'bold'}>{item?._source?.best_match?.identity_id}</Text>
-                          </HStack>
-                        </GridItem>
-                        <GridItem colSpan={3} >
-                          <HStack>
-                            <Image
-                              borderRadius={'5px'}
-                              cursor={'pointer'}
-                              src={getConfig()?.CDN_BASE_URL + item?._source?.face_url}
-                              width={'100px'} h={'100px'}
-                              onClick={() => handleImageClick(getConfig()?.CDN_BASE_URL + item?._source?.body_url)}
-                            // onLoad={handleImageLoad} 
-                            // opacity={isImageLoaded ? 1 : 0} 
-                            // transition="opacity 0.4s ease-in-out" 
-                            />
-                            <HStack alignItems={'start'} position={'relative'}>
+              <Tabs onChange={e=>setFilters({unique: e})} variant='soft-rounded' colorScheme='blue' w={'100%'} h={'calc( 100vh - 150px )'} >
+                <TabList>
+                  <Tab>همه</Tab>
+                  <Tab>منحصر به فرد</Tab>
+                </TabList>
+                <VStack w={'100%'} h={'calc( 100vh - 150px )'} overflowY={'scroll'} overflowX={'hidden'}>
+                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 150px )'} templateColumns='repeat(3, 1fr)' borderBottom={'1px'} borderColor={'gray.200'} padding={'5px'}>
+                    {
+                      dataStream?.map((item) => (
+                        <>
+                          <GridItem colSpan={3} borderColor={'gray.200'} my={2}>
+                            <HStack mb={'10px'}>
+                              <Text fontWeight={'bold'} w={'100px'} textAlign={'start'}>شناسه:</Text>
+                              <Text fontWeight={'bold'}>{item?._source?.best_match?.identity_id}</Text>
+                            </HStack>
+                          </GridItem>
+                          <GridItem colSpan={3} >
+                            <HStack>
                               <Image
                                 borderRadius={'5px'}
                                 cursor={'pointer'}
-                                src={item?._source?.best_match?.url}
-                                w={'100px'} h={'100px'}
-                                transition="transform 0.5s ease"
-                                transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'}
-                                onClick={() => handleImageClick(item?._source?.best_match?.url)}
-
-                              // onClick={() => handleImageClick('http://media.istockphoto.com/id/1335941248/photo/shot-of-a-handsome-young-man-standing-against-a-grey-background.jpg?s=1024x1024&w=is&k=20&c=82oh6AmEb8LFipL3cE0gZwu4t45sT5G3386m82MHz6k=')}
+                                src={getConfig()?.CDN_BASE_URL + item?._source?.face_url}
+                                width={'100px'} h={'100px'}
+                                onClick={() => handleImageClick(getConfig()?.CDN_BASE_URL + item?._source?.body_url)}
                               // onLoad={handleImageLoad} 
                               // opacity={isImageLoaded ? 1 : 0} 
-                              // transition="opacity 0.2s ease-in-out" 
+                              // transition="opacity 0.4s ease-in-out" 
                               />
-                              <IconButton icon={<FaRotate />} position={'absolute'} variant={'ghost'} left={0}
-                                onClick={() => handleRotate(item._id)}
-                              />
+                              <HStack alignItems={'start'} position={'relative'}>
+                                <Image
+                                  borderRadius={'5px'}
+                                  cursor={'pointer'}
+                                  src={item?._source?.best_match?.url}
+                                  w={'100px'} h={'100px'}
+                                  transition="transform 0.5s ease"
+                                  transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'}
+                                  onClick={() => handleImageClick(item?._source?.best_match?.url)}
+
+                                // onClick={() => handleImageClick('http://media.istockphoto.com/id/1335941248/photo/shot-of-a-handsome-young-man-standing-against-a-grey-background.jpg?s=1024x1024&w=is&k=20&c=82oh6AmEb8LFipL3cE0gZwu4t45sT5G3386m82MHz6k=')}
+                                // onLoad={handleImageLoad} 
+                                // opacity={isImageLoaded ? 1 : 0} 
+                                // transition="opacity 0.2s ease-in-out" 
+                                />
+                                <IconButton icon={<FaRotate />} position={'absolute'} variant={'ghost'} left={0}
+                                  onClick={() => handleRotate(item._id)}
+                                />
+                              </HStack>
                             </HStack>
-                          </HStack>
 
-                        </GridItem>
+                          </GridItem>
 
-                        <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} borderBottom={'1px'} borderBottomColor={'gray.200'} py={'5px'}>
-                          <HStack mx={2} mt={'10px'} >
-                            <IoPerson />
-                            <Text fontSize={'sm'} fontWeight={'bold'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.gender_class}</Text>
-                            <Text fontSize={'sm'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>
+                          <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} borderBottom={'1px'} borderBottomColor={'gray.200'} py={'5px'}>
+                            <HStack mx={2} mt={'10px'} >
+                              <IoPerson />
+                              <Text fontSize={'sm'} fontWeight={'bold'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.gender_class}</Text>
+                              <Text fontSize={'sm'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>
 
-                            {item?._source?.hijab_class && <Divider orientation='vertical' />}
+                              {item?._source?.hijab_class && <Divider orientation='vertical' />}
 
-                            <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab_class}</Text>
+                              <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab_class}</Text>
 
-                            {item?._source?.hijab_class && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>}
-
-                          </HStack>
-                          {item?._source?.gender2_class && <HStack mx={2} >
-                            <IoPerson />
-                            <Text fontSize={'sm'} fontWeight={'bold'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.gender2_class}</Text>
-                            {item?._source?.hijab2_class && <Text fontSize={'sm'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.gender2_conf?.toFixed(3)})</Text>}
-                            {item?._source?.hijab2_class && <Divider orientation='vertical' />}
-                            <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab2_class}</Text>
-                            {item?._source?.hijab2_class != " " && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.hijab2_conf?.toFixed(3)})</Text>}
-                          </HStack>}
-                          {/* <HStack mx={2} mt={'10px'}>
+                              {item?._source?.hijab_class && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>}
+                            </HStack>
+                            {item?._source?.gender2_class && <HStack mx={2} >
+                              <IoPerson />
+                              <Text fontSize={'sm'} fontWeight={'bold'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.gender2_class}</Text>
+                              {item?._source?.hijab2_class && <Text fontSize={'sm'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.gender2_conf?.toFixed(3)})</Text>}
+                              {item?._source?.hijab2_class && <Divider orientation='vertical' />}
+                              <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab2_class}</Text>
+                              {item?._source?.hijab2_class != " " && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.hijab2_conf?.toFixed(3)})</Text>}
+                            </HStack>}
+                            {/* <HStack mx={2} mt={'10px'}>
                             <IoPerson />
                             <Text fontSize={'sm'} fontWeight={'bold'}>{item?._source?.gender_class}</Text>
                             {item?._source?.hijab_class && <Divider orientation='vertical' />}
                             <Text fontSize={'sm'}>{item?._source?.hijab_class}</Text>
                           </HStack> */}
-                          <VStack w={'100%'} alignItems={'start'}>
-                            <HStack>
-                              <Text fontWeight={'bold'} fontSize={'sm'} w={'100px'} textAlign={'start'}>شناسه:</Text>
-                              <Text fontSize={'sm'}>{item?._source?.best_match?.id}</Text>
-                            </HStack>
-                            <HStack>
-                              <Text fontWeight={'bold'} fontSize={'sm'} w={'60px'} textAlign={'start'}>شناسه ترک:</Text>
-                              <Text fontSize={'sm'}>{item?._source?.track_id}</Text>
-                            </HStack>
+                            <VStack w={'100%'} alignItems={'start'}>
+                              <HStack>
+                                <Text fontWeight={'bold'} fontSize={'sm'} w={'100px'} textAlign={'start'}>شناسه:</Text>
+                                <Text fontSize={'sm'}>{item?._source?.best_match?.id}</Text>
+                              </HStack>
+                              <HStack>
+                                <Text fontWeight={'bold'} fontSize={'sm'} w={'60px'} textAlign={'start'}>شناسه ترک:</Text>
+                                <Text fontSize={'sm'}>{item?._source?.track_id}</Text>
+                              </HStack>
 
-                            <HStack alignItems={'start'} justifyContent={'start'}>
-                              <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>شناسه هویت:</Text>
-                              <Text fontSize={'sm'}>{
-                                _.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')
+                              <HStack alignItems={'start'} justifyContent={'start'}>
+                                <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>شناسه هویت:</Text>
+                                <Text fontSize={'sm'}>{
+                                  _.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')
 
-                              }</Text>
+                                }</Text>
+                              </HStack>
+                              <HStack alignItems={'start'} justifyContent={'start'}>
+                                <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>شناسه یکتا:</Text>
+                                <Text fontSize={'sm'}>{
+                                  item?._source?.temp_unique_id
+
+                                }</Text>
+                              </HStack>
+                              <HStack alignItems={'start'} justifyContent={'start'}>
+                                <Text fontWeight={'bold'} fontSize={'sm'} w={'70px'} textAlign={'start'}>درصد یکتایی:</Text>
+                                <Text fontSize={'sm'}>{
+                                item?._source?.temp_unique_cosine ?  item?._source?.temp_unique_cosine?.toFixed(3) : 0
+                                }</Text>
+                              </HStack>
+                            </VStack>
+                            <HStack pl={'10px'} pr={'7px'} w={'100%'} justifyContent={'space-between'} >
+                              <HStack w={'100%'}>
+                                <IoTime color='gray' />
+                                <Text fontSize={'sm'}>{convertToPersianNumber(moment(item?._source?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                              </HStack>
                             </HStack>
-                          </VStack>
-                          <HStack pl={'10px'} pr={'7px'} w={'100%'} justifyContent={'space-between'} >
-                            <HStack w={'100%'}>
-                              <IoTime color='gray' />
-                              <Text fontSize={'sm'}>{convertToPersianNumber(moment(item?._source?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                            </HStack>
-                          </HStack>
-                          <VStack w={'100%'} alignItems={'start'}>
-                            <Text fontSize={'sm'} fontWeight={'bold'}>درصد اطمینان: {item?._source?.best_match?.conf}</Text>
-                            <ScoreCircles score={item?._source?.best_match?.conf * 100} />
-                          </VStack>
-                          {/* <WebSocketClient /> */}
-                        </GridItem>
-                      </>
-                    ))
-                  }
-                </Grid>
-              </VStack>
+                            <VStack w={'100%'} alignItems={'start'}>
+                              <Text fontSize={'sm'} fontWeight={'bold'}>درصد اطمینان: {item?._source?.best_match?.conf}</Text>
+                              <ScoreCircles score={item?._source?.best_match?.conf * 100} />
+                            </VStack>
+                            {/* <WebSocketClient /> */}
+                          </GridItem>
+                        </>
+                      ))
+                    }
+                  </Grid>
+                </VStack>
+              </Tabs>
+
             </GridItem>
             <GridItem w={'100%'} colSpan={5}>
               <Box as={VStack} justifyContent={'start'} w={'95%'} height={'calc( 100vh - 100px )'} overflowY={'scroll'} >
