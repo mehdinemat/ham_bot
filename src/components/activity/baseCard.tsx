@@ -78,7 +78,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
         <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
             <Image
-              src={getConfig()?.CDN_BASE_URL + item?.profile_url}
+              src={getConfig()?.CDN_BASE_URL + item?.face_url}
               alt='Green double couch with wooden legs'
               borderRadius='50%'
               h={'50px'}
@@ -104,6 +104,12 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           </VStack>}
         </HStack>
 
+        <Text color={'#64748B'} fontSize={'14px'}>شناسه ترک: {item?.track_id}</Text>
+        <Text color={'#64748B'} fontSize={'14px'}>شناسه یکتایی: {item?.temp_unique_id}</Text>
+        <HStack >
+          <Text fontSize={'sm'} color={'#64748B'}>شناسه هویت:</Text>
+          <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.best_match?.identity_id)}</Text>
+        </HStack>
         <HStack >
           <Text fontSize={'sm'} color={'#64748B'}>کد ملی:</Text>
           <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.national_number)}</Text>
@@ -118,7 +124,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
         </HStack>
         <HStack >
           <Text fontSize={'sm'} color={'#64748B'}>آدرس محل کار:</Text>
-          <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >تهران،خیابان بهشتی </Text>
+          {/* <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >تهران،خیابان بهشتی </Text> */}
         </HStack>
         {/* <HStack >
           <Text  fontSize={'sm'} color={'#0F172A'}>سوابق قضایی:</Text>
@@ -148,9 +154,9 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <TabPanel p={0}>
                 <SliderComponent item={item} settings={settings} type={'pic'} />
                 <VStack>
-                  <HStack w={'100%'} alignItems={'start'} textAlign={'start'} dir='rtl' justifyContent={'start'}>
+                  {/* <HStack w={'100%'} alignItems={'start'} textAlign={'start'} dir='rtl' justifyContent={'start'}>
                     <Text fontSize={'12px'}><Text color={'#64748B'}>توضیحات:</Text> در این فیلم فرد متوجه حضور فرد فیلمبردار میشود و سعی میکند درگیری ایجاد کند.</Text>
-                  </HStack>
+                  </HStack> */}
                   <HStack>
                     <Text fontSize={'sm'}>فریم</Text>
                     <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'}>{convertToPersianNumber(1)}</Text>

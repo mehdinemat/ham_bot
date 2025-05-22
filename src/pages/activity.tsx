@@ -42,7 +42,7 @@ const Activity = () => {
 
   useEffect(() => {
     setVideoIds(dataTarget?.data?.map((item) => (
-      item?.id
+      item?.video_id
     )))
   }, [dataTarget])
 
