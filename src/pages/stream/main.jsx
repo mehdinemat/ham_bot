@@ -40,7 +40,7 @@ const Main = () => {
     menu: withDefault(BooleanParam, true),
     search: withDefault(StringParam, ''),
     number_camera: withDefault(NumberParam, 1),
-    unique: withDefault(StringParam, 'false')
+    unique: withDefault(StringParam, 'true')
 
   });
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: 1000 })
