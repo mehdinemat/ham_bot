@@ -169,9 +169,9 @@ const Main = () => {
 
                             {item?._source?.hijab_class && <Divider orientation='vertical' />}
 
-                            <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.hijab_class}</Text>
+                            <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab_class}</Text>
 
-                            {item?._source?.hijab_class && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>}
+                            {item?._source?.hijab_class && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.body_conf?.toFixed(3)})</Text>}
 
                           </HStack>
                           {item?._source?.gender2_class && <HStack mx={2} >
@@ -179,8 +179,8 @@ const Main = () => {
                             <Text fontSize={'sm'} fontWeight={'bold'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.gender2_class}</Text>
                             {item?._source?.hijab2_class && <Text fontSize={'sm'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.gender2_conf?.toFixed(3)})</Text>}
                             {item?._source?.hijab2_class && <Divider orientation='vertical' />}
-                            <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.hijab2_class}</Text>
-                            {item?._source?.hijab2_class != " " && <Text fontSize={'sm'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>({item?._source?.hijab2_conf?.toFixed(3)})</Text>}
+                            <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>{item?._source?.hijab2_class}</Text>
+                            {item?._source?.hijab2_class != " " && <Text fontSize={'sm'} color={item?._source?.hijab_class !== item?._source?.hijab2_class && (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue' : (item?._source?.hijab_class !== item?._source?.hijab2_class) && 'red')}>({item?._source?.hijab2_conf?.toFixed(3)})</Text>}
                           </HStack>}
                           {/* <HStack mx={2} mt={'10px'}>
                             <IoPerson />
