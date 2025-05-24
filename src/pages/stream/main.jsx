@@ -129,7 +129,6 @@ const Main = () => {
                   <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'5px'}>
                     <AnimatePresence mode="popLayout">
                       {
-
                         dataStream?.map((item) => (
                           <MotionGridItem
                             key={item._id}
