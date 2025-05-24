@@ -50,14 +50,14 @@ const Main = () => {
   });
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: 1000 })
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=true&limit=3&page=${filters?.page}`, null, {
+  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1&kind=0,1&limit=3&page=${filters?.page}`, null, {
     onSuccess: (data) => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
     }, refreshInterval: false, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=true&search_param=${filters?.search || ''}`)
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=1&kind=0,1&search_param=${filters?.search || ''}`)
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -125,7 +125,7 @@ const Main = () => {
                   <Tab>منحصر به فرد</Tab>
                   <Tab>همه</Tab>
                 </TabList>
-                <VStack w={'100%'} h={'calc( 100vh - 160px )'} overflowY={'scroll'} overflowX={'hidden'}>
+                <VStack w={'100%'} h={'calc( 100vh - 190px )'} overflowY={'scroll'} overflowX={'hidden'}>
                   <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'5px'}>
                     <AnimatePresence mode="popLayout">
                       {
