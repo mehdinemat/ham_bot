@@ -113,7 +113,7 @@ const Main = () => {
           {/* <Headerpages filterButton={onOpenFilter} title={'نمایش استریم ها'} /> */}
 
           <Grid templateColumns='repeat(9, 1fr)' w={'100%'}>
-            <GridItem as={Card} variant={'outline'} colSpan={2} w={'100%'} padding={'10px'}>
+            <GridItem as={Card} variant={'outline'} colSpan={2} w={'100%'} padding={'10px'} borderRadius={'15px'}>
               <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} mb={'20px'} >
                 <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} />
 
@@ -271,18 +271,9 @@ const Main = () => {
 
             </GridItem>
             <GridItem w={'100%'} colSpan={5}>
-              <Box as={VStack} justifyContent={'start'} w={'95%'} height={'calc( 100vh - 100px )'} overflowY={'scroll'} >
-                <VStack w={'100%'} alignItems={'center'} mt={'40px'}>
-                  {/* <HStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} mb={'40px'}>
-                    <HStack>
-                      <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} />
-                      <Text fontWeight={'bold'}>ویدئو آنلاین</Text>
-                    </HStack>
-                    <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter}>فیلتر و جستجو</Button>
-                  </HStack> */}
-                  {/* <Player src={`${dataCameraStream?.[0].hls_url}`} /> */}
-
-                  <Box height={window.innerWidth > 1600 ? '500px' : '350px'}>
+              <Box as={VStack} justifyContent={'space-between'} w={'100%%'} height={'calc( 100vh - 100px )'} overflowY={'scroll'} >
+                <VStack w={'100%'} alignItems={'center'} >
+                  <Box height={window.innerWidth > 1600 ? 'min-content' : 'min-content'} bgColor={'white'} border={'1px'} borderColor={'gray.200'} padding={'10px'} borderRadius={'15px'}>
 
 
                     <Player width={window.innerWidth > 1600 ? '600px' : '400px'} src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
@@ -290,13 +281,13 @@ const Main = () => {
                     ))?.id}.m3u8`} />
                   </Box>
                 </VStack>
-                <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={'20px'} h={'200px'} w={'100%'} alignItems={'start'} justifyContent={'start'} >
+                <Grid templateColumns='repeat(3, 1fr)' gap={6} h={'min-content'} padding={'5px'} w={'100%'} alignItems={'start'} justifyContent={'start'} >
                   {
                     dataCameraStream?.data?.map((item) => (
-                      <VStack as={GridItem} h={'100%'} width={'100%'} alignItems={'start'} justifyContent={'space-between'}>
+                      <VStack as={GridItem} h={'100%'} borderRadius={'15px'} width={'100%'} alignItems={'center'} justifyContent={'space-between'} border={'1px'} borderColor={'gray.200'} padding={'10px'} bgColor={'white'}>
                         <Player src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${item?.id}.m3u8`} width='200px' />
-                        <VStack w={'100%'} h={'100%'} alignItems={'end'} justifyContent={'end'}>
-                          <VStack w={'100%'} alignItems={'start'} gap={0}>
+                        <VStack w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'}>
+                          <VStack w={'100%'} alignItems={'start'} justifyContent={'start'} gap={0}>
                             <Text fontWeight={'bold'}>{item?.name_1}</Text>
                             <Text fontWeight={'bold'}>{item?.name_2}</Text>
                             <HStack>
@@ -312,16 +303,16 @@ const Main = () => {
                     ))
                   }
                 </Grid>
+                <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
+                  <Pagination currentPage={filters?.page}
+                    totalPages={Math.ceil(dataCameraStream?.total / 3)}
+                    onPageChange={handlePageChange}
+                    limitPage={6}
+                  />
+                </HStack>
               </Box>
-              <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
-                <Pagination currentPage={filters?.page}
-                  totalPages={Math.ceil(dataCameraStream?.total / 3)}
-                  onPageChange={handlePageChange}
-                  limitPage={6}
-                />
-              </HStack>
             </GridItem>
-            <GridItem as={Card} variant={'outline'} overflowY={'scroll'} colSpan={2} w={'100%'} padding={'10px'}>
+            <GridItem as={Card} variant={'outline'} overflowY={'scroll'} colSpan={2} w={'100%'} padding={'10px'} borderRadius={'15px'}>
               <VStack w={'100%'} gap={'20px'}>
                 <InputGroup >
                   <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} />
