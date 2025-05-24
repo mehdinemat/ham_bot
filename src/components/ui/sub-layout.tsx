@@ -93,8 +93,9 @@ const SubLayout = ({ dataGroup }) => {
                     </Checkbox>
                   </Stack>
                 </CheckboxGroup>
-                <Text mt={'10px'}>گروه های دوربین:</Text>
+                <Text mt={'10px'}>نام گروه:</Text>
                 <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} >
+                  <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
                   {
                     dataGroup?.camera_groups?.map((item) => (
                       <option value={item.id} style={{ background: '#1d2939' }}>{item.label}</option>
