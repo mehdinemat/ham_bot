@@ -79,6 +79,7 @@ const SubLayout = ({ dataGroup }) => {
                       عدم پردازش برخط
                     </Checkbox>
                   </Stack>
+                  
                 </CheckboxGroup>
                 <Text mt={'10px'}>نام گروه:</Text>
                 <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} >
