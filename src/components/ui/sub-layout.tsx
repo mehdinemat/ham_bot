@@ -71,25 +71,12 @@ const SubLayout = ({ dataGroup }) => {
                 <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
                   <Stack spacing={3} direction="column">
                     <Checkbox value={'1'}>
-                      برخط
+                      پردازش برخط
                     </Checkbox>
                   </Stack>
                   <Stack spacing={3} direction="column">
                     <Checkbox value={'0'}>
                       عدم پردازش برخط
-                    </Checkbox>
-                  </Stack>
-                </CheckboxGroup>
-                <Text mt={'10px'}>نوع دوربین:</Text>
-                <CheckboxGroup value={filters.camera_type?.map(String)} onChange={handleChangeCameraType}>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'sabet'}>
-                      ثابت
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'mardomi'}>
-                      مردمی
                     </Checkbox>
                   </Stack>
                 </CheckboxGroup>

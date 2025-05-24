@@ -82,7 +82,7 @@ const Main = () => {
 
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
 
-  const { data: dataCamera, isLoading, mutate } = useSWR('/v2/stream/')
+  const { data: dataCamera, isLoading, mutate } = useSWR('/v2/stream/?is_streaming=1,0&kind=0,1')
 
   const { trigger: triggerDeleteCamera, isLoading: isLoadingDeleteCamera } = useMutation('/v2/stream/', deleteRequest, {
     onSuccess: () => {
