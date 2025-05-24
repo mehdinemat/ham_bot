@@ -1,11 +1,14 @@
-import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Checkbox, RadioGroup, Radio } from '@chakra-ui/react'
+import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Checkbox, RadioGroup, Radio, CheckboxGroup, Stack, Select } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React from 'react'
-import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import { DebouncedInput } from '../../components/base/input'
 import { IoRefresh } from "react-icons/io5";
+import useSWR from 'swr'
 
-const SubLayout = () => {
+const SubLayout = ({ dataGroup }) => {
+
+
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, ''),
@@ -17,8 +20,24 @@ const SubLayout = () => {
     toggle: withDefault(StringParam, 'false'),
     option: withDefault(BooleanParam, 1),
     force_analyze: withDefault(BooleanParam, false),
-    sort_field: withDefault(StringParam, 'created_at')
+    sort_field: withDefault(StringParam, 'created_at'),
+    kind: withDefault(ArrayParam, [0, 1]),
+    is_streaming: withDefault(ArrayParam, [0, 1]),
+    camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
+    leader_group_id: withDefault(StringParam, ''),
   })
+
+
+
+  const handleChange = (selected) => {
+    setFilters({ kind: selected });
+  };
+  const handleChangeStreaming = (selected) => {
+    setFilters({ is_streaming: selected });
+  };
+  const handleChangeCameraType = (selected) => {
+    setFilters({ camera_type: selected });
+  };
 
   return (
     <VStack w={'100%'} gap={'20px'}>
@@ -35,29 +54,53 @@ const SubLayout = () => {
               <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
 
               <VStack w={'100%'} alignItems={'start'}>
-
-                <Text>پردازش:</Text>
-                <HStack mr={4}>
-                  <Checkbox isChecked={filters?.force_analyze} onChange={e => {
-                    if (e.target.checked) {
-                      setFilters({ force_analyze: true })
-                    } else {
-                      setFilters({ force_analyze: false })
-                    }
-                  }}></Checkbox>
-                  <Text fontSize={'xs'}>پرداش سریع</Text>
-                </HStack>
-                <Text> سورت:</Text>
-                <HStack mr={4}>
-                  <Checkbox isChecked={filters?.sort_field == 'analyzed_at'} onChange={e => {
-                    if (e.target.checked) {
-                      setFilters({ sort_field: 'analyzed_at' })
-                    } else {
-                      setFilters({ sort_field: 'created_at' })
-                    }
-                  }}></Checkbox>
-                  <Text fontSize={'xs'}>تاریخ آنالیز</Text>
-                </HStack>
+                <Text mt={'10px'}>نوع:</Text>
+                <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'0'}>
+                      ثابت
+                    </Checkbox>
+                  </Stack>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'1'}>
+                      مردمی
+                    </Checkbox>
+                  </Stack>
+                </CheckboxGroup>
+                <Text mt={'10px'}>نوع پردازش:</Text>
+                <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'1'}>
+                      برخط
+                    </Checkbox>
+                  </Stack>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'0'}>
+                      عدم پردازش برخط
+                    </Checkbox>
+                  </Stack>
+                </CheckboxGroup>
+                <Text mt={'10px'}>نوع دوربین:</Text>
+                <CheckboxGroup value={filters.camera_type?.map(String)} onChange={handleChangeCameraType}>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'sabet'}>
+                      ثابت
+                    </Checkbox>
+                  </Stack>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'mardomi'}>
+                      مردمی
+                    </Checkbox>
+                  </Stack>
+                </CheckboxGroup>
+                <Text mt={'10px'}>گروه های دوربین:</Text>
+                <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} >
+                  {
+                    dataGroup?.camera_groups?.map((item) => (
+                      <option value={item.id} style={{ background: '#1d2939' }}>{item.label}</option>
+                    ))
+                  }
+                </Select>
               </VStack>
             </VStack>
           </TabPanel>
@@ -73,7 +116,6 @@ const SubLayout = () => {
             </VStack>
           </TabPanel>
           <TabPanel>
-            <p>two!</p>
           </TabPanel>
         </TabPanels>
       </Tabs>

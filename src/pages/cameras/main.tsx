@@ -3,7 +3,7 @@ import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
 import SubLayout from '../../components/ui/sub-layout';
-import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
+import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
@@ -22,6 +22,7 @@ import Player from '../../components/players'
 import { MdOutlineResetTv } from "react-icons/md";
 import { Base } from '../../api';
 import { getConfig } from '../../config';
+import { AiOutlineFilter } from 'react-icons/ai';
 const entezami = [
   'cam-mz-bridge',
   'cam-mz-bs',
@@ -81,7 +82,11 @@ const Main = () => {
     search: withDefault(StringParam, ''),
     camera_selected: withDefault(StringParam, '1'),
     selected_camera: withDefault(StringParam, ''),
-    number_camera: withDefault(NumberParam, 0)
+    number_camera: withDefault(NumberParam, 0),
+    kind: withDefault(ArrayParam, [0, 1]),
+    is_streaming: withDefault(ArrayParam, [0, 1]),
+    camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
+    leader_group_id: withDefault(StringParam, ''),
 
   })
 
@@ -96,14 +101,16 @@ const Main = () => {
     }
   },)
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
-  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}`)
-  const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
-  const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
+  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
+  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
+  const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.camera_type}`)
+
+  // const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
+  //   refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
+  // })
+  // const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
+  //   refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
+  // })
 
   const { trigger: triggerCameraUpdate } = useMutation('/v2/stream/', updateRequest, {
     onSuccess: () => {
@@ -140,12 +147,6 @@ const Main = () => {
     }
   }, [isOpenModal])
 
-  const handleCLickRefresh = () => {
-    mutateUpdate()
-  }
-  const handleClickResetStream = () => {
-    mutateReset()
-  }
 
   const handleEntezamiPageChange = (e) => {
     setFilters({ page: e })
@@ -175,9 +176,9 @@ const Main = () => {
 
       <Grid templateColumns='repeat(10, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
         <HStack as={GridItem} colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
-          {/* <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout />} /> */}
+          <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'space-between'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
+          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
               <TabList>
@@ -201,17 +202,6 @@ const Main = () => {
               <TabPanels>
                 <TabPanel p={0}>
                   <HStack mb={'20px'}>
-                    {/* <Text color={'#0F172A'} w={'200px'} textAlign={'start'} fontSize={'22px'}>دوربین های آنلاین</Text> */}
-                    {/* <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} /> */}
-                    {/* 
-                    <HStack w={'100%'}>
-                      <Text color={'black'} w={'100%'} textAlign={'end'} fontSize={'15px'} cursor={'pointer'} >
-                        <Link to={`/entezami`} >
-                          مشاهده بیشتر
-                        </Link>
-                      </Text>
-                      <IconButton icon={<IoIosArrowBack />} variant={'ghost'} color={'#0F172A'} fontSize={'20px'} _hover={{ backgroundColor: 'none' }} />
-                    </HStack> */}
 
                   </HStack>
 
@@ -239,7 +229,6 @@ const Main = () => {
                         {
                           dataCameraStream?.data?.map((item, index) => (
                             <CameraCard type={'entezami'} item={item} mutate={mutate} />
-                            // <CameraCard type={'entezami'} item={dataCamera?.police?.[index]?.camera_id} />
                           ))
                         }
                       </SimpleGrid>
@@ -288,11 +277,14 @@ const Main = () => {
           </VStack>
         </HStack>
         <Card as={GridItem} colSpan={2} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
-          <InputGroup >
-            <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} />
-            <InputRightElement>
-              <IoSearch /></InputRightElement>
-          </InputGroup>
+          <HStack>
+            <InputGroup >
+              <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} />
+              <InputRightElement>
+                <IoSearch /></InputRightElement>
+            </InputGroup>
+            <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
+          </HStack>
           <UnorderedList>
 
             {
@@ -330,7 +322,7 @@ const Main = () => {
         <ModalOverlay />
         <ModalContent>
           <ModalBody p={0}>
-          
+
             <Player1 src={`${getConfig()?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
           </ModalBody>
         </ModalContent>
