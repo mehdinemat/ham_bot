@@ -15,6 +15,7 @@ import {
   Td,
   TableCaption,
   TableContainer,
+  Grid,
 } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import SliderComponent from '../Slider';
@@ -25,6 +26,8 @@ import { IoInfinite } from 'react-icons/io5';
 import { getConfig } from '../../config';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
+import moment from 'jalali-moment';
+
 const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
@@ -74,133 +77,149 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
   }
 
   return (
-    <Card maxW='lg' minH={'500px'} backgroundColor="white">
-      <CardBody as={VStack} alignItems={'start'} p={2}>
-        <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
+    <VStack w={'100%'}>
+      <Card width='100%' minH={'min-content'} backgroundColor="white">
+        <CardBody as={VStack} alignItems={'start'} p={2}>
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
-            <Image
-              src={getConfig()?.CDN_BASE_URL + item?.face_url}
-              alt='Green double couch with wooden legs'
-              borderRadius='50%'
-              h={'50px'}
-              w={'60px'}
-              border={'2px'}
-              borderColor={'gray'}
-            />
-            <VStack w={'100%'} alignItems={'start'} gap={0}>
-              <HStack gap={0}>
-                <Text color={'#0F172A'} fontSize={'16px'}>نام: </Text>
-                <Text color={'#0F172A'} fontSize={'16px'}>{item?.first_name}</Text>
-              </HStack>
-              <HStack gap={0}>
-                <Text color={'#64748B'} fontSize={'14px'}>نام خانوادگی:</Text>
-                <Text color={'#64748B'} fontSize={'14px'}>{item?.last_name}</Text>
-              </HStack>
-            </VStack>
-          </HStack>
-
-          {fileJud && <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
-            <Button as={Link} textcolor={'#0F172A'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)} w={'150px'}>پرونده قضایی Pdf</Button>
-            <Button as={Link} textcolor={'#0F172A'} variant={'outline'} onClick={onOpen} w={'150px'}>پرونده قضایی Html</Button>
-          </VStack>}
-        </HStack>
-
-        <Text color={'#64748B'} fontSize={'14px'}>شناسه ترک: {item?.track_id}</Text>
-        <Text color={'#64748B'} fontSize={'14px'}>شناسه یکتایی: {item?.temp_unique_id}</Text>
-        <HStack >
-          <Text fontSize={'sm'} color={'#64748B'}>شناسه هویت:</Text>
-          <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.best_match?.identity_id)}</Text>
-        </HStack>
-        <HStack >
-          <Text fontSize={'sm'} color={'#64748B'}>کد ملی:</Text>
-          <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.national_number)}</Text>
-        </HStack>
-        <HStack >
-          <Text fontSize={'sm'} color={'#64748B'}>تلفن(ها):</Text>
-          <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{convertToPersianNumber(item?.phone)}</Text>
-        </HStack>
-        <HStack >
-          <Text fontSize={'sm'} color={'#64748B'}>آدرس منزل:</Text>
-          <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{item?.address}</Text>
-        </HStack>
-        <HStack >
-          <Text fontSize={'sm'} color={'#64748B'}>آدرس محل کار:</Text>
-          {/* <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >تهران،خیابان بهشتی </Text> */}
-        </HStack>
-        {/* <HStack >
-          <Text  fontSize={'sm'} color={'#0F172A'}>سوابق قضایی:</Text>
-          <Text fontSize={'sm'} >یکبار سابقه کشف حجاب </Text>
-        </HStack> */}
-        <Stack spacing='3' w={'100%'} borderColor={'gray.200'} p={2}>
-          <Tabs w={'100%'} isFitted variant={'unstyled'} colorScheme='green'>
-            <TabList mx={-2} border={'2px'} p={'5px'} borderColor={'gray.200'} shadow={'5px'} borderRadius={'5px'}>
-              <VStack w={'100%'} >
-                <HStack w={'100%'} >
-                  <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'16px'} whiteSpace={'nowrap'} color={'#64748B'} >فریم هدف</Tab>
-                  <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'16px'} whiteSpace={'nowrap'} color={'#64748B'}>ویدئو هدف</Tab>
-                  <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'16px'} whiteSpace={'nowrap'} color={'#64748B'}>مکان فریم</Tab>
+            <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
+              <Image
+                src={getConfig()?.CDN_BASE_URL + item?.face_url}
+                alt='Green double couch with wooden legs'
+                borderRadius='50%'
+                h={'50px'}
+                w={'60px'}
+                border={'2px'}
+                borderColor={'gray'}
+              />
+              <VStack w={'100%'} alignItems={'start'} gap={0}>
+                <HStack gap={0}>
+                  <Text color={'#64748B'} fontSize={'16px'}>نام: </Text>
+                  <Text color={'#64748B'} fontSize={'16px'}>{item?.first_name}</Text>
                 </HStack>
-                <HStack w={'100%'} >
-                  <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'16px'} whiteSpace={'nowrap'} color={'#64748B'} position={'relative'}>
-                    <Text position={'absolute'} borderRadius={'50px'} backgroundColor={'red'} w={'10px'} h={'10px'} fontSize={'xx-small'} alignItems={'center'} justifyContent={'center'} color={'white'} left={0} top={0}>{convertToPersianNumber(2)}</Text>
-                    <Text>سوابق پیامکی</Text>
-                  </Tab>
-                  <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'16px'} whiteSpace={'nowrap'} color={'#64748B'}>سوابق قضایی</Tab>
-                  <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'16px'} whiteSpace={'nowrap'} color={'#64748B'}>سوابق مکانی</Tab>
+                <HStack gap={0}>
+                  <Text color={'#64748B'} fontSize={'14px'}>نام خانوادگی:</Text>
+                  <Text color={'#64748B'} fontSize={'14px'}>{item?.last_name}</Text>
                 </HStack>
               </VStack>
-            </TabList>
+            </HStack>
 
-            <TabPanels >
-              <TabPanel p={0}>
-                <SliderComponent item={item} settings={settings} type={'pic'} />
-                <VStack>
-                  {/* <HStack w={'100%'} alignItems={'start'} textAlign={'start'} dir='rtl' justifyContent={'start'}>
+            {fileJud && <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
+              <Button as={Link} color={'#0F172A'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)} w={'150px'}>پرونده قضایی Pdf</Button>
+              <Button as={Link} color={'#0F172A'} variant={'outline'} onClick={onOpen} w={'150px'}>پرونده قضایی Html</Button>
+            </VStack>}
+          </HStack>
+
+          <HStack >
+            <Text fontSize={'sm'} color={'#64748B'}>کد ملی:</Text>
+            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.national_number)}</Text>
+          </HStack>
+          <HStack >
+            <Text fontSize={'sm'} color={'#64748B'}>شناسه هویت:</Text>
+            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.best_match?.identity_id)}</Text>
+          </HStack>
+          <HStack >
+            <Text fontSize={'sm'} color={'#64748B'}>تلفن(ها):</Text>
+            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{convertToPersianNumber(item?.phone)}</Text>
+          </HStack>
+          <HStack >
+            <Text fontSize={'sm'} color={'#64748B'}>آدرس منزل:</Text>
+            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{item?.address}</Text>
+          </HStack>
+          <HStack >
+            <Text fontSize={'sm'} color={'#64748B'}>آدرس محل کار:</Text>
+            {/* <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >تهران،خیابان بهشتی </Text> */}
+          </HStack>
+          <HStack>
+            <Text fontSize={'sm'} color={'#64748B'}>آخرین تاریخ:</Text>
+            <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+          </HStack>
+        </CardBody>
+      </Card>
+      <Card width='100%' minH={'min-content'} backgroundColor="white">
+        <CardBody as={VStack} alignItems={'start'} p={2}>
+          <Stack spacing='3' w={'100%'} borderColor={'gray.200'} p={2}>
+            <Tabs w={'100%'} isFitted variant={'unstyled'} colorScheme='green'>
+              <TabPanels >
+                <TabPanel p={0}>
+
+                  <Grid templateColumns='repeat(2, 1fr)' gap={4}>
+
+                    <HStack>
+                      <Text w={'60px'} fontSize={'xs'} fontWeight={'bold'}>شناسه ترک: </Text>
+                      <Text fontSize={'xs'}>{item?.track_id}</Text>
+                    </HStack>
+                    <HStack>
+                      <Text w={'70px'} fontSize={'xs'} fontWeight={'bold'}>شناسه یکتایی: </Text>
+                      <Text fontSize={'xs'}>{item?.temp_unique_id}</Text>
+                    </HStack>
+                  </Grid>
+                  <SliderComponent item={item} settings={settings} type={'pic'} />
+                  <VStack>
+                    {/* <HStack w={'100%'} alignItems={'start'} textAlign={'start'} dir='rtl' justifyContent={'start'}>
                     <Text fontSize={'12px'}><Text color={'#64748B'}>توضیحات:</Text> در این فیلم فرد متوجه حضور فرد فیلمبردار میشود و سعی میکند درگیری ایجاد کند.</Text>
                   </HStack> */}
-                  <HStack>
-                    <Text fontSize={'sm'}>فریم</Text>
-                    <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'}>{convertToPersianNumber(1)}</Text>
-                    <Text fontSize={'sm'}>از</Text>
-                    <Text fontSize={'sm'}>{convertToPersianNumber(1)}</Text>
+                    <HStack>
+                      <Text fontSize={'sm'}>فریم</Text>
+                      <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'}>{convertToPersianNumber(1)}</Text>
+                      <Text fontSize={'sm'}>از</Text>
+                      <Text fontSize={'sm'}>{convertToPersianNumber(1)}</Text>
+                    </HStack>
+                  </VStack>
+                </TabPanel>
+                <TabPanel p={0}>
+                  <SliderComponent item={userTarget?.find((val) => (val.elastic_id == item?.video_id))} settings={settingsVid} type={'vid'} />
+                  <VStack h={'100%'} mt={'5px'}>
+                    <HStack w={'100%'} alignItems={'center'} textAlign={'start'} dir='rtl' justifyContent={'center'}>
+                      <Text fontSize={'sm'}>فریم</Text>
+                      <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'} textAlign={'center'}>{convertToPersianNumber(1)}</Text>
+                      <Text fontSize={'sm'}>از</Text>
+                      <Text fontSize={'sm'}>{convertToPersianNumber(1)}</Text>
+                    </HStack>
+                  </VStack>
+                </TabPanel>
+                <TabPanel p={0} >
+                  <Box position={'relative'} w={'100%'} height={'250px'} alignItems={'center'} justifyContent={'center'}>
+                    <ShowLoc id={item?.id} />
+                  </Box>
+                </TabPanel>
+                <TabPanel p={0}>
+                  <Box as={Stack} alignItems={'center'} justifyContent={'center'} w={'100%'} height={'250px'} >
+                    <Image src='./message.png' w={'50%'} />
+                  </Box>
+                </TabPanel>
+                <TabPanel p={0}>
+                  <Box as={Stack} alignItems={'center'} justifyContent={'center'} w={'100%'} height={'250px'} >
+                    <Image src='./message.png' w={'50%'} />
+                  </Box>
+                </TabPanel>
+                <TabPanel p={0}>
+                  <Box as={Stack} alignItems={'center'} justifyContent={'center'} w={'100%'} height={'250px'} >
+                    <Image src='./message.png' w={'50%'} />
+                  </Box>
+                </TabPanel>
+              </TabPanels>
+
+              <TabList mx={-2} border={'2px'} p={'5px'} borderColor={'gray.200'} shadow={'5px'} borderRadius={'5px'}>
+                <VStack w={'100%'} >
+                  <HStack w={'100%'} >
+                    <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'} >فریم هدف</Tab>
+                    <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'}>ویدئو هدف</Tab>
+                    <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'}>مکان فریم</Tab>
+                  </HStack>
+                  <HStack w={'100%'} >
+                    <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'} position={'relative'}>
+                      <Text position={'absolute'} borderRadius={'50px'} backgroundColor={'red'} w={'10px'} h={'10px'} fontSize={'xx-small'} alignItems={'center'} justifyContent={'center'} color={'white'} left={0} top={0}>{convertToPersianNumber(2)}</Text>
+                      <Text>سوابق پیامکی</Text>
+                    </Tab>
+                    <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'}>سوابق قضایی</Tab>
+                    <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'}>سوابق مکانی</Tab>
                   </HStack>
                 </VStack>
-              </TabPanel>
-              <TabPanel p={0}>
-                <SliderComponent item={userTarget?.find((val) => (val.elastic_id == item?.video_id))} settings={settingsVid} type={'vid'} />
-                <VStack h={'100%'} mt={'5px'}>
-                  <HStack w={'100%'} alignItems={'center'} textAlign={'start'} dir='rtl' justifyContent={'center'}>
-                    <Text fontSize={'sm'}>فریم</Text>
-                    <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'} textAlign={'center'}>{convertToPersianNumber(1)}</Text>
-                    <Text fontSize={'sm'}>از</Text>
-                    <Text fontSize={'sm'}>{convertToPersianNumber(1)}</Text>
-                  </HStack>
-                </VStack>
-              </TabPanel>
-              <TabPanel p={0} >
-                <Box position={'relative'} w={'100%'} height={'250px'} alignItems={'center'} justifyContent={'center'}>
-                  <ShowLoc id={item?.id} />
-                </Box>
-              </TabPanel>
-              <TabPanel p={0}>
-                <Box as={Stack} alignItems={'center'} justifyContent={'center'} w={'100%'} height={'250px'} >
-                  <Image src='./message.png' w={'50%'} />
-                </Box>
-              </TabPanel>
-              <TabPanel p={0}>
-                <Box as={Stack} alignItems={'center'} justifyContent={'center'} w={'100%'} height={'250px'} >
-                  <Image src='./message.png' w={'50%'} />
-                </Box>
-              </TabPanel>
-              <TabPanel p={0}>
-                <Box as={Stack} alignItems={'center'} justifyContent={'center'} w={'100%'} height={'250px'} >
-                  <Image src='./message.png' w={'50%'} />
-                </Box>
-              </TabPanel>
-            </TabPanels>
-          </Tabs>
-        </Stack>
-      </CardBody>
+              </TabList>
+            </Tabs>
+          </Stack>
+        </CardBody>
+      </Card>
       <Modal isOpen={isOpen} onClose={onClose} size={'4xl'}>
         <ModalOverlay />
         <ModalContent>
@@ -371,7 +390,8 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
         </ModalContent>
       </Modal>
-    </Card>
+
+    </VStack>
   )
 }
 

@@ -23,15 +23,15 @@ const ShowLoc = ({ id }) => {
   const [isMapReady, setMapReady] = useState(false);
 
   const [searchParams] = useSearchParams();
-  const { data: dataMultiCoordi, isLoading: isLoadingMultiCoordi, error: errorMultiCoordi } = useSWR((id || searchParams?.id) && `/v1/camera_manager/find_video_from_identity?identity_id=${id || searchParams?.id}`)
+  // const { data: dataMultiCoordi, isLoading: isLoadingMultiCoordi, error: errorMultiCoordi } = useSWR((id || searchParams?.id) && `/v1/camera_manager/find_video_from_identity?identity_id=${id || searchParams?.id}`)
 
-  const { data: dataCoordin2, isLoading: isLoadingCoordin2, error: errorCoordin2 } = useSWR(dataMultiCoordi?.data && `/v1/camera_manager/camera_location?video_id=${dataMultiCoordi?.data.toString()}`)
+  // const { data: dataCoordin2, isLoading: isLoadingCoordin2, error: errorCoordin2 } = useSWR(dataMultiCoordi?.data && `/v1/camera_manager/camera_location?video_id=${dataMultiCoordi?.data.toString()}`)
 
 
 
   return (
     <Box alignItems={'center'} justifyContent={'center'} h={'100%'} w={'100%'}>
-      {
+      {/* {
         (dataCoordin2?.[0]?.location?.lon && <BasicMap center={[dataCoordin2?.[0]?.location?.lat, dataCoordin2?.[0]?.location?.lon]}  zoom={Object.keys(dataCoordin2)?.length > 1 ? 10 : 13}>
 
           {
@@ -52,8 +52,7 @@ const ShowLoc = ({ id }) => {
           }
 
         </BasicMap>)
-        //35.7390767 and 51.4093442
-      }
+      } */}
     </Box>
   )
 }

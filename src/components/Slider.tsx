@@ -21,7 +21,7 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
           item?.identification_result?.find((it) => (
             it?.method == 'alavi'
           ))?.identities?.map((iden, index) => (
-            <Box h="80%" key={index}>
+            <Box h="70%" key={index}>
               <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
                 <Image
                   height="100px"
