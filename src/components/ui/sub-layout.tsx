@@ -54,6 +54,21 @@ const SubLayout = ({ dataGroup }) => {
               <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
 
               <VStack w={'100%'} alignItems={'start'}>
+
+                <Text mt={'10px'}>نوع پردازش:</Text>
+                <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'1'}>
+                      پردازش برخط
+                    </Checkbox>
+                  </Stack>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox value={'0'}>
+                      عدم پردازش برخط
+                    </Checkbox>
+                  </Stack>
+
+                </CheckboxGroup>
                 <Text mt={'10px'}>نوع:</Text>
                 <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>
                   <Stack spacing={3} direction="column">
@@ -67,20 +82,6 @@ const SubLayout = ({ dataGroup }) => {
                     </Checkbox>
                   </Stack>
                 </CheckboxGroup>
-                <Text mt={'10px'}>نوع پردازش:</Text>
-                <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'1'}>
-                      پردازش برخط
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'0'}>
-                      عدم پردازش برخط
-                    </Checkbox>
-                  </Stack>
-                  
-                </CheckboxGroup>
                 <Text mt={'10px'}>نام گروه:</Text>
                 <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} >
                   <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
@@ -90,7 +91,7 @@ const SubLayout = ({ dataGroup }) => {
                     ))
                   }
                 </Select>
-                
+
               </VStack>
             </VStack>
           </TabPanel>
