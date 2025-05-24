@@ -124,6 +124,7 @@ const Activity = () => {
                 }
               </SimpleGrid>}
           </VStack>
+          
           <Pagination currentPage={parseInt(filters?.page)}
             totalPages={(dataTarget?.total_counts) / 10}
             onPageChange={handlePageChange}
