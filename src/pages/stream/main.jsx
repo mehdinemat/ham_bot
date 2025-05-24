@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Tab, TabList, TabPanel, TabPanels, Tabs, Text, UnorderedList, useDisclosure, VStack } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, UnorderedList, useDisclosure, VStack } from '@chakra-ui/react';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -126,7 +126,7 @@ const Main = () => {
                   <Tab>همه</Tab>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 160px )'} overflowY={'scroll'} overflowX={'hidden'}>
-                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)'   padding={'5px'}>
+                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'5px'}>
                     <AnimatePresence mode="popLayout">
                       {
 
@@ -141,8 +141,8 @@ const Main = () => {
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.5 }}
                           >
-                            <>
-                              <GridItem colSpan={3}  my={2}>
+                            <Stack borderBottom={'1px'} borderColor={'gray.200'}>
+                              <GridItem colSpan={3} my={2}>
                                 <HStack mb={'10px'}>
                                   <Text fontWeight={'bold'} w={'100px'} textAlign={'start'}>شناسه:</Text>
                                   <Text fontWeight={'bold'}>{item?._source?.best_match?.identity_id}</Text>
@@ -183,7 +183,7 @@ const Main = () => {
 
                               </GridItem>
 
-                              <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} borderBottom={'1px'} borderBottomColor={'gray.200'} py={'5px'}>
+                              <GridItem colSpan={3} as={VStack} w={'100%'} h={'100%'} alignItems={'start'} justifyContent={'start'} py={'5px'}>
                                 <HStack mx={2} mt={'10px'} >
                                   <IoPerson />
                                   <Text fontSize={'sm'} fontWeight={'bold'} color={item?._source?.gender_class !== item?._source?.gender2_class && (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue' : (item?._source?.gender_class !== item?._source?.gender2_class) && 'red')}>{item?._source?.gender_class}</Text>
@@ -258,7 +258,7 @@ const Main = () => {
                                 </VStack>
                                 {/* <WebSocketClient /> */}
                               </GridItem>
-                            </>
+                            </Stack>
                           </MotionGridItem>
 
                         ))
