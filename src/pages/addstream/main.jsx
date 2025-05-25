@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Grid, GridItem, HStack, IconButton, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Select, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Grid, GridItem, HStack, IconButton, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 
 import useSWR from 'swr';
@@ -303,6 +303,14 @@ const Main = () => {
                 <Input {...register('quality')} w={'200px'} />
               </HStack>
             </VStack>
+
+            <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
+                <RadioGroup defaultValue='1'>
+                <Radio value='1'>ثابت</Radio>
+                <Radio value='0'>مردمی</Radio>
+                </RadioGroup>
+              </HStack>
 
           </ModalBody>
 
