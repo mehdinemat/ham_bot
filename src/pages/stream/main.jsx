@@ -258,7 +258,7 @@ const Main = () => {
                                     <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.best_match?.identity_id)}</Text>
                                   </HStack>
                                   <HStack w={'100%'} justifyContent={'space-between'}>
-                                    <Text w={'100%'} textAlign={'start'}>شناسه ترک:</Text>
+                                    <Text w={'100%'} textAlign={'start'}>شناسه ردیابی:</Text>
                                     <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.track_id)}</Text>
                                   </HStack>
                                   <HStack w={'100%'} justifyContent={'space-between'}>
