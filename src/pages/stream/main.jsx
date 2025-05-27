@@ -45,7 +45,6 @@ const Main = () => {
     menu: withDefault(BooleanParam, true),
     camera_selected: withDefault(StringParam, '1'),
     page: withDefault(NumberParam, 1),
-    menu: withDefault(BooleanParam, true),
     search: withDefault(StringParam, ''),
     number_camera: withDefault(NumberParam, 1),
     unique: withDefault(StringParam, 'true')
@@ -264,7 +263,7 @@ const Main = () => {
                                   </HStack>
                                   <HStack w={'100%'} justifyContent={'space-between'}>
                                     <Text w="100%" textAlign={'start'}>شناسه هویت:</Text>
-                                    <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, ''))}</Text>
+                                    <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, ''))}</Text>
                                   </HStack>
                                   <HStack w={'100%'} justifyContent={'space-between'}>
                                     <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
@@ -305,10 +304,11 @@ const Main = () => {
                 as={VStack}
                 justifyContent="space-between"
                 w="100%"
-                h="calc(100vh - 100px)"
+                height={'100vh'}
                 overflowY="auto"
                 spacing={4}
                 pr={2}
+                pb={'60px'}
               >
                 {/* Main Selected Camera View */}
                 <VStack w="100%" align="center">
@@ -381,7 +381,9 @@ const Main = () => {
               borderRadius="15px"
               borderColor={'gray.300'}
             >
-              <VStack w="100%" spacing={6} align="stretch">
+              <VStack w="100%" spacing={6} align="stretch" height={'100vh'}
+                overflowY="auto" pb={'60px'}
+              >
                 {/* Search Bar */}
                 <InputGroup>
                   <Input

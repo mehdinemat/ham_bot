@@ -1,4 +1,4 @@
-import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, VStack } from '@chakra-ui/react'
+import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson } from "react-icons/io5";
@@ -63,6 +63,14 @@ const MainLayout = ({ children }) => {
     setIsAdmin(localStorage.getItem('account_role'))
   }, [])
 
+  useEffect(() => {
+
+    if (location.pathname == `/stream` && window.innerWidth < 1400) {
+      console.log('Page width:', window.innerWidth);
+      setFilters({ menu: false })
+    }
+  }, [])
+
   const safeParse = (input) => {
     try {
       return JSON.parse(input || '[]'); // Default to an empty array
@@ -99,25 +107,27 @@ const MainLayout = ({ children }) => {
           <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
             {
               menuList?.map((item) => (
-                <HStack 
-                cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 'pointer' : 'not-allowed'}
-                pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 'auto' : 'none'}
-                opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 1 : 0.4}
-                gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
-                  <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
-                    '&:hover': {
-                      '.hover-icon': { color: 'black' },
-                      '.hover-text': { color: 'black' }
-                    },
-                  }}
-                    _hover={(filters?.menu && window.innerWidth > 900) ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={(filters?.menu && window.innerWidth > 900) ? '10px' : '0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : 'none'}>
-                    <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!(filters?.menu && window.innerWidth > 900) && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
-                    <Text display={(filters?.menu && window.innerWidth > 900) ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
+                <Tooltip label={!filters?.menu && item?.title}>
+                  <HStack
+                    cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 'pointer' : 'not-allowed'}
+                    pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 'auto' : 'none'}
+                    opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/') ? 1 : 0.4}
+                    gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} cursor={'pointer'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
+                    <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
+                      '&:hover': {
+                        '.hover-icon': { color: 'black' },
+                        '.hover-text': { color: 'black' }
+                      },
+                    }}
+                      _hover={(filters?.menu && window.innerWidth > 900) ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={(filters?.menu && window.innerWidth > 900) ? '10px' : '0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : 'none'}>
+                      <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!(filters?.menu && window.innerWidth > 900) && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
+                      <Text display={(filters?.menu && window.innerWidth > 900) ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
+                    </HStack>
+                    {
+                      item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
+                    }
                   </HStack>
-                  {
-                    item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
-                  }
-                </HStack>
+                </Tooltip>
               ))
             }
           </VStack>
