@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useColorModeValue, useDisclosure, VStack } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack } from '@chakra-ui/react';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -36,6 +36,7 @@ const Main = () => {
   const [firstFetching, setFirstFetching] = useState(false)
   const [isImageLoaded, setIsImageLoaded] = useState(false); // Track image loading state
   const [rotations, setRotations] = useState({});
+  const [flag, setFlag] = useBoolean()
 
 
 
@@ -50,7 +51,7 @@ const Main = () => {
     unique: withDefault(StringParam, 'true')
 
   });
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: 1000 })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: !flag ? 1000 : false })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1&kind=0,1&limit=3&page=${filters?.page}`, null, {
     onSuccess: (data) => {
@@ -109,6 +110,9 @@ const Main = () => {
 
   const borderColor = useColorModeValue('gray.200', 'gray.600');
 
+  useEffect(() => {
+    console.log(flag)
+  }, [flag])
 
   return (
     <MainLayout>
@@ -131,7 +135,9 @@ const Main = () => {
                   <Tab>همه</Tab>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
-                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'10px'}>
+                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'10px'}
+                    onMouseEnter={setFlag.on} onMouseLeave={setFlag.off}
+                  >
                     <AnimatePresence mode="popLayout">
                       {
                         dataStream?.map((item) => (
@@ -152,6 +158,7 @@ const Main = () => {
                                 cursor: 'pointer',
                               }}
                               transition={'transform 0.1s ease-in-out'}
+
                             >
                               <CardHeader bg="gray.50" borderBottom="1px solid" borderColor={borderColor} py={2}>
                                 <HStack spacing={4} w={'100%'} justifyContent={'space-between'}>
