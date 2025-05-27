@@ -151,6 +151,7 @@ const Main = () => {
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.5 }}
                           >
+                            
                             <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
                               _hover={{
                                 shadow: 'md',
