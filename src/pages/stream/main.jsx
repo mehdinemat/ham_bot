@@ -131,7 +131,7 @@ const Main = () => {
                   <Tab>همه</Tab>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
-                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' >
+                  <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'10px'}>
                     <AnimatePresence mode="popLayout">
                       {
                         dataStream?.map((item) => (
@@ -145,7 +145,14 @@ const Main = () => {
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.5 }}
                           >
-                            <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}>
+                            <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
+                              _hover={{
+                                shadow: 'md',
+                                transform: 'translateY(-6px) scale(1.02)',
+                                cursor: 'pointer',
+                              }}
+                              transition={'transform 0.1s ease-in-out'}
+                            >
                               <CardHeader bg="gray.50" borderBottom="1px solid" borderColor={borderColor} py={2}>
                                 <HStack spacing={4} w={'100%'} justifyContent={'space-between'}>
                                   {/* <Text fontSize="md" fontWeight="bold">شناسه:</Text> */}
@@ -199,11 +206,7 @@ const Main = () => {
                                 <VStack align="start" spacing={2} mb={4} >
                                   <HStack w={'100%'} justifyContent={'space-between'}>
                                     <Text fontWeight="bold">ویژگی‌های فردی</Text>
-                                    <HStack justify="end" py={2} px={1}>
-                                      <Text fontSize="xs">
-                                        {convertToPersianNumber(moment(item?._source?.created_at).format('jYYYY/jM/jD-HH:mm:ss'))}
-                                      </Text>
-                                    </HStack>
+
                                   </HStack>
                                   <Divider />
 
@@ -251,6 +254,8 @@ const Main = () => {
                                     </HStack>
                                   )}
 
+
+
                                 </VStack>
 
                                 {/* Metadata Section */}
@@ -288,7 +293,16 @@ const Main = () => {
                                   <Text fontSize="xs" color="gray.600">درصد اطمینان:</Text>
                                   <Text fontWeight="bold">{item?._source?.best_match?.conf}</Text>
                                 </VStack> */}
+
                               </CardBody>
+                              <Divider />
+                              <CardFooter py={0}>
+                                <HStack w={'100%'} alignItems={'end'} justify="end" py={2} px={1}>
+                                  <Text fontSize="xs" fontWeight={'bold'}>
+                                    {convertToPersianNumber(moment(item?._source?.created_at).format('jYYYY/jM/jD-HH:mm:ss'))}
+                                  </Text>
+                                </HStack>
+                              </CardFooter>
                             </Card>
                           </MotionGridItem>
 
