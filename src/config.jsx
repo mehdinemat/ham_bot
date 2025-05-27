@@ -18,7 +18,6 @@ export async function loadConfig() {
 }
 
 export function getConfig() {
-  console.log('get')
   return config;
 }
 
