@@ -216,7 +216,7 @@ const Main = () => {
                         <Td>{((filters?.page - 1) * 10) + (index + 1)}</Td>
                         <Td w={'200px'} whiteSpace={'normal'} wordBreak="break-all" >{item?.stream_url}</Td>
                         <Td w={'200px'} whiteSpace={'normal'} wordBreak="break-all" >{item?.hls_url}</Td>
-                        <Td>{item?.province}_{item?.city}_{item?.name_1}_{item?.name_2}</Td>
+                        <Td>{item?.province} {item?.city} {item?.name_1} {item?.name_2}</Td>
                         <Td></Td>
                         <Td>
                           <Checkbox isChecked={item?.status} onChange={e => {
