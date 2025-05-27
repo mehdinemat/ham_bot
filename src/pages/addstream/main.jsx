@@ -82,7 +82,7 @@ const Main = () => {
 
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
 
-  const { data: dataCamera, isLoading, mutate } = useSWR('/v2/stream/?is_streaming=1,0&kind=0,1')
+  const { data: dataCamera, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1,0&kind=0,1&page=${filters?.page}&limit=10`)
 
   const { trigger: triggerDeleteCamera, isLoading: isLoadingDeleteCamera } = useMutation('/v2/stream/', deleteRequest, {
     onSuccess: () => {
@@ -184,7 +184,7 @@ const Main = () => {
     setFilters({ province: watch('province') })
   }, [watch('province')])
 
-  const handlePageChange = () => {
+  const handlePageChange = (e) => {
     setFilters({ page: e })
   }
 
@@ -213,7 +213,7 @@ const Main = () => {
                   {
                     dataCamera?.data?.map((item, index) => (
                       <Tr>
-                        <Td>{index + 1}</Td>
+                        <Td>{((filters?.page - 1) * 10) + (index + 1)}</Td>
                         <Td w={'200px'} whiteSpace={'normal'} wordBreak="break-all" >{item?.stream_url}</Td>
                         <Td w={'200px'} whiteSpace={'normal'} wordBreak="break-all" >{item?.hls_url}</Td>
                         <Td>{item?.province}_{item?.city}_{item?.name_1}_{item?.name_2}</Td>
@@ -305,12 +305,12 @@ const Main = () => {
             </VStack>
 
             <HStack>
-                <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
-                <RadioGroup defaultValue='1'>
+              <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
+              <RadioGroup defaultValue='1'>
                 <Radio value='1'>ثابت</Radio>
                 <Radio value='0'>مردمی</Radio>
-                </RadioGroup>
-              </HStack>
+              </RadioGroup>
+            </HStack>
 
           </ModalBody>
 

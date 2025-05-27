@@ -67,8 +67,8 @@ const SubLayout = ({ dataGroup }) => {
                       عدم پردازش برخط
                     </Checkbox>
                   </Stack>
+                </CheckboxGroup>
 
-                  
                 <Text mt={'10px'}>وضعیت:</Text>
                 <CheckboxGroup value={'1'} >
                   <Stack spacing={3} direction="column">
@@ -81,7 +81,6 @@ const SubLayout = ({ dataGroup }) => {
                       خاموش
                     </Checkbox>
                   </Stack>
-
                 </CheckboxGroup>
                 <Text mt={'10px'}>نوع:</Text>
                 <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>

@@ -88,6 +88,7 @@ const MainLayout = ({ children }) => {
         borderLeft={'1px'}
         overflowY={'scroll'}
         zIndex={99}
+        height={'100vh'}
       >
         <HStack marginBottom="20px" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
           <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
