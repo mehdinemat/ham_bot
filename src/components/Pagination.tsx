@@ -19,7 +19,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
   }
 
   return (
-    <HStack spacing={2} alignItems={'center'} justifyContent={'center'} backgroundColor={'white'} borderRadius={'5px'} p={'5px'} boxShadow='xl'>
+    <HStack spacing={2} alignItems={'center'} justifyContent={'center'} backgroundColor={'white'} borderRadius={'5px'} p={'5px'} border={'1px'}borderColor={'gray.200'}>
 
       <IconButton
         onClick={() => onPageChange(currentPage - 1)}
