@@ -149,10 +149,12 @@ const Main = () => {
                               <CardHeader bg="gray.50" borderBottom="1px solid" borderColor={borderColor} py={2}>
                                 <HStack spacing={4} w={'100%'} justifyContent={'space-between'}>
                                   {/* <Text fontSize="md" fontWeight="bold">شناسه:</Text> */}
-                                  <HStack>
-                                    <FiHash />
-                                    <Text fontWeight="semibold">{item?._source?.best_match?.identity_id}</Text>
-                                  </HStack>
+                                  <Tooltip label='شناسه تطبیق'>
+                                    <HStack>
+                                      <FiHash />
+                                      <Text fontWeight="semibold">{item?._source?.best_match?.identity_id}</Text>
+                                    </HStack>
+                                  </Tooltip>
                                   <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
                                     <ScoreCircles score={item?._source?.best_match?.conf} />
                                   </Tooltip>
@@ -253,10 +255,10 @@ const Main = () => {
 
                                 {/* Metadata Section */}
                                 <VStack align="start" spacing={1} fontSize="sm" color="gray.700" mb={4}>
-                                  <HStack w={'100%'} justifyContent={'space-between'}>
+                                  {/* <HStack w={'100%'} justifyContent={'space-between'}>
                                     <Text w="100%" textAlign={'start'}>شناسه تطبیق:</Text>
                                     <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.best_match?.identity_id)}</Text>
-                                  </HStack>
+                                  </HStack> */}
                                   <HStack w={'100%'} justifyContent={'space-between'}>
                                     <Text w={'100%'} textAlign={'start'}>شناسه ردیابی:</Text>
                                     <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.track_id)}</Text>
