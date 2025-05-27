@@ -25,6 +25,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiHash } from 'react-icons/fi';
 import { BsGenderAmbiguous } from "react-icons/bs";
 import { FaChildDress } from "react-icons/fa6";
+import { CiPlay1, CiPause1 } from "react-icons/ci";
 
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
@@ -110,9 +111,6 @@ const Main = () => {
 
   const borderColor = useColorModeValue('gray.200', 'gray.600');
 
-  useEffect(() => {
-    console.log(flag)
-  }, [flag])
 
   return (
     <MainLayout>
@@ -131,8 +129,13 @@ const Main = () => {
               </HStack> */}
               <Tabs onChange={e => setFilters({ unique: !e })} variant='soft-rounded' colorScheme='blue' w={'100%'} h={'calc( 100vh - 60px )'} >
                 <TabList>
-                  <Tab>منحصر به فرد</Tab>
-                  <Tab>همه</Tab>
+                  <HStack  w={'90%'} justifyContent={'space-between'}>
+                    <HStack>
+                      <Tab>منحصر به فرد</Tab>
+                      <Tab>همه</Tab>
+                    </HStack>
+                    {!flag ? <CiPause1 fontSize={'20px'}/> : <CiPlay1 fontSize={'20px'}/>}
+                  </HStack>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
                   <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'10px'}
@@ -151,7 +154,7 @@ const Main = () => {
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.5 }}
                           >
-                            
+
                             <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
                               _hover={{
                                 shadow: 'md',
