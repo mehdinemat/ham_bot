@@ -254,8 +254,8 @@ const Main = () => {
                                 {/* Metadata Section */}
                                 <VStack align="start" spacing={1} fontSize="sm" color="gray.700" mb={4}>
                                   <HStack w={'100%'} justifyContent={'space-between'}>
-                                    <Text w="100px" textAlign={'start'}>شناسه تطبیق:</Text>
-                                    <Text fontWeight="bold">{item?._source?.best_match?.id}</Text>
+                                    <Text w="100%" textAlign={'start'}>شناسه تطبیق:</Text>
+                                    <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.best_match?.identity_id)}</Text>
                                   </HStack>
                                   <HStack w={'100%'} justifyContent={'space-between'}>
                                     <Text w={'100%'} textAlign={'start'}>شناسه ترک:</Text>
