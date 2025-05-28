@@ -24,6 +24,7 @@ import _ from 'lodash';
 import { getApi } from '../../components/lib/api';
 import axios from 'axios';
 import Pagination from '../../components/Pagination';
+import MapWithAccordion from '../../components/ui/MapWithAccordion'
 
 const postRequest = (url, { arg }) => {
   const api = getApi(); // getApi uses getConfig() safely
@@ -69,6 +70,7 @@ const Main = () => {
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const [edit, setEdit] = useState('')
   const [deleteItem, setDeleteItem] = useState('')
+  const [clickedPosition, setClickedPosition] = useState(null);
 
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
@@ -141,10 +143,10 @@ const Main = () => {
   };
 
   const handleAddCamera = (e) => {
-    cameraTrigger(e)
+    cameraTrigger({ ...e, lat: clickedPosition.lat.toFixed(5), lng: clickedPosition.lng.toFixed(5) })
   }
   const handleEditRequest = (e) => {
-    triggerCameraUpdate({ ...e, id: edit?.id })
+    triggerCameraUpdate({ ...e, id: edit?.id, lat: clickedPosition.lat.toFixed(5), lng: clickedPosition.lng.toFixed(5) })
   }
 
   const handleRemoveCamera = (id) => {
@@ -305,19 +307,12 @@ const Main = () => {
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
                 <RadioGroup defaultValue='1'>
-                <Radio value='1'>ثابت</Radio>
-                <Radio value='0'>مردمی</Radio>
+                  <Radio value='1'>ثابت</Radio>
+                  <Radio value='0'>مردمی</Radio>
                 </RadioGroup>
               </HStack>
+              <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
             </VStack>
-
-            <HStack>
-              <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
-              <RadioGroup defaultValue='1'>
-                <Radio value='1'>ثابت</Radio>
-                <Radio value='0'>مردمی</Radio>
-              </RadioGroup>
-            </HStack>
 
           </ModalBody>
 
