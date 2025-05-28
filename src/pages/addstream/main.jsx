@@ -70,7 +70,7 @@ const Main = () => {
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const [edit, setEdit] = useState('')
   const [deleteItem, setDeleteItem] = useState('')
-  const [clickedPosition, setClickedPosition] = useState(null);
+  const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
 
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
