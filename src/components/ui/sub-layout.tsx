@@ -83,19 +83,6 @@ const SubLayout = ({ dataGroup }) => {
                   </Stack>
                 </CheckboxGroup>
 
-                <Text mt={'10px'}>وضعیت:</Text>
-                <CheckboxGroup value={'1'} >
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'1'}>
-                      آنلاین
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'0'}>
-                      خاموش
-                    </Checkbox>
-                  </Stack>
-
                 </CheckboxGroup>
                 <Text mt={'10px'}>نوع:</Text>
                 <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>
