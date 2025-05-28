@@ -170,6 +170,12 @@ const Main = () => {
     setValue('quality', item?.quality)
     setValue('name_1', item?.name_1)
     setValue('name_2', item?.name_2)
+    if (item?.lat && item?.lng) {
+      setClickedPosition({ lat: item?.lat, lng: item?.lng })
+    } else {
+      setClickedPosition({ lat: 35.6892, lng: 51.3890 })
+    }
+    console.log(item?.lat, item?.lng)
     onOpen()
   }
 

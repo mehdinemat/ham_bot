@@ -45,7 +45,7 @@ const MapWithAccordion = ({ clickedPosition, setClickedPosition }) => {
 
   return (
     <Box height="180px" width="100%" borderRadius="15px" overflow="hidden">
-      <MapContainer center={[35.6892, 51.3890]}  zoom={13} style={{ height: "100%", width: "100%" }}>
+      <MapContainer center={[clickedPosition.lat, clickedPosition.lng]} zoom={13} style={{ height: "100%", width: "100%" }}>
         <TileLayer
           attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
