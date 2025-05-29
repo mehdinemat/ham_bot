@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
 import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack } from '@chakra-ui/react';
-import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
+import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
 import Player from '../../components/players'
@@ -26,6 +26,7 @@ import { FiHash } from 'react-icons/fi';
 import { BsGenderAmbiguous } from "react-icons/bs";
 import { FaChildDress } from "react-icons/fa6";
 import { CiPlay1, CiPause1 } from "react-icons/ci";
+import SubLayout from '../../components/ui/sub-layout';
 
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
@@ -43,27 +44,35 @@ const Main = () => {
 
   const { onOpen: onOpenFilter, isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
 
+
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
     camera_selected: withDefault(StringParam, '1'),
     page: withDefault(NumberParam, 1),
     search: withDefault(StringParam, ''),
     number_camera: withDefault(NumberParam, 1),
-    unique: withDefault(StringParam, 'true')
+    unique: withDefault(StringParam, 'true'),
+    kind: withDefault(ArrayParam, [0, 1]),
+    is_streaming: withDefault(ArrayParam, [1]),
+    camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
+    leader_group_id: withDefault(StringParam, ''),
+
 
   });
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: !flag ? 1000 : false })
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1&kind=0,1&limit=3&page=${filters?.page}`, null, {
+  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}`, null, {
     onSuccess: (data) => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
     }, refreshInterval: false, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=1&kind=0,1&search_param=${filters?.search || ''}`)
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}`)
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
+
+  const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
 
   const handleImageClick = (src) => {
@@ -114,7 +123,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'دوربین های درحال پردازش'} sidebar={<StreamList data={dataCameraStream2?.data} filters={filters} setFilters={setFilters} />} />
+      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
       <HStack backgroundColor={'#f1f5f9'} height={'100vh'}>
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>
@@ -129,12 +138,12 @@ const Main = () => {
               </HStack> */}
               <Tabs onChange={e => setFilters({ unique: !e })} variant='soft-rounded' colorScheme='blue' w={'100%'} h={'calc( 100vh - 60px )'} >
                 <TabList>
-                  <HStack  w={'90%'} justifyContent={'space-between'}>
+                  <HStack w={'90%'} justifyContent={'space-between'}>
                     <HStack>
                       <Tab>منحصر به فرد</Tab>
                       <Tab>همه</Tab>
                     </HStack>
-                    {!flag ? <CiPause1 fontSize={'20px'}/> : <CiPlay1 fontSize={'20px'}/>}
+                    {!flag ? <CiPause1 fontSize={'20px'} /> : <CiPlay1 fontSize={'20px'} />}
                   </HStack>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
@@ -411,20 +420,21 @@ const Main = () => {
               <VStack w="100%" spacing={6} align="stretch" height={'100vh'}
                 overflowY="auto" pb={'60px'}
               >
-                {/* Search Bar */}
-                <InputGroup>
-                  <Input
-                    placeholder="جست و جو..."
-                    onChange={e => setFilters({ search: e.target.value })}
-                    bg="gray.50"
-                    borderRadius="md"
-                    _placeholder={{ color: 'gray.500' }}
-                  />
-                  <InputRightElement>
-                    <IoSearch color="gray" />
-                  </InputRightElement>
-                </InputGroup>
-
+                <HStack>
+                  <InputGroup>
+                    <Input
+                      placeholder="جست و جو..."
+                      onChange={e => setFilters({ search: e.target.value })}
+                      bg="gray.50"
+                      borderRadius="md"
+                      _placeholder={{ color: 'gray.500' }}
+                    />
+                    <InputRightElement>
+                      <IoSearch color="gray" />
+                    </InputRightElement>
+                  </InputGroup>
+                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
+                </HStack>
                 {/* Camera List */}
                 <VStack spacing={4} align="stretch">
                   {dataCameraStream2?.data?.map((item, index) => (

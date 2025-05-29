@@ -22,7 +22,7 @@ const SubLayout = ({ dataGroup }) => {
     force_analyze: withDefault(BooleanParam, false),
     sort_field: withDefault(StringParam, 'created_at'),
     kind: withDefault(ArrayParam, [0, 1]),
-    is_streaming: withDefault(ArrayParam, [0, 1]),
+    is_streaming: withDefault(ArrayParam, [1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
   })
@@ -43,9 +43,9 @@ const SubLayout = ({ dataGroup }) => {
     <VStack w={'100%'} gap={'20px'}>
       <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
         <TabList gap={'10px'}>
-          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>فیلترها</Tab>
-          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
-          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>جامعه هدف</Tab>
+          {/* <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>فیلترها</Tab> */}
+          {/* <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
+          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>جامعه هدف</Tab> */}
         </TabList>
 
         <TabPanels >
@@ -109,19 +109,7 @@ const SubLayout = ({ dataGroup }) => {
               </VStack>
             </VStack>
           </TabPanel>
-          <TabPanel px={0}>
-            <VStack >
-              <Input as={DebouncedInput} placeholder='نام و نام خانوادگی عامل' onChange={e => setFilters({ name: e })} />
-              <Input as={DebouncedInput} placeholder='شماره موبایل عامل' onChange={e => setFilters({ phone_number: e })} />
-              <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} />
-              <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} />
-              <Input as={DebouncedInput} placeholder='استان یا شهرستان عامل' onChange={e => setFilters({ city: e })} />
-              <Input as={DebouncedInput} placeholder='فیلتر تاریخ' onChange={e => setFilters({ data: e })} />
 
-            </VStack>
-          </TabPanel>
-          <TabPanel>
-          </TabPanel>
         </TabPanels>
       </Tabs>
     </VStack>
