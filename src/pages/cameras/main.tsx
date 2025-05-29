@@ -1,6 +1,6 @@
 import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
-import { IoIosArrowBack } from "react-icons/io";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
@@ -11,7 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
-import { IoRefresh, IoSearch } from 'react-icons/io5';
+import { IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
 import Pagination from '../../components/Pagination'
 import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
@@ -191,6 +191,9 @@ const Main = () => {
               <TabList>
                 <HStack w={'100%'} justifyContent={'space-between'}>
                   <HStack>
+                    {
+                      filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
+                    }
                     <Tab>دوربین های آنلاین انتظامی</Tab>
                     <Tab>دوربین های آنلاین موبایل و خارجی</Tab>
                     {/* <Tab>دوربین های آنلاین خارجی</Tab> */}

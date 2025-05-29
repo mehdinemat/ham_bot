@@ -9,7 +9,7 @@ import useSWR from 'swr';
 import moment from 'jalali-moment';
 import convertToPersianNumber from '../../components/lib/convertPersianNumber';
 import _, { map } from 'lodash';
-import { IoPerson, IoSearch, IoTime, IoTimeOutline } from 'react-icons/io5';
+import { IoMenu, IoPerson, IoSearch, IoTime, IoTimeOutline } from 'react-icons/io5';
 import ScoreCircles from '../../components/scoreCircle'
 import FilterDrawer from '../../components/FilterDrawer';
 import StreamList from '../../components/ui/strem-list';
@@ -131,6 +131,7 @@ const Main = () => {
 
           <Grid templateColumns='repeat(9, 1fr)' w={'100%'} overflow={'hidden'} height={'100vh'}>
             <GridItem colSpan={2} w={'100%'} borderRadius={'15px'} >
+
               {/* <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} mb={'20px'} >
                 <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} />
 
@@ -140,7 +141,10 @@ const Main = () => {
                 <TabList>
                   <HStack w={'90%'} justifyContent={'space-between'}>
                     <HStack>
-                      <Tab>منحصر به فرد</Tab>
+                      {
+                        filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
+                      }
+                      <Tab as={Text} w={'max-content'}>منحصر به فرد</Tab>
                       <Tab>همه</Tab>
                     </HStack>
                     {!flag ? <CiPause1 fontSize={'20px'} /> : <CiPlay1 fontSize={'20px'} />}
