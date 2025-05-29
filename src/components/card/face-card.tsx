@@ -17,6 +17,12 @@ import useSWRMutation from 'swr/mutation';
 import { BASE_URL } from '../../api';
 import axios from 'axios';
 import { getConfig } from '../../config';
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
+import { FaChildDress } from 'react-icons/fa6';
+import { BsGenderAmbiguous } from 'react-icons/bs';
+
+
 const settings = {
 
   infinite: false,
@@ -76,12 +82,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
     window.open(url, '_blank')
   }
 
-  const handleAddTag = (id, tag) => {
+  const handleAddTag = (tag, id) => {
     trigger({ id, tag })
   }
-
-
-
 
   return (
     <Card backgroundColor="white">
@@ -260,6 +263,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               w={'100%'}
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
+
                 <Image
                   border={'1px'}
                   borderColor={'gray'}
@@ -271,32 +275,82 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 />
                 <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
 
-                <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <VStack position={'absolute'} top={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
                   <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
                   <VStack w={'100%'} alignItems={'start'}>
                     {/* <Text color={'white'} fontSize={'xs'}>زمان:</Text> */}
                     <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                   </VStack>
-                  <HStack>
-                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_class : item?.gender || 'در صف برچسب'}</Text>}
-                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_class : item?.hijab || 'در صف برچسب'}</Text>}
-                  </HStack>
+                </VStack>
+                <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  <VStack alignItems={'start'}>
+                    <HStack justifyContent={'space-between'} w={'100%'} gap={2} alignItems={'start'}>
+                      {item?.gender_class && <HStack w={'100%'} alignItems={'start'}>
+                        <Text fontSize="sm" fontWeight="bold"
+                          color={item?.gender_class !== item?.gender2_class ?
+                            (item?.body_conf > item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                          {item?.gender_class} ({item?.body_conf?.toFixed(3)})
+                        </Text>
+                      </HStack>}
+                      {item?.hijab_class && <>
+                        <Divider orientation="vertical" />
+                        <HStack w={'100%'} alignItems={'start'} textAlign={'start'} spacing={2}>
+                          <Text w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                            (item?.body_conf > item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                            {item?.hijab_class}
+                          </Text>
+                          <Text fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                            (item?.body_conf > item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                            ({item?.body_conf?.toFixed(3)})
+                          </Text>
+                        </HStack>
+                      </>}
+                    </HStack>
+
+                    {item?.gender2_class && (
+                      <HStack justifyContent={'space-between'} w={'100%'} gap={2} alignItems={'start'}>
+                        {item?.gender2_class && <HStack w={'100%'} alignItems={'start'}>
+                          <Text fontSize="sm" fontWeight="bold"
+                            color={item?.gender_class !== item?.gender2_class ?
+                              (item?.body_conf < item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                            {item?.gender2_class} ({item?.gender2_conf?.toFixed(3)})
+                          </Text>
+                        </HStack>}
+                        {item?.hijab2_class != " " && <>
+                          <Divider orientation="vertical" />
+                          <HStack alignItems={'start'} w={'100%'} textAlign={'start'}>
+                            <Text w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                              (item?.body_conf < item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                              {item?.hijab2_class}
+                            </Text>
+                            <Text fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                              (item?.body_conf < item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                              ({item?.hijab2_conf?.toFixed(3)})
+                            </Text>
+                          </HStack>
+                        </>}
+                      </HStack>
+                    )}
+
+                  </VStack>
                 </VStack>
 
               </GridItem>
-              <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
-                <Image
-                  border={'1px'}
-                  borderColor={'gray'}
-                  w={'100%'}
-                  h={'100%'}
-                  fit={'fill'}
-                  src={`${getConfig()?.CDN_BASE_URL}${item?.face_url}`}
-                  alt='Green double couch with wooden legs'
-                  borderRadius='md'
-                />
+              <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'} overflow={'hidden'}>
+                <Zoom >
+                  <Image
+                    border={'1px'}
+                    borderColor={'gray'}
+                    w={'100%'}
+                    h={'100%'}
+                    fit={'cover'}
+                    src={`${getConfig()?.CDN_BASE_URL}${item?.face_url}`}
+                    alt='Green double couch with wooden legs'
+                    borderRadius='md'
+                  />
+                </Zoom>
               </GridItem>
-              {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
+              {/* {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
                 <Image
                   height={'100%'}
                   border={'1px'}
@@ -311,7 +365,14 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 />
                 <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
-              </GridItem>}
+              </GridItem>} */}
+              <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
+                <VStack gap={0}>
+
+
+
+                </VStack>
+              </GridItem>
 
 
 
@@ -338,22 +399,33 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </GridItem> */}
 
             </Grid>}
+
       </CardBody>
-      {isTag && <CardFooter as={VStack} alignItems={'start'} p={2}>
-        <Text fontWeight={'bold'}>برچسب:</Text>
-        <RadioGroup w={'100%'} as={HStack} justifyContent={'start'} alignItems={'start'} onChange={e => setDataTag(dataTag?.map((val) => (val?.id == item?.id ? { ...val, label: (e == 'زن|بیحجاب' ? 'بیحجاب' : e == 'زن|حجاب-ناقص' ? 'حجاب_ناقص' : e == 'زن|باحجاب' ? 'باحجاب' : e == "مرد|" && 'مرد') } : val)))} value={`${dataTag?.find((it) => (it.id == item?.id)).label == 'بیحجاب' ? "زن|بیحجاب" : dataTag?.find((it) => (it.id == item?.id)).label == 'حجاب_ناقص' ? 'زن|حجاب-ناقص' : dataTag?.find((it) => (it.id == item?.id)).label == 'باحجاب' ? 'زن|باحجاب' : dataTag?.find((it) => (it.id == item?.id)).label == 'مرد' && 'مرد|'}`}>
-          <Grid templateColumns='repeat(2, 1fr)' w={'100%'} >
-            <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|بیحجاب" >زن-بی حجاب</Radio>
-            <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|حجاب-ناقص" >زن-ناقص حجاب</Radio>
-            <Radio as={GridItem} w={'100%'} size={'sm'} value="زن|باحجاب">زن-حجاب</Radio>
-            <Radio as={GridItem} w={'100%'} size={'sm'} value="مرد|">مرد</Radio>
-            <Radio as={GridItem} w={'100%'} size={'sm'}>نامعلوم</Radio>
-          </Grid>
-        </RadioGroup>
-        {/* <HStack justifyContent={'end'} w={'100%'}>
-          <Button onClick={e => handleAddTag(item?.id, tag)}>ارسال</Button>
-        </HStack> */}
-      </CardFooter>}
+      {
+        <CardFooter as={VStack} alignItems={'start'} p={2}>
+          <HStack w={'100%'} justifyContent={'space-between'} alignItems={'start'}>
+            <VStack w={'100%'} alignItems={'start'}>
+              <Text fontWeight={'bold'}>جنسیت:</Text>
+              <RadioGroup as={VStack} onChange={e => {
+                console.log(e, item)
+              }}>
+                <Radio value='مرد'>مرد</Radio>
+                <Radio value='زن'>زن</Radio>
+              </RadioGroup>
+            </VStack>
+            <VStack w={'100%'} alignItems={'start'}>
+              <Text fontWeight={'bold'}>حجاب:</Text>
+              <RadioGroup as={VStack} alignItems={'start'} onChange={e => {
+                handleAddTag(e, item?.id)
+              }}>
+                <Radio value='حجاب ناقص'>حجاب ناقص</Radio>
+                <Radio value='بی حجاب'>بی حجاب</Radio>
+                <Radio value='با حجاب'>با حجاب</Radio>
+              </RadioGroup>
+            </VStack>
+          </HStack>
+        </CardFooter>
+      }
     </Card>
   )
 }
