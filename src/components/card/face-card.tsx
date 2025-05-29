@@ -366,13 +366,22 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
               </GridItem>} */}
-              <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
-                <VStack gap={0}>
-
-
-
-                </VStack>
-              </GridItem>
+              {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
+                <Image
+                  height={'100%'}
+                  border={'1px'}
+                  borderColor={'gray'}
+                  w={'100%'}
+                  fit={'fill'}
+                  src={`${getConfig()?.CDN_BASE_URL}${item?.sr_face_url}`}
+                  alt='Green double couch with wooden legs'
+                  borderRadius='md'
+                  cursor={'pointer'}
+                  onClick={e => handleRes({ url: `${getConfig()?.CDN_BASE_URL}${item?.sr_face_url}` })}
+                />
+                <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+                {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
+              </GridItem>}
 
 
 
