@@ -452,11 +452,7 @@ const Main = () => {
                       <HStack spacing={4}>
                         <Checkbox
                           isChecked={filters?.camera_selected == item?.id}
-                          onChange={e => {
-                            if (!e.target.checked) {
-                              setFilters({ camera_selected: undefined });
-                            }
-                          }}
+                          onChange={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
                           colorScheme="blue"
                         />
                         <VStack align="start" spacing={1}>

@@ -67,7 +67,7 @@ const Archive = () => {
     <MainLayout>
       <HStack w={'100%'} className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} >
 
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubArchive />} />
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های آرشیو شده'} sidebar={<SubArchive />} />
 
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>

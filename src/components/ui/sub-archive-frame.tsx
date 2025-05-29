@@ -1,10 +1,10 @@
-import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, Checkbox, Accordion, AccordionItem, AccordionButton, AccordionIcon, AccordionPanel, Stack } from '@chakra-ui/react'
+import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, Checkbox, Accordion, AccordionItem, AccordionButton, AccordionIcon, AccordionPanel, Stack, CheckboxGroup, Select } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React from 'react'
-import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { ArrayParam, BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import { DebouncedInput } from '../base/input'
 
-const SubArchiveFrame = () => {
+const SubArchiveFrame = ({ dataGroup }) => {
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, ''),
@@ -15,19 +15,64 @@ const SubArchiveFrame = () => {
     data: withDefault(StringParam, ''),
     toggle: withDefault(StringParam, 'false'),
     option: withDefault(BooleanParam, 1),
-    cam_id: withDefault(StringParam, '')
+    cam_id: withDefault(StringParam, ''),
+    kind: withDefault(ArrayParam, [0, 1]),
+    is_streaming: withDefault(ArrayParam, [1]),
+    camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
+    leader_group_id: withDefault(StringParam, ''),
   })
+
+
+  const handleChange = (selected) => {
+    setFilters({ kind: selected });
+  };
+  const handleChangeStreaming = (selected) => {
+    setFilters({ is_streaming: selected });
+  };
+  const handleChangeCameraType = (selected) => {
+    setFilters({ camera_type: selected });
+  };
 
   return (
     <VStack w={'100%'} gap={'20px'}>
       <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text>
       <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
         <TabList gap={'10px'}>
+          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>فیلتر ها</Tab>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>جامعه هدف</Tab>
         </TabList>
 
         <TabPanels >
+          <TabPanel>
+
+            <VStack w={'100%'} alignItems={'start'}>
+
+              <Text mt={'10px'}>نوع:</Text>
+              <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>
+                <Stack spacing={3} direction="column">
+                  <Checkbox value={'0'}>
+                    ثابت
+                  </Checkbox>
+                </Stack>
+                <Stack spacing={3} direction="column">
+                  <Checkbox value={'1'}>
+                    مردمی
+                  </Checkbox>
+                </Stack>
+              </CheckboxGroup>
+              <Text mt={'10px'}>نام گروه:</Text>
+              <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} >
+                <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
+                {
+                  dataGroup?.camera_groups?.map((item) => (
+                    <option value={item.id} style={{ background: '#1d2939' }}>{item.label}</option>
+                  ))
+                }
+              </Select>
+
+            </VStack>
+          </TabPanel>
           <TabPanel px={0}>
             <VStack >
               <Input as={DebouncedInput} placeholder='نام و نام خانوادگی عامل' onChange={e => setFilters({ name: e })} />

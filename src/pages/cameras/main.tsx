@@ -103,7 +103,7 @@ const Main = () => {
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
-  const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length >1 ? '' : filters?.kind == '1' ?'mardomi' :'sabet'}`)
+  const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
@@ -229,9 +229,19 @@ const Main = () => {
                     :
                     <VStack w={'100%'} >
                       {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
-                      <Box height={'400px'}>
-                        <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='500px' />
-                      </Box>
+                      <VStack w="100%" align="center">
+                        <Box
+                          w={window.innerWidth > 1600 ? '500px' : '60%'}
+                          bg="white"
+                          borderWidth="1px"
+                          borderColor="gray.200"
+                          borderRadius="15px"
+                          boxShadow="sm"
+                          overflow="hidden"
+                        >
+                          <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' />
+                        </Box>
+                      </VStack>
                       <SimpleGrid columns={[1, 1, 2, 3]} spacing={4} w={'100%'} mt={'40px'}>
                         {
                           dataCameraStream?.data?.map((item, index) => (
@@ -286,7 +296,9 @@ const Main = () => {
         <Card as={GridItem} colSpan={2} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
           <HStack>
             <InputGroup >
-              <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} />
+              <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} bg="gray.50"
+                borderRadius="md"
+                _placeholder={{ color: 'gray.500' }} />
               <InputRightElement>
                 <IoSearch /></InputRightElement>
             </InputGroup>
@@ -318,7 +330,7 @@ const Main = () => {
                 </HStack>
               ))
 
-              
+
             }
           </UnorderedList>
 

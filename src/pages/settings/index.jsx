@@ -55,6 +55,7 @@ const roleItem = [
     title: 'cameras',
     label: 'فیلم آنلاین', icon: <IoCameraOutline />
   }
+  , { title: 'stream', label: 'نمایش استریم ها', icon: <IoPlayForward /> }
   , { title: 'archive', label: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline /> }
   , { title: 'archive_frame', label: 'فریم های آرشیو شده', icon: <IoArchiveOutline /> }
 
@@ -62,7 +63,6 @@ const roleItem = [
 
   , { title: 'all', label: 'فریم های برچسب خورده', icon: <IoPricetagsOutline /> }
 
-  , { title: 'stream', label: 'نمایش استریم ها', icon: <IoPlayForward /> }
 
   , { title: 'frame_control', label: 'کنترل انسانی فریم های برچسب خورده', icon: <IoPricetagsOutline /> }
 
@@ -296,7 +296,7 @@ const Index = () => {
                             <HStack justifyContent={'space-between'}>
                               <Text>سوپر ادمین</Text>
                               <Checkbox
-                                 isDisabled={item?.role ? safeParse(isAdmin)?.length < 18 ? true : false : safeParse(isAdmin)?.length >= 3 ? false : true} 
+                                isDisabled={item?.role ? safeParse(isAdmin)?.length < 18 ? true : false : safeParse(isAdmin)?.length >= 3 ? false : true}
                                 colorScheme="blue" isChecked={item?.role ? safeParse(item?.role)?.length >= 18 : false} onChange={e => {
                                   if (e.target.checked) {
                                     handleChangeRole(true, item?.id, true)
@@ -325,7 +325,7 @@ const Index = () => {
                               }
                             }}>
                               <Text>کاربر</Text>
-                              <Checkbox colorScheme="blue" isDisabled={safeParse(isAdmin)?.length < 17 ? true : false} isChecked={item?.role ? (safeParse(item?.role)?.length >= 1 &&safeParse(item?.role)?.length < 17) : false}
+                              <Checkbox colorScheme="blue" isDisabled={safeParse(isAdmin)?.length < 17 ? true : false} isChecked={item?.role ? (safeParse(item?.role)?.length >= 1 && safeParse(item?.role)?.length < 17) : false}
                               // onClick={e => { console.log('clicedk') }}
                               //  onChange={e => {
                               //   if (e.target.checked) {

@@ -31,7 +31,7 @@ const Control = () => {
     findface: withDefault(BooleanParam, false)
   })
 
-  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
+  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
@@ -83,8 +83,8 @@ const Control = () => {
               </SimpleGrid>
               : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={4} w={'100%'}>
                 {
-                  dataTag && allFrame?.data?.map((item) => (
-                    <FaceCard item={item} isTag={true} dataTag={dataTag} setDataTag={setDataTag} />
+                  dataTag && allFrame?.data?.map((item, index) => (
+                    <FaceCard item={item} isTag={true} dataTag={dataTag} setDataTag={setDataTag} key={index} mutate={mutate} />
                   ))
                 }
               </SimpleGrid>}

@@ -21,6 +21,8 @@ import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import { FaChildDress } from 'react-icons/fa6';
 import { BsGenderAmbiguous } from 'react-icons/bs';
+import { keyframes } from '@emotion/react';
+import { getApi } from '../lib/api';
 
 
 const settings = {
@@ -40,19 +42,25 @@ const settings = {
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
-const patchRequest = (url, { arg: { id, tag } }) => {
-  axios.patch(BASE_URL + url + (`?frame_id=${id}&labeled=${tag}`), null, {
+const patchRequest = (url, { arg: { edited_gender, edited_hijab, id, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  api.post(url + (`?doc_id=${id}&edited_gender=${edited_gender || ''}&edited_hijab=${edited_hijab || ''}`), null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
   })
 }
 
-
-const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, dataTag, setDataTag }) => {
+const flash = keyframes`
+  0% { opacity: 1; }
+  50% { opacity: 0.1; }
+  100% { opacity: 1; }
+`;
+const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, dataTag, setDataTag, mutate }) => {
   const toast = useToast()
 
-  const { trigger, isLoading } = useSWRMutation(`/camera_backend/v2/analyze/adited_frame`, patchRequest, {
+  const { trigger, isLoading } = useSWRMutation(`/v2/analyze/edited_frame`, patchRequest, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -61,6 +69,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
         duration: 9000,
         isClosable: true,
       })
+      mutate()
     }
   })
 
@@ -82,8 +91,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
     window.open(url, '_blank')
   }
 
-  const handleAddTag = (tag, id) => {
-    trigger({ id, tag })
+  const handleAddTag = ({ edited_gender, edited_hijab, id }) => {
+    trigger({ edited_gender, edited_hijab, id })
   }
 
   return (
@@ -283,56 +292,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   </VStack>
                 </VStack>
                 <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                  <VStack alignItems={'start'}>
-                    <HStack justifyContent={'space-between'} w={'100%'} gap={2} alignItems={'start'}>
-                      {item?.gender_class && <HStack w={'100%'} alignItems={'start'}>
-                        <Text fontSize="sm" fontWeight="bold"
-                          color={item?.gender_class !== item?.gender2_class ?
-                            (item?.body_conf > item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                          {item?.gender_class} ({item?.body_conf?.toFixed(3)})
-                        </Text>
-                      </HStack>}
-                      {item?.hijab_class && <>
-                        <Divider orientation="vertical" />
-                        <HStack w={'100%'} alignItems={'start'} textAlign={'start'} spacing={2}>
-                          <Text w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
-                            (item?.body_conf > item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                            {item?.hijab_class}
-                          </Text>
-                          <Text fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
-                            (item?.body_conf > item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                            ({item?.body_conf?.toFixed(3)})
-                          </Text>
-                        </HStack>
-                      </>}
-                    </HStack>
 
-                    {item?.gender2_class && (
-                      <HStack justifyContent={'space-between'} w={'100%'} gap={2} alignItems={'start'}>
-                        {item?.gender2_class && <HStack w={'100%'} alignItems={'start'}>
-                          <Text fontSize="sm" fontWeight="bold"
-                            color={item?.gender_class !== item?.gender2_class ?
-                              (item?.body_conf < item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                            {item?.gender2_class} ({item?.gender2_conf?.toFixed(3)})
-                          </Text>
-                        </HStack>}
-                        {item?.hijab2_class != " " && <>
-                          <Divider orientation="vertical" />
-                          <HStack alignItems={'start'} w={'100%'} textAlign={'start'}>
-                            <Text w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
-                              (item?.body_conf < item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                              {item?.hijab2_class}
-                            </Text>
-                            <Text fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
-                              (item?.body_conf < item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                              ({item?.hijab2_conf?.toFixed(3)})
-                            </Text>
-                          </HStack>
-                        </>}
-                      </HStack>
-                    )}
-
-                  </VStack>
                 </VStack>
 
               </GridItem>
@@ -413,10 +373,68 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
       {
         <CardFooter as={VStack} alignItems={'start'} p={2}>
           <HStack w={'100%'} justifyContent={'space-between'} alignItems={'start'}>
+            <VStack alignItems={'start'} w={'100%'} gap={0}>
+              <VStack justifyContent={'space-between'} w={'100%'} gap={0} alignItems={'start'}>
+                {item?.gender_class && <HStack w={'100%'} alignItems={'start'}>
+                  <Text animation={
+                    (item?.gender_class !== item?.gender2_class && item?.body_conf > item?.gender2_conf)
+                      ? `${flash} 1s infinite`
+                      : 'none'
+                  } fontSize="sm" fontWeight="bold"
+                    color={item?.gender_class !== item?.gender2_class ?
+                      (item?.body_conf > item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                    {item?.gender_class} ({item?.body_conf?.toFixed(3)})
+                  </Text>
+                </HStack>}
+                {item?.hijab_class && <>
+                  <Divider orientation="vertical" />
+                  <HStack w={'100%'} alignItems={'start'} textAlign={'start'} spacing={2}>
+                    <Text animation={
+                      (item?.hijab_class !== item?.hijab2_class && item?.body_conf > item?.hijab2_conf)
+                        ? `${flash} 1s infinite`
+                        : 'none'
+                    } w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                      (item?.body_conf > item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                      {item?.hijab_class}  ({item?.body_conf?.toFixed(3)})
+                    </Text>
+                  </HStack>
+                </>}
+              </VStack>
+
+              {item?.gender2_class && (
+                <VStack justifyContent={'space-between'} w={'100%'} gap={0} alignItems={'start'}>
+                  {item?.gender2_class && <HStack w={'100%'} alignItems={'start'}>
+                    <Text animation={
+                      (item?.gender_class !== item?.gender2_class && item?.body_conf < item?.gender2_conf)
+                        ? `${flash} 1s infinite`
+                        : 'none'
+                    } fontSize="sm" fontWeight="bold"
+                      color={item?.gender_class !== item?.gender2_class ?
+                        (item?.body_conf < item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                      {item?.gender2_class} ({item?.gender2_conf?.toFixed(3)})
+                    </Text>
+                  </HStack>}
+                  {item?.hijab2_class != " " && <>
+                    <Divider orientation="vertical" />
+                    <HStack alignItems={'start'} w={'100%'} textAlign={'start'}>
+                      <Text animation={
+                        (item?.hijab_class !== item?.hijab2_class && item?.body_conf < item?.hijab2_conf)
+                          ? `${flash} 1s infinite`
+                          : 'none'
+                      } w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                        (item?.body_conf < item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                        {item?.hijab2_class}   ({item?.hijab2_conf?.toFixed(3)})
+                      </Text>
+                    </HStack>
+                  </>}
+                </VStack>
+              )}
+
+            </VStack>
             <VStack w={'100%'} alignItems={'start'}>
               <Text fontWeight={'bold'}>جنسیت:</Text>
-              <RadioGroup as={VStack} onChange={e => {
-                console.log(e, item)
+              <RadioGroup as={VStack} value={item?.edited_gender} onChange={e => {
+                handleAddTag({ edited_gender: e, id: item?.id })
               }}>
                 <Radio value='مرد'>مرد</Radio>
                 <Radio value='زن'>زن</Radio>
@@ -424,8 +442,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
             </VStack>
             <VStack w={'100%'} alignItems={'start'}>
               <Text fontWeight={'bold'}>حجاب:</Text>
-              <RadioGroup as={VStack} alignItems={'start'} onChange={e => {
-                handleAddTag(e, item?.id)
+              <RadioGroup as={VStack} value={item?.edited_hijab} alignItems={'start'} onChange={e => {
+                handleAddTag({ edited_hijab: e, id: item?.id })
               }}>
                 <Radio value='حجاب ناقص'>حجاب ناقص</Radio>
                 <Radio value='بی حجاب'>بی حجاب</Radio>
