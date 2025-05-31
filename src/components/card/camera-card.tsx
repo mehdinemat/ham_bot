@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -262,10 +262,13 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 transformOrigin: 'center center',
               }}
             >
-              <ReactPlayer ref={videoRef} onProgress={handleProgress}
+              {item?.kind == 'video' ? <ReactPlayer ref={videoRef} onProgress={handleProgress}
                 playing={isPlaying} onDuration={handleDuration} width={'300px'} height={'300px'} onTimeUpdate={handleTimeUpdate}
 
-                style={{ width: '100%', height: 'auto' }} url={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} />
+                style={{ width: '100%', height: 'auto' }} url={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} /> : <Center height={'100%'}>
+                <Image mt={'70px'} src={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} />
+              </Center>
+              }
             </div>
             <div
               style={{
@@ -275,7 +278,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 marginTop: '10px', width: '100%'
               }}
             >
-              <HStack w={'100%'} justifyContent={'space-between'} position={'relative'}>
+              {item?.kind == 'video' && <HStack w={'100%'} justifyContent={'space-between'} position={'relative'}>
                 <input
                   type="range"
                   min="0"
@@ -292,7 +295,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                     <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} />
                   </HStack>
                 </HStack>
-              </HStack>
+              </HStack>}
 
             </div>
           </div>
@@ -319,7 +322,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             <VStack w={'100%'}>
               <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
                 <Text color={'black'}>نام عامل:</Text>
-                <Text color={'black'}>{item?.name} {item?.family}</Text>
+                <Text color={'black'}>{item?.description}</Text>
               </HStack>
               <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
                 <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>

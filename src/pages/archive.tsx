@@ -1,4 +1,4 @@
-import { GridItem, HStack, SimpleGrid, Skeleton, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { Button, GridItem, HStack, SimpleGrid, Skeleton, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../components/card/camera-card'
 import Pagination from '../components/Pagination'
@@ -27,7 +27,7 @@ const Archive = () => {
     page: withDefault(StringParam, 1),
     unseen: withDefault(BooleanParam, false),
     deleted: withDefault(BooleanParam, false),
-    confirmed: withDefault(BooleanParam, true),
+    confirmed: withDefault(BooleanParam, false),
     camera: withDefault(BooleanParam, false),
     contention: withDefault(BooleanParam, false),
     size: withDefault(StringParam, 6),
@@ -71,7 +71,7 @@ const Archive = () => {
 
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} />
+            <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} upload={true} mutate={mutateArchive} />
 
             {isLoadingArchive
               ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
