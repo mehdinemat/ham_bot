@@ -1,20 +1,33 @@
-import { Button, ButtonGroup, HStack, IconButton, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text, useDisclosure, useToast } from '@chakra-ui/react'
-import React, { useState } from 'react'
+import { Button, ButtonGroup, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, useDisclosure, useToast, VStack } from '@chakra-ui/react'
+import React, { useMemo, useState } from 'react'
 import { AiOutlineFilter } from "react-icons/ai";
 import { IoMenu, IoMagnet } from 'react-icons/io5';
-import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
+import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import { IoIosArrowForward } from "react-icons/io";
 import { FaTable } from "react-icons/fa";
 import useSWRMutation from 'swr/mutation';
 import UploadFile from '../components/lib/uploadFile'
+import MapWithAccordion from './ui/MapWithAccordion';
+import { useForm } from 'react-hook-form';
+import Iran from '../../public/Iran.json'
+import _ from 'lodash';
+
+
 const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, ...props }) => {
 
   const toast = useToast()
+
+  const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
+
 
   const { isOpen: isOpenUpload, onOpen: onOpenUpload, onClose: onCloseUpload } = useDisclosure()
   const { isOpen: isOpenUploadImage, onOpen: onOpenUploadImage, onClose: onCloseUploadImage } = useDisclosure()
 
   const [file, setFile] = useState(null);
+  const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
+
+  const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
+
 
   const { trigger, data, error, isMutating } = useSWRMutation(
     '/v2/stream/archive_video',
@@ -49,20 +62,32 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   }
   );
   const [filters, setFilters] = useQueryParams({
-    menu: withDefault(BooleanParam, true)
+    menu: withDefault(BooleanParam, true),
+    province: withDefault(StringParam, 'قم'),
+
   })
 
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!file) return;
+  const handleSubmit2 = async (e) => {
+
+    if (!file) {
+      return toast({
+        title: 'خطا.',
+        description: "فایلی انتخاب نشده .",
+        status: 'warning',
+        duration: 5000,
+        isClosable: true,
+      })
+    }
+
 
     try {
-      await trigger(file);
+      await trigger({ ...e, file, clickedPosition });
     } catch (err) {
       console.error('Upload error:', err);
     }
   };
+
   const handleSubmitPhoto = async (e) => {
     e.preventDefault();
     if (!file) return;
@@ -101,7 +126,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
 
       <Modal isOpen={isOpenUpload} onClose={onCloseUpload}>
         <ModalOverlay />
-        <ModalContent as={'form'} onSubmit={handleSubmit}>
+        <ModalContent as={'form'} onSubmit={handleSubmit(handleSubmit2)}>
           <ModalHeader>آپلود ویدئو </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
@@ -109,6 +134,51 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               type="file"
               onChange={(e) => setFile(e.target.files[0])}
             />
+
+            <VStack w={'100%'} alignItems={'start'} mt={'20px'}>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>استان:</Text>
+                <Select  {...register('province')} w={'200px'}>
+                  {
+                    Object.keys(IranList)?.map((item) => (
+                      <option value={item}>{item}</option>
+                    ))
+                  }
+                </Select>
+              </HStack>
+              <HStack >
+                <Text fontWeight={'bold'} w={'100px'}>شهر:</Text>
+                {
+                  <Select  {...register('city')} w={'200px'}>
+                    {
+                      IranList?.[filters?.province]?.map((item) => (
+                        <option value={item?.city}>{item?.city}</option>
+                      ))
+                    }
+                  </Select>
+                }
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>گروه:</Text>
+                <Input {...register('name_1')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>نام دوربین:</Text>
+                <Input {...register('name_2')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>کیفیت دوربین:</Text>
+                <Input {...register('quality')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
+                <RadioGroup defaultValue='1'>
+                  <Radio value='1'>ثابت</Radio>
+                  <Radio value='0'>مردمی</Radio>
+                </RadioGroup>
+              </HStack>
+              <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
+            </VStack>
 
           </ModalBody>
 
@@ -130,6 +200,55 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               type="file"
               onChange={(e) => setFile(e.target.files[0])}
             />
+
+            <VStack w={'100%'} alignItems={'start'} >
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>URL:</Text>
+                <Textarea  {...register('stream_url')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>استان:</Text>
+                <Select  {...register('province')} w={'200px'}>
+                  {
+                    Object.keys(IranList)?.map((item) => (
+                      <option value={item}>{item}</option>
+                    ))
+                  }
+                </Select>
+              </HStack>
+              <HStack >
+                <Text fontWeight={'bold'} w={'100px'}>شهر:</Text>
+                {
+                  <Select  {...register('city')} w={'200px'}>
+                    {
+                      IranList?.[filters?.province]?.map((item) => (
+                        <option value={item?.city}>{item?.city}</option>
+                      ))
+                    }
+                  </Select>
+                }
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>گروه:</Text>
+                <Input {...register('name_1')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>نام دوربین:</Text>
+                <Input {...register('name_2')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>کیفیت دوربین:</Text>
+                <Input {...register('quality')} w={'200px'} />
+              </HStack>
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
+                <RadioGroup defaultValue='1'>
+                  <Radio value='1'>ثابت</Radio>
+                  <Radio value='0'>مردمی</Radio>
+                </RadioGroup>
+              </HStack>
+              <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
+            </VStack>
 
           </ModalBody>
 
