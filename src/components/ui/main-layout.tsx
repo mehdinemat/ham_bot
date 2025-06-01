@@ -13,10 +13,10 @@ import { FaCommentSms } from "react-icons/fa6";
 
 const menuList = [
   { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
-  { title: 'نمایش استریم ها', icon: <IoPlayForward />, link: 'stream', status: true },
-  { title: 'فیلم های آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
+  { title: 'فیلم آنلاین برچسب خورده', icon: <IoPlayForward />, link: 'stream', status: true },
+  { title: 'فیلم آفلاین و تصویر و فیلم آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
+  { title: 'فیلم آفلاین برچسب خورده', icon: <IoPricetagOutline />, link: 'tagged', status: true },
   { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
-  { title: 'فیلم های برچسب خورده (جنسیت + حجاب) _ فریم های برچسب خورده هویت', icon: <IoPricetagOutline />, link: 'tagged', status: true },
   { title: `فریم های برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
   { title: `کنترل انسانی فریم های برچسب خورده`, link: 'frame_control', status: true, icon: <IoPricetagsOutline /> },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
