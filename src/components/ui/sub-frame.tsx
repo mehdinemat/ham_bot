@@ -21,6 +21,7 @@ const SubFrame = () => {
     rokn: withDefault(BooleanParam, false),
     national_number: withDefault(StringParam, ''),
     city: withDefault(StringParam, ''),
+    kind: withDefault(StringParam, 'online')
   })
 
   return (
@@ -158,6 +159,38 @@ const SubFrame = () => {
                             }
                           }}> </Checkbox>
                           <Text fontSize={'xs'}>رکن آبادی</Text>
+                        </HStack>
+
+                        <Text>برخط بودن:</Text>
+                        <HStack mr={4}>
+                          <Checkbox isChecked={filters?.kind == 'photo-offline'} onChange={(e) => {
+                            if (e.target.checked) {
+                              setFilters({ kind: 'photo-offline' })
+                            } else {
+                              setFilters({ kind: '' })
+                            }
+                          }}  ></Checkbox>
+                          <Text fontSize={'xs'}>تصویر آفلاین</Text>
+                        </HStack>
+                        <HStack mr={4}>
+                          <Checkbox isChecked={filters?.kind == 'video-offline'} onChange={(e) => {
+                            if (e.target.checked) {
+                              setFilters({ kind: 'video-offline' })
+                            } else {
+                              setFilters({ kind: '' })
+                            }
+                          }} ></Checkbox>
+                          <Text fontSize={'xs'}>فیلم آفلاین</Text>
+                        </HStack>
+                        <HStack mr={4}>
+                          <Checkbox isChecked={filters?.kind == 'online'} onChange={(e) => {
+                            if (e.target.checked) {
+                              setFilters({ kind: 'online' })
+                            } else {
+                              setFilters({ kind: '' })
+                            }
+                          }} ></Checkbox>
+                          <Text fontSize={'xs'}>آنلاین</Text>
                         </HStack>
                       </AccordionPanel>
                     </AccordionItem>

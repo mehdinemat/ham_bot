@@ -1,5 +1,5 @@
 import { Button, ButtonGroup, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, useDisclosure, useToast, VStack } from '@chakra-ui/react'
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { AiOutlineFilter } from "react-icons/ai";
 import { IoMenu, IoMagnet } from 'react-icons/io5';
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
@@ -24,13 +24,14 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   const { isOpen: isOpenUploadImage, onOpen: onOpenUploadImage, onClose: onCloseUploadImage } = useDisclosure()
 
   const [file, setFile] = useState(null);
+  const [files, setFiles] = useState(null);
   const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
 
   const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
 
 
   const { trigger, data, error, isMutating } = useSWRMutation(
-    '/v2/stream/archive_video',
+    '/v2/stream/archive_videos',
     UploadFile, {
     onSuccess: () => {
       toast({
@@ -42,11 +43,12 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
       })
       onCloseUpload()
       props?.mutate()
+      reset()
     }
   }
   );
   const { trigger: triggerPhoto, data: dataPhoto, error: errorPhoto, isMutating: isMutatingPhoto } = useSWRMutation(
-    '/v2/stream/archive_photo',
+    '/v2/stream/archive_images',
     UploadFile, {
     onSuccess: () => {
       toast({
@@ -58,6 +60,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
       })
       onCloseUploadImage()
       props?.mutate()
+      reset()
     }
   }
   );
@@ -70,36 +73,51 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
 
   const handleSubmit2 = async (e) => {
 
-    if (!file) {
+    if (!files || files.length === 0) {
       return toast({
         title: 'خطا.',
-        description: "فایلی انتخاب نشده .",
+        description: "هیچ فایلی انتخاب نشده.",
         status: 'warning',
         duration: 5000,
         isClosable: true,
-      })
+      });
     }
 
-
     try {
-      await trigger({ ...e, file, clickedPosition });
+      await trigger({ ...e, files, clickedPosition });
     } catch (err) {
       console.error('Upload error:', err);
     }
   };
+
+  useEffect(() => {
+    setFilters({ province: watch('province') })
+    setValue('city', IranList?.[watch('province')]?.[0]?.city)
+  }, [watch('province')])
 
   const handleSubmitPhoto = async (e) => {
-    e.preventDefault();
-    if (!file) return;
+
+    if (!files || files.length === 0) {
+      return toast({
+        title: 'خطا.',
+        description: "هیچ فایلی انتخاب نشده.",
+        status: 'warning',
+        duration: 5000,
+        isClosable: true,
+      });
+    }
 
     try {
-      await triggerPhoto(file);
+      await triggerPhoto({ ...e, files, clickedPosition });
     } catch (err) {
       console.error('Upload error:', err);
     }
   };
 
-
+  useEffect(() => {
+    setFiles(null)
+    reset()
+  }, [isOpenUploadImage, isOpenUpload])
   return (
     <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'}>
       <HStack>
@@ -130,10 +148,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
           <ModalHeader>آپلود ویدئو </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <input
-              type="file"
-              onChange={(e) => setFile(e.target.files[0])}
-            />
+            <input type="file" multiple onChange={(e) => setFiles(Array.from(e.target.files))} />
 
             <VStack w={'100%'} alignItems={'start'} mt={'20px'}>
               <HStack>
@@ -192,20 +207,15 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
       </Modal>
       <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage}>
         <ModalOverlay />
-        <ModalContent as={'form'} onSubmit={handleSubmitPhoto}>
+        <ModalContent as={'form'} onSubmit={handleSubmit(handleSubmitPhoto)}>
           <ModalHeader>آپلود عکس </ModalHeader>
           <ModalCloseButton />
           <ModalBody>
-            <input
-              type="file"
-              onChange={(e) => setFile(e.target.files[0])}
-            />
+            <input type="file" multiple onChange={(e) => setFiles(Array.from(e.target.files))} />
 
-            <VStack w={'100%'} alignItems={'start'} >
-              <HStack>
-                <Text fontWeight={'bold'} w={'100px'}>URL:</Text>
-                <Textarea  {...register('stream_url')} w={'200px'} />
-              </HStack>
+
+
+            <VStack w={'100%'} alignItems={'start'} mt={'20px'}>
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>استان:</Text>
                 <Select  {...register('province')} w={'200px'}>

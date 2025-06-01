@@ -13,8 +13,11 @@ export async function uploadFile(url, { arg }) {
   formData.append('quality', arg?.quality);
   formData.append('latitude', arg?.clickedPosition?.lat);
   formData.append('longitude', arg?.clickedPosition?.lng);
-  formData.append('file', arg?.file);
-  console.log('thissi ')
+
+  arg?.files.forEach((file) => {
+    formData.append('files', file); // 👈 multiple 'files' keys
+  });
+
   const response = await api.post(url, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
