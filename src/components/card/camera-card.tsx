@@ -343,7 +343,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             </VStack>
             {type != 'tagged' ? <VStack w={'100%'}>
               <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2}>
-                {/* <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })}> پردازش سریع</Button> */}
+                <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })}> پردازش سریع</Button>
                 <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} >تایید</Button>
                 <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)}>حذف</Button>
                 <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(getConfig()?.CDN_BASE_URL + item?.media_path)}>دانلود</Button>
