@@ -390,10 +390,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   <Divider orientation="vertical" />
                   <HStack w={'100%'} alignItems={'start'} textAlign={'start'} spacing={2}>
                     <Text animation={
-                      (item?.hijab_class !== item?.hijab2_class && item?.body_conf > item?.hijab2_conf)
+                      (item?.hijab2_class == " " ? (item?.gender_class !== item?.gender2_class && item?.body_conf > item?.gender2_conf) : item?.hijab_class !== item?.hijab2_class && item?.body_conf > item?.hijab2_conf)
                         ? `${flash} 1s infinite`
                         : 'none'
-                    } w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                    } w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab2_class == " " ? item?.gender_class !== item?.gender2_class ?
+                      (item?.body_conf > item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?.hijab_class !== item?.hijab2_class ?
                       (item?.body_conf > item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
                       {item?.hijab_class}  ({item?.body_conf?.toFixed(3)})
                     </Text>
@@ -418,10 +419,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     <Divider orientation="vertical" />
                     <HStack alignItems={'start'} w={'100%'} textAlign={'start'}>
                       <Text animation={
-                        (item?.hijab_class !== item?.hijab2_class && item?.body_conf < item?.hijab2_conf)
+                        (!item?.hijab_class ? (item?.gender_class !== item?.gender2_class && item?.body_conf < item?.gender2_conf) : item?.hijab_class !== item?.hijab2_class && item?.body_conf < item?.hijab2_conf)
                           ? `${flash} 1s infinite`
                           : 'none'
-                      } w={'max-content'} fontSize="sm" fontWeight="bold" color={item?.hijab_class !== item?.hijab2_class ?
+                      } w={'max-content'} fontSize="sm" fontWeight="bold" color={!item?.hijab_class ? item?.gender_class !== item?.gender2_class ?
+                        (item?.body_conf < item?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?.hijab_class !== item?.hijab2_class ?
                         (item?.body_conf < item?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
                         {item?.hijab2_class}   ({item?.hijab2_conf?.toFixed(3)})
                       </Text>

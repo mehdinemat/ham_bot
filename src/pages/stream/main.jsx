@@ -248,7 +248,8 @@ const Main = () => {
                                       <HStack w={'100%'} alignItems={'start'}>
                                         <FaChildDress />
                                         <Text fontSize="sm" fontWeight="bold" color={item?._source?.hijab_class !== item?._source?.hijab2_class ?
-                                          (item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                                          (!item?._source?.hijab2_class ? item?._source?.gender_class !== item?._source?.gender2_class ?
+                                            (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
                                           {item?._source?.hijab_class} ({item?._source?.body_conf?.toFixed(3)})
                                         </Text>
                                       </HStack>
@@ -269,7 +270,8 @@ const Main = () => {
                                         <Divider orientation="vertical" />
                                         <HStack alignItems={'start'} w={'100%'}>
                                           <FaChildDress />
-                                          <Text fontSize="sm" fontWeight="bold" color={item?._source?.hijab_class !== item?._source?.hijab2_class ?
+                                          <Text fontSize="sm" fontWeight="bold" color={!item?._source?.hijab_class ? item?._source?.gender_class !== item?._source?.gender2_class ?
+                                            (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?._source?.hijab_class !== item?._source?.hijab2_class ?
                                             (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
                                             {item?._source?.hijab2_class} ({item?._source?.hijab2_conf?.toFixed(3)})
                                           </Text>
