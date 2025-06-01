@@ -57,7 +57,7 @@ const flash = keyframes`
   50% { opacity: 0.1; }
   100% { opacity: 1; }
 `;
-const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, dataTag, setDataTag, mutate }) => {
+const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, dataTag, setDataTag, mutate, labeling = false }) => {
   const toast = useToast()
 
   const { trigger, isLoading } = useSWRMutation(`/v2/analyze/edited_frame`, patchRequest, {
@@ -371,7 +371,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
       </CardBody>
       {
-        <CardFooter as={VStack} alignItems={'start'} p={2}>
+        labeling && <CardFooter as={VStack} alignItems={'start'} p={2}>
           <HStack w={'100%'} justifyContent={'space-between'} alignItems={'start'}>
             <VStack alignItems={'start'} w={'100%'} gap={0}>
               <VStack justifyContent={'space-between'} w={'100%'} gap={0} alignItems={'start'}>
