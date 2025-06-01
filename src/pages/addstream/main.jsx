@@ -190,6 +190,7 @@ const Main = () => {
 
   useEffect(() => {
     setFilters({ province: watch('province') })
+    setValue('city', IranList?.[watch('province')]?.[0]?.city)
   }, [watch('province')])
 
   const handlePageChange = (e) => {
