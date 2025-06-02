@@ -31,7 +31,7 @@ const Control = () => {
     findface: withDefault(BooleanParam, false)
   })
 
-  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
+  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10&is_difference_hijab=true&is_difference_hijab=true`)
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })

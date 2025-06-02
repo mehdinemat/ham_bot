@@ -27,7 +27,8 @@ const All = () => {
     option: withDefault(BooleanParam, 1),
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
-    findface: withDefault(BooleanParam, false)
+    findface: withDefault(BooleanParam, false),
+    kind : withDefault(StringParam , 'online')
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -43,7 +44,8 @@ const All = () => {
       name: filters?.name,
       size: filters?.size,
       detect: !filters?.detect,
-      has_identity: filters?.has_identity
+      has_identity: filters?.has_identity,
+      kind: filters?.kind
     })
   }, [filters])
 

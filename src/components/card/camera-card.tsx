@@ -266,7 +266,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 playing={isPlaying} onDuration={handleDuration} width={'300px'} height={'300px'} onTimeUpdate={handleTimeUpdate}
 
                 style={{ width: '100%', height: 'auto' }} url={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} /> : <Center height={'100%'}>
-                <Image mt={'70px'} src={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} />
+                <Image mt={'70px'} src={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} height={'200px'} />
               </Center>
               }
             </div>
@@ -324,9 +324,13 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Text color={'black'}>نام عامل:</Text>
                 <Text color={'black'}>{item?.description}</Text>
               </HStack>
+              {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <Text color={'black'}>وضعیت:</Text>
+                <Text color={'black'}>{item?.status}</Text>
+              </HStack>}
               <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
                 <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
-                <Text textColor={'black'} fontSize={'xs'}>{(item?.phone_number || '' + ' | ' + item?.bina_camera_id || '')}</Text>
+                <Text textColor={'black'} fontSize={'xs'}>{(item?.phone_number || '' + ' | ' + item?.bina_camera_id != null ? item?.bina_camera_id : '' || '')}</Text>
                 {item?.device_info?.device_type == 'کلاه' ? <FaHatCowboy fontSize={'20px'} />
                   : item?.device_info?.device_type == 'موبایل' ?
                     <IoPhonePortraitOutline fontSize={'20px'} /> : item?.device_info?.device_type == 'ماژیک' ?
