@@ -17,7 +17,7 @@ const menuList = [
   { title: 'فیلم آفلاین و تصویر و فیلم آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
   { title: 'فیلم آفلاین برچسب خورده', icon: <IoPricetagOutline />, link: 'tagged', status: true },
   { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
-  { title: `فریم های برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
+  { title: `تصویر برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
   { title: `کنترل انسانی فریم های برچسب خورده`, link: 'frame_control', status: true, icon: <IoPricetagsOutline /> },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
