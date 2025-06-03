@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -63,6 +63,12 @@ const updateRequest = async (url, { arg: { id, ...data } }) => {
   });
 };
 
+const processDic = {
+  "pending": "در حال انتظار",
+  "processing": "در حال پردازش",
+  "completed": "تکمیل شده",
+  "failed": "ناموفق",
+}
 
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
@@ -324,9 +330,17 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Text color={'black'}>نام عامل:</Text>
                 <Text color={'black'}>{item?.description}</Text>
               </HStack>
+              {item?.progress_percent != null && <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
+                <Text color={'black'} w={'150px'}>وضعیت پردازش:</Text>
+                {/* <Text color={'black'}> */}
+                <Progress value={item?.progress_percent} w={'100%'} size='md' borderRadius={'5px'} />
+                {item?.progress_percent != 100 && <Spinner />}
+                {/* </Text> */}
+              </HStack>}
               {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                <Text color={'black'}>وضعیت:</Text>
-                <Text color={'black'}>{item?.status}</Text>
+                <Text color={'black'} w={'150px'}textAlign={'start'}>وضعیت:</Text>
+                <Text color={'black'}>{processDic?.[item?.status]}
+                </Text>
               </HStack>}
               <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
                 <Text textColor={'black'} fontSize={'xs'} >اطلاعات عامل:</Text>
