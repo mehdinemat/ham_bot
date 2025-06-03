@@ -74,7 +74,7 @@ const Main = () => {
 
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
-    province: withDefault(StringParam, 'قم'),
+    province: withDefault(StringParam, 'مرکزی'),
     page: withDefault(NumberParam, 1)
   });
 
