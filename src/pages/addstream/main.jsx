@@ -74,7 +74,7 @@ const Main = () => {
 
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
-    province: withDefault(StringParam, 'قم'),
+    province: withDefault(StringParam, 'مرکزی'),
     page: withDefault(NumberParam, 1)
   });
 
@@ -190,6 +190,7 @@ const Main = () => {
 
   useEffect(() => {
     setFilters({ province: watch('province') })
+    setValue('city', IranList?.[watch('province')]?.[0]?.city)
   }, [watch('province')])
 
   const handlePageChange = (e) => {
