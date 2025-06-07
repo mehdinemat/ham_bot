@@ -203,7 +203,30 @@ const Main = () => {
     // You can now filter data based on range.from and range.to
   };
 
+  const selectedArray = filters.selected_camera
+    ? filters.selected_camera.split(',').filter(Boolean)
+    : [];
+  const handleCheckboxChange = (id, checked) => {
+    const current = filters.selected_camera
+      ? filters.selected_camera.split(',').filter(Boolean)
+      : [];
 
+    let updated;
+
+    if (checked) {
+      if (!current.includes(id)) {
+        updated = [...current, id];
+      } else {
+        updated = current; // no change
+      }
+    } else {
+      updated = current.filter(camId => camId !== id);
+    }
+
+    setFilters({
+      selected_camera: updated.join(','), // convert back to comma string
+    });
+  };
 
 
   return (
@@ -234,30 +257,58 @@ const Main = () => {
           <UnorderedList>
 
             {
-              dataCameraStream2?.data?.map((item, index) => (
-                <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e => setFilters({ selected_camera: item?.id, number_camera: index + 1 })}>
-                  <Checkbox isChecked={filters?.selected_camera == item?.id} onChange={e => {
-                    if (e.target.checked) {
-                      // setFilters({ selected_camera: item?.id })
-                      // handleAddStream(item, item?.is_streaming)
+              dataCameraStream2?.data?.map((item, index) => {
+                const id = String(item?.id);
+                const selected = filters.selected_camera?.split(',') || [];
+                const isChecked = selected.includes(id);
+
+                const handleCheckboxChange = (checked) => {
+                  let updated;
+
+                  if (checked) {
+                    if (!selected.includes(id)) {
+                      updated = [...selected, id];
                     } else {
-                      // setFilters({ selected_camera: undefined })
-                      // handleAddStream(item, item?.is_streaming)
+                      updated = selected;
                     }
-                  }}></Checkbox>
-                  <VStack w={'100%'} alignItems={'start'}>
-                    <HStack w={'100%'}>
-                      <Text color={'black'} textAlign={'start'}>{item?.name_1}</Text>
-                    </HStack>
-                    <HStack>
-                      <Text >{item?.name_2}</Text>
-                      <MdOutlineVideoCameraFront color='black' />
-                    </HStack>
-                  </VStack>
-                </HStack>
-              ))
+                  } else {
+                    updated = selected.filter(camId => camId !== id);
+                  }
 
+                  setFilters({
+                    selected_camera: updated.join(','),
+                  });
+                };
 
+                return (
+                  <HStack
+                    key={id}
+                    borderBottom="1px"
+                    borderColor="gray.200"
+                    py="10px"
+                    w="100%"
+                    cursor="pointer"
+                    onClick={() => handleCheckboxChange(!isChecked)} // 👈 Toggle state
+                  >
+                    <Checkbox
+                      isChecked={isChecked}
+                      onChange={(e) => {
+                        e.stopPropagation(); // 👈 Prevent double toggle when checkbox is clicked
+                        handleCheckboxChange(e.target.checked);
+                      }}
+                    />
+                    <VStack w="100%" alignItems="start">
+                      <HStack w="100%">
+                        <Text color="black" textAlign="start">{item?.name_1}</Text>
+                      </HStack>
+                      <HStack>
+                        <Text>{item?.name_2}</Text>
+                        <MdOutlineVideoCameraFront color="black" />
+                      </HStack>
+                    </VStack>
+                  </HStack>
+                );
+              })
             }
           </UnorderedList>
 
