@@ -17,7 +17,7 @@ const GenderHijabChart = ({data}) => {
     const hijabTypesSet = new Set();
     rawData.genders.forEach(g => {
       Object.keys(g.hijab_class_distribution).forEach(type => {
-        hijabTypesSet.add(type || 'نامشخص'); // handle empty key as "نامشخص"
+        hijabTypesSet.add(type || 'مرد'); // handle empty key as "مرد"
       });
     });
     const hijabTypes = Array.from(hijabTypesSet);
@@ -37,7 +37,7 @@ const GenderHijabChart = ({data}) => {
       },
       data: rawData.genders.map(g => {
         const distribution = g.hijab_class_distribution || {};
-        const safeKey = type === 'نامشخص' ? '' : type;
+        const safeKey = type === 'مرد' ? '' : type;
         return distribution[safeKey] ;
       })
     }));
