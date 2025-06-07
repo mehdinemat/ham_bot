@@ -111,9 +111,9 @@ const MainLayout = ({ children }) => {
               menuList?.map((item) => (
                 <Tooltip label={!filters?.menu && item?.title}>
                   <HStack
-                    cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'pointer' : 'not-allowed'}
-                    pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'auto' : 'none'}
-                    opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 1 : 0.4}
+                    // cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'pointer' : 'not-allowed'}
+                    // pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'auto' : 'none'}
+                    // opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 1 : 0.4}
                     gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'}  as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
                     <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
                       '&:hover': {
