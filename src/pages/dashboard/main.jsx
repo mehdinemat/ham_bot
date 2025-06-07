@@ -257,7 +257,7 @@ const Main = () => {
           <UnorderedList>
 
             {
-              dataCameraStream2?.data?.map((item, index) => {
+              dataCameraStream2?.data?.map((item) => {
                 const id = String(item?.id);
                 const selected = filters.selected_camera?.split(',') || [];
                 const isChecked = selected.includes(id);
@@ -279,7 +279,6 @@ const Main = () => {
                     selected_camera: updated.join(','),
                   });
                 };
-                
 
                 return (
                   <HStack
@@ -289,12 +288,13 @@ const Main = () => {
                     py="10px"
                     w="100%"
                     cursor="pointer"
-                    onClick={() => handleCheckboxChange(!isChecked)} // 👈 Toggle state
+                    onClick={() => handleCheckboxChange(!isChecked)} // toggle when clicking anywhere on the list item
                   >
-                    <Checkbox
-                      isChecked={isChecked}
+                    <input
+                      type="checkbox"
+                      checked={isChecked}        // use `checked` instead of `isChecked`
                       onChange={(e) => {
-                        e.stopPropagation(); // 👈 Prevent double toggle when checkbox is clicked
+                        e.stopPropagation();     // stop bubbling so HStack onClick doesn't fire twice
                         handleCheckboxChange(e.target.checked);
                       }}
                     />
@@ -311,6 +311,7 @@ const Main = () => {
                 );
               })
             }
+
           </UnorderedList>
 
         </Card>
