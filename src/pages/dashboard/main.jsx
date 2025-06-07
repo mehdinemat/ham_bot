@@ -279,6 +279,7 @@ const Main = () => {
                     selected_camera: updated.join(','),
                   });
                 };
+                
 
                 return (
                   <HStack
