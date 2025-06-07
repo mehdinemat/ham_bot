@@ -34,6 +34,7 @@ import CameraCityChropleth from './pages/map/city-identity'
 import CameraCountryChropleth from './pages/map/country-identity'
 import Stream from './pages/stream/main'
 import Settings from './pages/settings/index'
+import Dashboard from './pages/dashboard/main'
 import { isConfigLoaded } from './config'
 // import Camera from './pages/report/camera'
 function App() {
@@ -67,6 +68,7 @@ function App() {
             <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
             <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
+            <Route path='/dashboard' element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path='/stream' element={<ProtectedRoute><Stream /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />
