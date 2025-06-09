@@ -58,8 +58,8 @@ const MapWithAccordion = ({ clickedPosition, setClickedPosition }) => {
           <Marker position={[clickedPosition.lat, clickedPosition.lng]}>
             <Popup>
               You clicked here: <br />
-              Lat: {clickedPosition.lat.toFixed(5)} <br />
-              Lng: {clickedPosition.lng.toFixed(5)}
+              Lat: {clickedPosition?.lat?.toFixed(5)} <br />
+              Lng: {clickedPosition?.lng?.toFixed(5)}
             </Popup>
           </Marker>
         )}

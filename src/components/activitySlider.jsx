@@ -62,14 +62,14 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
           {data.map((item, index) => (
             <Box key={index} px={4} dir="ltr">
               <Grid
-                templateColumns="repeat(2, 1fr)"
+                templateColumns="repeat(1, 1fr)"
                 gap={4}
                 w="100%"
                 alignItems="start"
               >
 
 
-                <VStack w="100%" alignItems="end">
+                <HStack w="100%" alignItems="end">
                   <VStack w="100%" alignItems="end">
                     <Text
                       w="80px"
@@ -103,9 +103,9 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.kind == '0' ? 'ثابت' : 'مردمی'}</Text>
                   </VStack>
-                </VStack>
+                </HStack>
 
-                <VStack w="100%" alignItems="end">
+                <HStack w="100%" alignItems="end">
                   <VStack w="100%" alignItems="end">
                     <Text
                       w="100px"
@@ -130,7 +130,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_1}</Text>
                   </VStack>
-                  <VStack w="100%" alignItems="end">
+                  <VStack w="100%" alignItems="end" >
                     <Text
                       w="70px"
                       fontSize="xs"
@@ -139,22 +139,22 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     >
                       مکان
                     </Text>
-                    {item?.camera_info?.lat && (
-                      <HStack fontSize="xs" mr={'10px'}>
-                        <IconButton
-                          icon={<IoEye />}
-                          size="xs"
-                          variant="ghost"
-                          aria-label="View Location"
-                          onClick={e => handleCoordinateClick(item?.camera_info?.lat, item?.camera_info?.lng)}
-                        />
-                        <Text>{item?.camera_info?.lat},</Text>
-                        <Text>{item?.camera_info?.lng}</Text>
-                      </HStack>
-                    )}
+                    <HStack fontSize="xs" mr={'10px'}>
+
+                      {item?.camera_info?.lat && <IconButton
+                        icon={<IoEye />}
+                        size="xs"
+                        variant="ghost"
+                        aria-label="View Location"
+                        onClick={e => handleCoordinateClick(item?.camera_info?.lat, item?.camera_info?.lng)}
+                      />}
+                      <Text>{item?.camera_info?.lat},</Text>
+                      <Text>{item?.camera_info?.lng}</Text>
+
+                    </HStack>
                   </VStack>
 
-                </VStack>
+                </HStack>
 
               </Grid>
 
