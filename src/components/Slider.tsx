@@ -13,52 +13,8 @@ const SliderComponent = ({ item, settings, type = 'base', bts = false, color = '
   }
 
   return (
-    type == 'base' ? item?.identification_result?.find((it) => (
-      it?.method == 'alavi'
-    ))?.identities.length > 0 ?
-      <Slider {...settings} >
-        {
-          item?.identification_result?.find((it) => (
-            it?.method == 'alavi'
-          ))?.identities?.map((iden, index) => (
-            <Box h="70%" key={index}>
-              <VStack justifyContent={'space-between'} h={'200px'} w={'100%'}>
-                <Image
-                  height="100px"
-                  border="1px"
-                  borderColor="gray.200"
-                  w="80px"
-                  fit="fill"
-                  src={iden?.image_url}
-                  alt="Green double couch with wooden legs"
-                  borderRadius="md"
-                  sx={{
-                    transition: 'transform 0.2s ease-in-out',
-                    '&:hover': {
-                      transform: 'scale(1.4)',  // 10% zoom on hover
-                    },
-                  }}
-                />
-                <VStack gap={0}>
-                  <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.name}</Text>
-                    <Text color={'black'} fontSize={'xs'}>:نام</Text>
-                  </HStack>
-                  <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.confidence?.toFixed(4)}</Text>
-                    <Text color={'black'} fontSize={'xs'}>:اعتماد</Text>
-                  </HStack>
-                  {bts && <HStack w={'100%'}>
-                    <Box height={'15px'} width={'15px'} backgroundColor={colors?.[getRandomInt(2)]} borderRadius={'50px'}></Box>
-                    <Text color={'black'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
-                  </HStack>}
-                </VStack>
-              </VStack>
-            </Box>
-          ))
-        }
-
-      </Slider> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack> : type == 'pic' ? <Slider {...settings} >
+    type == 'base' ? '' ?
+     '': <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack> : type == 'pic' ? <Slider {...settings} >
         {
           <Box h="80%">
             <VStack justifyContent={'space-between'} h={'200px'} w={'100%'} gap={0}>

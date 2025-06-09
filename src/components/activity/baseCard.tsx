@@ -16,24 +16,29 @@ import {
   TableCaption,
   TableContainer,
   Grid,
+  IconButton,
 } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import SliderComponent from '../Slider';
 import ShowLoc from '../../pages/map/show_loc';
 import useSWR from 'swr';
 import convertToPersianNumber from '../lib/convertPersianNumber';
-import { IoInfinite } from 'react-icons/io5';
+import { IoEye, IoInfinite } from 'react-icons/io5';
 import { getConfig } from '../../config';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import moment from 'jalali-moment';
+import MapWithAccordion from '../ui/MapWithAccordion';
+import ActivitySlider from '../activitySlider'
 
 const BaseCard = ({ item, userTarget, fileJud = false }) => {
+  const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
 
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
   // const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
   const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v2/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const { isOpen: isOpenCoordinate, onOpen: onOpenCoordinate, onClose: onCloseCoordinate } = useDisclosure()
 
   const settings = {
 
@@ -83,7 +88,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
             <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
               <Image
-                src={getConfig()?.CDN_BASE_URL + item?.face_url}
+                src={item?.best_match?.url}
                 alt='Green double couch with wooden legs'
                 borderRadius='50%'
                 h={'50px'}
@@ -142,18 +147,8 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <TabPanels >
                 <TabPanel p={0}>
 
-                  <Grid templateColumns='repeat(2, 1fr)' gap={4}>
 
-                    <HStack>
-                      <Text w={'60px'} fontSize={'xs'} fontWeight={'bold'}>شناسه ترک: </Text>
-                      <Text fontSize={'xs'}>{item?.track_id}</Text>
-                    </HStack>
-                    <HStack>
-                      <Text w={'70px'} fontSize={'xs'} fontWeight={'bold'}>شناسه یکتایی: </Text>
-                      <Text fontSize={'xs'}>{item?.temp_unique_id}</Text>
-                    </HStack>
-                  </Grid>
-                  <SliderComponent item={item} settings={settings} type={'pic'} />
+                  <ActivitySlider data={item?.related_items} onOpenCoordinate={onOpenCoordinate} setClickedPosition={setClickedPosition} />
                   <VStack>
                     {/* <HStack w={'100%'} alignItems={'start'} textAlign={'start'} dir='rtl' justifyContent={'start'}>
                     <Text fontSize={'12px'}><Text color={'#64748B'}>توضیحات:</Text> در این فیلم فرد متوجه حضور فرد فیلمبردار میشود و سعی میکند درگیری ایجاد کند.</Text>
@@ -201,11 +196,11 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
 
               <TabList mx={-2} border={'2px'} p={'5px'} borderColor={'gray.200'} shadow={'5px'} borderRadius={'5px'}>
                 <VStack w={'100%'} >
-                  <HStack w={'100%'} >
+                  {/* <HStack w={'100%'} >
                     <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'} >فریم هدف</Tab>
                     <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'}>ویدئو هدف</Tab>
                     <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'}>مکان فریم</Tab>
-                  </HStack>
+                  </HStack> */}
                   <HStack w={'100%'} >
                     <Tab _selected={{ color: 'white', bg: 'blue.600', borderRadius: '2px', px: 0 }} px={0} fontSize={'12px'} whiteSpace={'nowrap'} color={'#64748B'} position={'relative'}>
                       <Text position={'absolute'} borderRadius={'50px'} backgroundColor={'red'} w={'10px'} h={'10px'} fontSize={'xx-small'} alignItems={'center'} justifyContent={'center'} color={'white'} left={0} top={0}>{convertToPersianNumber(2)}</Text>
@@ -388,6 +383,17 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
             </VStack>
           </ModalBody>
 
+        </ModalContent>
+      </Modal>
+
+      <Modal isOpen={isOpenCoordinate} onClose={onCloseCoordinate} size={'2xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody>
+            <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
+
+          </ModalBody>
         </ModalContent>
       </Modal>
 

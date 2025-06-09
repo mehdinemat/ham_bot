@@ -71,6 +71,7 @@ const Main = () => {
   const [fromDate, setFromDate] = useState(weekAgo);
   const [toDate, setToDate] = useState(today);
 
+  const [stopRequest, setStopRequest] = useState(false)
 
   const [params, setParams] = useState(null)
   const [firstFetching, setFirstFetching] = useState(false)
@@ -116,7 +117,7 @@ const Main = () => {
       }
     }
   },)
-  const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(`/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`, {
+  const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(!stopRequest && `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`, {
     refreshInterval: 4000
   })
 
@@ -238,7 +239,7 @@ const Main = () => {
 
           <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-            <DateRangeFilter onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
+            <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
             {dataChart && <GenderhijabChart data={dataChart} />}
 
           </VStack>

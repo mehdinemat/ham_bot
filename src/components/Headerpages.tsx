@@ -13,7 +13,7 @@ import Iran from '../../public/Iran.json'
 import _ from 'lodash';
 
 
-const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, ...props }) => {
+const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, identity = false, ...props }) => {
 
   const toast = useToast()
 
@@ -131,6 +131,12 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
       <HStack alignItems={'end'}>
         {upload && <Button variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenUpload}>اضافه کردن فیلم آفلاین</Button>}
         {upload && <Button variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenUploadImage}>اضافه کردن عکس آفلاین</Button>}
+        {
+          identity && <Button variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={props?.onOpen}>آپلود تصاویر جدید</Button>
+        }
+        {
+          identity && <Button variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={props?.onOpenLink}>افزودن تصاویر با آدرس</Button>
+        }
 
         <HStack alignItems={'center'} textAlign={'center'}>
           {

@@ -24,6 +24,7 @@
     "leaflet": "^1.9.4",
     "lodash": "^4.17.21",
     "react": "^18.2.0",
+    "react-date-object": "^2.1.9",
     "react-dom": "^18.2.0",
     "react-hls-player": "^3.0.7",
     "react-hook-form": "^7.51.3",

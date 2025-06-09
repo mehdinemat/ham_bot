@@ -1,0 +1,159 @@
+// components/DetectionSlider.tsx
+
+import {
+  Box,
+  HStack,
+  Image,
+  Center,
+  Grid,
+  VStack,
+  Text,
+  IconButton
+} from '@chakra-ui/react';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import { getConfig } from '../config';
+import { IoEye } from 'react-icons/io5';
+
+export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosition }) {
+  const settings = {
+    dots: true,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: true
+  };
+
+  const handleCoordinateClick = (lat, lng) => {
+    setClickedPosition({ lat: lat, lng: lng })
+    onOpenCoordinate()
+  }
+
+  return (
+    <Center pb={4} w="100%">
+      <Box maxW="100%" w="100%" dir="ltr">
+        <Slider {...settings}>
+          {data.map((item, index) => (
+            <Box key={index} px={4} dir="ltr">
+              <Grid
+                templateColumns="repeat(2, 1fr)"
+                gap={4}
+                w="100%"
+                alignItems="start"
+              >
+
+
+                <VStack w="100%" alignItems="end">
+                  <VStack w="100%" alignItems="end">
+                    <Text
+                      w="80px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      شناسه ترک
+                    </Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?.track_id}</Text>
+                  </VStack>
+                  <VStack w="100%" alignItems="end">
+                    <Text
+                      w="100px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      شناسه یکتایی
+                    </Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?.temp_unique_id}</Text>
+                  </VStack>
+                  <VStack w="100%" alignItems="end">
+                    <Text
+                      w="70px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      نوع دوربین
+                    </Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.kind == '0' ? 'ثابت' : 'مردمی'}</Text>
+                  </VStack>
+                </VStack>
+
+                <VStack w="100%" alignItems="end">
+                  <VStack w="100%" alignItems="end">
+                    <Text
+                      w="100px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      تاریخ و ساعت
+                    </Text>
+                    <Text fontSize="xs" mr={'10px'}>
+                      {new Date(item?.created_at).toLocaleString('fa-IR')}
+                    </Text>
+                  </VStack>
+                  <VStack w="100%" alignItems="end">
+                    <Text
+                      w="70px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      نام دوربین
+                    </Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_1}</Text>
+                  </VStack>
+                  <VStack w="100%" alignItems="end">
+                    <Text
+                      w="70px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      مکان
+                    </Text>
+                    {item?.camera_info?.lat && (
+                      <HStack fontSize="xs" mr={'10px'}> 
+                        <IconButton
+                          icon={<IoEye />}
+                          size="xs"
+                          variant="ghost"
+                          aria-label="View Location"
+                          onClick={e => handleCoordinateClick(item?.camera_info?.lat, item?.camera_info?.lng)}
+                        />
+                        <Text>{item?.camera_info?.lat},</Text>
+                        <Text>{item?.camera_info?.lng}</Text>
+                      </HStack>
+                    )}
+                  </VStack>
+
+                </VStack>
+
+              </Grid>
+
+              <HStack justify="center" spacing={4} mt={4}>
+                <Image
+                  src={getConfig()?.CDN_BASE_URL + item.frame_url}
+                  alt="Frame"
+                  boxSize="150px"
+                  objectFit="cover"
+                  borderRadius="md"
+                />
+                <Image
+                  src={getConfig()?.CDN_BASE_URL + item.face_url}
+                  alt="Face"
+                  boxSize="70px"
+                  objectFit="cover"
+                  borderRadius="md"
+                />
+              </HStack>
+            </Box>
+          ))}
+        </Slider>
+      </Box>
+    </Center>
+  );
+}
