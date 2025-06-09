@@ -15,6 +15,8 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { getConfig } from '../config';
 import { IoEye } from 'react-icons/io5';
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
 
 export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosition }) {
   const settings = {
@@ -116,7 +118,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                       مکان
                     </Text>
                     {item?.camera_info?.lat && (
-                      <HStack fontSize="xs" mr={'10px'}> 
+                      <HStack fontSize="xs" mr={'10px'}>
                         <IconButton
                           icon={<IoEye />}
                           size="xs"
@@ -135,20 +137,24 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
               </Grid>
 
               <HStack justify="center" spacing={4} mt={4}>
-                <Image
-                  src={getConfig()?.CDN_BASE_URL + item.frame_url}
-                  alt="Frame"
-                  boxSize="150px"
-                  objectFit="cover"
-                  borderRadius="md"
-                />
-                <Image
-                  src={getConfig()?.CDN_BASE_URL + item.face_url}
-                  alt="Face"
-                  boxSize="70px"
-                  objectFit="cover"
-                  borderRadius="md"
-                />
+                <Zoom >
+                  <Image
+                    src={getConfig()?.CDN_BASE_URL + item.frame_url}
+                    alt="Frame"
+                    boxSize="150px"
+                    objectFit="cover"
+                    borderRadius="md"
+                  />
+                </Zoom>
+                <Zoom >
+                  <Image
+                    src={getConfig()?.CDN_BASE_URL + item.face_url}
+                    alt="Face"
+                    boxSize="70px"
+                    objectFit="cover"
+                    borderRadius="md"
+                  />
+                </Zoom>
               </HStack>
             </Box>
           ))}

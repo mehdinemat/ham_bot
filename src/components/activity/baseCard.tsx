@@ -93,17 +93,19 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
             <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
               <Box display="flex" alignItems="center" gap={1} position={'relative'}>
-                <Image
-                  src={item?.best_match?.url}
-                  alt="Green double couch with wooden legs"
-                  borderRadius="50%"
-                  h="50px"
-                  w="60px"
-                  border="2px"
-                  borderColor="gray"
-                  transition="transform 0.3s ease-in-out"
-                  transform={rotated ? 'rotate(180deg)' : 'rotate(0deg)'}
-                />
+                <Zoom >
+                  <Image
+                    src={item?.best_match?.url}
+                    alt="Green double couch with wooden legs"
+                    borderRadius="50%"
+                    h="50px"
+                    w="60px"
+                    border="2px"
+                    borderColor="gray"
+                    transition="transform 0.3s ease-in-out"
+                    transform={rotated ? 'rotate(180deg)' : 'rotate(0deg)'}
+                  />
+                </Zoom>
                 <IconButton position={'absolute'}
                   aria-label="Rotate image"
                   icon={<FaArrowRotateRight />}

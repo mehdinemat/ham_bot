@@ -117,9 +117,13 @@ const Main = () => {
       }
     }
   },)
-  const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(!stopRequest && `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`, {
-    refreshInterval: 4000
-  })
+
+  const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
+    !stopRequest && `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    {
+      refreshInterval: 4000,
+    }
+  );
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
