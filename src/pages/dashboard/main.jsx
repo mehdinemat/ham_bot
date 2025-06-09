@@ -119,9 +119,10 @@ const Main = () => {
   },)
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
-    !stopRequest && `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
     {
-      refreshInterval: 4000,
+      refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
+      revalidateOnFocus: false, // Optional: disable revalidation on focus
     }
   );
 

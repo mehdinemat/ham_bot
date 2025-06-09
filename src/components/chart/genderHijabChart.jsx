@@ -1,32 +1,103 @@
 import React, { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 
-const GenderHijabChart = ({data}) => {
+const GenderHijabChart = ({ data }) => {
   const chartRef = useRef(null);
 
   useEffect(() => {
+    if (!data) return;
+
     const chart = echarts.init(chartRef.current);
+    const rawData = data;
+    const total = rawData.total_unique_ids || 1;
 
-    // Original input data
-    const rawData = data
+    const genderLabelsWithPercents = rawData.genders.map(item => {
+      const percent = ((item.unique_id_count / total) * 100).toFixed(1);
+      return `${item.gender} (${percent}%) - ${item.unique_id_count}`;
+    });
 
-    // Extract gender names
-    const genders = rawData.genders.map(item => item.gender);
+    // "کل" first, then genders
+    const categories = ['کل', ...genderLabelsWithPercents];
 
-    // Gather all hijab class types dynamically
+    // Collect hijab types
     const hijabTypesSet = new Set();
     rawData.genders.forEach(g => {
-      Object.keys(g.hijab_class_distribution).forEach(type => {
-        hijabTypesSet.add(type || 'مرد'); // handle empty key as "مرد"
+      Object.keys(g.hijab_class_distribution || {}).forEach(type => {
+        const label = type?.trim() === '' ? 'مرد' : type || 'نامعلوم';
+        hijabTypesSet.add(label);
       });
     });
     const hijabTypes = Array.from(hijabTypesSet);
 
-    // Prepare series for each hijab type
-    const series = hijabTypes.map((type) => ({
-      name: type,
+    // Color map
+    const hijabColorMap = {
+      'بی حجاب': '#EF4444',     // Red
+      'با حجاب': '#10B981',     // Green
+      'حجاب ناقص': '#FACC15',   // Yellow
+      'مرد': '#3B82F6',         // Blue
+      'نامعلوم': '#A855F7'      // Purple
+    };
+
+    // Helper: reorder data so "کل" value is first, then genders
+    function reorderDataForCategory(dataArray, klValue) {
+      return [klValue, ...dataArray];
+    }
+
+    const hijabSeries = hijabTypes.map(type => {
+      // Prepare data array for this hijab type, for genders only
+      const genderData = rawData.genders.map(g => {
+        const distribution = g.hijab_class_distribution || {};
+        const safeKey = type === 'مرد' ? '' : type;
+        return distribution[safeKey] ?? '';
+      });
+
+      return {
+        name: type,
+        type: 'bar',
+        stack: 'total',
+        barWidth: 100,
+        itemStyle: {
+          color: hijabColorMap[type] || undefined
+        },
+        label: {
+          show: true,
+          position: 'inside',
+          formatter: (params) => {
+            const idx = params.dataIndex;
+            if (idx === 0) {
+              // No hijab breakdown for "کل" so return empty label
+              return '';
+            }
+            const genderIndex = idx - 1;
+            const gender = rawData.genders[genderIndex];
+            const totalForGender = gender?.unique_id_count || 1;
+            const value = params.value;
+
+            // If gender is "مرد", don't show percent, only value
+            if (gender?.gender === 'مرد') {
+              return `${value}`;
+            }
+
+            const percent = ((value / totalForGender) * 100).toFixed(1);
+            return `(${percent}%) ${value}`;
+          }
+        },
+        emphasis: {
+          focus: 'series'
+        },
+        data: reorderDataForCategory(
+          genderData,
+          ''  // No data for "کل" bars for hijab types
+        )
+      };
+    });
+
+    // Total series data: "کل" first, then empty for genders
+    const totalSeries = {
+      name: 'کل',
       type: 'bar',
-      stack: 'total',
+      stack: null,
+      barWidth: 100,
       label: {
         show: true,
         position: 'inside',
@@ -35,31 +106,39 @@ const GenderHijabChart = ({data}) => {
       emphasis: {
         focus: 'series'
       },
-      data: rawData.genders.map(g => {
-        const distribution = g.hijab_class_distribution || {};
-        const safeKey = type === 'مرد' ? '' : type;
-        return distribution[safeKey] ;
-      })
-    }));
+      data: reorderDataForCategory(
+        rawData.genders.map(() => ''),
+        total
+      )
+    };
+
+    const series = [...hijabSeries, totalSeries];
 
     const option = {
       tooltip: {
         trigger: 'axis',
-        axisPointer: {
-          type: 'shadow'
-        }
+        axisPointer: { type: 'shadow' }
       },
       legend: {
         top: 'top'
       },
       xAxis: {
         type: 'category',
-        data: genders
+        data: categories,
+        axisLabel: {
+          interval: '',
+          rotate: 15,
+          align: 'center',
+          verticalAlign: 'middle',
+        }
       },
       yAxis: {
-        type: 'value'
+        type: 'value',
+        name: 'تعداد'
       },
-      series
+      series: series,
+      barCategoryGap: '50%',
+      barGap: '0%'
     };
 
     chart.setOption(option);

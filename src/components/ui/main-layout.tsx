@@ -13,7 +13,6 @@ import { FaCommentSms } from "react-icons/fa6";
 import { LuLayoutDashboard } from "react-icons/lu";
 
 const menuList = [
-  { title: 'داشبورد', icon: <LuLayoutDashboard />, link: 'dashboard', status: true },
   { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
   { title: 'فیلم آنلاین برچسب خورده', icon: <IoPlayForward />, link: 'stream', status: true },
   { title: 'فیلم آفلاین و تصویر و فیلم آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
@@ -21,11 +20,12 @@ const menuList = [
   { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
   { title: `تصویر برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
   { title: `کنترل انسانی فریم های برچسب خورده`, link: 'frame_control', status: true, icon: <IoPricetagsOutline /> },
+  { title: 'گزارشات دوربین', icon: <IoEarth />, status: true, link: 'report_camera' },
+  { title: 'داشبورد', icon: <LuLayoutDashboard />, link: 'dashboard', status: true },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
   { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />, link: 'sms' },
   { title: 'تشکیل پرونده قضایی جامعه هدف', status: true, icon: <IoDocumentAttachOutline />, link: 'file' },
-  { title: 'گزارشات دوربین', icon: <IoEarth />, status: true, link: 'report_camera' },
   { title: 'نمایش حجم تردد بین مناطق شهری', icon: <IoEarth />, status: true, link: 'routing-od' },
   { title: 'توزیع کشوری_استانی', icon: <IoEarth />, status: true, link: 'country-identity' },
   { title: 'توزیع استانی_شهرستانی', icon: <IoEarth />, status: true, link: 'city-identity' },
@@ -103,7 +103,7 @@ const MainLayout = ({ children }) => {
       >
         <HStack marginBottom="20px" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
           {
-            filters?.menu ? <IconButton _hover={{bgColor:'none'}} icon={<IoRadioOutline color='white'/>} fontSize={'20px'} variant={'ghost'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton _hover={{bgColor:'none'}} variant={'ghost'}  icon={<IoRadioOutline color='white'/>} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
+            filters?.menu ? <IconButton _hover={{ bgColor: 'none' }} icon={<IoRadioOutline color='white' />} fontSize={'20px'} variant={'ghost'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton _hover={{ bgColor: 'none' }} variant={'ghost'} icon={<IoRadioOutline color='white' />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
           }
           {/* <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} /> */}
           {(filters?.menu && window.innerWidth > 900) && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
