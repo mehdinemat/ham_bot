@@ -30,9 +30,11 @@ import 'react-medium-image-zoom/dist/styles.css';
 import moment from 'jalali-moment';
 import MapWithAccordion from '../ui/MapWithAccordion';
 import ActivitySlider from '../activitySlider'
+import { FaArrowRotateRight } from 'react-icons/fa6';
 
 const BaseCard = ({ item, userTarget, fileJud = false }) => {
   const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
+  const [rotated, setRotated] = useState(false);
 
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
   // const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
@@ -81,21 +83,36 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
     setSelectedItemPdf(id)
   }
 
+  const toggleRotation = () => {
+    setRotated(!rotated);
+  };
   return (
     <VStack w={'100%'}>
       <Card width='100%' minH={'min-content'} backgroundColor="white">
         <CardBody as={VStack} alignItems={'start'} p={2}>
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
             <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
-              <Image
-                src={item?.best_match?.url}
-                alt='Green double couch with wooden legs'
-                borderRadius='50%'
-                h={'50px'}
-                w={'60px'}
-                border={'2px'}
-                borderColor={'gray'}
-              />
+              <Box display="flex" alignItems="center" gap={1} position={'relative'}>
+                <Image
+                  src={item?.best_match?.url}
+                  alt="Green double couch with wooden legs"
+                  borderRadius="50%"
+                  h="50px"
+                  w="60px"
+                  border="2px"
+                  borderColor="gray"
+                  transition="transform 0.3s ease-in-out"
+                  transform={rotated ? 'rotate(180deg)' : 'rotate(0deg)'}
+                />
+                <IconButton position={'absolute'}
+                  aria-label="Rotate image"
+                  icon={<FaArrowRotateRight />}
+                  onClick={toggleRotation}
+                  variant={'ghost'}
+                  top={'-10px'}
+                  right={'-10px'}
+                />
+              </Box>
               <VStack w={'100%'} alignItems={'start'} gap={0}>
                 <HStack gap={0}>
                   <Text color={'#64748B'} fontSize={'16px'}>نام: </Text>

@@ -18,7 +18,7 @@ import { IoEye } from 'react-icons/io5';
 
 export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosition }) {
   const settings = {
-    dots: true,
+    dots: false,
     infinite: false,
     speed: 500,
     slidesToShow: 1,
