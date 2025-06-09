@@ -1,4 +1,4 @@
-import { Button, GridItem, HStack, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, SimpleGrid, Skeleton, Text, VStack, useDisclosure, useToast } from '@chakra-ui/react'
+import { Button, Card, CardBody, CardFooter, CardHeader, Grid, GridItem, HStack, Heading, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, SimpleGrid, Skeleton, Text, VStack, useDisclosure, useToast } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../components/card/camera-card'
 import Pagination from '../components/Pagination'
@@ -41,6 +41,24 @@ const Identity = () => {
   const { isOpen: isOpenModalLink, onOpen: onOpenModalLink, onClose: onCloseModalLink } = useDisclosure()
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
 
+    const [filters, setFilters] = useQueryParams({
+    name: withDefault(StringParam, ''),
+    phone_number: withDefault(StringParam, ''),
+    cam_id: withDefault(StringParam, ''),
+    national_code: withDefault(StringParam, ''),
+    date: withDefault(StringParam, ''),
+    page: withDefault(StringParam, 1),
+    unseen: withDefault(BooleanParam, false),
+    deleted: withDefault(BooleanParam, false),
+    confirmed: withDefault(BooleanParam, false),
+    camera: withDefault(BooleanParam, false),
+    contention: withDefault(BooleanParam, false),
+    size: withDefault(StringParam, 6),
+    option: withDefault(BooleanParam, 1),
+    menu: withDefault(BooleanParam, true),
+    show_police_camera: withDefault(BooleanParam, 0)
+  })
+
   const { trigger: triggerPhoto, data: dataPhoto, error: errorPhoto, isMutating: isMutatingPhoto } = useSWRMutation(
     '/v2/analyze/vectorize_upload_image_to_vector',
     uploadIdentity, {
@@ -75,24 +93,9 @@ const Identity = () => {
 
   const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`, null, { refreshInterval: 2000 })
 
+  const { data: dataIdentity, isLoading: isLoadingIdentity, error: errorIdentity, mutate: mutateIdentity } = useSWR(`/v2/analyze/vectorize_documents?page=${filters?.page}`, null, { refreshInterval: 2000 })
 
-  const [filters, setFilters] = useQueryParams({
-    name: withDefault(StringParam, ''),
-    phone_number: withDefault(StringParam, ''),
-    cam_id: withDefault(StringParam, ''),
-    national_code: withDefault(StringParam, ''),
-    date: withDefault(StringParam, ''),
-    page: withDefault(StringParam, 1),
-    unseen: withDefault(BooleanParam, false),
-    deleted: withDefault(BooleanParam, false),
-    confirmed: withDefault(BooleanParam, false),
-    camera: withDefault(BooleanParam, false),
-    contention: withDefault(BooleanParam, false),
-    size: withDefault(StringParam, 6),
-    option: withDefault(BooleanParam, 1),
-    menu: withDefault(BooleanParam, true),
-    show_police_camera: withDefault(BooleanParam, 0)
-  })
+
 
   useEffect(() => {
     setParams({
@@ -155,7 +158,28 @@ const Identity = () => {
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
             <Headerpages filterButton={onOpen} title={'اضافه کردن هویت'} mutate={mutateArchive} identity={true} isOpen={isOpenModalIdentity} onOpen={onOpenModalIdentity} onClose={onCloseModalIdentity} isOpenLink={isOpenModalLink} onOpenLink={onOpenModalLink} onCloseLink={onCloseModalLink} />
+
+            <Grid templateColumns='repeat(5, 1fr)' gap={6} height={'100%'} w={'100%'} >
+              {
+                dataIdentity?.items?.map((item) => (
+                  <GridItem w='100%' h='10'  height={'400px'}>
+                    <Card>
+                      <CardHeader>
+                        <Heading size='md'>{item?.bucket_name}</Heading>
+                      </CardHeader>
+                      <CardBody>
+                        <Text>{item?.bank_name}</Text>
+                      </CardBody>
+                      <CardFooter>
+                        <Image src={item?.url_path} h={'200px'} w={'100%'} objectFit={'contain'}/>
+                      </CardFooter>
+                    </Card>
+                  </GridItem>
+                ))
+              }
+            </Grid>
           </VStack>
+          <Button>بعدی</Button>
           <Pagination currentPage={parseInt(filters?.page)}
             totalPages={(dataArchive1?.total_counts) / 6}
             onPageChange={handlePageChange}

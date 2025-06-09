@@ -147,7 +147,7 @@ const Main = () => {
                       <Tab as={Text} w={'max-content'}>منحصر به فرد</Tab>
                       <Tab>همه</Tab>
                     </HStack>
-                    {!flag ? <CiPause1 fontSize={'20px'} /> : <CiPlay1 fontSize={'20px'} />}
+                    {!flag ? <CiPause1 fontSize={'20px'} onClick={e => setFlag(!flag)} /> : <CiPlay1 fontSize={'20px'} onClick={e => setFlag(!flag)} />}
                   </HStack>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
@@ -186,12 +186,12 @@ const Main = () => {
                                       <Text fontWeight="semibold">{item?._source?.best_match?.identity_id}</Text>
                                     </HStack>
                                   </Tooltip>
-                                  <HStack alignItems={'center'} justifyContent={'center'}>
-                                    <Text fontSize={'xs'}>{item?._source?.best_match?.conf}</Text>
+                                  <VStack alignItems={'center'} justifyContent={'center'} gap={0}>
                                     <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
                                       <ScoreCircles score={item?._source?.best_match?.conf} />
                                     </Tooltip>
-                                  </HStack>
+                                    <Text fontSize={'xs'}>{item?._source?.best_match?.conf}</Text>
+                                  </VStack>
                                 </HStack>
                               </CardHeader>
 
@@ -365,9 +365,8 @@ const Main = () => {
                     boxShadow="sm"
                     overflow="hidden"
                   >
-                    <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${dataCameraStream?.data?.find((it) => (
-                      it?.id == filters?.camera_selected
-                    ))?.id}.m3u8`} />
+                    {console.log(dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url)}
+                    <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} />
                   </Box>
                 </VStack>
 
@@ -391,7 +390,7 @@ const Main = () => {
                       transition="all 0.2s"
                       _hover={{ shadow: 'md', transform: 'translateY(-2px)', cursor: 'pointer' }}
                     >
-                      <Player src={`${getConfig()?.PROCESSED_HLS_BASE_URL}${item?.id}.m3u8`} width="100%" />
+                      <Player src={item?.hls_url} width="100%" />
                       <VStack align="start" spacing={1}>
                         <Text fontWeight="bold" fontSize="md">{item?.name_1}</Text>
                         <Text color="gray.600">{item?.name_2}</Text>

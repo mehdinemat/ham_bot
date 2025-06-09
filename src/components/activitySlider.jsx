@@ -60,17 +60,15 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
       <Box maxW="100%" w="100%" dir="ltr">
         <Slider {...settings}>
           {data.map((item, index) => (
-            <Box key={index} px={4} dir="ltr">
+            <Box key={index} px={2} dir="ltr">
               <Grid
                 templateColumns="repeat(1, 1fr)"
-                gap={4}
+                gap={0}
                 w="100%"
                 alignItems="start"
               >
-
-
-                <HStack w="100%" alignItems="end">
-                  <VStack w="100%" alignItems="end">
+                <HStack w="100%" alignItems="end" gap={0}>
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderLeftRadius={'5px'}>
                     <Text
                       w="80px"
                       fontSize="xs"
@@ -81,7 +79,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>{item?.track_id}</Text>
                   </VStack>
-                  <VStack w="100%" alignItems="end">
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'}>
                     <Text
                       w="100px"
                       fontSize="xs"
@@ -92,21 +90,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>{item?.temp_unique_id}</Text>
                   </VStack>
-                  <VStack w="100%" alignItems="end">
-                    <Text
-                      w="70px"
-                      fontSize="xs"
-                      fontWeight="bold"
-                      textAlign="end"
-                    >
-                      نوع دوربین
-                    </Text>
-                    <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.kind == '0' ? 'ثابت' : 'مردمی'}</Text>
-                  </VStack>
-                </HStack>
-
-                <HStack w="100%" alignItems="end">
-                  <VStack w="100%" alignItems="end">
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderRightRadius={'5px'}>
                     <Text
                       w="100px"
                       fontSize="xs"
@@ -119,7 +103,22 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                       {new Date(item?.created_at).toLocaleString('fa-IR')}
                     </Text>
                   </VStack>
-                  <VStack w="100%" alignItems="end">
+                </HStack>
+
+                <HStack w="100%" alignItems="end" gap={0} mt={'10px'}>
+
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderLeftRadius={'5px'}>
+                    <Text
+                      w="70px"
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textAlign="end"
+                    >
+                      نوع دوربین
+                    </Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.kind == '0' ? 'ثابت' : 'مردمی'}</Text>
+                  </VStack>
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'}>
                     <Text
                       w="70px"
                       fontSize="xs"
@@ -130,16 +129,8 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_1}</Text>
                   </VStack>
-                  <VStack w="100%" alignItems="end" >
-                    <Text
-                      w="70px"
-                      fontSize="xs"
-                      fontWeight="bold"
-                      textAlign="end"
-                    >
-                      مکان
-                    </Text>
-                    <HStack fontSize="xs" mr={'10px'}>
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderRightRadius={'5px'}>
+                    <HStack gap={0}>
 
                       {item?.camera_info?.lat && <IconButton
                         icon={<IoEye />}
@@ -148,12 +139,23 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                         aria-label="View Location"
                         onClick={e => handleCoordinateClick(item?.camera_info?.lat, item?.camera_info?.lng)}
                       />}
+                      <Text
+                        w="70px"
+                        fontSize="xs"
+                        fontWeight="bold"
+                        textAlign="end"
+                      >
+                        مکان
+                      </Text>
+                    </HStack>
+                    <HStack fontSize="xs" mr={'10px'}>
+
+
                       <Text>{item?.camera_info?.lat},</Text>
                       <Text>{item?.camera_info?.lng}</Text>
 
                     </HStack>
                   </VStack>
-
                 </HStack>
 
               </Grid>

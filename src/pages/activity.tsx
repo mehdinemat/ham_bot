@@ -128,7 +128,7 @@ const Activity = () => {
               :
               <VStack w={'100%'} alignItems={'start'}>
 
-                <SimpleGrid w={'100%'} columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : filters?.menu ? 3 : 4 }} spacing={4} overflow={'hidden'}>
+                <SimpleGrid w={'100%'} columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : filters?.menu ? 2 : 4 }} spacing={4} overflow={'hidden'}>
 
                   {
                     videoIds && dataTarget?.data?.map((item) => (
