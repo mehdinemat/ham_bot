@@ -66,7 +66,7 @@ const Main = () => {
   const [dateRange, setDateRange] = useState({ from: null, to: null });
 
   const today = new DateObject({ calendar: persian });
-  const weekAgo = new DateObject(today).subtract(7, "days"); // ← fixed this line
+  const weekAgo = new DateObject(today).subtract(1, "days"); // ← fixed this line
 
   const [fromDate, setFromDate] = useState(weekAgo);
   const [toDate, setToDate] = useState(today);

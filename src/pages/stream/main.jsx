@@ -186,10 +186,12 @@ const Main = () => {
                                       <Text fontWeight="semibold">{item?._source?.best_match?.identity_id}</Text>
                                     </HStack>
                                   </Tooltip>
-                                  <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
-                                    <ScoreCircles score={item?._source?.best_match?.conf} />
-                                  </Tooltip>
-
+                                  <HStack alignItems={'center'} justifyContent={'center'}>
+                                    <Text fontSize={'xs'}>{item?._source?.best_match?.conf}</Text>
+                                    <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
+                                      <ScoreCircles score={item?._source?.best_match?.conf} />
+                                    </Tooltip>
+                                  </HStack>
                                 </HStack>
                               </CardHeader>
 

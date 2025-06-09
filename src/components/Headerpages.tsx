@@ -1,9 +1,9 @@
 import { Button, ButtonGroup, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, useDisclosure, useToast, VStack } from '@chakra-ui/react'
 import React, { useEffect, useMemo, useState } from 'react'
 import { AiOutlineFilter } from "react-icons/ai";
-import { IoMenu, IoMagnet } from 'react-icons/io5';
+import { IoMenu, IoMagnet, IoPlay } from 'react-icons/io5';
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
-import { IoIosArrowForward } from "react-icons/io";
+import { IoIosArrowForward, IoIosPause } from "react-icons/io";
 import { FaTable } from "react-icons/fa";
 import useSWRMutation from 'swr/mutation';
 import UploadFile from '../components/lib/uploadFile'
@@ -13,7 +13,7 @@ import Iran from '../../public/Iran.json'
 import _ from 'lodash';
 
 
-const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, identity = false, ...props }) => {
+const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, identity = false, stopRequest, setStopRequest, stopActivity = false, ...props }) => {
 
   const toast = useToast()
 
@@ -121,6 +121,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   return (
     <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'}>
       <HStack>
+
         {
           filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
         }
@@ -128,7 +129,10 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         <Text fontSize={'24px'}>{title}</Text>
       </HStack>
 
-      <HStack alignItems={'end'}>
+      <HStack alignItems={'center'}>
+        {stopActivity && <HStack>
+          <IconButton icon={stopRequest ? <IoPlay color="white" /> : <IoIosPause color="white" />} variant={'solid'} bgColor={'#0F172A'} onClick={e => setStopRequest(!stopRequest)} />
+        </HStack>}
         {upload && <Button variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenUpload}>اضافه کردن فیلم آفلاین</Button>}
         {upload && <Button variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenUploadImage}>اضافه کردن عکس آفلاین</Button>}
         {

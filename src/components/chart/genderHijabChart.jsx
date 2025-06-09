@@ -65,16 +65,17 @@ const GenderHijabChart = ({ data }) => {
           formatter: (params) => {
             const idx = params.dataIndex;
             if (idx === 0) {
-              // No hijab breakdown for "کل" so return empty label
+              // "کل" category — skip label
               return '';
             }
+
             const genderIndex = idx - 1;
             const gender = rawData.genders[genderIndex];
-            const totalForGender = gender?.unique_id_count || 1;
             const value = params.value;
+            const totalForGender = gender?.unique_id_count || 1;
 
-            // If gender is "مرد", don't show percent, only value
-            if (gender?.gender === 'مرد') {
+            // Skip percent for مرد and نامعلوم
+            if (gender?.gender === 'مرد' || gender?.gender === 'نامعلوم') {
               return `${value}`;
             }
 

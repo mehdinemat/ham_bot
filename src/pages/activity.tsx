@@ -14,6 +14,7 @@ import {
   Input,
   GridItem,
   Skeleton,
+  IconButton,
 } from '@chakra-ui/react'
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params'
 import SubLayout from '../components/ui/sub-layout'
@@ -21,9 +22,12 @@ import useSWR from 'swr'
 import Pagination from '../components/Pagination'
 import HeaderPages from '../components/Headerpages'
 import FilterDrawer from '../components/FilterDrawer'
+import { IoPlay } from 'react-icons/io5'
+import { IoIosPause } from 'react-icons/io'
 const Activity = () => {
 
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const [stopRequest, setStopRequest] = useState(false)
 
   const [windowSize, setWindowSize] = useState('')
   const [filters, setFilters] = useQueryParams({
@@ -35,7 +39,10 @@ const Activity = () => {
 
   const [videoIds, setVideoIds] = useState('')
 
-  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}`, { refreshInterval: 2000 })
+  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}`, {
+    refreshInterval: stopRequest ? 0 : 2000, // Pause when stopRequest is true
+    revalidateOnFocus: false, // Optional: disable revalidation on focus
+  })
   const { data: userTarget } = useSWR(videoIds && `/v2/analyze/find_video_from_process_frame?target_id=${videoIds.toString()}`)
 
   const { data: dataUserList, isLoading: isLoadingUserList, error: errorUserList } = useSWR(`/v1/analyze/target_list_detection?page=${filters?.page}`)
@@ -56,13 +63,15 @@ const Activity = () => {
 
   return (
     <MainLayout>
+
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubLayout />} />
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <HeaderPages filterButton={onOpen} title={'فعالیت جامعه هدف'} />
+            <HeaderPages filterButton={onOpen} title={'فعالیت جامعه هدف'} setStopRequest={setStopRequest} stopRequest={stopRequest} stopActivity={true} />
+
             {isLoadingTarget
               ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} minH={'100vh'} paddingY={'20px'} px={'20px'}>
                 {
@@ -116,15 +125,21 @@ const Activity = () => {
                   ))
                 }
               </SimpleGrid>
-              : <SimpleGrid w={'100%'} columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : filters?.menu ? 3 : 4 }} spacing={4} overflow={'hidden'}>
-                {
-                  videoIds && dataTarget?.data?.map((item) => (
-                    <BaseCard item={item} userTarget={userTarget?.data} />
-                  ))
-                }
-              </SimpleGrid>}
+              :
+              <VStack w={'100%'} alignItems={'start'}>
+
+                <SimpleGrid w={'100%'} columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : filters?.menu ? 3 : 4 }} spacing={4} overflow={'hidden'}>
+
+                  {
+                    videoIds && dataTarget?.data?.map((item) => (
+                      <BaseCard item={item} userTarget={userTarget?.data} />
+                    ))
+                  }
+                </SimpleGrid>
+              </VStack>
+            }
           </VStack>
-          
+
           <Pagination currentPage={parseInt(filters?.page)}
             totalPages={(dataTarget?.total_counts) / 10}
             onPageChange={handlePageChange}
