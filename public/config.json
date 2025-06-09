@@ -1,5 +1,5 @@
 {
-  "API_BASE_URL": "http://192.168.10.193:8001/camera_backend/",
+  "API_BASE_URL": "https://api.d.aiengines.ir/camera_backend/",
   "PROCESSED_HLS_BASE_URL": "https://srhls.aiengines.ir/hls/",
   "CDN_BASE_URL": "https://cdn.d.aiengines.ir/",
   "HLS_BASE_URL": "https://srhls.aiengines.ir/hls/",

@@ -172,20 +172,8 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
             <Tabs w={'100%'} isFitted variant={'unstyled'} colorScheme='green'>
               <TabPanels >
                 <TabPanel p={0}>
-
-
                   <ActivitySlider data={item?.related_items} onOpenCoordinate={onOpenCoordinate} setClickedPosition={setClickedPosition} />
-                  <VStack>
-                    {/* <HStack w={'100%'} alignItems={'start'} textAlign={'start'} dir='rtl' justifyContent={'start'}>
-                    <Text fontSize={'12px'}><Text color={'#64748B'}>توضیحات:</Text> در این فیلم فرد متوجه حضور فرد فیلمبردار میشود و سعی میکند درگیری ایجاد کند.</Text>
-                  </HStack> */}
-                    <HStack>
-                      <Text fontSize={'sm'}>فریم</Text>
-                      <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'}>{convertToPersianNumber(1)}</Text>
-                      <Text fontSize={'sm'}>از</Text>
-                      <Text fontSize={'sm'}>{convertToPersianNumber(1)}</Text>
-                    </HStack>
-                  </VStack>
+                 
                 </TabPanel>
                 <TabPanel p={0}>
                   <SliderComponent item={userTarget?.find((val) => (val.elastic_id == item?.video_id))} settings={settingsVid} type={'vid'} />

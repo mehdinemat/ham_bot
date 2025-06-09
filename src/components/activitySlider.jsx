@@ -27,15 +27,21 @@ import { IoEye } from 'react-icons/io5';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import { useState } from 'react';
+import convertToPersianNumber from './lib/convertPersianNumber';
 
 export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosition }) {
+
+  const [currentSlide, setCurrentSlide] = useState(1); // 👈 Add this
+
   const settings = {
     dots: false,
     infinite: false,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    arrows: true
+    arrows: true,
+    afterChange: (index) => setCurrentSlide(index + 1), // 👈 Track slide index
+
   };
 
 
@@ -182,6 +188,14 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
             </Box>
           ))}
         </Slider>
+        <VStack>
+          <HStack>
+            <Text fontSize={'sm'}>{convertToPersianNumber(data?.length || 1)}</Text>
+            <Text fontSize={'sm'}>از</Text>
+            <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'}>{convertToPersianNumber(currentSlide)}</Text>
+            <Text fontSize={'sm'}>فریم</Text>
+          </HStack>
+        </VStack>
       </Box>
 
       <Modal isOpen={isOpenImage} onClose={onCloseImage} size={'4xl'}>
