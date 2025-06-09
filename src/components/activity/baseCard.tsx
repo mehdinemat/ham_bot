@@ -36,10 +36,13 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
   const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
   const [rotated, setRotated] = useState(false);
 
+  const [imageSelected, setImageSelected] = useState('')
+
   const [selectItemsPdf, setSelectedItemPdf] = useState('')
   // const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v1/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
   const { data: dataPdf, isLoading: isLoadingPdf, error: errorPdf, mutate: mutatePdf } = useSWR(selectItemsPdf && `/v2/analyze/get_pdf_feedback?process_id=${selectItemsPdf}`)
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const { isOpen: isOpenImageModal, onOpen: onOpenImageModal, onClose: onCloseImageModal } = useDisclosure()
   const { isOpen: isOpenCoordinate, onOpen: onOpenCoordinate, onClose: onCloseCoordinate } = useDisclosure()
 
   const settings = {
@@ -93,19 +96,22 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
             <HStack alignItems={'start'} w={'100%'} justifyContent={'center'}>
               <Box display="flex" alignItems="center" gap={1} position={'relative'}>
-                <Zoom >
-                  <Image
-                    src={item?.best_match?.url}
-                    alt="Green double couch with wooden legs"
-                    borderRadius="50%"
-                    h="50px"
-                    w="60px"
-                    border="2px"
-                    borderColor="gray"
-                    transition="transform 0.3s ease-in-out"
-                    transform={rotated ? 'rotate(180deg)' : 'rotate(0deg)'}
-                  />
-                </Zoom>
+                <Image
+                  cursor={'pointer'}
+                  src={item?.best_match?.url}
+                  alt="Green double couch with wooden legs"
+                  borderRadius="50%"
+                  h="50px"
+                  w="60px"
+                  border="2px"
+                  borderColor="gray"
+                  transition="transform 0.3s ease-in-out"
+                  transform={rotated ? 'rotate(180deg)' : 'rotate(0deg)'}
+                  onClick={e => {
+                    setImageSelected(item?.best_match?.url)
+                    onOpenImageModal()
+                  }}
+                />
                 <IconButton position={'absolute'}
                   aria-label="Rotate image"
                   icon={<FaArrowRotateRight />}
@@ -113,6 +119,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                   variant={'ghost'}
                   top={'-10px'}
                   right={'-10px'}
+
                 />
               </Box>
               <VStack w={'100%'} alignItems={'start'} gap={0}>
@@ -413,6 +420,19 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
             <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
 
           </ModalBody>
+        </ModalContent>
+      </Modal>
+
+      <Modal isOpen={isOpenImageModal} onClose={onCloseImageModal}>
+        <ModalOverlay />
+        <ModalContent bg="transparent" boxShadow="none" borderRadius="0" overflow="hidden">
+          <ModalBody>
+            <Box border={'4px'} borderColor={'white'} w={'fit-content'}>
+
+              <Image src={imageSelected} w={'200px'} />
+            </Box>
+          </ModalBody>
+
         </ModalContent>
       </Modal>
 

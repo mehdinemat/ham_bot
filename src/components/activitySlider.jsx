@@ -8,7 +8,16 @@ import {
   Grid,
   VStack,
   Text,
-  IconButton
+  IconButton,
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalCloseButton,
+  ModalBody,
+  ModalFooter,
+  useDisclosure,
+  CloseButton
 } from '@chakra-ui/react';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -17,6 +26,7 @@ import { getConfig } from '../config';
 import { IoEye } from 'react-icons/io5';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
+import { useState } from 'react';
 
 export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosition }) {
   const settings = {
@@ -27,6 +37,12 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
     slidesToScroll: 1,
     arrows: true
   };
+
+
+  const { isOpen: isOpenImage, onClose: onCloseImage, onOpen: onOpenImage } = useDisclosure()
+  const { isOpen: isOpenImageSm, onClose: onCloseImageSm, onOpen: onOpenImageSm } = useDisclosure()
+
+  const [imageSelected, setImageSelected] = useState('')
 
   const handleCoordinateClick = (lat, lng) => {
     setClickedPosition({ lat: lat, lng: lng })
@@ -137,29 +153,66 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
               </Grid>
 
               <HStack justify="center" spacing={4} mt={4}>
-                <Zoom >
-                  <Image
-                    src={getConfig()?.CDN_BASE_URL + item.frame_url}
-                    alt="Frame"
-                    boxSize="150px"
-                    objectFit="cover"
-                    borderRadius="md"
-                  />
-                </Zoom>
-                <Zoom >
-                  <Image
-                    src={getConfig()?.CDN_BASE_URL + item.face_url}
-                    alt="Face"
-                    boxSize="70px"
-                    objectFit="cover"
-                    borderRadius="md"
-                  />
-                </Zoom>
+                <Image
+                  src={getConfig()?.CDN_BASE_URL + item.frame_url}
+                  alt="Frame"
+                  boxSize="150px"
+                  objectFit="cover"
+                  borderRadius="md"
+                  onClick={e => {
+                    setImageSelected(getConfig()?.CDN_BASE_URL + item.frame_url)
+                    onOpenImage()
+                  }}
+                  cursor={'pointer'}
+                />
+                <Image
+                  src={getConfig()?.CDN_BASE_URL + item.face_url}
+                  alt="Face"
+                  boxSize="70px"
+                  objectFit="cover"
+                  borderRadius="md"
+                  onClick={e => {
+                    setImageSelected(getConfig()?.CDN_BASE_URL + item.face_url)
+                    onOpenImageSm()
+                  }
+                  }
+                  cursor={'pointer'}
+                />
               </HStack>
             </Box>
           ))}
         </Slider>
       </Box>
+
+      <Modal isOpen={isOpenImage} onClose={onCloseImage} size={'4xl'}>
+        <ModalOverlay />
+        <ModalContent bg="transparent" boxShadow="none" borderRadius="0" overflow="hidden">
+          <ModalBody>
+            <Box border={'4px'} borderColor={'white'} w={'max-content'}>
+
+              <Image
+                src={imageSelected}
+                maxW="600px"
+                maxH="600px"
+                objectFit="contain"
+              />
+            </Box>
+          </ModalBody>
+
+        </ModalContent>
+      </Modal>
+      <Modal isOpen={isOpenImageSm} onClose={onCloseImageSm}>
+        <ModalOverlay />
+        <ModalContent bg="transparent" boxShadow="none" borderRadius="0" overflow="hidden">
+          <ModalBody>
+            <Box border={'4px'} borderColor={'white'} w={'max-content'}>
+              <Image src={imageSelected} />
+            </Box>
+          </ModalBody>
+
+        </ModalContent>
+      </Modal>
+
     </Center>
   );
 }
