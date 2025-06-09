@@ -1,8 +1,8 @@
 import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson } from "react-icons/io5";
-import { IoIosArrowDown, IoMdPricetags } from "react-icons/io";
+import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson, IoMenu } from "react-icons/io5";
+import { IoIosArrowDown, IoIosArrowForward, IoMdPricetags } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
 import { useLocation } from 'react-router-dom';
@@ -102,7 +102,10 @@ const MainLayout = ({ children }) => {
         height={'100vh'}
       >
         <HStack marginBottom="20px" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
-          <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} />
+          {
+            filters?.menu ? <IconButton _hover={{bgColor:'none'}} icon={<IoRadioOutline color='white'/>} fontSize={'20px'} variant={'ghost'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton _hover={{bgColor:'none'}} variant={'ghost'}  icon={<IoRadioOutline color='white'/>} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
+          }
+          {/* <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} /> */}
           {(filters?.menu && window.innerWidth > 900) && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
         </HStack>
         <VStack alignItems={'center'} justifyContent={'space-between'} h={'92%'} w={'100%'} >
