@@ -9,6 +9,21 @@ import MainLayout from '../components/ui/main-layout'
 import FilterDrawer from '../components/FilterDrawer'
 import Headerpages from '../components/Headerpages'
 import { useForm } from 'react-hook-form'
+import useSWRMutation from 'swr/mutation'
+import uploadFile from '../components/lib/uploadFile'
+import uploadIdentity from '../components/lib/uploadIdentity'
+import { getApi } from '../components/lib/api'
+
+
+const postRequest = (url, { arg }) => {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  return api.post(url, [arg], {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+}
 
 const Identity = () => {
 
@@ -25,6 +40,38 @@ const Identity = () => {
   const { isOpen: isOpenModalIdentity, onOpen: onOpenModalIdentity, onClose: onCloseModalIdentity } = useDisclosure()
   const { isOpen: isOpenModalLink, onOpen: onOpenModalLink, onClose: onCloseModalLink } = useDisclosure()
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
+
+  const { trigger: triggerPhoto, data: dataPhoto, error: errorPhoto, isMutating: isMutatingPhoto } = useSWRMutation(
+    '/v2/analyze/vectorize_upload_image_to_vector',
+    uploadIdentity, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد .",
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      })
+      onCloseModalIdentity()
+    }
+  }
+  );
+
+  const { trigger: triggerLink, data: dataLink, error: errorLink, isMutating: isMutatingLink } = useSWRMutation(
+    '/v2/analyze/vectorize_upload_image_to_vector_local',
+    postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد .",
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      })
+      onCloseModalLink()
+    }
+  }
+  );
 
   const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`, null, { refreshInterval: 2000 })
 
@@ -89,14 +136,14 @@ const Identity = () => {
     }
 
     try {
-      // await trigger({ ...e, files });
+      await triggerPhoto({ files });
     } catch (err) {
       // console.error('Upload error:', err);
     }
   };
 
-  const handleSendLinkAddress = ()=>{
-    
+  const handleSendLinkAddress = () => {
+    triggerLink({ local_folder: linkAddress })
   }
 
   return (
@@ -125,14 +172,6 @@ const Identity = () => {
           <ModalCloseButton />
           <ModalBody as={VStack} Fgap={'10px'}>
             <VStack w={'100%'} alignItems={'start'}>
-              <Text fontWeight={'bold'}>نام هویت:</Text>
-              <Input {...register('name')} />
-            </VStack>
-            <VStack w={'100%'} alignItems={'start'}>
-              <Text fontWeight={'bold'}>آیدی هویت:</Text>
-              <Input {...register('id')} />
-            </VStack>
-            <VStack w={'100%'} alignItems={'start'}>
               <Text fontWeight={'bold'}>انتخاب فایل:</Text>
               <input type='file' multiple onChange={(e) => setFiles(Array.from(e.target.files))} />
             </VStack>
@@ -142,7 +181,7 @@ const Identity = () => {
             <Button variant='ghost' mr={3} onClick={onCloseModalIdentity}>
               بستن
             </Button>
-            <Button colorScheme='blue' type='submit'>آپلود</Button>
+            <Button colorScheme='blue' type='submit' isLoading={isMutatingPhoto}>آپلود</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
@@ -163,7 +202,7 @@ const Identity = () => {
             <Button variant='ghost' mr={3} onClick={onCloseModalLink}>
               بستن
             </Button>
-            <Button colorScheme='blue' onClick={handleSendLinkAddress}>ارسال</Button>
+            <Button colorScheme='blue' onClick={handleSendLinkAddress} isLoading={isMutatingLink}>ارسال</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

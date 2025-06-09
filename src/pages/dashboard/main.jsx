@@ -66,10 +66,11 @@ const Main = () => {
   const [dateRange, setDateRange] = useState({ from: null, to: null });
 
   const today = new DateObject({ calendar: persian });
+  const oneMinuteLater = today.add(2, "minutes");
   const weekAgo = new DateObject(today).subtract(1, "days"); // ← fixed this line
 
   const [fromDate, setFromDate] = useState(weekAgo);
-  const [toDate, setToDate] = useState(today);
+  const [toDate, setToDate] = useState(oneMinuteLater);
 
   const [stopRequest, setStopRequest] = useState(false)
 
