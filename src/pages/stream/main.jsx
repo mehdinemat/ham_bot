@@ -370,7 +370,7 @@ const Main = () => {
                 {/* Camera Cards Grid */}
                 <Grid
                   templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
-                  gap={6}
+                  gap={2}
                   px={2}
                   w="100%"
                 >
