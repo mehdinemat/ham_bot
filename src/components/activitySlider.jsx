@@ -153,7 +153,6 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </HStack>
                     <HStack fontSize="xs" mr={'10px'}>
 
-
                       <Text>{item?.camera_info?.lat},</Text>
                       <Text>{item?.camera_info?.lng}</Text>
 

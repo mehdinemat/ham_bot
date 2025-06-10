@@ -159,7 +159,7 @@ const Identity = () => {
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
             <Headerpages filterButton={onOpen} title={'اضافه کردن هویت'} mutate={mutateArchive} identity={true} isOpen={isOpenModalIdentity} onOpen={onOpenModalIdentity} onClose={onCloseModalIdentity} isOpenLink={isOpenModalLink} onOpenLink={onOpenModalLink} onCloseLink={onCloseModalLink} />
 
-            <Grid templateColumns='repeat(5, 1fr)' gap={6} height={'100%'} w={'100%'} >
+            <Grid templateColumns='repeat(4, 1fr)' gap={6} height={'100%'} w={'100%'} >
               {
                 dataIdentity?.results?.map((item) => (
                   <GridItem w='100%' h='10' height={'400px'}>
