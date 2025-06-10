@@ -48,8 +48,8 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
   return (
     <HStack style={{ display: "flex", gap: "1rem", margin: "1rem 0" }} w="100%" alignItems="start" justifyContent="space-between">
       <HStack>
-        <Box height="35px">
-          از تاریخ:
+        <Box height="35px" fontWeight={'bold'}>
+          از تاریخ و ساعت: 
           <DatePicker
             value={fromDate}
             onChange={handleFromDateChange}
@@ -60,8 +60,8 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             format="YYYY/MM/DD HH:mm:ss"
           />
         </Box>
-        <Box height="35px">
-          تا تاریخ:
+        <Box height="35px" fontWeight={'bold'}>
+          تا تاریخ و ساعت:
           <DatePicker
             value={toDate}
             onChange={handleToDateChange}

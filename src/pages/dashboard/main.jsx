@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -29,37 +29,24 @@ import DatePicker from "react-multi-date-picker";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 import DateObject from "react-date-object";
-const entezami = [
-  'cam-mz-bridge',
-  'cam-mz-bs',
-  'cam-khz-9',
-  'cam-khz-8',
-  'cam-khz-7',
-  'cam-khz-6',
-  'cam-khz-5',
-  'cam-khz-4',
-  'cam-khz-3',
-  'cam-khz-2',
-  'cam-khz-1',
-  'cam-khs-1',
-  'cam-kish-1',
-  'cam-kish-2',
-  'cam-kish-3',
-  'cam-kish-4',
-  'cam-kish-5',
-  'cam-kish-6',
-]
+import { FiUsers, FiUser, FiUserCheck, FiUserX } from 'react-icons/fi';
+import {
+  FaUsers,
+  FaMale,
+  FaFemale,
+  FaUserShield,
+  FaUserTimes,
+  FaUserAltSlash, FaChartLine
+} from 'react-icons/fa';
 
-const updateRequest = (url, { arg: { id, ...data } }) => {
-  const api = getApi(); // getApi uses getConfig() safely
-
-  return api.put(url + id, data, {
-    headers: {
-      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
-    }
-  })
-  // return axios.put(baseUrl + url + arg)
-}
+const config = {
+  total: { icon: FaUsers, color: 'blue.500' },
+  men: { icon: FaMale, color: 'cyan.500' },
+  women: { icon: FaFemale, color: 'pink.400' },
+  hijab: { icon: FaUserShield, color: 'green.500' },
+  noHijab: { icon: FaUserTimes, color: 'red.500' },
+  partial: { icon: FaUserAltSlash, color: 'orange.400' },
+};
 
 const Main = () => {
 
@@ -129,9 +116,9 @@ const Main = () => {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day')
-  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week')
-  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month')
+  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day', { refreshInterval: 3000 })
+  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week', { refreshInterval: 3000 })
+  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month', { refreshInterval: 3000 })
 
 
   useEffect(() => {
@@ -228,17 +215,84 @@ const Main = () => {
 
   const percent = (num, base) => ((num / base) * 100).toFixed(1);
 
-  function StatCard({ label, value, helpText }) {
+  function StatCard({ label, value, helpText, type = 'total' }) {
+    const bg = useColorModeValue('gray.50', 'gray.800');
+    const { icon, color } = config[type] || config.total;
+
     return (
-      <Box p={5} shadow="md" borderWidth="1px" borderRadius="md">
+      <Box
+        p={5}
+        shadow="md"
+        borderWidth="1px"
+        borderRadius="lg"
+        bg={bg}
+        textAlign="center"
+        minH="160px"
+        display="flex"
+        flexDirection="column"
+        justifyContent="center"
+        _hover={{
+          shadow: 'xl',
+          transform: 'scale(1.03)',
+          transition: 'all 0.2s ease-in-out'
+        }}
+      >
+        <Icon as={icon} w={6} h={6} mb={2} color={color} />
+
         <Stat>
-          <StatLabel>{label}</StatLabel>
-          {value && <StatNumber>{value?.toLocaleString()}</StatNumber>}
-          {helpText && <StatHelpText>{helpText}</StatHelpText>}
+          <StatLabel fontWeight="bold" fontSize="lg" color={color}>
+            {label}
+          </StatLabel>
+
+          <StatNumber fontSize="4xl" color="gray.900">
+            {value?.toLocaleString()}
+          </StatNumber>
+
+          {helpText && (
+            <StatHelpText fontSize="sm" color="gray.500" mt={1}>
+              {helpText}
+            </StatHelpText>
+          )}
         </Stat>
       </Box>
     );
   }
+
+  const GrowthCard = ({ title, before, last, percent }) => {
+    const isPositive = parseFloat(percent) > 0;
+    const badgeColor = !isPositive ? 'red' : 'green';
+    const bg = useColorModeValue('gray.50', 'gray.700');
+
+    return (
+      <Card variant="outline" p={5} bg={bg} borderRadius="lg" shadow="sm" _hover={{ shadow: 'lg' }}>
+        <VStack align="start" spacing={4}>
+          <HStack w="100%" justifyContent="space-between">
+            <Text fontWeight="bold" fontSize="lg">
+              {title}
+            </Text>
+            <Icon as={FaChartLine} color="teal.500" />
+          </HStack>
+
+          <HStack w="100%" justifyContent="space-between">
+            <Text color="gray.600">قبل</Text>
+            <Text fontWeight="medium">{before?.toLocaleString()}</Text>
+          </HStack>
+
+          <HStack w="100%" justifyContent="space-between">
+            <Text color="gray.600">فعلی</Text>
+            <Text fontWeight="medium">{last?.toLocaleString()}</Text>
+          </HStack>
+
+          <HStack w="100%" justifyContent="space-between">
+            <Text color="gray.600">درصد تغییر</Text>
+            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2}>
+              {percent}٪
+            </Badge>
+          </HStack>
+        </VStack>
+      </Card>
+    );
+  };
 
 
   return (
@@ -253,90 +307,36 @@ const Main = () => {
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
             {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
-            <Box  w={'100%'}>
-              <SimpleGrid columns={[1, null, 6]} spacing={6} w={'100%'}>
-                <StatCard label="کل افراد تشخیص هویت داده شده" value={total} />
-                <StatCard
-                  label="تعداد مردان"
-                  value={men}
-                  helpText={`٪${percent(men, total)} از کل`}
-                />
-                
-                <StatCard
-                  label="تعداد زنان"
-                  value={women}
-                  helpText={`٪${percent(women, total)} از کل`}
-                />
-                <StatCard
-                  label="با حجاب"
-                  value={withHijab}
-                  helpText={`٪${percent(withHijab, women)} از زنان`}
-                />
-                <StatCard
-                  label="بی حجاب"
-                  value={withoutHijab}
-                  helpText={`٪${percent(withoutHijab, women)} از زنان`}
-                />
-                <StatCard
-                  label="حجاب ناقص"
-                  value={partialHijab}
-                  helpText={`٪${percent(partialHijab, women)} از زنان`}
-                />
+            <Box w={'100%'}>
+              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+                <StatCard label="کل افراد تشخیص هویت داده شده" value={total} type="total" />
+                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
+                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" />
+                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
+                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" />
+                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
               </SimpleGrid>
             </Box>
-            <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
-              <Card variant={'outline'} padding={'20px'} w={'100%'}>
-                <VStack>
-                  <Text fontWeight={'bold'} mb={'20px'} fontSize={'22px'}>بی حجابی نسبت به روز گذشته</Text>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>دیروز</Text>
-                    <Text>{dataDashboardDay?.before}</Text>
-                  </HStack>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>امروز</Text>
-                    <Text>{dataDashboardDay?.last}</Text>
-                  </HStack>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>درصد افزایش</Text>
-                    <Text>{dataDashboardDay?.percent}</Text>
-                  </HStack>
-                </VStack>
-              </Card>
-              <Card variant={'outline'} padding={'20px'} w={'100%'}>
-                <VStack>
-                  <Text fontWeight={'bold'} mb={'20px'} fontSize={'22px'}>بی حجابی نسبت به هفته گذشته</Text>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>هفته گذشته</Text>
-                    <Text>{dataDashboardWeek?.before}</Text>
-                  </HStack>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>هفته جاری</Text>
-                    <Text>{dataDashboardWeek?.last}</Text>
-                  </HStack>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>درصد افزایش</Text>
-                    <Text>{dataDashboardWeek?.percent}</Text>
-                  </HStack>
-                </VStack>
-              </Card>
-              <Card variant={'outline'} padding={'20px'} w={'100%'}>
-                <VStack>
-                  <Text fontWeight={'bold'} mb={'20px'} fontSize={'22px'}>بی حجابی نسبت به ماه گذشته</Text>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>ماه گذشته</Text>
-                    <Text>{dataDashboardMonth?.before}</Text>
-                  </HStack>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>ماه جاری</Text>
-                    <Text>{dataDashboardMonth?.last}</Text>
-                  </HStack>
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-                    <Text fontWeight={'bold'}>درصد افزایش</Text>
-                    <Text>{dataDashboardMonth?.percent}</Text>
-                  </HStack>
-                </VStack>
-              </Card>
-            </HStack>
+            <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
+              <GrowthCard
+                title="بی حجابی نسبت به روز گذشته"
+                before={dataDashboardDay?.before}
+                last={dataDashboardDay?.last}
+                percent={dataDashboardDay?.percent}
+              />
+              <GrowthCard
+                title="بی حجابی نسبت به هفته گذشته"
+                before={dataDashboardWeek?.before}
+                last={dataDashboardWeek?.last}
+                percent={dataDashboardWeek?.percent}
+              />
+              <GrowthCard
+                title="بی حجابی نسبت به ماه گذشته"
+                before={dataDashboardMonth?.before}
+                last={dataDashboardMonth?.last}
+                percent={dataDashboardMonth?.percent}
+              />
+            </SimpleGrid>
           </VStack>
         </HStack>
       </Grid>
