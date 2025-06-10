@@ -252,6 +252,7 @@ const Main = () => {
             <StatHelpText fontSize="sm" color="gray.500" mt={1}>
               {helpText}
             </StatHelpText>
+            
           )}
         </Stat>
       </Box>
