@@ -204,7 +204,6 @@ const Main = () => {
   }
 
   const handleDateChange = (range) => {
-    console.log("Selected Gregorian Date Range:", range);
     setDateRange(range);
 
     // You can now filter data based on range.from and range.to

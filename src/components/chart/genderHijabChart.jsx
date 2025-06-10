@@ -55,7 +55,7 @@ const GenderHijabChart = ({ data }) => {
         name: type,
         type: 'bar',
         stack: 'total',
-        barWidth: 50,
+        barWidth: 60,
         itemStyle: {
           color: hijabColorMap[type] || undefined
         },
@@ -98,7 +98,7 @@ const GenderHijabChart = ({ data }) => {
       name: 'کل',
       type: 'bar',
       stack: null,
-      barWidth: 50,
+      barWidth: 60,
       label: {
         show: true,
         position: 'inside',
@@ -128,7 +128,7 @@ const GenderHijabChart = ({ data }) => {
         data: categories,
         axisLabel: {
           interval: '',
-          rotate: 15,
+          rotate: 0,
           align: 'center',
           verticalAlign: 'middle',
         }

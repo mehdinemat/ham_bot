@@ -191,11 +191,11 @@ const Main = () => {
               <TabList>
                 <HStack w={'100%'} justifyContent={'space-between'}>
                   <HStack>
-                    {
+                    {/* {
                       filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
-                    }
-                    <Tab>دوربین های آنلاین انتظامی</Tab>
-                    <Tab>دوربین های آنلاین موبایل و خارجی</Tab>
+                    } */}
+                    {/* <Tab>دوربین های آنلاین انتظامی</Tab>
+                    <Tab>دوربین های آنلاین موبایل و خارجی</Tab> */}
                     {/* <Tab>دوربین های آنلاین خارجی</Tab> */}
                   </HStack>
                   <HStack>

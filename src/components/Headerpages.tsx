@@ -122,9 +122,9 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
     <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'}>
       <HStack>
 
-        {
+        {/* {
           filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
-        }
+        } */}
 
         <Text fontSize={'24px'}>{title}</Text>
       </HStack>
