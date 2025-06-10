@@ -38,6 +38,7 @@ import {
   FaUserTimes,
   FaUserAltSlash, FaChartLine
 } from 'react-icons/fa';
+import StackedBarChart from '../../components/chart/StackedBarChart'
 
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
@@ -116,9 +117,12 @@ const Main = () => {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day', { refreshInterval: 3000 })
-  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week', { refreshInterval: 3000 })
-  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month', { refreshInterval: 3000 })
+  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day&dashboard_type=statistics', { refreshInterval: 3000 })
+  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week&dashboard_type=statistics', { refreshInterval: 3000 })
+  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month&dashboard_type=statistics', { refreshInterval: 3000 })
+
+  const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab')
+
 
 
   useEffect(() => {
@@ -338,6 +342,11 @@ const Main = () => {
                 percent={dataDashboardMonth?.percent}
               />
             </SimpleGrid>
+            <Card w={'100%'}>
+              {dataHourHistogram && (
+                <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
+              )}
+            </Card>
           </VStack>
         </HStack>
       </Grid>
