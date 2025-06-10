@@ -147,7 +147,7 @@ const Main = () => {
                       <Tab as={Text} w={'max-content'}>منحصر به فرد</Tab>
                       <Tab>همه</Tab>
                     </HStack>
-                    {!flag ? <CiPause1 cursor={'pointer'} fontSize={'30px'} onClick={e => setFlag.on()} style={{ backgroundColor: '#0F172A', color: 'white' , padding:'5px' , borderRadius:'5px' }} /> : <CiPlay1 fontSize={'30px'} cursor={'pointer'} onClick={e => setFlag.off()} style={{ backgroundColor: '#0F172A', color: 'white' , padding:'5px' , borderRadius:'5px' }} />}
+                    {!flag ? <CiPause1 cursor={'pointer'} fontSize={'30px'} onClick={e => setFlag.on()} style={{ backgroundColor: '#0F172A', color: 'white', padding: '5px', borderRadius: '5px' }} /> : <CiPlay1 fontSize={'30px'} cursor={'pointer'} onClick={e => setFlag.off()} style={{ backgroundColor: '#0F172A', color: 'white', padding: '5px', borderRadius: '5px' }} />}
                   </HStack>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
@@ -175,7 +175,6 @@ const Main = () => {
                                 cursor: 'pointer',
                               }}
                               transition={'transform 0.1s ease-in-out'}
-
                             >
                               <CardHeader bg="gray.50" borderBottom="1px solid" borderColor={borderColor} py={2}>
                                 <HStack spacing={4} w={'100%'} justifyContent={'space-between'}>
@@ -183,7 +182,7 @@ const Main = () => {
                                   <Tooltip label='شناسه تطبیق'>
                                     <HStack>
                                       <FiHash />
-                                      <Text fontWeight="semibold"  whiteSpace={'wrap'} overflowWrap={'break-word'} w={'80px'} >{item?._source?.best_match?.identity_id}</Text>
+                                      <Text fontWeight="semibold" whiteSpace={'wrap'} overflowWrap={'break-word'} w={'80px'} >{item?._source?.best_match?.identity_id}</Text>
                                     </HStack>
                                   </Tooltip>
                                   <VStack alignItems={'center'} justifyContent={'center'} gap={0}>
