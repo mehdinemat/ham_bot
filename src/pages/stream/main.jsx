@@ -383,12 +383,23 @@ const Main = () => {
                       borderColor="gray.300"
                       borderRadius="15px"
                       bg="white"
-                      p={4}
+                      p={0}
                       transition="all 0.2s"
                       _hover={{ shadow: 'md', transform: 'translateY(-2px)', cursor: 'pointer' }}
                     >
-                      <Player src={item?.hls_url} width="100%" />
-                      <VStack align="start" spacing={1}>
+                      <Box
+                        bg="white"
+                        borderWidth="1px"
+                        borderColor="gray.200"
+                        borderRadius="15px"
+                        borderBottomRadius={0}
+                        boxShadow="sm"
+                        overflow="hidden"
+                      >
+
+                        <Player src={item?.hls_url} width="100%" />
+                      </Box>
+                      <VStack align="start" spacing={1} padding={4}>
                         <Text fontWeight="bold" fontSize="md">{item?.name_1}</Text>
                         <Text color="gray.600">{item?.name_2}</Text>
                         <HStack>
