@@ -261,6 +261,7 @@ const Main = () => {
                   value={men}
                   helpText={`٪${percent(men, total)} از کل`}
                 />
+                
                 <StatCard
                   label="تعداد زنان"
                   value={women}
