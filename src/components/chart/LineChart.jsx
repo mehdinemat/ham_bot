@@ -1,0 +1,89 @@
+import React, { useEffect, useRef } from 'react';
+import * as echarts from 'echarts';
+import { Box, HStack, Text, VStack } from '@chakra-ui/react';
+import moment from 'jalali-moment';
+
+const LineChart = ({ rawData, title }) => {
+  const chartRef = useRef(null);
+  const chartInstance = useRef(null);
+
+  useEffect(() => {
+    if (!rawData || !chartRef.current) return;
+
+    if (!chartInstance.current) {
+      chartInstance.current = echarts.init(chartRef.current);
+    }
+
+    // Dates sorted
+    const dates = Object.keys(rawData).sort();
+
+    // Convert dates to Jalali format for xAxis labels
+    const jalaliDates = dates.map(date =>
+      moment(date, 'YYYY-MM-DD').locale('fa').format('jYYYY/jMM/jDD')
+    );
+
+    // Collect all categories dynamically
+    const categoriesSet = new Set();
+    dates.forEach(date => {
+      Object.keys(rawData[date]).forEach(cat => categoriesSet.add(cat));
+    });
+    const categories = Array.from(categoriesSet);
+
+    // Prepare series data per category
+    const series = categories.map(cat => ({
+      name: cat,
+      type: 'line',
+      data: dates.map(date => rawData[date][cat] || 0),
+      smooth: true,
+      showSymbol: false,
+    }));
+
+    const option = {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'cross' }
+      },
+      legend: {
+        data: categories,
+        top: '5%'
+      },
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '8%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        data: jalaliDates,
+        axisLabel: { rotate: 45 }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'تعداد'
+      },
+      series
+    };
+
+    chartInstance.current.setOption(option);
+
+    const resizeHandler = () => chartInstance.current?.resize();
+    window.addEventListener('resize', resizeHandler);
+
+    return () => {
+      window.removeEventListener('resize', resizeHandler);
+      chartInstance.current?.dispose();
+      chartInstance.current = null;
+    };
+  }, [rawData]);
+
+  return <VStack>
+    <HStack w={'100%'} alignItems={'start'} padding={'20px'}>
+      <Text fontSize={'18px'} fontWeight={'bold'}>{title}</Text>
+    </HStack>
+    <Box ref={chartRef} w="100%" h="500px" />;
+  </VStack>
+
+};
+
+export default LineChart;

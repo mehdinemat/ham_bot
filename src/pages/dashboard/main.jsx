@@ -39,7 +39,7 @@ import {
   FaUserAltSlash, FaChartLine
 } from 'react-icons/fa';
 import StackedBarChart from '../../components/chart/StackedBarChart'
-
+import LineChart from '../../components/chart/LineChart'
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
   men: { icon: FaMale, color: 'cyan.500' },
@@ -122,6 +122,8 @@ const Main = () => {
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month&dashboard_type=statistics', { refreshInterval: 3000 })
 
   const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab')
+  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab')
+  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab')
 
 
 
@@ -343,6 +345,16 @@ const Main = () => {
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataHourHistogram && (
                 <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
+              )}
+            </Card>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataDateHistogram && (
+                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'}/>
+              )}
+            </Card>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataPercentHistogram && (
+                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'}/>
               )}
             </Card>
           </VStack>
