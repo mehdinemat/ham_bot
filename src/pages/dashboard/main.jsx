@@ -231,6 +231,7 @@ const Main = () => {
         borderRadius="lg"
         bg={bg}
         textAlign="center"
+        alignItems={'center'}
         minH="160px"
         display="flex"
         flexDirection="column"
