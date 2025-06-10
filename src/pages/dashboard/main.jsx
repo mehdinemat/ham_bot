@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -108,19 +108,9 @@ const Main = () => {
 
   })
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, {
-    refreshInterval: 5000, onSuccess: (data) => {
-      if (streamList?.length <= data?.phone?.length || streamCheck >= 5) {
-        setStreamList(data?.phone)
-        setStreamCheck(0)
-      } else {
-        setStreamCheck(streamCheck + 1)
-      }
-    }
-  },)
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
-    `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -134,24 +124,14 @@ const Main = () => {
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
+
   const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { trigger: triggerCameraUpdate } = useMutation('/v2/stream/', updateRequest, {
-    onSuccess: () => {
-      toast({
-        title: 'موفق.',
-        description: "عملیات با موفقیت انجام شد.",
-        status: 'success',
-        duration: 9000,
-        isClosable: true,
-      })
-      mutate()
-      mutateStream()
-    }
-  })
-
+  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day')
+  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week')
+  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month')
 
 
   useEffect(() => {
@@ -234,93 +214,130 @@ const Main = () => {
     });
   };
 
+  console.log(dataChart)
+
+  const total = dataChart?.total_unique_ids;
+  const men = dataChart?.genders.find(g => g.gender === 'مرد')?.unique_id_count || 0;
+  const womenData = dataChart?.genders.find(g => g.gender === 'زن');
+  const women = womenData?.unique_id_count || 0;
+
+  const hijabData = womenData?.hijab_class_distribution || {};
+  const withHijab = hijabData['با حجاب'] || 0;
+  const withoutHijab = hijabData['بی حجاب'] || 0;
+  const partialHijab = hijabData['حجاب ناقص'] || 0;
+
+  const percent = (num, base) => ((num / base) * 100).toFixed(1);
+
+  function StatCard({ label, value, helpText }) {
+    return (
+      <Box p={5} shadow="md" borderWidth="1px" borderRadius="md">
+        <Stat>
+          <StatLabel>{label}</StatLabel>
+          {value && <StatNumber>{value?.toLocaleString()}</StatNumber>}
+          {helpText && <StatHelpText>{helpText}</StatHelpText>}
+        </Stat>
+      </Box>
+    );
+  }
+
 
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(10, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
-        <HStack as={GridItem} colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+      <Grid templateColumns='repeat(1, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+        <HStack as={GridItem} colSpan={1} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
           <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
+          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
+
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
-            {dataChart && <GenderhijabChart data={dataChart} />}
-
+            {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
+            <Box  w={'100%'}>
+              <SimpleGrid columns={[1, null, 6]} spacing={6} w={'100%'}>
+                <StatCard label="کل افراد تشخیص هویت داده شده" value={total} />
+                <StatCard
+                  label="تعداد مردان"
+                  value={men}
+                  helpText={`٪${percent(men, total)} از کل`}
+                />
+                <StatCard
+                  label="تعداد زنان"
+                  value={women}
+                  helpText={`٪${percent(women, total)} از کل`}
+                />
+                <StatCard
+                  label="با حجاب"
+                  value={withHijab}
+                  helpText={`٪${percent(withHijab, women)} از زنان`}
+                />
+                <StatCard
+                  label="بی حجاب"
+                  value={withoutHijab}
+                  helpText={`٪${percent(withoutHijab, women)} از زنان`}
+                />
+                <StatCard
+                  label="حجاب ناقص"
+                  value={partialHijab}
+                  helpText={`٪${percent(partialHijab, women)} از زنان`}
+                />
+              </SimpleGrid>
+            </Box>
+            <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
+              <Card variant={'outline'} padding={'20px'} w={'100%'}>
+                <VStack>
+                  <Text fontWeight={'bold'} mb={'20px'} fontSize={'22px'}>بی حجابی نسبت به روز گذشته</Text>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>دیروز</Text>
+                    <Text>{dataDashboardDay?.before}</Text>
+                  </HStack>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>امروز</Text>
+                    <Text>{dataDashboardDay?.last}</Text>
+                  </HStack>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>درصد افزایش</Text>
+                    <Text>{dataDashboardDay?.percent}</Text>
+                  </HStack>
+                </VStack>
+              </Card>
+              <Card variant={'outline'} padding={'20px'} w={'100%'}>
+                <VStack>
+                  <Text fontWeight={'bold'} mb={'20px'} fontSize={'22px'}>بی حجابی نسبت به هفته گذشته</Text>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>هفته گذشته</Text>
+                    <Text>{dataDashboardWeek?.before}</Text>
+                  </HStack>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>هفته جاری</Text>
+                    <Text>{dataDashboardWeek?.last}</Text>
+                  </HStack>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>درصد افزایش</Text>
+                    <Text>{dataDashboardWeek?.percent}</Text>
+                  </HStack>
+                </VStack>
+              </Card>
+              <Card variant={'outline'} padding={'20px'} w={'100%'}>
+                <VStack>
+                  <Text fontWeight={'bold'} mb={'20px'} fontSize={'22px'}>بی حجابی نسبت به ماه گذشته</Text>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>ماه گذشته</Text>
+                    <Text>{dataDashboardMonth?.before}</Text>
+                  </HStack>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>ماه جاری</Text>
+                    <Text>{dataDashboardMonth?.last}</Text>
+                  </HStack>
+                  <HStack w={'100%'} justifyContent={'space-between'}>
+                    <Text fontWeight={'bold'}>درصد افزایش</Text>
+                    <Text>{dataDashboardMonth?.percent}</Text>
+                  </HStack>
+                </VStack>
+              </Card>
+            </HStack>
           </VStack>
         </HStack>
-        <Card as={GridItem} colSpan={2} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
-          <HStack>
-            <InputGroup >
-              <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} bg="gray.50"
-                borderRadius="md"
-                _placeholder={{ color: 'gray.500' }} />
-              <InputRightElement>
-                <IoSearch /></InputRightElement>
-            </InputGroup>
-            <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
-          </HStack>
-          <UnorderedList>
-
-            {
-              dataCameraStream2?.data?.map((item) => {
-                const id = String(item?.id);
-                const selected = filters.selected_camera?.split(',') || [];
-                const isChecked = selected.includes(id);
-
-                const handleCheckboxChange = (checked) => {
-                  let updated;
-
-                  if (checked) {
-                    if (!selected.includes(id)) {
-                      updated = [...selected, id];
-                    } else {
-                      updated = selected;
-                    }
-                  } else {
-                    updated = selected.filter(camId => camId !== id);
-                  }
-
-                  setFilters({
-                    selected_camera: updated.join(','),
-                  });
-                };
-
-                return (
-                  <HStack
-                    key={id}
-                    borderBottom="1px"
-                    borderColor="gray.200"
-                    py="10px"
-                    w="100%"
-                    cursor="pointer"
-                    onClick={() => handleCheckboxChange(!isChecked)} // toggle when clicking anywhere on the list item
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}        // use `checked` instead of `isChecked`
-                      onChange={(e) => {
-                        e.stopPropagation();     // stop bubbling so HStack onClick doesn't fire twice
-                        handleCheckboxChange(e.target.checked);
-                      }}
-                    />
-                    <VStack w="100%" alignItems="start">
-                      <HStack w="100%">
-                        <Text color="black" textAlign="start">{item?.name_1}</Text>
-                      </HStack>
-                      <HStack>
-                        <Text>{item?.name_2}</Text>
-                        <MdOutlineVideoCameraFront color="black" />
-                      </HStack>
-                    </VStack>
-                  </HStack>
-                );
-              })
-            }
-
-          </UnorderedList>
-
-        </Card>
       </Grid>
       <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
 

@@ -13,6 +13,7 @@ import { FaCommentSms } from "react-icons/fa6";
 import { LuLayoutDashboard } from "react-icons/lu";
 
 const menuList = [
+  { title: 'داشبورد', icon: <LuLayoutDashboard />, link: 'dashboard', status: true },
   { title: 'فیلم آنلاین', icon: <IoCameraOutline />, link: 'cameras', status: true },
   { title: 'فیلم آنلاین برچسب خورده', icon: <IoPlayForward />, link: 'stream', status: true },
   { title: 'فیلم آفلاین و تصویر و فیلم آرشیو شده', icon: <IoAlbumsOutline />, link: 'archive', status: true },
@@ -21,7 +22,7 @@ const menuList = [
   { title: `تصویر برچسب خورده `, link: 'all', status: true, icon: <IoPricetagsOutline /> },
   { title: `کنترل انسانی فریم های برچسب خورده`, link: 'frame_control', status: true, icon: <IoPricetagsOutline /> },
   { title: 'گزارشات دوربین', icon: <IoEarth />, status: true, link: 'report_camera' },
-  { title: 'داشبورد', icon: <LuLayoutDashboard />, link: 'dashboard', status: true },
+  { title: 'آمار و ارقام', icon: <LuLayoutDashboard />, link: 'statistics', status: true },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
   { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />, link: 'sms' },
