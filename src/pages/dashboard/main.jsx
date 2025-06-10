@@ -205,8 +205,6 @@ const Main = () => {
     });
   };
 
-  console.log(dataChart)
-
   const total = dataChart?.total_unique_ids;
   const men = dataChart?.genders.find(g => g.gender === 'مرد')?.unique_id_count || 0;
   const womenData = dataChart?.genders.find(g => g.gender === 'زن');
@@ -342,7 +340,7 @@ const Main = () => {
                 percent={dataDashboardMonth?.percent}
               />
             </SimpleGrid>
-            <Card w={'100%'}>
+            <Card w={'100%'} height={'700px'}>
               {dataHourHistogram && (
                 <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
               )}

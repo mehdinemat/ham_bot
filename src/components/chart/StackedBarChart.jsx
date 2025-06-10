@@ -1,10 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
-import { Box, Spinner, Text } from '@chakra-ui/react';
+import { Box, HStack, Spinner, Text } from '@chakra-ui/react';
 import moment from 'jalali-moment';
 
 const StackedBarChart = ({ rawData, loading }) => {
-  console.log(rawData)
 
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
@@ -18,10 +17,10 @@ const StackedBarChart = ({ rawData, loading }) => {
     }
 
     const dates = Object.keys(rawData);
-    
-const jalaliDates = dates.map(date =>
-  moment(date, 'YYYY-MM-DD').locale('fa').format('jYYYY/jMM/jDD')
-);
+
+    const jalaliDates = dates.map(date =>
+      moment(date, 'YYYY-MM-DD').locale('fa').format('jYYYY/jMM/jDD')
+    );
     const allHoursSet = new Set();
 
     dates.forEach(date => {
@@ -51,13 +50,18 @@ const jalaliDates = dates.map(date =>
 
     const option = {
       tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' },
+        trigger: 'item',
         formatter: params => {
-          const date = params[0].axisValue;
-          const items = params.map(p => `<div>${p.seriesName}: ${p.value}</div>`).join('');
-          const total = params.reduce((sum, p) => sum + p.value, 0);
-          return `<strong>${date}</strong><br/>${items}<hr/><strong>مجموع: ${total}</strong>`;
+          const hour = params.seriesName;    // hovered hour (e.g., '13:00')
+          const value = params.value;         // count for that hour
+          const dateIndex = params.dataIndex; // index of the date
+          const jalaliDate = jalaliDates[dateIndex]; // date in jalali format
+          const dateKey = Object.keys(rawData)[dateIndex]; // original date key (e.g., '2025-06-03')
+
+          // Calculate total count for this date (sum of all hours)
+          const total = Object.values(rawData[dateKey]?.sub_data || {}).reduce((a, b) => a + b, 0);
+
+          return `<strong>${jalaliDate}</strong><br/>${hour}: ${value}<br/><hr/><strong>مجموع: ${total}</strong>`;
         }
       },
       legend: { data: allHours },
@@ -80,9 +84,12 @@ const jalaliDates = dates.map(date =>
   }, [rawData]); // Only re-run when rawData changes
 
   return (
-    <Box position="relative" w="100%" h="500px">
+    <Box position="relative" w="100%" h="600px">
+      <HStack w={'100%'} alignItems={'start'} padding={'20px'}>
+        <Text fontSize={'18px'} fontWeight={'bold'}>بی حجابی در روزهای هفته و ساعت شبانه روز</Text>
+      </HStack>
       {loading && <Spinner position="absolute" top="50%" left="50%" transform="translate(-50%, -50%)" />}
-      <Box ref={chartRef} w="100%" h="100%" />
+      <Box ref={chartRef} w="100%" h="500px" />
     </Box>
   );
 };
