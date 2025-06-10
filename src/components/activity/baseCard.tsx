@@ -119,7 +119,6 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                   variant={'ghost'}
                   top={'-10px'}
                   right={'-10px'}
-
                 />
               </Box>
               <VStack w={'100%'} alignItems={'start'} gap={0}>
@@ -173,18 +172,9 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <TabPanels >
                 <TabPanel p={0}>
                   <ActivitySlider data={item?.related_items} onOpenCoordinate={onOpenCoordinate} setClickedPosition={setClickedPosition} />
-                 
                 </TabPanel>
                 <TabPanel p={0}>
-                  <SliderComponent item={userTarget?.find((val) => (val.elastic_id == item?.video_id))} settings={settingsVid} type={'vid'} />
-                  <VStack h={'100%'} mt={'5px'}>
-                    <HStack w={'100%'} alignItems={'center'} textAlign={'start'} dir='rtl' justifyContent={'center'}>
-                      <Text fontSize={'sm'}>فریم</Text>
-                      <Text fontSize={'sm'} border={'1px'} w={'40px'} borderColor={'gray'} borderRadius={'5px'} textAlign={'center'}>{convertToPersianNumber(1)}</Text>
-                      <Text fontSize={'sm'}>از</Text>
-                      <Text fontSize={'sm'}>{convertToPersianNumber(1)}</Text>
-                    </HStack>
-                  </VStack>
+                  <ActivitySlider data={item?.related_items} onOpenCoordinate={onOpenCoordinate} setClickedPosition={setClickedPosition} />
                 </TabPanel>
                 <TabPanel p={0} >
                   <Box position={'relative'} w={'100%'} height={'250px'} alignItems={'center'} justifyContent={'center'}>
