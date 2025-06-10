@@ -351,7 +351,6 @@ const Main = () => {
                 height={'100vh'}
                 overflowY="auto"
                 spacing={4}
-                pr={2}
                 pb={'60px'}
               >
                 {/* Main Selected Camera View */}
