@@ -340,7 +340,7 @@ const Main = () => {
                 percent={dataDashboardMonth?.percent}
               />
             </SimpleGrid>
-            <Card w={'100%'} height={'700px'}>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataHourHistogram && (
                 <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
               )}
