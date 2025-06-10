@@ -183,7 +183,7 @@ const Main = () => {
                                   <Tooltip label='شناسه تطبیق'>
                                     <HStack>
                                       <FiHash />
-                                      <Text fontWeight="semibold">{item?._source?.best_match?.identity_id}</Text>
+                                      <Text fontWeight="semibold"  whiteSpace={'wrap'} overflowWrap={'break-word'} w={'80px'} >{item?._source?.best_match?.identity_id}</Text>
                                     </HStack>
                                   </Tooltip>
                                   <VStack alignItems={'center'} justifyContent={'center'} gap={0}>

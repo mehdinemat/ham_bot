@@ -252,7 +252,7 @@ const Main = () => {
             <StatHelpText fontSize="sm" color="gray.500" mt={1}>
               {helpText}
             </StatHelpText>
-            
+
           )}
         </Stat>
       </Box>
@@ -310,7 +310,7 @@ const Main = () => {
             {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
             <Box w={'100%'}>
               <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
-                <StatCard label="کل افراد تشخیص هویت داده شده" value={total} type="total" />
+                <StatCard label="کل افراد" value={total} type="total" />
                 <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
                 <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" />
                 <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
