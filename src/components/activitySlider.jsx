@@ -139,6 +139,8 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                         icon={<IoEye />}
                         size="xs"
                         variant="ghost"
+                        height={'5px'}
+                        width={'5px'}
                         aria-label="View Location"
                         onClick={e => handleCoordinateClick(item?.camera_info?.lat, item?.camera_info?.lng)}
                       />}
