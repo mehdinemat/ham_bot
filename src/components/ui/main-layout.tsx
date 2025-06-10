@@ -69,7 +69,6 @@ const MainLayout = ({ children }) => {
   useEffect(() => {
 
     if (location.pathname == `/stream` && window.innerWidth < 1400) {
-      console.log('Page width:', window.innerWidth);
       setFilters({ menu: false })
     }
   }, [])
