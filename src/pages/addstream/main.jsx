@@ -168,6 +168,7 @@ const Main = () => {
     setValue('city', item?.city)
     setValue('province', item?.province)
     setValue('quality', item?.quality)
+    setValue('kind', item?.kind)
     setValue('name_1', item?.name_1)
     setValue('name_2', item?.name_2)
     if (item?.lat && item?.lng) {
@@ -313,7 +314,7 @@ const Main = () => {
               </HStack>
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
-                <RadioGroup defaultValue='1'>
+                <RadioGroup defaultValue='1' {...register('kind')}>
                   <Radio value='1'>ثابت</Radio>
                   <Radio value='0'>مردمی</Radio>
                 </RadioGroup>
