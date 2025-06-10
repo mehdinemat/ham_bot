@@ -4,23 +4,26 @@ import { Box, HStack, Spinner, Text } from '@chakra-ui/react';
 import moment from 'jalali-moment';
 
 const StackedBarChart = ({ rawData, loading }) => {
-
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
 
   useEffect(() => {
     if (!rawData || !chartRef.current) return;
 
-    // Initialize chart instance once
+    // Initialize chart once
     if (!chartInstance.current) {
       chartInstance.current = echarts.init(chartRef.current);
     }
 
     const dates = Object.keys(rawData);
 
+    // ✅ Format with Persian weekday and Jalali date
     const jalaliDates = dates.map(date =>
-      moment(date, 'YYYY-MM-DD').locale('fa').format('jYYYY/jMM/jDD')
+      moment(date, 'YYYY-MM-DD')
+        .locale('fa')
+        .format('dddd - jYYYY/jMM/jDD')
     );
+
     const allHoursSet = new Set();
 
     dates.forEach(date => {
@@ -52,21 +55,33 @@ const StackedBarChart = ({ rawData, loading }) => {
       tooltip: {
         trigger: 'item',
         formatter: params => {
-          const hour = params.seriesName;    // hovered hour (e.g., '13:00')
-          const value = params.value;         // count for that hour
-          const dateIndex = params.dataIndex; // index of the date
-          const jalaliDate = jalaliDates[dateIndex]; // date in jalali format
-          const dateKey = Object.keys(rawData)[dateIndex]; // original date key (e.g., '2025-06-03')
+          const hour = params.seriesName;
+          const value = params.value;
+          const dateIndex = params.dataIndex;
+          const jalaliDate = jalaliDates[dateIndex];
+          const dateKey = Object.keys(rawData)[dateIndex];
 
-          // Calculate total count for this date (sum of all hours)
           const total = Object.values(rawData[dateKey]?.sub_data || {}).reduce((a, b) => a + b, 0);
+          const percent = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
 
-          return `<strong>${jalaliDate}</strong><br/>${hour}: ${value}<br/><hr/><strong>مجموع: ${total}</strong>`;
+          return `
+    <strong>${jalaliDate}</strong><br/>
+    ${hour} - ${value}<br/> (${percent}%)<br/>
+    <hr/>
+    <strong>مجموع: ${total}</strong>
+  `;
         }
       },
       legend: { data: allHours },
       grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
-      xAxis: { type: 'category', data: jalaliDates },
+      xAxis: {
+        type: 'category',
+        data: jalaliDates,
+        axisLabel: {
+          interval: 0,
+          rotate: 45, // Optional: Rotate labels if too long
+        }
+      },
       yAxis: { type: 'value' },
       series
     };
@@ -81,14 +96,23 @@ const StackedBarChart = ({ rawData, loading }) => {
       chartInstance.current?.dispose();
       chartInstance.current = null;
     };
-  }, [rawData]); // Only re-run when rawData changes
+  }, [rawData]);
 
   return (
     <Box position="relative" w="100%" h="600px">
-      <HStack w={'100%'} alignItems={'start'} padding={'20px'}>
-        <Text fontSize={'18px'} fontWeight={'bold'}>بی حجابی در روزهای هفته و ساعت شبانه روز</Text>
+      <HStack w="100%" alignItems="start" padding="20px">
+        <Text fontSize="18px" fontWeight="bold">
+          بی‌حجابی در روزهای هفته و ساعت شبانه‌روز
+        </Text>
       </HStack>
-      {loading && <Spinner position="absolute" top="50%" left="50%" transform="translate(-50%, -50%)" />}
+      {loading && (
+        <Spinner
+          position="absolute"
+          top="50%"
+          left="50%"
+          transform="translate(-50%, -50%)"
+        />
+      )}
       <Box ref={chartRef} w="100%" h="500px" />
     </Box>
   );
