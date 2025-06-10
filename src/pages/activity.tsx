@@ -39,7 +39,7 @@ const Activity = () => {
 
   const [videoIds, setVideoIds] = useState('')
 
-  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}`, {
+  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}&per_page=12`, {
     refreshInterval: stopRequest ? 0 : 2000, // Pause when stopRequest is true
     revalidateOnFocus: false, // Optional: disable revalidation on focus
   })
@@ -141,7 +141,7 @@ const Activity = () => {
           </VStack>
 
           <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataTarget?.total_counts) / 10}
+            totalPages={Math.ceil((dataTarget?.total_counts) / 12)}
             onPageChange={handlePageChange}
             limitPage={6}
           />
