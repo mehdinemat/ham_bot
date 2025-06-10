@@ -4,7 +4,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useMemo } from 'react'
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
 import DrawerSetting from '../../components/DrawerSetting';
@@ -56,7 +56,6 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 }
 
 const Main = () => {
-  const [params, setParams] = useState(null)
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
 
@@ -126,18 +125,6 @@ const Main = () => {
     }
   })
 
-
-
-  useEffect(() => {
-    setParams({
-      name: filters?.name,
-      phone_number: filters?.phone_number,
-      id: filters?.id,
-      national_number: filters?.national_number,
-      city: filters?.city,
-      date: filters?.date,
-    })
-  }, [filters])
 
   const [cameras, setCameras] = useState({})
 
