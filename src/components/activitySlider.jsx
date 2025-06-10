@@ -127,7 +127,10 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     >
                       نام دوربین
                     </Text>
-                    <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_1}</Text>
+                    <HStack gap={0}>
+                      <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_2}</Text>
+                      <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_1}</Text>
+                    </HStack>
                   </VStack>
                   <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderRightRadius={'5px'}>
                     <HStack gap={0}>

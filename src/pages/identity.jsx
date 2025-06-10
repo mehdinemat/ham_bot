@@ -41,7 +41,7 @@ const Identity = () => {
   const { isOpen: isOpenModalLink, onOpen: onOpenModalLink, onClose: onCloseModalLink } = useDisclosure()
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
 
-    const [filters, setFilters] = useQueryParams({
+  const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, ''),
     phone_number: withDefault(StringParam, ''),
     cam_id: withDefault(StringParam, ''),
@@ -161,17 +161,17 @@ const Identity = () => {
 
             <Grid templateColumns='repeat(5, 1fr)' gap={6} height={'100%'} w={'100%'} >
               {
-                dataIdentity?.items?.map((item) => (
-                  <GridItem w='100%' h='10'  height={'400px'}>
-                    <Card>
+                dataIdentity?.results?.map((item) => (
+                  <GridItem w='100%' h='10' height={'400px'}>
+                    <Card >
                       <CardHeader>
-                        <Heading size='md'>{item?.bucket_name}</Heading>
+                        <Heading size='md'>{item?.identity_id}</Heading>
                       </CardHeader>
                       <CardBody>
                         <Text>{item?.bank_name}</Text>
                       </CardBody>
                       <CardFooter>
-                        <Image src={item?.url_path} h={'200px'} w={'100%'} objectFit={'contain'}/>
+                        <Image src={item?.url_path} h={'200px'} w={'100%'} objectFit={'contain'} />
                       </CardFooter>
                     </Card>
                   </GridItem>
@@ -179,9 +179,8 @@ const Identity = () => {
               }
             </Grid>
           </VStack>
-          <Button>بعدی</Button>
           <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataArchive1?.total_counts) / 6}
+            totalPages={(dataIdentity?.total) / 25}
             onPageChange={handlePageChange}
             limitPage={6}
           />

@@ -141,18 +141,18 @@ const Main = () => {
                 <TabList>
                   <HStack w={'90%'} justifyContent={'space-between'}>
                     <HStack>
-                      {
+                      {/* {
                         filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
-                      }
+                      } */}
                       <Tab as={Text} w={'max-content'}>منحصر به فرد</Tab>
                       <Tab>همه</Tab>
                     </HStack>
-                    {!flag ? <CiPause1 fontSize={'20px'} onClick={e => setFlag(!flag)} /> : <CiPlay1 fontSize={'20px'} onClick={e => setFlag(!flag)} />}
+                    {!flag ? <CiPause1 cursor={'pointer'} fontSize={'30px'} onClick={e => setFlag.on()} style={{ backgroundColor: '#0F172A', color: 'white' , padding:'5px' , borderRadius:'5px' }} /> : <CiPlay1 fontSize={'30px'} cursor={'pointer'} onClick={e => setFlag.off()} style={{ backgroundColor: '#0F172A', color: 'white' , padding:'5px' , borderRadius:'5px' }} />}
                   </HStack>
                 </TabList>
                 <VStack w={'100%'} h={'calc( 100vh - 60px )'} overflowY={'scroll'} overflowX={'hidden'}>
                   <Grid w={'100%'} justifyContent={'space-between'} h={'calc( 100vh - 160px )'} templateColumns='repeat(3, 1fr)' padding={'10px'}
-                    onMouseEnter={setFlag.on} onMouseLeave={setFlag.off}
+                  // onMouseEnter={setFlag.on} onMouseLeave={setFlag.off}
                   >
                     <AnimatePresence mode="popLayout">
                       {
@@ -365,8 +365,7 @@ const Main = () => {
                     boxShadow="sm"
                     overflow="hidden"
                   >
-                    {console.log(dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url)}
-                    <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} />
+                    <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.camera_selected))?.hls_url} />
                   </Box>
                 </VStack>
 
