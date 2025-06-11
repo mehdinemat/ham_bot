@@ -20,6 +20,7 @@ import BoundingPlayer from '../player/boundingPlayer';
 import { FaDisplay } from "react-icons/fa6";
 import _, { replace } from 'lodash';
 import { getConfig } from '../../config';
+import { MdLocationOn } from 'react-icons/md';
 
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) =>
@@ -250,12 +251,18 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           <Player src={item?.hls_url} width="100%" />
         </Box>
         <VStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} p={2}>
-          <VStack w={'100%'} alignItems={'start'}>
-            <Text fontWeight={'bold'}>{item?.name_1}</Text>
-            <Text fontWeight={'bold'}>{item?.name_2}</Text>
-            <HStack>
-              <Text>آدرس: </Text>
-              <Text>{item?.province} , {item?.city}</Text>
+          <VStack align="start" spacing={2} px={2} pb={2}>
+            <Text fontWeight="bold" fontSize="lg" color="gray.800">
+              {item?.name_1}
+            </Text>
+            <Text color="gray.600" fontSize="md" noOfLines={1}>
+              {item?.name_2}
+            </Text>
+            <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
+              <MdLocationOn />
+              <Text>
+                {item?.province}، {item?.city}
+              </Text>
             </HStack>
           </VStack>
           <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} >

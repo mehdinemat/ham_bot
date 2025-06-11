@@ -18,7 +18,7 @@ import { FaDisplay, FaRotate } from 'react-icons/fa6';
 import Pagination from '../../components/Pagination';
 import { IoIosArrowForward } from 'react-icons/io';
 import { AiOutlineFilter } from 'react-icons/ai';
-import { MdOutlineVideoCameraFront } from 'react-icons/md';
+import { MdLocationOn, MdOutlineVideoCameraFront } from 'react-icons/md';
 import { DebouncedInput } from '../../components/base/input';
 import { getConfig } from '../../config';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -396,12 +396,18 @@ const Main = () => {
                       >
                         <Player src={item?.hls_url} width="100%" />
                       </Box>
-                      <VStack align="start" spacing={1} padding={4}>
-                        <Text fontWeight="bold" fontSize="md">{item?.name_1}</Text>
-                        <Text color="gray.600">{item?.name_2}</Text>
-                        <HStack>
-                          <Text color="gray.500" fontSize="sm">آدرس:</Text>
-                          <Text fontSize="sm">{item?.province}، {item?.city}</Text>
+                      <VStack align="start" spacing={2} px={2} pb={2}>
+                        <Text fontWeight="bold" fontSize="lg" color="gray.800">
+                          {item?.name_1}
+                        </Text>
+                        <Text color="gray.600" fontSize="md" noOfLines={1}>
+                          {item?.name_2}
+                        </Text>
+                        <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
+                          <MdLocationOn />
+                          <Text>
+                            {item?.province}، {item?.city}
+                          </Text>
                         </HStack>
                       </VStack>
                     </VStack>
