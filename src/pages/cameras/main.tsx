@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -168,8 +168,8 @@ const Main = () => {
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(10, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
-        <HStack as={GridItem} colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+      <Grid templateColumns='repeat(12, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+        <HStack as={GridItem} colSpan={9} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
           <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
           <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
@@ -232,13 +232,17 @@ const Main = () => {
                           <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' />
                         </Box>
                       </VStack>
-                      <SimpleGrid columns={[1, 1, 2, 3]} spacing={4} w={'100%'} mt={'40px'}>
-                        {
+                      <Grid
+                        templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
+                        gap={2}
+                        px={2}
+                        w="100%"
+                      >                        {
                           dataCameraStream?.data?.map((item, index) => (
                             <CameraCard type={'entezami'} item={item} mutate={mutate} />
                           ))
                         }
-                      </SimpleGrid>
+                      </Grid>
                     </VStack>
                   }
 
@@ -283,48 +287,71 @@ const Main = () => {
 
           </VStack>
         </HStack>
-        <Card as={GridItem} colSpan={2} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
-          <HStack>
-            <InputGroup >
-              <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} bg="gray.50"
-                borderRadius="md"
-                _placeholder={{ color: 'gray.500' }} />
-              <InputRightElement>
-                <IoSearch /></InputRightElement>
-            </InputGroup>
-            <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
-          </HStack>
-          <UnorderedList>
-
-            {
-              dataCameraStream2?.data?.map((item, index) => (
-                <HStack borderBottom={'1px'} borderColor={'gray.200'} py={'10px'} w={'100%'} cursor={'pointer'} onClick={e => setFilters({ selected_camera: item?.id, number_camera: index + 1 })}>
-                  <Checkbox isChecked={filters?.selected_camera == item?.id} onChange={e => {
-                    if (e.target.checked) {
-                      // setFilters({ selected_camera: item?.id })
-                      // handleAddStream(item, item?.is_streaming)
-                    } else {
-                      // setFilters({ selected_camera: undefined })
-                      // handleAddStream(item, item?.is_streaming)
-                    }
-                  }}></Checkbox>
-                  <VStack w={'100%'} alignItems={'start'}>
-                    <HStack w={'100%'}>
-                      <Text color={'black'} textAlign={'start'}>{item?.name_1}</Text>
-                    </HStack>
-                    <HStack>
-                      <Text >{item?.name_2}</Text>
-                      <MdOutlineVideoCameraFront color='black' />
-                    </HStack>
-                  </VStack>
-                </HStack>
-              ))
-
-
-            }
-          </UnorderedList>
-
-        </Card>
+        <GridItem
+          as={Card}
+          variant="outline"
+          overflowY="auto"
+          colSpan={3}
+          w="100%"
+          p={4}
+          borderRadius="15px"
+          borderColor={'gray.300'}
+        >
+          <VStack w="100%" spacing={6} align="stretch" height={'100vh'}
+            overflowY="auto" pb={'60px'}
+          >
+            <HStack>
+              <InputGroup>
+                <Input
+                  placeholder="جست و جو..."
+                  onChange={e => setFilters({ search: e.target.value })}
+                  bg="gray.50"
+                  borderRadius="md"
+                  _placeholder={{ color: 'gray.500' }}
+                />
+                <InputRightElement>
+                  <IoSearch color="gray" />
+                </InputRightElement>
+              </InputGroup>
+              <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
+            </HStack>
+            {/* Camera List */}
+            <VStack spacing={4} align="stretch">
+              {dataCameraStream2?.data?.map((item, index) => (
+                <Box
+                  key={item?.id}
+                  p={4}
+                  borderRadius="md"
+                  bg={filters?.camera_selected === item?.id ? 'blue.50' : 'white'}
+                  borderWidth={1}
+                  borderColor={filters?.camera_selected === item?.id ? 'blue.300' : 'gray.200'}
+                  cursor="pointer"
+                  _hover={{ bg: 'gray.50' }}
+                  onClick={e => setFilters({ selected_camera: item?.id, number_camera: index + 1 })}
+                >
+                  <HStack spacing={4}>
+                    <Checkbox
+                      isChecked={filters?.selected_camera == item?.id}
+                      onChange={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
+                      colorScheme="blue"
+                    />
+                    <VStack align="start" spacing={1}>
+                      <Text fontWeight="semibold" color="black">
+                        {item?.name_1}
+                      </Text>
+                      <HStack spacing={2}>
+                        <Icon as={MdOutlineVideoCameraFront} color="gray.600" />
+                        <Text fontSize="sm" color="gray.600">
+                          {item?.name_2}
+                        </Text>
+                      </HStack>
+                    </VStack>
+                  </HStack>
+                </Box>
+              ))}
+            </VStack>
+          </VStack>
+        </GridItem>
       </Grid>
       <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
 

@@ -67,7 +67,6 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
     province: withDefault(StringParam, 'مرکزی'),
-
   })
 
 
