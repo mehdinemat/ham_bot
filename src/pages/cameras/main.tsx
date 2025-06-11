@@ -297,7 +297,7 @@ const Main = () => {
           borderRadius="15px"
           borderColor={'gray.300'}
         >
-          <VStack w="100%" spacing={6} align="stretch" height={'100vh'}
+          <VStack w="100%" spacing={2} align="stretch" height={'100vh'}
             overflowY="auto" pb={'60px'}
           >
             <HStack>
@@ -314,6 +314,10 @@ const Main = () => {
                 </InputRightElement>
               </InputGroup>
               <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
+            </HStack>
+            <HStack w={'100%'} alignItems={'start'}>
+              <Text fontWeight={'bold'} color={'gray'}>تعداد دوربین:</Text>
+              <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
             </HStack>
             {/* Camera List */}
             <VStack spacing={4} align="stretch">
