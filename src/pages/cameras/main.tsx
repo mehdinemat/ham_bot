@@ -168,8 +168,8 @@ const Main = () => {
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(12, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
-        <HStack as={GridItem} colSpan={9} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+      <Grid templateColumns='repeat(15, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+        <HStack as={GridItem} colSpan={12} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
           <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
           <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
