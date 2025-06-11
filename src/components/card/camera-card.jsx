@@ -240,7 +240,6 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       {type == 'entezami' && <VStack h={'100%'}>
         <Box
           bg="white"
-          borderWidth="1px"
           borderColor="gray.200"
           borderRadius="15px"
           borderBottomRadius={0}

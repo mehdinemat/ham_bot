@@ -388,7 +388,6 @@ const Main = () => {
                     >
                       <Box
                         bg="white"
-                        borderWidth="1px"
                         borderColor="gray.200"
                         borderRadius="15px"
                         borderBottomRadius={0}
