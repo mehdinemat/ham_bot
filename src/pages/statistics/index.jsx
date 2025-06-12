@@ -129,12 +129,12 @@ const Index = () => {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day&dashboard_type=statistics&stream_id=${filters?.selected_camera}', { refreshInterval: 3000 })
-  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week&dashboard_type=statistics&stream_id=${filters?.selected_camera}', { refreshInterval: 3000 })
-  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}', { refreshInterval: 3000 })
+  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR(`/v2/stream/stream_dashboard?period=day&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
+  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR(`/v2/stream/stream_dashboard?period=week&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
+  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
 
-  const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab&stream_id=${filters?.selected_camera}')
-  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}')
+  const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab&stream_id=${filters?.selected_camera}`)
+  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}`)
   const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&stream_id=${filters?.selected_camera}`)
 
 
