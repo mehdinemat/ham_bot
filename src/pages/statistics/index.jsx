@@ -344,6 +344,9 @@ const Index = () => {
               />
             </SimpleGrid>
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataChart && <GenderhijabChart data={dataChart} />}
+            </Card>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataHourHistogram && (
                 <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
               )}
