@@ -133,7 +133,7 @@ const Index = () => {
   const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR(`/v2/stream/stream_dashboard?period=week&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
 
-  const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab&stream_id=${filters?.selected_camera}`)
+  const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR(`/v2/stream/stream_dashboard?start_at=${dateRange?.from}&end_at=${dateRange?.to}&dashboard_type=hour_histogram_without_hijab&stream_id=${filters?.selected_camera}`)
   const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}`)
   const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&stream_id=${filters?.selected_camera}`)
 
@@ -344,6 +344,9 @@ const Index = () => {
               />
             </SimpleGrid>
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              <HStack>
+                <Text></Text>
+              </HStack>
               {dataChart && <GenderhijabChart data={dataChart} />}
             </Card>
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
