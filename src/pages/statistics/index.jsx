@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -29,37 +29,25 @@ import DatePicker from "react-multi-date-picker";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 import DateObject from "react-date-object";
-const entezami = [
-  'cam-mz-bridge',
-  'cam-mz-bs',
-  'cam-khz-9',
-  'cam-khz-8',
-  'cam-khz-7',
-  'cam-khz-6',
-  'cam-khz-5',
-  'cam-khz-4',
-  'cam-khz-3',
-  'cam-khz-2',
-  'cam-khz-1',
-  'cam-khs-1',
-  'cam-kish-1',
-  'cam-kish-2',
-  'cam-kish-3',
-  'cam-kish-4',
-  'cam-kish-5',
-  'cam-kish-6',
-]
-
-const updateRequest = (url, { arg: { id, ...data } }) => {
-  const api = getApi(); // getApi uses getConfig() safely
-
-  return api.put(url + id, data, {
-    headers: {
-      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
-    }
-  })
-  // return axios.put(baseUrl + url + arg)
-}
+import { FiUsers, FiUser, FiUserCheck, FiUserX } from 'react-icons/fi';
+import {
+  FaUsers,
+  FaMale,
+  FaFemale,
+  FaUserShield,
+  FaUserTimes,
+  FaUserAltSlash, FaChartLine
+} from 'react-icons/fa';
+import StackedBarChart from '../../components/chart/StackedBarChart'
+import LineChart from '../../components/chart/LineChart'
+const config = {
+  total: { icon: FaUsers, color: 'blue.500' },
+  men: { icon: FaMale, color: 'cyan.500' },
+  women: { icon: FaFemale, color: 'pink.400' },
+  hijab: { icon: FaUserShield, color: 'green.500' },
+  noHijab: { icon: FaUserTimes, color: 'red.500' },
+  partial: { icon: FaUserAltSlash, color: 'orange.400' },
+};
 
 const Index = () => {
 
@@ -108,19 +96,21 @@ const Index = () => {
 
   })
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, {
-    refreshInterval: 5000, onSuccess: (data) => {
-      if (streamList?.length <= data?.phone?.length || streamCheck >= 5) {
-        setStreamList(data?.phone)
-        setStreamCheck(0)
-      } else {
-        setStreamCheck(streamCheck + 1)
-      }
-    }
-  },)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const today = new DateObject({ calendar: persian });
+      const weekAgo = new DateObject(today.add(2, "minutes")).subtract(1, "days"); // ← fixed this line
+      setFromDate(weekAgo)
+      setToDate(today);
+    }, 60000); // 20000ms = 20 seconds
+
+    // Cleanup on unmount
+    return () => clearInterval(interval);
+  }, []);
+
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
-    `/v2/stream/stream_chart?stream_id=${filters?.selected_camera}&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}&stream_id=${filters?.selected_camera}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -134,36 +124,19 @@ const Index = () => {
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
+
   const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { trigger: triggerCameraUpdate } = useMutation('/v2/stream/', updateRequest, {
-    onSuccess: () => {
-      toast({
-        title: 'موفق.',
-        description: "عملیات با موفقیت انجام شد.",
-        status: 'success',
-        duration: 9000,
-        isClosable: true,
-      })
-      mutate()
-      mutateStream()
-    }
-  })
+  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day&dashboard_type=statistics', { refreshInterval: 3000 })
+  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week&dashboard_type=statistics', { refreshInterval: 3000 })
+  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month&dashboard_type=statistics', { refreshInterval: 3000 })
 
+  const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab')
+  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab')
+  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab')
 
-
-  useEffect(() => {
-    setParams({
-      name: filters?.name,
-      phone_number: filters?.phone_number,
-      id: filters?.id,
-      national_number: filters?.national_number,
-      city: filters?.city,
-      date: filters?.date,
-    })
-  }, [filters])
 
   const [cameras, setCameras] = useState({})
 
@@ -234,22 +207,160 @@ const Index = () => {
     });
   };
 
+  const total = dataChart?.total_unique_ids;
+  const men = dataChart?.genders.find(g => g.gender === 'مرد')?.unique_id_count || 0;
+  const womenData = dataChart?.genders.find(g => g.gender === 'زن');
+  const women = womenData?.unique_id_count || 0;
+
+  const hijabData = womenData?.hijab_class_distribution || {};
+  const withHijab = hijabData['با حجاب'] || 0;
+  const withoutHijab = hijabData['بی حجاب'] || 0;
+  const partialHijab = hijabData['حجاب ناقص'] || 0;
+
+  const percent = (num, base) => ((num / base) * 100).toFixed(1);
+
+  function StatCard({ label, value, helpText, type = 'total' }) {
+    const bg = useColorModeValue('gray.50', 'gray.800');
+    const { icon, color } = config[type] || config.total;
+
+    return (
+      <Box
+        p={5}
+        shadow="md"
+        borderWidth="1px"
+        borderRadius="lg"
+        bg={bg}
+        textAlign="center"
+        alignItems={'center'}
+        minH="160px"
+        display="flex"
+        flexDirection="column"
+        justifyContent="center"
+        _hover={{
+          shadow: 'xl',
+          transform: 'scale(1.03)',
+          transition: 'all 0.2s ease-in-out'
+        }}
+      >
+        <Icon as={icon} w={6} h={6} mb={2} color={color} />
+
+        <Stat>
+          <StatLabel fontWeight="bold" fontSize="lg" color={color}>
+            {label}
+          </StatLabel>
+
+          <StatNumber fontSize="4xl" color="gray.900">
+            {value?.toLocaleString()}
+          </StatNumber>
+
+          {helpText && (
+            <StatHelpText fontSize="sm" color="gray.500" mt={1}>
+              {helpText}
+            </StatHelpText>
+
+          )}
+        </Stat>
+      </Box>
+    );
+  }
+
+  const GrowthCard = ({ title, before, last, percent }) => {
+    const isPositive = parseFloat(percent) > 0;
+    const badgeColor = !isPositive ? 'red' : 'green';
+    const bg = useColorModeValue('gray.50', 'gray.700');
+
+    return (
+      <Card variant="outline" p={5} bg={bg} borderRadius="lg" shadow="sm" _hover={{ shadow: 'lg' }}>
+        <VStack align="start" spacing={4}>
+          <HStack w="100%" justifyContent="space-between">
+            <Text fontWeight="bold" fontSize="lg">
+              {title}
+            </Text>
+            <Icon as={FaChartLine} color="teal.500" />
+          </HStack>
+
+          <HStack w="100%" justifyContent="space-between">
+            <Text color="gray.600">قبل</Text>
+            <Text fontWeight="medium">{before?.toLocaleString()}</Text>
+          </HStack>
+
+          <HStack w="100%" justifyContent="space-between">
+            <Text color="gray.600">فعلی</Text>
+            <Text fontWeight="medium">{last?.toLocaleString()}</Text>
+          </HStack>
+
+          <HStack w="100%" justifyContent="space-between">
+            <Text color="gray.600">درصد تغییر</Text>
+            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2}>
+              {percent}٪
+            </Badge>
+          </HStack>
+        </VStack>
+      </Card>
+    );
+  };
+
 
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(10, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
-        <HStack as={GridItem} colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+      <Grid templateColumns='repeat(5, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+        <HStack as={GridItem} colSpan={4} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
           <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
+          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
+
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
-            {dataChart && <GenderhijabChart data={dataChart} />}
-
+            {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
+            <Box w={'100%'}>
+              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+                <StatCard label="کل افراد" value={total} type="total" />
+                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
+                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" />
+                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
+                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" />
+                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
+              </SimpleGrid>
+            </Box>
+            <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
+              <GrowthCard
+                title="بی حجابی نسبت به 24 ساعت گذشته"
+                before={dataDashboardDay?.before}
+                last={dataDashboardDay?.last}
+                percent={dataDashboardDay?.percent}
+              />
+              <GrowthCard
+                title="بی حجابی نسبت به هفت روز گذشته"
+                before={dataDashboardWeek?.before}
+                last={dataDashboardWeek?.last}
+                percent={dataDashboardWeek?.percent}
+              />
+              <GrowthCard
+                title="بی حجابی نسبت به سی روز گذشته"
+                before={dataDashboardMonth?.before}
+                last={dataDashboardMonth?.last}
+                percent={dataDashboardMonth?.percent}
+              />
+            </SimpleGrid>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataHourHistogram && (
+                <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
+              )}
+            </Card>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataDateHistogram && (
+                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
+              )}
+            </Card>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataPercentHistogram && (
+                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
+              )}
+            </Card>
           </VStack>
         </HStack>
-        <Card as={GridItem} colSpan={2} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
+        <Card as={GridItem} colSpan={1} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
           <HStack>
             <InputGroup >
               <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} bg="gray.50"
@@ -267,7 +378,6 @@ const Index = () => {
                 const id = String(item?.id);
                 const selected = filters.selected_camera?.split(',') || [];
                 const isChecked = selected.includes(id);
-
                 const handleCheckboxChange = (checked) => {
                   let updated;
 
@@ -321,6 +431,7 @@ const Index = () => {
           </UnorderedList>
 
         </Card>
+
       </Grid>
       <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
 

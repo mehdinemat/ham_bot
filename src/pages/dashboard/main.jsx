@@ -1,7 +1,4 @@
 import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge } from '@chakra-ui/react'
-import CameraCard from '../../components/card/camera-card'
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import { Link, useParams } from "react-router-dom";
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
@@ -11,25 +8,11 @@ import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
-import { IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
-import Pagination from '../../components/Pagination'
-import { DebouncedInput } from '../../components/base/input';
-import { MdOutlineVideoCameraFront } from 'react-icons/md';
-import useMutation from 'swr/mutation'
-import axios from 'axios';
-import { getApi } from '../../components/lib/api';
-import Player from '../../components/players'
-import { MdOutlineResetTv } from "react-icons/md";
-import { Base } from '../../api';
 import { getConfig } from '../../config';
-import { AiOutlineFilter } from 'react-icons/ai';
-import GenderhijabChart from '../../components/chart/genderHijabChart'
 import DateRangeFilter from '../../components/ui/DateRangeFilter'
-import DatePicker from "react-multi-date-picker";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 import DateObject from "react-date-object";
-import { FiUsers, FiUser, FiUserCheck, FiUserX } from 'react-icons/fi';
 import {
   FaUsers,
   FaMale,
@@ -62,16 +45,11 @@ const Main = () => {
 
   const [stopRequest, setStopRequest] = useState(false)
 
-  const [params, setParams] = useState(null)
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
 
-  const [streamCheck, setStreamCheck] = useState(0)
-  const [streamList, setStreamList] = useState([])
-
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
-  const toast = useToast()
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
@@ -96,6 +74,17 @@ const Main = () => {
 
   })
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const today = new DateObject({ calendar: persian });
+      const weekAgo = new DateObject(today.add(2, "minutes")).subtract(1, "days"); // ← fixed this line
+      setFromDate(weekAgo)
+      setToDate(today);
+    }, 60000); // 20000ms = 20 seconds
+
+    // Cleanup on unmount
+    return () => clearInterval(interval);
+  }, []);
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
     `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
@@ -109,14 +98,6 @@ const Main = () => {
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
-  const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
-
-  const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
-
   const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR('/v2/stream/stream_dashboard?period=day&dashboard_type=statistics', { refreshInterval: 3000 })
   const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR('/v2/stream/stream_dashboard?period=week&dashboard_type=statistics', { refreshInterval: 3000 })
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR('/v2/stream/stream_dashboard?period=month&dashboard_type=statistics', { refreshInterval: 3000 })
@@ -125,19 +106,6 @@ const Main = () => {
   const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab')
   const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab')
 
-
-
-  useEffect(() => {
-    setParams({
-      name: filters?.name,
-      phone_number: filters?.phone_number,
-      id: filters?.id,
-      national_number: filters?.national_number,
-      city: filters?.city,
-      date: filters?.date,
-    })
-  }, [filters])
-
   const [cameras, setCameras] = useState({})
 
   useEffect(() => {
@@ -145,12 +113,6 @@ const Main = () => {
       setFilters({ stream_id: '' })
     }
   }, [isOpenModal])
-
-
-  const handleEntezamiPageChange = (e) => {
-    setFilters({ page: e })
-  }
-
 
   useEffect(() => {
     if (dataCameraStream?.data && !firstFetching) {
@@ -169,42 +131,10 @@ const Main = () => {
     }
   }, [filters?.search])
 
-  const handleCLickRefresh = () => {
-    mutateUpdate()
-  }
-  const handleClickResetStream = () => {
-    mutateReset()
-  }
-
   const handleDateChange = (range) => {
     setDateRange(range);
 
     // You can now filter data based on range.from and range.to
-  };
-
-  const selectedArray = filters.selected_camera
-    ? filters.selected_camera.split(',').filter(Boolean)
-    : [];
-  const handleCheckboxChange = (id, checked) => {
-    const current = filters.selected_camera
-      ? filters.selected_camera.split(',').filter(Boolean)
-      : [];
-
-    let updated;
-
-    if (checked) {
-      if (!current.includes(id)) {
-        updated = [...current, id];
-      } else {
-        updated = current; // no change
-      }
-    } else {
-      updated = current.filter(camId => camId !== id);
-    }
-
-    setFilters({
-      selected_camera: updated.join(','), // convert back to comma string
-    });
   };
 
   const total = dataChart?.total_unique_ids;
@@ -325,19 +255,19 @@ const Main = () => {
             </Box>
             <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
               <GrowthCard
-                title="بی حجابی نسبت به روز گذشته"
+                title="بی حجابی نسبت به 24 ساعت گذشته"
                 before={dataDashboardDay?.before}
                 last={dataDashboardDay?.last}
                 percent={dataDashboardDay?.percent}
               />
               <GrowthCard
-                title="بی حجابی نسبت به هفته گذشته"
+                title="بی حجابی نسبت به هفت روز گذشته"
                 before={dataDashboardWeek?.before}
                 last={dataDashboardWeek?.last}
                 percent={dataDashboardWeek?.percent}
               />
               <GrowthCard
-                title="بی حجابی نسبت به ماه گذشته"
+                title="بی حجابی نسبت به سی روز گذشته"
                 before={dataDashboardMonth?.before}
                 last={dataDashboardMonth?.last}
                 percent={dataDashboardMonth?.percent}
@@ -350,12 +280,12 @@ const Main = () => {
             </Card>
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
-                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'}/>
+                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
               )}
             </Card>
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataPercentHistogram && (
-                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'}/>
+                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
               )}
             </Card>
           </VStack>
