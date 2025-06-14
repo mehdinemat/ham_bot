@@ -270,6 +270,12 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 {item?.stream_manager_status == 'running' ? 'درحال اجرا': item?.stream_manager_status}
               </Badge>
             </HStack>
+            {item?.stream_manager_node && <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
+              <Text>node:</Text>
+              <Badge colorScheme='yellow'>
+                {item?.stream_manager_node}
+              </Badge>
+            </HStack>}
           </VStack>
           <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} >
             <Button border={'1px'} borderColor={'gray.200'} colorScheme={item?.is_streaming ? 'blue' : 'gray'} onClick={e => handleAddStream(item, item?.is_streaming)} leftIcon={<FaDisplay />} w={'100%'} borderBottomRadius={'10px'}>پردازش برخط</Button>
