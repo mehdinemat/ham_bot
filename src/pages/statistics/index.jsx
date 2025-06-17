@@ -93,7 +93,6 @@ const Index = () => {
     is_streaming: withDefault(ArrayParam, [0, 1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
-
   })
 
   useEffect(() => {

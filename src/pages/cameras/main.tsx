@@ -89,16 +89,7 @@ const Main = () => {
 
   })
 
-  const { data: dataCamera, isLoading: isLoadingCamera, error: errorCamera } = useSWR(`/v2/stream/camera_manager?kind=online`, {
-    refreshInterval: 5000, onSuccess: (data) => {
-      if (streamList?.length <= data?.phone?.length || streamCheck >= 5) {
-        setStreamList(data?.phone)
-        setStreamCheck(0)
-      } else {
-        setStreamCheck(streamCheck + 1)
-      }
-    }
-  },)
+
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
@@ -202,21 +193,7 @@ const Main = () => {
 
                   </HStack>
 
-                  {isLoadingCamera
-                    ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'400px'} paddingY={'20px'} px={'20px'}>
-                      {
-                        Array(6).fill().map((item) => (
-                          <GridItem>
-                            <Skeleton
-                              height='150px'
-                              w={'100%'}
-                              borderRadius={'50px'}
-                            />
-                          </GridItem>
-                        ))
-                      }
-                    </SimpleGrid>
-                    :
+                  {
                     <VStack w={'100%'} >
                       {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
                       <VStack w="100%" align="center">
@@ -256,24 +233,6 @@ const Main = () => {
                 </TabPanel>
                 <TabPanel>
 
-                  <HStack w={'100%'} justifyContent={'space-between'}>
-
-                  </HStack>
-                  <VStack >
-                    <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'}  >
-                      {
-                        streamList?.map((item) => (
-                          <CameraCard type={'mobile'} item={item} />))
-                      }
-                    </SimpleGrid>
-                    <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
-                      {
-                        dataCamera?.camera?.map((item) => (
-                          <CameraCard type={'mobile'} item={item} />
-                        ))
-                      }
-                    </SimpleGrid>
-                  </VStack>
                 </TabPanel>
                 {/* <TabPanel>
 

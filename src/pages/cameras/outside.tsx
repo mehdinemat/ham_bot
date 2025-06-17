@@ -26,7 +26,7 @@ const Outside = () => {
 
   // const { data: dataMobile, isLoading, error } = useSWR(`/v1/camera_manager/camera_id_lst?${new URLSearchParams(params || '')}`, { refreshInterval: 5000 })
 
-  const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
+  // const { data: dataUser, isLoading: isLoadingUser, error: errorUser } = useSWR(`/v1/camera_manager/get_camera_id_to_name?all=true`, { refreshInterval: 5000 })
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
@@ -39,13 +39,13 @@ const Outside = () => {
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <Headerpages filterButton={onOpenFilter} title={'دوربین های آنلاین خارجی'} />
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'} >
-            <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
+            {/* <SimpleGrid columns={[2, 2, 3]} spacing={4} w={'100%'}  >
               {
                 dataCamera?.camera?.map((item) => (
                   <CameraCard type={'mobile'} item={item} dataUser={dataUser} />
                 ))
               }
-            </SimpleGrid>
+            </SimpleGrid> */}
             <Pagination currentPage={1}
               totalPages={1}
               onPageChange={handlePageChange}

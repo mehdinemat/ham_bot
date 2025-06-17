@@ -45,7 +45,6 @@ const Activity = () => {
   })
   const { data: userTarget } = useSWR(videoIds && `/v2/analyze/find_video_from_process_frame?target_id=${videoIds.toString()}`)
 
-  const { data: dataUserList, isLoading: isLoadingUserList, error: errorUserList } = useSWR(`/v1/analyze/target_list_detection?page=${filters?.page}`)
 
   useEffect(() => {
     setVideoIds(dataTarget?.data?.map((item) => (
