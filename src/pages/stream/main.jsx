@@ -122,7 +122,7 @@ const Main = () => {
       <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
       <HStack backgroundColor={'#f1f5f9'} height={'100vh'}>
-        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingTop={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>
           {/* <Headerpages filterButton={onOpenFilter} title={'نمایش استریم ها'} /> */}
 
           <Grid templateColumns='repeat(9, 1fr)' w={'100%'} overflow={'hidden'} height={'100vh'}>
