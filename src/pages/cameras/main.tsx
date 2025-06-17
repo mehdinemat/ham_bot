@@ -185,6 +185,7 @@ const Main = () => {
                         minWidth={320}
                         style={{
                           borderBottom: '3px double #CBD5E0',
+                          zIndex: '9999'
                         }}
 
                         enable={{

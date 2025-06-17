@@ -362,7 +362,7 @@ const Main = () => {
                   minWidth={320}
                   style={{
                     borderBottom: '5px double #CBD5E0',
-
+                    zIndex: '999'
                   }}
 
                   enable={{
