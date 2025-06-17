@@ -244,14 +244,12 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           borderColor="gray.200"
           borderRadius="15px"
           borderBottomRadius={0}
-          boxShadow="sm"
-          overflow="hidden"
           w={'100%'}
         >
           <Player src={item?.hls_url} width="100%" />
         </Box>
-        <VStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} p={2}>
-          <VStack align="start" spacing={2} px={2} pb={2}>
+        <VStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} p={2} height={'100%'} >
+          <VStack align="start" spacing={2} px={2} pb={2} height={'100%'}>
             <Text fontWeight="bold" fontSize="lg" color="gray.800">
               {item?.name_1}
             </Text>
@@ -267,7 +265,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
               <Text>وضعیت استریم:</Text>
               <Badge colorScheme='yellow'>
-                {item?.stream_manager_status == 'running' ? 'درحال اجرا': item?.stream_manager_status}
+                {item?.stream_manager_status == 'running' ? 'درحال اجرا' : item?.stream_manager_status}
               </Badge>
             </HStack>
             {item?.stream_manager_node && <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
