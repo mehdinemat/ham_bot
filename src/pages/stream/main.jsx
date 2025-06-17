@@ -29,6 +29,7 @@ import { CiPlay1, CiPause1 } from "react-icons/ci";
 import SubLayout from '../../components/ui/sub-layout';
 import NoFaceRecognition from '../../components/ui/NoFaceRecognition'
 import { Resizable } from 're-resizable';
+import SafeImage from '../../components/utils/SafeImage'
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
 
@@ -206,7 +207,9 @@ const Main = () => {
                                       onClick={() => handleImageClick(getConfig()?.CDN_BASE_URL + item?._source?.body_url)}
                                     />
                                     <Box position="relative">
-                                      <Image
+                                      <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px"  cursor="pointer" borderRadius="md"/>
+
+                                      {/* <Image
                                         borderRadius="md"
                                         cursor="pointer"
                                         boxSize="100px"
@@ -214,7 +217,7 @@ const Main = () => {
                                         transition="transform 0.5s ease"
                                         transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'}
                                         onClick={() => handleImageClick(item?._source?.best_match?.url)}
-                                      />
+                                      /> */}
                                       <IconButton
                                         icon={<FaRotate />}
                                         position="absolute"
