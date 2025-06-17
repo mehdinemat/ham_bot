@@ -207,7 +207,7 @@ const Main = () => {
                                       onClick={() => handleImageClick(getConfig()?.CDN_BASE_URL + item?._source?.body_url)}
                                     />
                                     <Box position="relative">
-                                      <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px"  cursor="pointer" borderRadius="md"/>
+                                      <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px" cursor="pointer" borderRadius="md" />
 
                                       {/* <Image
                                         borderRadius="md"
@@ -387,7 +387,7 @@ const Main = () => {
                     boxShadow="sm"
                     w={'100%'}
                   >
-                    <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.camera_selected))?.hls_url} />
+                    <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.camera_selected))?.hls_url} main={true} />
                   </Box>
                 </Resizable>
                 {/* Camera Cards Grid */}
