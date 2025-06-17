@@ -28,6 +28,7 @@ import { FaChildDress } from "react-icons/fa6";
 import { CiPlay1, CiPause1 } from "react-icons/ci";
 import SubLayout from '../../components/ui/sub-layout';
 import NoFaceRecognition from '../../components/ui/NoFaceRecognition'
+import { Resizable } from 're-resizable';
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
 
@@ -353,20 +354,39 @@ const Main = () => {
                 pb={'60px'}
               >
                 {/* Main Selected Camera View */}
-                <VStack w="100%" align="center">
-                  <Box
-                    w={window.innerWidth > 1600 ? '600px' : '90%'}
+
+                <Resizable
+                  defaultSize={{
+                    width: window.innerWidth > 1600 ? '600px' : '90%',
+                  }}
+                  minWidth={320}
+                  style={{
+                    borderBottom: '5px double #CBD5E0',
+
+                  }}
+
+                  enable={{
+                    top: true,
+                    right: true,
+                    bottom: true,
+                    left: true,
+                    topRight: true,
+                    bottomRight: true,
+                    bottomLeft: true,
+                    topLeft: true,
+                  }}
+                >
+                  <Box overflow="hidden"
                     bg="white"
                     borderWidth="1px"
                     borderColor="gray.200"
                     borderRadius="15px"
                     boxShadow="sm"
-                    overflow="hidden"
+                    w={'100%'}
                   >
                     <Player width={window.innerWidth > 1600 ? '100%' : '100%'} src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.camera_selected))?.hls_url} />
                   </Box>
-                </VStack>
-
+                </Resizable>
                 {/* Camera Cards Grid */}
                 <Grid
                   templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
@@ -528,7 +548,7 @@ const Main = () => {
           </ModalBody>
         </ModalContent>
       </Modal>
-    </MainLayout>
+    </MainLayout >
   );
 }
 
