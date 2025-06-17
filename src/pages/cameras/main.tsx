@@ -207,7 +207,7 @@ const Main = () => {
                           boxShadow="sm"
                           w={'100%'}
                         >
-                          <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' />
+                          <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' main={true} />
                         </Box>
                       </Resizable>
                       <Grid
