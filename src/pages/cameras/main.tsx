@@ -167,31 +167,10 @@ const Main = () => {
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
               <TabList>
-                <HStack w={'100%'} justifyContent={'space-between'}>
-                  <HStack>
-                    {/* {
-                      filters?.menu ? <IconButton icon={<IoIosArrowForward />} fontSize={'20px'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton icon={<IoMenu />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
-                    } */}
-                    {/* <Tab>دوربین های آنلاین انتظامی</Tab>
-                    <Tab>دوربین های آنلاین موبایل و خارجی</Tab> */}
-                    {/* <Tab>دوربین های آنلاین خارجی</Tab> */}
-                  </HStack>
-                  <HStack>
-                    <Tooltip label='رفرش'>
-                      <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
-                    </Tooltip>
-                    <Tooltip label='ریست'>
-                      <IconButton icon={<MdOutlineResetTv />} colorScheme='blue' onClick={e => handleClickResetStream()} />
-                    </Tooltip>
-                  </HStack>
-                </HStack>
               </TabList>
 
               <TabPanels>
                 <TabPanel p={0}>
-                  <HStack mb={'20px'}>
-
-                  </HStack>
 
                   {
                     <VStack w={'100%'} >
@@ -229,9 +208,6 @@ const Main = () => {
                       onPageChange={handleEntezamiPageChange}
                     />
                   </HStack>
-
-                </TabPanel>
-                <TabPanel>
 
                 </TabPanel>
                 {/* <TabPanel>
@@ -316,7 +292,7 @@ const Main = () => {
           </VStack>
         </GridItem>
       </Grid>
-      <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
+      <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} handleClickResetStream={handleClickResetStream} handleCLickRefresh={handleCLickRefresh} />
 
       <Modal isOpen={isOpenModal} onClose={onCloseModal}>
         <ModalOverlay />

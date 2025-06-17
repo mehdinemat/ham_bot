@@ -1,8 +1,9 @@
-import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerOverlay, FormControl, FormLabel, HStack, IconButton, Radio, RadioGroup } from '@chakra-ui/react'
+import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerOverlay, FormControl, FormLabel, HStack, IconButton, Radio, RadioGroup, Tooltip } from '@chakra-ui/react'
 import React from 'react'
-import { IoSettingsOutline } from 'react-icons/io5'
+import { IoRefresh, IoSettingsOutline } from 'react-icons/io5'
+import { MdOutlineResetTv } from 'react-icons/md'
 
-const DrawerSetting = ({ isOpen, onClose, onOpen, setFilters, filters }) => {
+const DrawerSetting = ({ isOpen, onClose, onOpen, setFilters, filters, handleCLickRefresh, handleClickResetStream }) => {
   return (
     <div>
       <Drawer
@@ -29,6 +30,14 @@ const DrawerSetting = ({ isOpen, onClose, onOpen, setFilters, filters }) => {
           <DrawerBody>
             {/* Your content here */}
             <FormControl>
+              <HStack>
+                <Tooltip label='رفرش'>
+                  <IconButton icon={<IoRefresh />} colorScheme='blue' onClick={e => handleCLickRefresh()} />
+                </Tooltip>
+                <Tooltip label='ریست'>
+                  <IconButton icon={<MdOutlineResetTv />} colorScheme='blue' onClick={e => handleClickResetStream()} />
+                </Tooltip>
+              </HStack>
               <FormLabel fontSize={'15px'}>مود:</FormLabel>
               <RadioGroup as={HStack} w={'100%'} justifyContent={'start'} gap={'20px'} onChange={e => setFilters({ stream: e })} value={filters?.stream}>
                 <Radio value={0}>استریم</Radio>
