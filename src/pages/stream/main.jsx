@@ -431,6 +431,7 @@ const Main = () => {
               overflowY="auto"
               colSpan={2}
               w="100%"
+              height={'95%'}
               p={4}
               borderRadius="15px"
               borderColor={'gray.300'}
