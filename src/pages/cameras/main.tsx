@@ -23,6 +23,8 @@ import { MdOutlineResetTv } from "react-icons/md";
 import { Base } from '../../api';
 import { getConfig } from '../../config';
 import { AiOutlineFilter } from 'react-icons/ai';
+import { Resizable } from 're-resizable';
+
 const entezami = [
   'cam-mz-bridge',
   'cam-mz-bs',
@@ -173,21 +175,40 @@ const Main = () => {
                 <TabPanel p={0}>
 
                   {
-                    <VStack w={'100%'} >
+                    <VStack w={'100%'} justifyContent={'start'}>
                       {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
-                      <VStack w="100%" align="center">
-                        <Box
-                          w={window.innerWidth > 1600 ? '700px' : '70%'}
+
+                      <Resizable
+                        defaultSize={{
+                          width: window.innerWidth > 1600 ? '700px' : '70%',
+                        }}
+                        minWidth={320}
+                        style={{
+                          borderBottom: '3px double #CBD5E0',
+                        }}
+
+                        enable={{
+                          top: true,
+                          right: true,
+                          bottom: true,
+                          left: true,
+                          topRight: true,
+                          bottomRight: true,
+                          bottomLeft: true,
+                          topLeft: true,
+                        }}
+                      >
+                        <Box overflow="hidden"
                           bg="white"
                           borderWidth="1px"
                           borderColor="gray.200"
                           borderRadius="15px"
                           boxShadow="sm"
-                          overflow="hidden"
+                          w={'100%'}
                         >
                           <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' />
                         </Box>
-                      </VStack>
+                      </Resizable>
                       <Grid
                         templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
                         gap={2}
