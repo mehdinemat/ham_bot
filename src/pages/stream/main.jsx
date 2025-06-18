@@ -203,7 +203,7 @@ const Main = () => {
                                       borderRadius="md"
                                       cursor="pointer"
                                       boxSize="100px"
-                                      src={getConfig()?.CDN_BASE_URL + item?._source?.face_url}
+                                      src={item?._source?.face_url?.startsWith('http') ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url}
                                       onClick={() => handleImageClick(getConfig()?.CDN_BASE_URL + item?._source?.body_url)}
                                     />
                                     <Box position="relative">
