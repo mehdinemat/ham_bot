@@ -148,7 +148,7 @@ const Main = () => {
   const withoutHijab = hijabData['بی حجاب'] || 0;
   const partialHijab = hijabData['حجاب ناقص'] || 0;
 
-  const percent = (num, base) => ((num / base) * 100).toFixed(1);
+  const percent = (num, base) => (((num / base) * 100) || 0).toFixed(1);
 
   function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes }) {
     const bg = useColorModeValue('gray.50', 'gray.800');
@@ -180,9 +180,14 @@ const Main = () => {
             {label}
           </StatLabel>
 
-          <StatNumber fontSize="4xl" color="gray.900">
-            {up_stream_per_minutes ? (value / up_stream_per_minutes).toFixed(2) : value?.toLocaleString()}
-          </StatNumber>
+          {up_stream_per_minutes != undefined ? <StatNumber fontSize="4xl" color="gray.900">
+            {up_stream_per_minutes != 0 ? (value / up_stream_per_minutes).toFixed(2) : 0}
+          </StatNumber> :
+            <StatNumber fontSize="4xl" color="gray.900">
+              {value?.toLocaleString()}
+            </StatNumber>
+
+          }
 
           {helpText && (
             <StatHelpText fontSize="sm" color="gray.500" mt={1}>
