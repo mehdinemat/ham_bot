@@ -173,7 +173,6 @@ const Main = () => {
 
               <TabPanels>
                 <TabPanel p={0}>
-
                   {
                     <VStack w={'100%'} justifyContent={'start'}>
                       {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
@@ -223,7 +222,6 @@ const Main = () => {
                       </Grid>
                     </VStack>
                   }
-
                   <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'20px'}>
                     <Pagination currentPage={filters?.page}
                       totalPages={Math.ceil(dataCameraStream?.total) / 3}

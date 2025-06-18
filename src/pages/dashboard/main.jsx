@@ -138,6 +138,7 @@ const Main = () => {
   };
 
   const total = dataChart?.total_unique_ids;
+  const up_stream_per_minutes = dataChart?.up_stream_per_minutes;
   const men = dataChart?.genders.find(g => g.gender === 'مرد')?.unique_id_count || 0;
   const womenData = dataChart?.genders.find(g => g.gender === 'زن');
   const women = womenData?.unique_id_count || 0;
@@ -149,7 +150,7 @@ const Main = () => {
 
   const percent = (num, base) => ((num / base) * 100).toFixed(1);
 
-  function StatCard({ label, value, helpText, type = 'total' }) {
+  function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes }) {
     const bg = useColorModeValue('gray.50', 'gray.800');
     const { icon, color } = config[type] || config.total;
 
@@ -180,7 +181,7 @@ const Main = () => {
           </StatLabel>
 
           <StatNumber fontSize="4xl" color="gray.900">
-            {value?.toLocaleString()}
+            {up_stream_per_minutes ? (value / up_stream_per_minutes).toFixed(2) : value?.toLocaleString()}
           </StatNumber>
 
           {helpText && (
@@ -251,6 +252,16 @@ const Main = () => {
                 <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
                 <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" />
                 <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
+              </SimpleGrid>
+            </Box>
+            <Box w={'100%'}>
+              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+                <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} />
+                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} />
+                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} />
+                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" up_stream_per_minutes={up_stream_per_minutes} />
+                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" up_stream_per_minutes={up_stream_per_minutes} />
+                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} />
               </SimpleGrid>
             </Box>
             <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
