@@ -10,9 +10,9 @@ import "slick-carousel/slick/slick-theme.css";
 import moment from 'jalali-moment';
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params';
 import { Link } from 'react-router-dom';
-import SliderComponent from '../../components/Slider'
-import SliderF from '../../components/SliderF'
-import SliderShahrood from '../../components/SliderShahrood'
+import SliderComponent from '../Slider'
+import SliderF from '../SliderF'
+import SliderShahrood from '../SliderShahrood'
 import useSWRMutation from 'swr/mutation';
 import { BASE_URL } from '../../api';
 import axios from 'axios';
