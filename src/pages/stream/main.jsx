@@ -510,6 +510,9 @@ const Main = () => {
                             <Text fontSize="sm" color="gray.600">
                               {item?.name_2}
                             </Text>
+                            <Text fontSize="sm" color="gray.600">
+                              {item?.id ? `(${item?.id})` : ''}
+                            </Text>
                           </HStack>
                         </VStack>
                       </HStack>
