@@ -15,7 +15,7 @@ const Archive = () => {
   const [windowSize, setWindowSize] = useState('')
   const { isOpen, onOpen, onClose } = useDisclosure()
 
-  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}` , null , {refreshInterval:2000})
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`, null, { refreshInterval: 2000 })
 
 
   const [filters, setFilters] = useQueryParams({
@@ -75,7 +75,7 @@ const Archive = () => {
             <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} upload={true} mutate={mutateArchive} />
 
             {isLoadingArchive
-              ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+              ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : parseInt(windowSize) > 900 ? 3 : parseInt(windowSize) > 700 ? 2 : 1 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
                 {
                   Array(6).fill().map((item) => (
                     <GridItem>

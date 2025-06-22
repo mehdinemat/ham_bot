@@ -191,7 +191,7 @@ const Main = () => {
                                       <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
                                         <ScoreCircles score={item?._source?.best_match?.conf} />
                                       </Tooltip>
-                                      <Text fontSize={'xs'}>{item?._source?.best_match?.conf}</Text>
+                                      <Text fontSize={'xs'}>{item?._source?.best_match?.conf?.toFixed(5)}</Text>
                                     </VStack>
                                   </HStack>
                                 </CardHeader>
@@ -509,6 +509,9 @@ const Main = () => {
                             <Icon as={MdOutlineVideoCameraFront} color="gray.600" />
                             <Text fontSize="sm" color="gray.600">
                               {item?.name_2}
+                            </Text>
+                            <Text fontSize="sm" color="gray.600">
+                              {item?.id ? `(${item?.id})` : ''}
                             </Text>
                           </HStack>
                         </VStack>

@@ -2,7 +2,7 @@ import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Inp
 import { color } from 'framer-motion'
 import React from 'react'
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
-import { DebouncedInput } from '../../components/base/input'
+import { DebouncedInput } from '../base/input'
 import { IoRefresh } from "react-icons/io5";
 import useSWR from 'swr'
 
