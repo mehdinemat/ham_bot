@@ -166,25 +166,25 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
 
               <HStack justify="center" spacing={4} mt={4}>
                 <Image
-                  src={getConfig()?.CDN_BASE_URL + item.frame_url}
+                  src={item.frame_url.startsWith("http") ? item.frame_url : getConfig()?.CDN_BASE_URL + item.frame_url}
                   alt="Frame"
                   boxSize="150px"
                   objectFit="cover"
                   borderRadius="md"
                   onClick={e => {
-                    setImageSelected(getConfig()?.CDN_BASE_URL + item.frame_url)
+                    setImageSelected(item.frame_url.startsWith("http") ? item.frame_url : getConfig()?.CDN_BASE_URL + item.frame_url)
                     onOpenImage()
                   }}
                   cursor={'pointer'}
                 />
                 <Image
-                  src={getConfig()?.CDN_BASE_URL + item.face_url}
+                  src={item.face_url?.startsWith("http") ? item.face_url : getConfig()?.CDN_BASE_URL + item.face_url}
                   alt="Face"
                   boxSize="70px"
                   objectFit="cover"
                   borderRadius="md"
                   onClick={e => {
-                    setImageSelected(getConfig()?.CDN_BASE_URL + item.face_url)
+                    setImageSelected(item.face_url?.startsWith("http") ? item.face_url : getConfig()?.CDN_BASE_URL + item.face_url)
                     onOpenImageSm()
                   }
                   }
