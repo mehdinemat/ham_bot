@@ -346,7 +346,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           onOpen()
         }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
       </Box>}
-      {(type == 'archive' || type == 'tagged') && <VStack w={'100%'} px={4} h={'auto'} justifyContent={'space-between'}>
+      {(type == 'archive' || type == 'tagged') && <VStack w={'100%'} p={4} h={'auto'} justifyContent={'space-between'}>
         <VStack w={'100%'}>
           <VStack w={'100%'}>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
