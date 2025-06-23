@@ -45,34 +45,6 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
   const { isOpen: isOpenImageModal, onOpen: onOpenImageModal, onClose: onCloseImageModal } = useDisclosure()
   const { isOpen: isOpenCoordinate, onOpen: onOpenCoordinate, onClose: onCloseCoordinate } = useDisclosure()
 
-  const settings = {
-
-    infinite: false,
-    speed: 500,
-    slidesToShow: 2,
-    slidesToScroll: 1,
-    centerMode: false,
-    centerPadding: window.innerWidth > 1500 ? window.innerWidth > 1650 ? window.innerWidth > 1750 ? window.innerWidth > 1850 ? window.innerWidth > 1950 ? window.innerWidth > 2050 ? '230px' : '220px' : '200' : '180px' : '160px' : '140' : window.innerWidth > 1400 ? '110px' : window.innerWidth > 1300 ? '100px' : window.innerWidth > 1200 ? '90px' : window.innerWidth > 1100 ? '80px' : window.innerWidth > 1000 ? '65px' : window.innerWidth > 900 ? '55px' : window.innerWidth > 800 ? '40px' : window.innerWidth > 700 ? '30px' : '120px',
-    focusOnSelect: true,
-    arrows: true,
-    variableWidth: false,
-    rtl: true,
-  };
-
-
-  const settingsVid = {
-
-    infinite: false,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    centerMode: false,
-    centerPadding: '40px',   // Adjusts the space around the centered item
-    focusOnSelect: true,
-    arrows: false,
-    variableWidth: false,
-    rtl: false,
-  };
 
   useEffect(() => {
     dataPdf?.urls?.map((item) => (

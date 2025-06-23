@@ -204,7 +204,7 @@ const Main = () => {
                                       cursor="pointer"
                                       boxSize="100px"
                                       src={item?._source?.face_url?.startsWith('http') ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url}
-                                      onClick={() => handleImageClick(item?._source?.face_url?.startsWith('http') ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url)}
+                                      onClick={() => handleImageClick(item?._source?.body_url)}
                                     />
                                     <Box position="relative">
                                       <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px" cursor="pointer" borderRadius="md" />
