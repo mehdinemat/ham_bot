@@ -118,7 +118,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.kind == '0' ? 'ثابت' : 'مردمی'}</Text>
                   </VStack>
-                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'}>
+                  <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} height={'100%'}>
                     <Text
                       w="70px"
                       fontSize="xs"

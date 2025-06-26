@@ -235,7 +235,6 @@ const Main = () => {
                                   <VStack align="start" spacing={2} mb={4} >
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text fontWeight="bold">ویژگی‌های فردی</Text>
-
                                     </HStack>
                                     <Divider />
 
