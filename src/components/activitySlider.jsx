@@ -88,7 +88,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     >
                       شناسه یکتایی
                     </Text>
-                    <Text fontSize="xs" mr={'10px'}>{item?.temp_unique_id}</Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?.temp_unique_id?.slice(0, 15)}</Text>
                   </VStack>
                   <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderRightRadius={'5px'}>
                     <Text

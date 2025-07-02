@@ -304,11 +304,11 @@ const Main = () => {
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id}</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id?.slice(0 , 15)}</Text>
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_similar_to}</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_similar_to?.slice(0 , 15)}</Text>
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>درصد یکتایی:</Text>
