@@ -8,7 +8,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import moment from 'jalali-moment';
-import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params';
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import { Link } from 'react-router-dom';
 import SliderComponent from '../Slider'
 import SliderF from '../SliderF'
@@ -122,7 +122,6 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
                 <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
                 <VStack w={'100%'} alignItems={'start'}>
-                  {/* <Text color={'white'} fontSize={'xs'}>زمان:</Text> */}
                   <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                 </VStack>
                 <HStack>
@@ -159,7 +158,6 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
                   <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
                   <VStack w={'100%'} alignItems={'start'}>
-                    {/* <Text color={'white'} fontSize={'xs'}>زمان:</Text> */}
                     <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                   </VStack>
                   <HStack>
@@ -247,10 +245,10 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   <Image
                     border={'1px'}
                     borderColor={'gray'}
-                    w={'100%'}
+                    // w={'100%'}
                     h={'100%'}
                     fit={'cover'}
-                    src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
+                    src={item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url}
                     alt='Green double couch with wooden legs'
                     borderRadius='md'
                   />
@@ -273,7 +271,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
               </GridItem>}
 
-            </Grid>}
+            </Grid>
+            }
 
       </CardBody>
       {
@@ -340,6 +339,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
             </VStack>
             <VStack w={'100%'} alignItems={'start'}>
+
               <Text fontWeight={'bold'}>جنسیت:</Text>
               <RadioGroup as={VStack} value={item?.edited_gender} onChange={e => {
                 handleAddTag({ edited_gender: e, id: item?.id })
