@@ -118,8 +118,6 @@ const Main = () => {
     }));
   };
 
-
-
   useEffect(() => {
     setTimeout(() => {
       setFilters({ camera_selected: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
