@@ -55,18 +55,20 @@ const Main = () => {
     is_streaming: withDefault(ArrayParam, [1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
+    status: withDefault(StringParam, ''),
+    online: withDefault(StringParam, '')
   });
 
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: !flag ? 1000 : false })
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}`, null, {
+  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
     }, refreshInterval: false, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}`)
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`)
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -304,11 +306,11 @@ const Main = () => {
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id?.slice(0 , 15)}</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id?.slice(0, 15)}</Text>
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_similar_to?.slice(0 , 15)}</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_similar_to?.slice(0, 15)}</Text>
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>درصد یکتایی:</Text>

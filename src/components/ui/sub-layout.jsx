@@ -25,6 +25,8 @@ const SubLayout = ({ dataGroup }) => {
     is_streaming: withDefault(ArrayParam, [1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
+    status: withDefault(StringParam, ''),
+    online: withDefault(StringParam, '')
   })
 
 
@@ -72,13 +74,51 @@ const SubLayout = ({ dataGroup }) => {
                 <Text mt={'10px'}>وضعیت:</Text>
                 <CheckboxGroup value={'1'} >
                   <Stack spacing={3} direction="column">
-                    <Checkbox value={'1'}>
+                    <Checkbox isChecked={filters?.status == 'true'} onChange={e => {
+                      if (e.target.checked) {
+                        setFilters({ status: 'true' })
+                      } else {
+                        setFilters({ status: '' })
+                      }
+                    }}>
+                      فعال
+                    </Checkbox>
+                  </Stack>
+                  <Stack spacing={3} direction="column">
+                    <Checkbox isChecked={filters?.status == 'false'} onChange={e => {
+                      if (e.target.checked) {
+                        setFilters({ status: 'false' })
+                      } else {
+                        setFilters({ status: '' })
+                      }
+                    }}>
+                      غیرفعال
+                    </Checkbox>
+                  </Stack>
+                </CheckboxGroup>
+
+                <Text mt={'10px'}>وضعیت برخط بودن:</Text>
+                <CheckboxGroup value={'1'} >
+                  <Stack spacing={3} direction="column">
+                    <Checkbox isChecked={filters?.online == 'true'} onChange={e => {
+                      if (e.target.checked) {
+                        setFilters({ online: 'true' })
+                      } else {
+                        setFilters({ online: '' })
+                      }
+                    }}>
                       آنلاین
                     </Checkbox>
                   </Stack>
                   <Stack spacing={3} direction="column">
-                    <Checkbox value={'0'}>
-                      خاموش
+                    <Checkbox isChecked={filters?.online == 'false'} onChange={e => {
+                      if (e.target.checked) {
+                        setFilters({ online: 'false' })
+                      } else {
+                        setFilters({ online: '' })
+                      }
+                    }}>
+                      آفلاین
                     </Checkbox>
                   </Stack>
                 </CheckboxGroup>

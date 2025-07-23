@@ -21,7 +21,8 @@ const SubFrame = () => {
     rokn: withDefault(BooleanParam, false),
     national_number: withDefault(StringParam, ''),
     city: withDefault(StringParam, ''),
-    kind: withDefault(StringParam, 'online')
+    kind: withDefault(StringParam, 'online'),
+    online: withDefault(StringParam, 'true'),
   })
 
   return (
