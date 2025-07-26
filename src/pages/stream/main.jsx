@@ -426,9 +426,13 @@ const Main = () => {
                         <Player src={item?.hls_url} width="100%" />
                       </Box>
                       <VStack align="start" spacing={2} px={2} pb={2}>
-                        <Text fontWeight="bold" fontSize="lg" color="gray.800">
-                          {item?.name_1}
-                        </Text>
+                        <HStack>
+                          <Text fontWeight="bold" fontSize="lg" color="gray.800">
+                            {item?.name_1}
+                          </Text>
+                          <Text fontWeight={'bold'}>{item?.accessory_type ? `- ${item?.accessory_type}` : ''}</Text>
+
+                        </HStack>
                         <Text color="gray.600" fontSize="md" noOfLines={1}>
                           {item?.name_2}
                         </Text>

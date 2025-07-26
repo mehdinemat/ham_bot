@@ -250,12 +250,17 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
         </Box>
         <VStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} p={2} height={'100%'} >
           <VStack align="start" spacing={2} px={2} pb={2} height={'100%'}>
-            <Text fontWeight="bold" fontSize="lg" color="gray.800">
-              {item?.name_1}
-            </Text>
+            <HStack>
+              <Text fontWeight="bold" fontSize="lg" color="gray.800">
+                {item?.name_1}
+              </Text>
+              <Text fontWeight={'bold'}>{item?.accessory_type ? `- ${item?.accessory_type}` : ''}</Text>
+
+            </HStack>
             <Text color="gray.600" fontSize="md" noOfLines={1}>
               {item?.name_2}
             </Text>
+
             <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
               <MdLocationOn />
               <Text>
