@@ -169,7 +169,7 @@ const Main = () => {
     <MainLayout>
 
       <Grid templateColumns='repeat(15, 1fr)' w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'} overflow={'hidden'}>
-        <HStack as={GridItem} colSpan={12} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+        <HStack as={GridItem} colSpan={12} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'95vh'} overflowY={'auto'} overflowX={'hidden'}>
           <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
           <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
@@ -212,6 +212,7 @@ const Main = () => {
                           borderRadius="15px"
                           boxShadow="sm"
                           w={'100%'}
+                          mt={'20px'}
                         >
                           <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' main={true} />
                         </Box>
@@ -229,7 +230,7 @@ const Main = () => {
                       </Grid>
                     </VStack>
                   }
-                  <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'20px'}>
+                  <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'5px'}>
                     <Pagination currentPage={filters?.page}
                       totalPages={Math.ceil(dataCameraStream?.total) / 3}
                       onPageChange={handleEntezamiPageChange}
@@ -258,7 +259,7 @@ const Main = () => {
           p={4}
           borderRadius="15px"
           borderColor={'gray.300'}
-          height={'95%'}
+          height={'100%'}
         >
           <VStack w="100%" spacing={2} align="stretch" height={'100vh'}
             overflowY="auto" pb={'60px'}

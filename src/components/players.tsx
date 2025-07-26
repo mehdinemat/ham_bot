@@ -9,6 +9,7 @@ import {
   Spinner,
   IconButton,
   VStack,
+  AspectRatio,
 } from '@chakra-ui/react';
 import { FiCameraOff } from "react-icons/fi";
 import { IoIosRefresh } from "react-icons/io";
@@ -65,71 +66,73 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
   };
 
   return (
-    <Box width={width} height="100%" position="relative">
-      {hasError ? (
-        <Center
-          w="100%"
-          h={main ? '300px':'100%'}
-          bg="gray.100"
-          border="1px solid"
-          borderColor="gray.200"
-          borderRadius="15px"
-          flexDirection="column"
-          p={4}
-        >
-          <VStack spacing={2}>
-            <Icon as={FiCameraOff} boxSize={12} color="gray.400" />
-            <Text fontSize="sm" color="gray.600">
-              جریان ویدیو در دسترس نیست
-            </Text>
-            <IconButton
-              icon={<IoIosRefresh />}
-              colorScheme="gray"
-              variant={'outline'}
-              aria-label="Refresh"
-              size="sm"
-              onClick={handleRetry}
+    <AspectRatio maxW='100%' ratio={4 / 3} >
+      <Box width={width} height="100%" position="relative" bgColor={'black'}>
+        {hasError ? (
+          <Center
+            w="100%"
+            h={main ? '300px' : '100%'}
+            bg="gray.100"
+            border="1px solid"
+            borderColor="gray.200"
+            // borderRadius="15px"
+            flexDirection="column"
+            p={4}
+          >
+            <VStack spacing={2}>
+              <Icon as={FiCameraOff} boxSize={12} color="gray.400" />
+              <Text fontSize="sm" color="gray.600">
+                جریان ویدیو در دسترس نیست
+              </Text>
+              <IconButton
+                icon={<IoIosRefresh />}
+                colorScheme="gray"
+                variant={'outline'}
+                aria-label="Refresh"
+                size="sm"
+                onClick={handleRetry}
+              />
+            </VStack>
+          </Center>
+        ) : (
+          <>
+            {loading && (
+              <Center
+                position="absolute"
+                top="0"
+                left="0"
+                right="0"
+                bottom="0"
+                bg="rgba(255,255,255,0.7)"
+                zIndex="1"
+                // borderRadius="15px"
+                borderBottomRadius={0}
+              >
+                <Spinner size="xl" color="blue.500" />
+              </Center>
+            )}
+            <ReactHlsPlayer
+              key={retryKey} // 🔁 remounts player on retry
+              playerRef={videoRef}
+              playsInline
+              controls
+              src={src}
+              width="100%"
+              height="100%"
+              muted
+              autoPlay
+              onPlay={() => play(src, videoRef)}
+              style={{
+                objectFit: 'cover',
+                // borderRadius: '15px',
+                borderBottomRightRadius: '0',
+                borderBottomLeftRadius: '0',
+              }}
             />
-          </VStack>
-        </Center>
-      ) : (
-        <>
-          {loading && (
-            <Center
-              position="absolute"
-              top="0"
-              left="0"
-              right="0"
-              bottom="0"
-              bg="rgba(255,255,255,0.7)"
-              zIndex="1"
-              borderRadius="15px"
-              borderBottomRadius={0}
-            >
-              <Spinner size="xl" color="blue.500" />
-            </Center>
-          )}
-          <ReactHlsPlayer
-            key={retryKey} // 🔁 remounts player on retry
-            playerRef={videoRef}
-            playsInline
-            controls
-            src={src}
-            width="100%"
-            height="100%"
-            muted
-            autoPlay
-            onPlay={() => play(src, videoRef)}
-            style={{
-              objectFit: 'cover',
-              borderRadius: '15px',
-              borderBottomRightRadius: '0',
-              borderBottomLeftRadius: '0',
-            }}
-          />
-        </>
-      )}
-    </Box>
+          </>
+        )}
+      </Box>
+    </AspectRatio>
   );
 }
 

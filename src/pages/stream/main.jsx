@@ -118,13 +118,10 @@ const Main = () => {
     }));
   };
 
-    // useEffect(() => {
-    //   setTimeout(() => {
-    //     setFilters({ camera_selected: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
 
-    //   }, 1000)
-
-    // }, [filters])
+  // useEffect(() => {
+  //   setFilters({ camera_selected: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
+  // }, [filters?.online, filters?.status, filters?.kind])
 
   const borderColor = useColorModeValue('gray.200', 'gray.600');
 
