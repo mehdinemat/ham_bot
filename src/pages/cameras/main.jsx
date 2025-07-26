@@ -153,7 +153,7 @@ const Main = () => {
   }, [filters?.search])
 
   useEffect(() => {
-    setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id })
+    // setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id })
 
   }, [filters])
 
