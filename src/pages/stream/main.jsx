@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack } from '@chakra-ui/react';
+import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack } from '@chakra-ui/react';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -66,9 +66,9 @@ const Main = () => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
-    }, refreshInterval: false, revalidateIfStale: false, revalidateOnFocus: false
+    }, refreshInterval: 2000, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`)
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { refreshInterval: 2000 })
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -446,6 +446,12 @@ const Main = () => {
                           <Text>
                             {item?.province}، {item?.city}
                           </Text>
+                        </HStack>
+                        <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
+                          <Text>وضعیت استریم:</Text>
+                          <Badge colorScheme='yellow'>
+                            {item?.stream_manager_status == 'running' ? 'درحال اجرا' : item?.stream_manager_status}
+                          </Badge>
                         </HStack>
                       </VStack>
                     </VStack>
