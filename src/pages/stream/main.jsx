@@ -430,7 +430,12 @@ const Main = () => {
                           <Text fontWeight="bold" fontSize="lg" color="gray.800">
                             {item?.name_1}
                           </Text>
-                          <Text fontWeight={'bold'}>{item?.accessory_type ? `- ${item?.accessory_type}` : ''}</Text>
+                          <Text fontWeight={'bold'}>{item?.accessory_type ? `- ` : ''}</Text>
+                          {item?.accessory_type && <Box
+                            dangerouslySetInnerHTML={{
+                              __html: item?.accessory_icon.replace(/width="[^"]*"/, `width="20px"`)
+                                .replace(/height="[^"]*"/, `height="20px"`)
+                            }} />}
 
                         </HStack>
                         <Text color="gray.600" fontSize="md" noOfLines={1}>
