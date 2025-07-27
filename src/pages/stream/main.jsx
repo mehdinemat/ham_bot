@@ -431,7 +431,6 @@ const Main = () => {
                             {item?.name_1}
                           </Text>
                           <Text fontWeight={'bold'}>{item?.accessory_type ? `- ${item?.accessory_type}` : ''}</Text>
-
                         </HStack>
                         <Text color="gray.600" fontSize="md" noOfLines={1}>
                           {item?.name_2}
