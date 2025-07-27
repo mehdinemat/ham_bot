@@ -30,6 +30,7 @@ import SubLayout from '../../components/ui/sub-layout';
 import NoFaceRecognition from '../../components/ui/NoFaceRecognition'
 import { Resizable } from 're-resizable';
 import SafeImage from '../../components/utils/SafeImage'
+import { useLocation } from 'react-router-dom';
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
 
@@ -41,6 +42,9 @@ const Main = () => {
   const [isImageLoaded, setIsImageLoaded] = useState(false); // Track image loading state
   const [rotations, setRotations] = useState({});
   const [flag, setFlag] = useBoolean()
+  const [mounted, setMounted] = useState(false)
+  const [isStreaming, setStreaming] = useState(false)
+  const [kind, setKind] = useState(false)
 
   const { onOpen: onOpenFilter, isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
 
@@ -73,6 +77,15 @@ const Main = () => {
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
+
+  const location = useLocation();
+
+
+  useEffect(() => {
+    setMounted(false)
+    setStreaming(false)
+    setKind(false)
+  }, [location.pathname])
 
 
   const handleImageClick = (src) => {
@@ -128,7 +141,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} sidebar={<SubLayout dataGroup={dataGroup} />} />
+      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} />} />
 
       <HStack backgroundColor={'#f1f5f9'} height={'100vh'}>
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingTop={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>
@@ -431,7 +444,7 @@ const Main = () => {
                             {item?.name_1}
                           </Text>
                           <Text fontWeight={'bold'}>{item?.accessory_type ? `- ` : ''}</Text>
-                          {item?.kind == "1" ? item?.accessory_icon ? <Box
+                          {(item?.kind == "1" || item?.kind == "2") ? item?.accessory_icon ? <Box
                             dangerouslySetInnerHTML={{
                               __html: item?.accessory_icon.replace(/width="[^"]*"/, `width="20px"`)
                                 .replace(/height="[^"]*"/, `height="20px"`)

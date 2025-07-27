@@ -255,7 +255,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 {item?.name_1}
               </Text>
               <Text fontWeight={'bold'}>{item?.accessory_type ? `- ` : ''}</Text>
-              {item?.kind == "1" ? item?.accessory_icon ? <Box
+              {(item?.kind == "1" || item?.kind == "2") ? item?.accessory_icon ? <Box
                 dangerouslySetInnerHTML={{
                   __html: item?.accessory_icon.replace(/width="[^"]*"/, `width="20px"`)
                     .replace(/height="[^"]*"/, `height="20px"`)

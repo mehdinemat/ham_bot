@@ -1,12 +1,14 @@
-import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Checkbox, RadioGroup, Radio, CheckboxGroup, Stack, Select } from '@chakra-ui/react'
+import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Checkbox, RadioGroup, Radio, CheckboxGroup, Stack, Select, Tooltip } from '@chakra-ui/react'
 import { color } from 'framer-motion'
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import { DebouncedInput } from '../base/input'
 import { IoRefresh } from "react-icons/io5";
 import useSWR from 'swr'
+import { IoFlashOutline } from "react-icons/io5";
+import { useLocation } from 'react-router-dom'
 
-const SubLayout = ({ dataGroup }) => {
+const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming }) => {
 
 
 
@@ -28,8 +30,14 @@ const SubLayout = ({ dataGroup }) => {
     status: withDefault(StringParam, ''),
     online: withDefault(StringParam, '')
   })
+  const location = useLocation();
 
 
+  useEffect(() => {
+    setMounted(false)
+    setStreaming(false)
+    setKind(false)
+  }, [location.pathname])
 
   const handleChange = (selected) => {
     setFilters({ kind: selected });
@@ -41,6 +49,77 @@ const SubLayout = ({ dataGroup }) => {
     setFilters({ camera_type: selected });
   };
 
+  useEffect(() => {
+    console.log(mounted)
+    if (!mounted) {
+      setMounted(true)
+      return;
+    }
+    if (filters) {
+      const { online } = filters;
+
+      const filtersToSave = {
+        ...JSON.parse(localStorage.getItem("myFilters")),
+        online
+      };
+
+      localStorage.setItem("myFilters", JSON.stringify(filtersToSave));
+    }
+  }, [filters?.online]);
+
+  useEffect(() => {
+    if (!kind) {
+      setKind(true)
+      return;
+    }
+    if (filters) {
+      const { kind } = filters;
+
+      const filtersToSave = {
+        ...JSON.parse(localStorage.getItem("myFilters")),
+        kind,
+      };
+
+      localStorage.setItem("myFilters", JSON.stringify(filtersToSave));
+    }
+  }, [JSON.stringify(filters?.kind)]);
+
+  useEffect(() => {
+    console.log(isStreaming)
+    if (!isStreaming) {
+      setStreaming(true)
+      return;
+    }
+    if (filters) {
+      const { is_streaming } = filters;
+
+      const filtersToSave = {
+        ...JSON.parse(localStorage.getItem("myFilters")),
+        is_streaming,
+      };
+
+      localStorage.setItem("myFilters", JSON.stringify(filtersToSave));
+    }
+  }, [JSON.stringify(filters?.is_streaming)]);
+
+  const handleSetFilter = () => {
+    const stored = localStorage.getItem("myFilters");
+    if (stored) {
+      const parsedFilters = JSON.parse(stored);
+
+      // Apply only the expected keys
+      const newFilters = {
+        is_streaming: parsedFilters.is_streaming ?? null,
+        kind: parsedFilters.kind ?? null,
+        online: parsedFilters.online ?? null,
+      };
+
+      setFilters(prev => ({
+        ...prev,
+        ...newFilters,
+      }));
+    }
+  };
   return (
     <VStack w={'100%'} gap={'20px'}>
       <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
@@ -53,7 +132,10 @@ const SubLayout = ({ dataGroup }) => {
         <TabPanels >
           <TabPanel>
             <VStack>
-              <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
+              <HStack w={'100%'} justifyContent={'space-between'} >
+                <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
+               <Tooltip label='فیلتر سریع'> <IconButton icon={<IoFlashOutline />} onClick={e => handleSetFilter()} /></Tooltip>
+              </HStack>
 
               <VStack w={'100%'} alignItems={'start'}>
 
@@ -71,31 +153,6 @@ const SubLayout = ({ dataGroup }) => {
                   </Stack>
                 </CheckboxGroup>
 
-                <Text mt={'10px'}>وضعیت:</Text>
-                <CheckboxGroup value={'1'} >
-                  <Stack spacing={3} direction="column">
-                    <Checkbox isChecked={filters?.status == 'true'} onChange={e => {
-                      if (e.target.checked) {
-                        setFilters({ status: 'true' })
-                      } else {
-                        setFilters({ status: '' })
-                      }
-                    }}>
-                      فعال
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox isChecked={filters?.status == 'false'} onChange={e => {
-                      if (e.target.checked) {
-                        setFilters({ status: 'false' })
-                      } else {
-                        setFilters({ status: '' })
-                      }
-                    }}>
-                      غیرفعال
-                    </Checkbox>
-                  </Stack>
-                </CheckboxGroup>
 
                 <Text mt={'10px'}>وضعیت برخط بودن:</Text>
                 <CheckboxGroup value={'1'} >
