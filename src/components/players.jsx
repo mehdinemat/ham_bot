@@ -75,9 +75,7 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
             bg="gray.100"
             border="1px solid"
             borderColor="gray.200"
-            // borderRadius="15px"
             flexDirection="column"
-
             p={4}
           >
             <VStack spacing={2}>
@@ -106,14 +104,13 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
                 bottom="0"
                 bg="rgba(255,255,255,0.7)"
                 zIndex="1"
-                // borderRadius="15px"
                 borderBottomRadius={0}
               >
                 <Spinner size="xl" color="blue.500" />
               </Center>
             )}
             <ReactHlsPlayer
-              key={retryKey} // 🔁 remounts player on retry
+              key={retryKey}
               playerRef={videoRef}
               playsInline
               controls
@@ -125,7 +122,6 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
               onPlay={() => play(src, videoRef)}
               style={{
                 objectFit: 'cover',
-                // borderRadius: '15px',
                 borderBottomRightRadius: '0',
                 borderBottomLeftRadius: '0',
               }}

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
-import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline } from "react-icons/io5";
+import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline, IoRepeat, IoRefresh } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
 import { IoMdLocate } from "react-icons/io";
 import { Link } from 'react-router-dom';
@@ -21,6 +21,8 @@ import { FaDisplay } from "react-icons/fa6";
 import _, { replace } from 'lodash';
 import { getConfig } from '../../config';
 import { MdLocationOn } from 'react-icons/md';
+import MapWithAccordion from '../ui/MapWithAccordion';
+import useSWRMutation from 'swr/mutation';
 
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) =>
@@ -63,13 +65,25 @@ const updateRequest = async (url, { arg: { id, ...data } }) => {
     },
   });
 };
+const getFetcher = async (url, { arg: { stream_id, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  return api.get(url + `?stream_id=${stream_id}`, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker'),
+    },
+  });
+};
 
 const processDic = {
-  "pending": ["در حال انتظار", 'yellow'],
-  "processing": ["در حال پردازش", 'yellow'],
-  "completed": ["تکمیل شده", 'green'],
-  "failed": ["ناموفق", 'red'],
+  "preparing": ["در حال پردازش", 'yellow'],
+  "stopped": ["متوقف شده", 'red'],
+  "stopping": ["درحال توقف", 'orange'],
+  "starting": ["در حال اجرا شدن", 'green'],
+  "running": ["درحال اجرا", 'green'],
+  "failed": ["خطا", 'red'],
 }
+
 
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
@@ -88,6 +102,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       })
     },
   })
+
+  const { trigger: triggerRestart } = useSWRMutation(`/v2/stream/restart_stream`, getFetcher)
 
   const { trigger: triggerCameraUpdate, isLoading: isLoadingUpdate } = useMutation('/v2/stream/', updateRequest, {
     onSuccess: () => {
@@ -162,12 +178,15 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   }
 
 
+  const { isOpen: isOpenMap, onOpen: onOpenMap, onClose: onCloseMap } = useDisclosure()
 
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+
+  const [coordinate, setCoordinate] = useState({ lat: 50.861383, lng: 34.619640 })
 
   const [rotate, setRotate] = useState(item?.device_info?.rotate)
 
@@ -227,6 +246,14 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
     }
   }
 
+  const handleOpenMap = (lat, lng) => {
+    setCoordinate({ lat: lat, lng: lng })
+    onOpenMap()
+  }
+  const handleClickRefresh = (id) => {
+    triggerRestart({ stream_id: id })
+  }
+
   return (
     <VStack
       spacing={3}
@@ -283,7 +310,10 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             </Text>
 
             <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
-              <MdLocationOn />
+              <Tooltip label='نمایش مختصات'>
+                <IconButton icon={<MdLocationOn />} onClick={e => handleOpenMap(item?.lat || 50.861383, item?.lng || 34.619640)} />
+              </Tooltip>
+
               <Text>
                 {item?.province}، {item?.city}
               </Text>
@@ -293,11 +323,18 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               <Badge colorScheme='yellow'>
                 {item?.stream_manager_status == 'running' ? 'درحال اجرا' : item?.stream_manager_status}
               </Badge>
+              <IconButton icon={<IoRefresh />} onClick={e => handleClickRefresh(item?.id)} variant={'ghost'} />
             </HStack>
             {item?.stream_manager_node && <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
-              <Text>node:</Text>
+              <Text>سرور:</Text>
               <Badge colorScheme='yellow'>
                 {item?.stream_manager_node}
+              </Badge>
+            </HStack>}
+            {item?.stream_manager_node && <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
+              <Text>شناسه:</Text>
+              <Badge colorScheme='yellow'>
+                {item?.id}
               </Badge>
             </HStack>}
           </VStack>
@@ -434,6 +471,20 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           <Text textColor={'black'} fontSize={'xs'} pr={'10px'}>{item?.phone_number + ' | ' + item?.camera_id}</Text>
         </VStack>
       </VStack>}
+
+
+      <Modal isOpen={isOpenMap} onClose={onCloseMap} >
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody zIndex={99999999}>
+
+            {coordinate && <MapWithAccordion clickedPosition={coordinate} />}
+
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+
     </VStack>
   )
 }

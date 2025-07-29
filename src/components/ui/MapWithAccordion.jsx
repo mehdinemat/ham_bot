@@ -21,11 +21,13 @@ import L from "leaflet";
 import iconUrl from "leaflet/dist/images/marker-icon.png";
 import iconShadow from "leaflet/dist/images/marker-shadow.png";
 
-let DefaultIcon = L.icon({
-  iconUrl,
-  shadowUrl: iconShadow,
+const customIcon = L.icon({
+  iconUrl: '/dotonline.png', // If it's in /public
+  iconSize: [30, 30], // adjust size as needed
+  iconAnchor: [15, 40], // point of the icon which will correspond to marker's location
+  popupAnchor: [0, -40], // point from which the popup should open relative to the iconAnchor
 });
-L.Marker.prototype.options.icon = DefaultIcon;
+L.Marker.prototype.options.icon = customIcon;
 
 
 const ClickHandler = ({ onClick }) => {

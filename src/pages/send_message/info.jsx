@@ -133,7 +133,7 @@ const Info = () => {
                           <Td textColor={'black'}>{item?.address}</Td>
                           <Td textColor={'black'}>پیامک کشف حجاب</Td>
                           <Td textColor={'black'}>{item?.work_address}</Td>
-                          <Td textColor={'black'}>true</Td>
+                          <Td textColor={'black'}>دارد</Td>
                         </Tr>
                       ))}
                     </Tbody>

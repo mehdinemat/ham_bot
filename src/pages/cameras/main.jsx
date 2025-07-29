@@ -205,7 +205,6 @@ const Main = () => {
                         minWidth={320}
                         style={{
                           borderBottom: '3px double #CBD5E0',
-                          zIndex: '9999'
                         }}
 
                         enable={{
@@ -236,7 +235,8 @@ const Main = () => {
                         gap={2}
                         px={2}
                         w="100%"
-                      >                        {
+                      >
+                        {
                           dataCameraStream?.data?.map((item, index) => (
                             <CameraCard type={'entezami'} item={item} mutate={mutate} />
                           ))
