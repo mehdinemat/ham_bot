@@ -34,6 +34,16 @@ import { useLocation } from 'react-router-dom';
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
 
+const processDic = {
+  "preparing": ["در حال پردازش", 'yellow'],
+  "stopped": ["متوقف شده", 'red'],
+  "stopping": ["درحال توقف", 'orange'],
+  "starting": ["در حال اجرا شدن", 'green'],
+  "running": ["درحال اجرا", 'green'],
+  "failed": ["خطا", 'red'],
+}
+
+
 
 const Main = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -479,7 +489,7 @@ const Main = () => {
                         <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
                           <Text>وضعیت استریم:</Text>
                           <Badge colorScheme='yellow'>
-                            {item?.stream_manager_status == 'running' ? 'درحال اجرا' : item?.stream_manager_status}
+                            {processDic?.[item?.stream_manager_status]?.[0]}
                           </Badge>
                         </HStack>
                       </VStack>

@@ -76,6 +76,13 @@ const getFetcher = async (url, { arg: { stream_id, ...data } }) => {
 };
 
 const processDic = {
+  "pending": ["در حال انتظار", 'yellow'],
+  "processing": ["در حال پردازش", 'yellow'],
+  "completed": ["تکمیل شده", 'green'],
+  "failed": ["ناموفق", 'red'],
+}
+
+const processDic2 = {
   "preparing": ["در حال پردازش", 'yellow'],
   "stopped": ["متوقف شده", 'red'],
   "stopping": ["درحال توقف", 'orange'],
@@ -83,7 +90,6 @@ const processDic = {
   "running": ["درحال اجرا", 'green'],
   "failed": ["خطا", 'red'],
 }
-
 
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
@@ -321,7 +327,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
               <Text>وضعیت استریم:</Text>
               <Badge colorScheme='yellow'>
-                {item?.stream_manager_status == 'running' ? 'درحال اجرا' : item?.stream_manager_status}
+                {
+                  processDic2?.[item?.stream_manager_status]?.[0]
+                }
               </Badge>
               <IconButton icon={<IoRefresh />} onClick={e => handleClickRefresh(item?.id)} variant={'ghost'} />
             </HStack>
