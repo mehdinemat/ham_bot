@@ -31,6 +31,7 @@ import NoFaceRecognition from '../../components/ui/NoFaceRecognition'
 import { Resizable } from 're-resizable';
 import SafeImage from '../../components/utils/SafeImage'
 import { useLocation } from 'react-router-dom';
+import MapWithAccordion from '../../components/ui/MapWithAccordion';
 
 const MotionGridItem = motion(GridItem); // تبدیل به Motion component
 
@@ -55,6 +56,8 @@ const Main = () => {
   const [mounted, setMounted] = useState(false)
   const [isStreaming, setStreaming] = useState(false)
   const [kind, setKind] = useState(false)
+  const { isOpen: isOpenMap, onOpen: onOpenMap, onClose: onCloseMap } = useDisclosure()
+  const [coordinate, setCoordinate] = useState({ lat: 50.861383, lng: 34.619640 })
 
   const { onOpen: onOpenFilter, isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
 
@@ -82,7 +85,7 @@ const Main = () => {
       }
     }, refreshInterval: 2000, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { refreshInterval: 2000 })
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { refreshInterval: false, revalidateOnFocus: false })
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -142,12 +145,16 @@ const Main = () => {
   };
 
 
-  // useEffect(() => {
-  //   setFilters({ camera_selected: dataCameraStream2?.data?.[0]?.id, number_camera: 1 })
-  // }, [dataCameraStream2?.data])
+  useEffect(() => {
+    setFilters({ camera_selected: dataCameraStream2?.data?.[0]?.id, number_camera: 1 })
+  }, [dataCameraStream2?.data])
 
   const borderColor = useColorModeValue('gray.200', 'gray.600');
 
+  const handleOpenMap = (lat, lng) => {
+    setCoordinate({ lat: lat, lng: lng })
+    onOpenMap()
+  }
 
   return (
     <MainLayout>
@@ -481,7 +488,9 @@ const Main = () => {
                           {item?.name_2}
                         </Text>
                         <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
-                          <MdLocationOn />
+                          <Tooltip label='نمایش مختصات'>
+                            <IconButton icon={<MdLocationOn />} onClick={e => handleOpenMap(item?.lat || 50.861383, item?.lng || 34.619640)} />
+                          </Tooltip>
                           <Text>
                             {item?.province}، {item?.city}
                           </Text>
@@ -584,6 +593,18 @@ const Main = () => {
           </Grid>
         </VStack>
       </HStack>
+
+      <Modal isOpen={isOpenMap} onClose={onCloseMap} >
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody zIndex={99999999}>
+
+            {coordinate && <MapWithAccordion clickedPosition={coordinate} />}
+
+          </ModalBody>
+        </ModalContent>
+      </Modal>
 
       <Modal
         isOpen={isModalOpen}
