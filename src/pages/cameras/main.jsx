@@ -97,7 +97,9 @@ const Main = () => {
 
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false, refreshInterval: 2000 })
-  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { refreshInterval: 2000, revalidateOnFocus: false })
+
+  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { refreshInterval: false, revalidateOnFocus: false })
+
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
 
@@ -167,9 +169,9 @@ const Main = () => {
 
   const location = useLocation();
 
-  // useEffect(() => {
-  //   setFilters({ selected_camera: dataCameraStream2?.data?.[0]?.id, number_camera: 1 })
-  // }, [dataCameraStream2?.data])
+  useEffect(() => {
+    setFilters({ selected_camera: dataCameraStream2?.data?.[0]?.id, number_camera: 1 })
+  }, [dataCameraStream2?.data])
 
 
 
