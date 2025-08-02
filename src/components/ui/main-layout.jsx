@@ -118,16 +118,16 @@ const MainLayout = ({ children }) => {
                     // cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'pointer' : 'not-allowed'}
                     // pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'auto' : 'none'}
                     // opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 1 : 0.4}
-                    gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
+                    gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? location.pathname == '/' && item?.link == 'cameras' ? '4px' : 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
                     <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
                       '&:hover': {
                         '.hover-icon': { color: 'black' },
                         '.hover-text': { color: 'black' }
                       },
                     }}
-                      _hover={(filters?.menu && window.innerWidth > 900) ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={(filters?.menu && window.innerWidth > 900) ? '10px' : '0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : 'none'}>
-                      <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!(filters?.menu && window.innerWidth > 900) && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
-                      <Text display={(filters?.menu && window.innerWidth > 900) ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
+                      _hover={(filters?.menu && window.innerWidth > 900) ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={(filters?.menu && window.innerWidth > 900) ? '10px' : '0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : (location?.pathname == '/' && item?.link == 'cameras') ? 'white' : 'none'}>
+                      <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : (location?.pathname == '/' && item?.link == 'cameras') ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!(filters?.menu && window.innerWidth > 900) && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
+                      <Text display={(filters?.menu && window.innerWidth > 900) ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : (location?.pathname == '/' && item?.link == 'cameras') ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
                     </HStack>
                     {
                       item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
