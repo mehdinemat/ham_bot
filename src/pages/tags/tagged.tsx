@@ -42,7 +42,7 @@ const Tagged = () => {
     })
   }, [filters])
 
-  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}&processed=true`)
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?${new URLSearchParams(params)}&status=completed`)
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
