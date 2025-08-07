@@ -25,31 +25,39 @@ import MapWithAccordion from '../ui/MapWithAccordion';
 import useSWRMutation from 'swr/mutation';
 
 
-const createConfirm = (url, { arg: { id, ...data } = {} } = {}) =>
-  axios.patch(BASE_URL + url + (id ? `?video_id=${id}` : ''), null, {
+const createConfirm = (url, { arg: { id, ...data } = {} } = {}) => {
+  const api = getApi();
+  api.patch(url + (id ? `?video_id=${id}` : ''), null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
   })
 
-const createConfirmContention = (url, { arg: { id, contention, ...data } = {} } = {}) =>
-  axios.patch(BASE_URL + url + (id ? `?video_id=${id}&is_contention=${contention}` : ''), null, {
+}
+
+const createConfirmContention = (url, { arg: { id, contention, ...data } = {} } = {}) => {
+  const api = getApi();
+  api.patch(url + (id ? `?video_id=${id}&is_contention=${contention}` : ''), null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
   })
+
+}
 
 const postRequest = (url, { arg: { media_path, sql_id, stream_id, ...data } }) => {
   // console.log(media_path, sql_id, stream_id)
-  axios.post(BASE_URL + url + `?media_path=${media_path}&sql_id=${sql_id}&stream_id=${stream_id}`, null, {
+  const api = getApi();
+  api.post(BASE_URL + url + `?media_path=${media_path}&sql_id=${sql_id}&stream_id=${stream_id}`, null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
   })
 }
 
-const deleteRequest = (url, { arg: { video_id } }) => {
-  return axios.patch(BASE_URL + url + (video_id ? `?video_id=${video_id}` : ''), null, {
+const deleteRequest = (url, { arg: { media_id } }) => {
+  const api = getApi();
+  return api.delete(url + (media_id ? `?media_id=${media_id}` : ''), {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -101,7 +109,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   const toast = useToast()
   const [key, setKey] = useState(0); // key used to force re-render
   console.log(item?.frames_labels_url)
-  const { trigger: triggerDelete, isMutating: isMutatingDelete, isLoading: isLoadingDelete } = useMutation(`/camera_backend/v2/stream/delete_video`, deleteRequest, {
+  const { trigger: triggerDelete, isMutating: isMutatingDelete, isLoading: isLoadingDelete } = useMutation(`/v2/stream/delete_media`, deleteRequest, {
     onSuccess(data, key, config) {
       toast({
         title: 'موفق.',
@@ -129,7 +137,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   })
 
 
-  const { trigger: confirmArchive, isMutating: isConfirmArchive, isLoading: isConfirmDelete } = useMutation(`/camera_backend/v2/stream/confirm_video`, createConfirm, {
+  const { trigger: confirmArchive, isMutating: isConfirmArchive, isLoading: isConfirmDelete } = useMutation(`/v2/stream/confirm_video`, createConfirm, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -140,7 +148,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       })
     }
   })
-  const { trigger: contentionArchive, isMutating: isMutatingContention, isLoading: isLoadingContention } = useMutation(`/camera_backend/v2/stream/contention_video`, createConfirmContention, {
+  const { trigger: contentionArchive, isMutating: isMutatingContention, isLoading: isLoadingContention } = useMutation(`/v2/stream/contention_video`, createConfirmContention, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -152,7 +160,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
     }
   })
 
-  const { trigger: triggerPriority, isMutating: isMutatingPriority, isLoading: isLoadingPriority } = useMutation(`/camera_backend/v2/analyze/force_video_analyze`, postRequest, {
+  const { trigger: triggerPriority, isMutating: isMutatingPriority, isLoading: isLoadingPriority } = useMutation(`/v2/analyze/force_video_analyze`, postRequest, {
     onSuccess: () => {
       toast({
         title: 'موفق.',
@@ -180,7 +188,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
     triggerPriority({ media_path: media_path, sql_id: sql_id, stream_id: stream_id })
   }
   const handleDelete = e => {
-    triggerDelete({ video_id: e })
+    triggerDelete({ media_id: e })
   }
 
   const handleContention = (e, contention) => {
