@@ -42,7 +42,7 @@ const Tagged = () => {
     })
   }, [filters])
 
-  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}&processed=true`)
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?${new URLSearchParams(params)}&status=completed`)
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
@@ -93,9 +93,9 @@ const Tagged = () => {
                   ))
                 }
               </SimpleGrid>
-              : <SimpleGrid columns={[1, 2 ]} spacing={4} w={'100%'}  >
+              : <SimpleGrid columns={[1, 2]} spacing={4} w={'100%'}  >
                 {
-                  dataArchive1?.data?.map((item , index) => (
+                  dataArchive1?.data?.map((item, index) => (
                     <CameraCard type={'tagged'} item={item} key={index + (6 * (filters?.page - 1))} />
 
                   ))

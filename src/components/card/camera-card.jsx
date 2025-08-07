@@ -84,7 +84,7 @@ const getFetcher = async (url, { arg: { stream_id, ...data } }) => {
 };
 
 const processDic = {
-  "pending": ["در حال انتظار", 'yellow'],
+  "pending": ["در صف", 'yellow'],
   "processing": ["در حال پردازش", 'yellow'],
   "completed": ["تکمیل شده", 'green'],
   "failed": ["ناموفق", 'red'],
