@@ -174,7 +174,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   w={'100%'}
                   h={'100%'}
                   fit={'fill'}
-                  src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
+                  src={item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url}
                   alt='Green double couch with wooden legs'
                   borderRadius='md'
                 />
