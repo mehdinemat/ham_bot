@@ -26,8 +26,10 @@ const Tagged = () => {
     force_analyze: withDefault(BooleanParam, false),
     sort_field: withDefault(StringParam, '')
   })
-
+  const [mounted, setMounted] = useState(false)
+  const [isStreaming, setStreaming] = useState(false)
   const [params, setParams] = useState('')
+  const [kind, setKind] = useState(false)
 
   useEffect(() => {
     setParams({
@@ -52,7 +54,7 @@ const Tagged = () => {
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         {/* <SubLayout /> */}
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubLayout />} />
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubLayout mounted={mounted} setMounted={setMounted} setStreaming={setStreaming} isStreaming={isStreaming} setKind={setKind} kind={kind} />} />
 
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
