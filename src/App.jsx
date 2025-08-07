@@ -3,13 +3,14 @@ import { BrowserRouter, Route, Routes, useNavigate } from 'react-router-dom'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import { Stack } from '@chakra-ui/react'
+import { Box, Flex, Stack } from '@chakra-ui/react'
 import MainLayout from '../src/components/ui/main-layout'
 import Main from './pages/cameras/main'
 import Entezami from './pages/cameras/entezami'
 import Mobile from './pages/cameras/mobile'
 import OutSide from './pages/cameras/outside'
 import Archive from './pages/archive'
+import ArchiveMovie from './pages/archiveMovie'
 import Tagged from './pages/tags/tagged'
 import Frame from './pages/tags/frame'
 import { ReactRouter6Adapter } from 'use-query-params/adapters/react-router-6';
@@ -38,6 +39,7 @@ import Dashboard from './pages/dashboard/main'
 import Statistics from './pages/statistics/index'
 import { isConfigLoaded } from './config'
 import Identity from './pages/identity'
+import ChatBot from './pages/chat_bot/index'
 // import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
@@ -62,11 +64,18 @@ function App() {
             <Route path='/' element={<ProtectedRoute><Main /></ProtectedRoute>}>
             </Route>
             <Route path='/' element={<ProtectedRoute><Main /></ProtectedRoute>} />
+            <Route path='/chatbot' element={
+              <Flex justify="center" bg="#E5E0FF" minH="100vh" py={6} >
+                <Box w="100%" maxW="768px" p={4}>
+                  <ChatBot />
+                </Box>
+              </Flex>} />
             <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
             {/* <Route path='/camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} /> */}
             <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
             <Route path='/outside' element={<ProtectedRoute><OutSide /></ProtectedRoute>} />
             <Route path='/archive' element={<ProtectedRoute><Archive /></ProtectedRoute>} />
+            <Route path='/archive-movie' element={<ProtectedRoute><ArchiveMovie /></ProtectedRoute>} />
             <Route path='/identity' element={<ProtectedRoute><Identity /></ProtectedRoute>} />
             <Route path='/tagged' element={<ProtectedRoute><Tagged /></ProtectedRoute>} />
             <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />

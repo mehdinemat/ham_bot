@@ -14,8 +14,7 @@ const Archive = () => {
   const limitPage = 9
   const [windowSize, setWindowSize] = useState('')
   const { isOpen, onOpen, onClose } = useDisclosure()
-
-  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`, null, { refreshInterval: 2000 })
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream_manager/archive_medias?media_type=all`, null, { refreshInterval: 2000 })
 
 
   const [filters, setFilters] = useQueryParams({

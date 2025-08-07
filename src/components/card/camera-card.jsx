@@ -91,6 +91,10 @@ const processDic2 = {
   "failed": ["خطا", 'red'],
 }
 
+const status = [
+  { pending: 'درصف' }, { processing: 'در حال پردازش' }, { completed: 'تکمیل شده' }, { failed: 'خطا' }, { all: 'همه' }
+]
+
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
   console.log(item)
@@ -419,7 +423,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       </Box>}
       {(type == 'archive' || type == 'tagged') && <VStack w={'100%'} p={4} h={'auto'} justifyContent={'space-between'}>
         <VStack w={'100%'}>
-          <VStack w={'100%'}>
+          <VStack w={'100%'} alignItems={'start'}>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'black'}>نام عامل:</Text>
               <Text color={'black'}>{item?.description}</Text>
@@ -450,6 +454,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
               {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
             </HStack>
+            {type == 'archive' && <Badge color={'black'} fontSize={'xs'}>{status?.[item?.status]}</Badge>}
           </VStack>
           {type != 'tagged' ? <VStack w={'100%'}>
             <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2}>
