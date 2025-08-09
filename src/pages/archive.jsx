@@ -14,7 +14,7 @@ const Archive = () => {
   const limitPage = 9
   const [windowSize, setWindowSize] = useState('')
   const { isOpen, onOpen, onClose } = useDisclosure()
-  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?media_type=all`, null, { refreshInterval: 2000 })
+
 
 
   const [filters, setFilters] = useQueryParams({
@@ -52,6 +52,8 @@ const Archive = () => {
       show_police_camera: filters?.show_police_camera
     })
   }, [filters])
+
+    const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?media_type=all&page=${filters?.page}`, null, { refreshInterval: 2000 })
 
   useEffect(() => {
     setWindowSize(window.innerWidth)
