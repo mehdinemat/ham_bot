@@ -88,6 +88,7 @@ const processDic = {
   "processing": ["در حال پردازش", 'yellow'],
   "completed": ["تکمیل شده", 'green'],
   "failed": ["ناموفق", 'red'],
+  "face_not_detected": ["چهره شناسایی نشد", 'red']
 }
 
 const processDic2 = {
