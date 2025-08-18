@@ -7,15 +7,10 @@ export async function uploadFile(url, { arg }) {
   const api = getApi(); // getApi uses getConfig() safely
 
   const formData = new FormData();
-  formData.append('city', arg?.province);
-  formData.append('township', arg?.city);
-  formData.append('name', arg?.name_1);
-  formData.append('quality', arg?.quality);
-  formData.append('latitude', arg?.clickedPosition?.lat);
-  formData.append('longitude', arg?.clickedPosition?.lng);
+  formData.append('vector_id', arg?.id);
 
   arg?.files.forEach((file) => {
-    formData.append('files', file); // 👈 multiple 'files' keys
+    formData.append('file', file); // 👈 multiple 'files' keys
   });
 
   const response = await api.post(url, formData, {
