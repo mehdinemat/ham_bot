@@ -31,9 +31,8 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
   const buttonBg = useColorModeValue('#0F172A', '#1A202C');
 
-
   const { trigger, data, error, isMutating } = useSWRMutation(
-    '/v2/stream/archive_videos',
+    '/v2/vectorize/',
     UploadFile, {
     onSuccess: () => {
       toast({
@@ -74,6 +73,8 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
 
   const handleSubmit2 = async (e) => {
 
+    const formData = new FormData()
+
     if (!files || files.length === 0) {
       return toast({
         title: 'خطا.',
@@ -83,6 +84,8 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         isClosable: true,
       });
     }
+
+
 
     try {
       await trigger({ ...e, files, clickedPosition });
@@ -177,12 +180,12 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               variant="solid"
               bg={buttonBg}
               color="white"
-              onClick={onOpen}
+              onClick={onOpenUploadImage}
               _hover={{ bg: 'blue.700' }}
             >
               آپلود تصاویر جدید
             </Button>
-            <Button
+            {/* <Button
               leftIcon={<AiOutlinePlus />}
               variant="solid"
               bg={buttonBg}
@@ -191,7 +194,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               _hover={{ bg: 'blue.700' }}
             >
               افزودن تصاویر با آدرس
-            </Button>
+            </Button> */}
           </>
         )}
 
