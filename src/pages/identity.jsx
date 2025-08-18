@@ -13,6 +13,8 @@ import useSWRMutation from 'swr/mutation'
 import uploadFile from '../components/lib/uploadFile'
 import uploadIdentity from '../components/lib/uploadIdentity'
 import { getApi } from '../components/lib/api'
+import moment from 'jalali-moment';
+import convertToPersianNumber from '../components/lib/convertPersianNumber'
 
 
 const postRequest = (url, { arg }) => {
@@ -91,10 +93,8 @@ const Identity = () => {
   }
   );
 
-  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_video?${new URLSearchParams(params)}`, null, { refreshInterval: 2000 })
 
-  const { data: dataIdentity, isLoading: isLoadingIdentity, error: errorIdentity, mutate: mutateIdentity } = useSWR(`/v2/analyze/vectorize_documents?page=${filters?.page}`, null, { refreshInterval: 2000 })
-
+  const { data: dataIdentity, isLoading: isLoadingIdentity, error: errorIdentity, mutate: mutateIdentity } = useSWR(`/v2/vectorize/?page=${filters?.page}&status=all`, null, { refreshInterval: 2000 })
 
 
   useEffect(() => {
@@ -157,21 +157,29 @@ const Identity = () => {
 
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
           <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <Headerpages filterButton={onOpen} title={'اضافه کردن هویت'} mutate={mutateArchive} identity={true} isOpen={isOpenModalIdentity} onOpen={onOpenModalIdentity} onClose={onCloseModalIdentity} isOpenLink={isOpenModalLink} onOpenLink={onOpenModalLink} onCloseLink={onCloseModalLink} />
+            <Headerpages filterButton={onOpen} title={'اضافه کردن هویت'} mutate={mutateIdentity} identity={true} isOpen={isOpenModalIdentity} onOpen={onOpenModalIdentity} onClose={onCloseModalIdentity} isOpenLink={isOpenModalLink} onOpenLink={onOpenModalLink} onCloseLink={onCloseModalLink} />
 
             <Grid templateColumns='repeat(4, 1fr)' gap={6} height={'100%'} w={'100%'} >
               {
-                dataIdentity?.results?.map((item) => (
+                dataIdentity?.data?.map((item) => (
                   <GridItem w='100%' h='10' height={'400px'}>
                     <Card >
-                      <CardHeader>
-                        <Heading size='md'>{item?.identity_id}</Heading>
+                      <CardHeader as={VStack} w={'100%'} alignItems={'start'}>
+                        <HStack w={'100%'} justifyContent={'space-between'}>
+                          <Text fontWeight={'bold'}>تاریخ ساخت:</Text>
+                          <Text>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                        </HStack>
+                        <HStack w={'100%'} justifyContent={'space-between'}>
+                          <Text fontWeight={'bold'}>شناسه:</Text>
+                          <Text>{item?.identity_id}</Text>
+                        </HStack>
+                        <HStack w={'100%'} justifyContent={'space-between'}>
+                          <Text fontWeight={'bold'}>وضعیت:</Text>
+                          <Text>{item?.status}</Text>
+                        </HStack>
                       </CardHeader>
-                      <CardBody>
-                        <Text>{item?.bank_name}</Text>
-                      </CardBody>
                       <CardFooter>
-                        <Image src={item?.url_path} h={'200px'} w={'100%'} objectFit={'contain'} />
+                        <Image src={`https://cdn.d.aiengines.ir/${item?.media_path}`} h={'200px'} w={'100%'} objectFit={'contain'} />
                       </CardFooter>
                     </Card>
                   </GridItem>
@@ -180,7 +188,7 @@ const Identity = () => {
             </Grid>
           </VStack>
           <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataIdentity?.total) / 25}
+            totalPages={Math.ceil((dataIdentity?.pagination?.total) / 25)}
             onPageChange={handlePageChange}
             limitPage={6}
           />

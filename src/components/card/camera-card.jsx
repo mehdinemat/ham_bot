@@ -45,10 +45,10 @@ const createConfirmContention = (url, { arg: { id, contention, ...data } = {} } 
 
 }
 
-const postRequest = (url, { arg: { media_path, sql_id, stream_id, ...data } }) => {
+const postRequest = (url, { arg: { media_path, media_id, stream_id, ...data } }) => {
   // console.log(media_path, sql_id, stream_id)
   const api = getApi();
-  api.post(BASE_URL + url + `?media_path=${media_path}&sql_id=${sql_id}&stream_id=${stream_id}`, null, {
+  api.post(url + `?media_path=${media_path}&media_id=${media_id}&stream_id=${stream_id}`, null, {
     headers: {
       Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
     }
@@ -186,7 +186,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   }
 
   const handlePriority = ({ media_path, sql_id, stream_id }) => {
-    triggerPriority({ media_path: media_path, sql_id: sql_id, stream_id: stream_id })
+    triggerPriority({ media_path: media_path, media_id: sql_id, stream_id: stream_id })
   }
   const handleDelete = e => {
     triggerDelete({ media_id: e })
