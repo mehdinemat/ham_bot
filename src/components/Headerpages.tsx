@@ -49,7 +49,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   }
   );
   const { trigger: triggerPhoto, data: dataPhoto, error: errorPhoto, isMutating: isMutatingPhoto } = useSWRMutation(
-    '/v2/stream/archive_images',
+    '/v2/vectorize/',
     UploadFile, {
     onSuccess: () => {
       toast({
@@ -371,10 +371,19 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                 />
               </FormControl>
 
-              <Divider />
+              <FormControl>
+                <FormLabel fontWeight="bold">شناسه</FormLabel>
+                <Input
+                  {...register('id')}
+                  background="white"
+                  p={2}
+                />
+              </FormControl>
 
-              {/* Province and City */}
-              <HStack spacing={4}>
+
+              {/* <Divider /> */}
+
+              {/* <HStack spacing={4}>
                 <FormControl>
                   <FormLabel fontWeight="bold">استان</FormLabel>
                   <InputGroup>
@@ -408,7 +417,6 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                 </FormControl>
               </HStack>
 
-              {/* Camera Info */}
               <HStack spacing={4}>
                 <FormControl>
                   <FormLabel fontWeight="bold">گروه</FormLabel>
@@ -451,15 +459,15 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                     </HStack>
                   </RadioGroup>
                 </FormControl>
-              </HStack>
+              </HStack> */}
 
-              <Divider />
+              {/* <Divider /> */}
 
               {/* Map */}
-              <FormControl>
+              {/* <FormControl>
                 <FormLabel fontWeight="bold">موقعیت مکانی روی نقشه</FormLabel>
                 <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
-              </FormControl>
+              </FormControl> */}
             </VStack>
           </ModalBody>
 
