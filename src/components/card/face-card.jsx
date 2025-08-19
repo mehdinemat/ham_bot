@@ -244,6 +244,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
                 </HStack>
 
+
               </GridItem>
               <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'} overflow={'hidden'}>
                 <Zoom >
