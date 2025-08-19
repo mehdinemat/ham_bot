@@ -125,8 +125,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                 </VStack>
                 <HStack>
-                  {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_class : item?.gender || 'درصف برچسب'}</Text>}
-                  {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_class : item?.hijab || 'در صف برچسب'}</Text>}
+                  {
+                    console.log(item?.gender2_class)
+                  }
+                  {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'درصف برچسب'}</Text>}
+                  {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
                 </HStack>
               </VStack>
 
@@ -161,8 +164,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                   </VStack>
                   <HStack>
-                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender_class : item?.gender || 'در صف برچسب'}</Text>}
-                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab_class : item?.hijab || 'در صف برچسب'}</Text>}
+
+                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
+                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
                   </HStack>
                 </VStack>
 
@@ -235,9 +239,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                   </VStack>
                 </VStack>
-                <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <HStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                  {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
+                  {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
+                </HStack>
 
-                </VStack>
 
               </GridItem>
               <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'} overflow={'hidden'}>
@@ -272,7 +278,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               </GridItem>}
 
             </Grid>
-            }
+        }
 
       </CardBody>
       {
