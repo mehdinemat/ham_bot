@@ -7,6 +7,7 @@ import { IoIosArrowForward, IoIosPause } from "react-icons/io";
 import { FaCity, FaImage, FaTable } from "react-icons/fa";
 import useSWRMutation from 'swr/mutation';
 import UploadFile from '../components/lib/uploadFile'
+import UploadFile2 from '../components/lib/uploadFile2'
 import MapWithAccordion from './ui/MapWithAccordion';
 import { useForm } from 'react-hook-form';
 import Iran from '../../public/Iran.json'
@@ -50,6 +51,24 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   );
   const { trigger: triggerPhoto, data: dataPhoto, error: errorPhoto, isMutating: isMutatingPhoto } = useSWRMutation(
     '/v2/vectorize/',
+    UploadFile2, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد .",
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      })
+      onCloseUploadImage()
+      props?.mutate()
+      reset()
+    }
+  }
+  );
+
+  const { trigger: triggerArchivePhoto, data: dataArchivePhoto, error: errorArchivePhoto, isMutating: isMutatingArchivePhoto } = useSWRMutation(
+    '/v2/stream/archive_images',
     UploadFile, {
     onSuccess: () => {
       toast({
@@ -112,7 +131,12 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
     }
 
     try {
-      await triggerPhoto({ ...e, files, clickedPosition });
+      if(identity){
+        await triggerPhoto({ ...e, files, clickedPosition });
+      }else{
+        await triggerArchivePhoto({ ...e, files, clickedPosition });
+        
+      }
     } catch (err) {
       console.error('Upload error:', err);
     }
@@ -350,7 +374,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         </ModalContent>
       </Modal>
 
-      <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
+     {!identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
         <ModalOverlay />
         <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
           <ModalHeader>آپلود عکس</ModalHeader>
@@ -381,9 +405,9 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               </FormControl>
 
 
-              {/* <Divider /> */}
+              <Divider />
 
-              {/* <HStack spacing={4}>
+              <HStack spacing={4}>
                 <FormControl>
                   <FormLabel fontWeight="bold">استان</FormLabel>
                   <InputGroup>
@@ -459,9 +483,141 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                     </HStack>
                   </RadioGroup>
                 </FormControl>
+              </HStack>
+
+              <Divider />
+
+              {/* Map */}
+              <FormControl>
+                <FormLabel fontWeight="bold">موقعیت مکانی روی نقشه</FormLabel>
+                <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
+              </FormControl>
+            </VStack>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button variant="ghost" colorScheme="blackAlpha" mr={3} onClick={onCloseUploadImage}>
+              بستن
+            </Button>
+            <Button backgroundColor="#0F172A" color="white" type="submit" isLoading={isMutatingPhoto}>
+              ارسال
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>}
+
+     {identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
+        <ModalOverlay />
+        <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
+          <ModalHeader>آپلود عکس</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <VStack spacing={6} align="stretch">
+
+              {/* File Input */}
+              <FormControl>
+                <FormLabel fontWeight="bold">انتخاب فایل عکس</FormLabel>
+                <Input
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  onChange={(e) => setFiles(Array.from(e.target.files))}
+                  background="white"
+                  p={2}
+                />
+              </FormControl>
+
+              <FormControl>
+                <FormLabel fontWeight="bold">شناسه</FormLabel>
+                <Input
+                  {...register('id')}
+                  background="white"
+                  p={2}
+                />
+              </FormControl>
+
+
+              {/* <Divider />
+
+              <HStack spacing={4}>
+                <FormControl>
+                  <FormLabel fontWeight="bold">استان</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement pointerEvents="none">
+                      <Icon as={MdPlace} color="gray.400" />
+                    </InputLeftElement>
+                    <Select {...register('province')} textIndent={'20px'}>
+                      {Object.keys(IranList)?.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </Select>
+                  </InputGroup>
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontWeight="bold">شهر</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement pointerEvents="none">
+                      <Icon as={FaCity} color="gray.400" />
+                    </InputLeftElement>
+                    <Select {...register('city')} textIndent={'20px'}>
+                      {IranList?.[filters?.province]?.map((item) => (
+                        <option key={item?.city} value={item?.city}>
+                          {item?.city}
+                        </option>
+                      ))}
+                    </Select>
+                  </InputGroup>
+                </FormControl>
               </HStack> */}
 
-              {/* <Divider /> */}
+              {/* <HStack spacing={4}>
+                <FormControl>
+                  <FormLabel fontWeight="bold">گروه</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement pointerEvents="none">
+                      <Icon as={MdLabel} color="gray.400" />
+                    </InputLeftElement>
+                    <Input {...register('name_1')} placeholder="نام گروه" />
+                  </InputGroup>
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontWeight="bold">نام دوربین</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement pointerEvents="none">
+                      <Icon as={MdCameraAlt} color="gray.400" />
+                    </InputLeftElement>
+                    <Input {...register('name_2')} placeholder="نام دوربین" />
+                  </InputGroup>
+                </FormControl>
+              </HStack>
+
+              <HStack spacing={4}>
+                <FormControl>
+                  <FormLabel fontWeight="bold">کیفیت دوربین</FormLabel>
+                  <InputGroup>
+                    <InputLeftElement pointerEvents="none">
+                      <Icon as={MdHighQuality} color="gray.400" />
+                    </InputLeftElement>
+                    <Input {...register('quality')} placeholder="مثلاً 4K, HD" />
+                  </InputGroup>
+                </FormControl>
+
+                <FormControl>
+                  <FormLabel fontWeight="bold">نوع</FormLabel>
+                  <RadioGroup defaultValue="1">
+                    <HStack spacing={4}>
+                      <Radio value="1">ثابت</Radio>
+                      <Radio value="0">مردمی</Radio>
+                    </HStack>
+                  </RadioGroup>
+                </FormControl>
+              </HStack>
+
+              <Divider /> */}
 
               {/* Map */}
               {/* <FormControl>
@@ -480,7 +636,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
             </Button>
           </ModalFooter>
         </ModalContent>
-      </Modal>
+      </Modal>}
 
     </HStack>
   )
