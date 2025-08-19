@@ -93,8 +93,7 @@ const Identity = () => {
   }
   );
 
-
-  const { data: dataIdentity, isLoading: isLoadingIdentity, error: errorIdentity, mutate: mutateIdentity } = useSWR(`/v2/vectorize/?page=${filters?.page}&status=all`, null, { refreshInterval: 2000 })
+  const { data: dataIdentity, isLoading: isLoadingIdentity, error: errorIdentity, mutate: mutateIdentity } = useSWR(`/v2/vectorize/collections/query?page=${filters?.page}&status=all&collection=test_1m_HNSW_M64_EF256_f32`, null, { refreshInterval: 2000 })
 
 
   useEffect(() => {
@@ -165,21 +164,21 @@ const Identity = () => {
                   <GridItem w='100%' h='10' height={'400px'}>
                     <Card >
                       <CardHeader as={VStack} w={'100%'} alignItems={'start'}>
-                        <HStack w={'100%'} justifyContent={'space-between'}>
+                        {/* <HStack w={'100%'} justifyContent={'space-between'}>
                           <Text fontWeight={'bold'}>تاریخ ساخت:</Text>
                           <Text>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                        </HStack>
+                        </HStack> */}
                         <HStack w={'100%'} justifyContent={'space-between'}>
                           <Text fontWeight={'bold'}>شناسه:</Text>
                           <Text>{item?.identity_id}</Text>
                         </HStack>
-                        <HStack w={'100%'} justifyContent={'space-between'}>
+                        {/* <HStack w={'100%'} justifyContent={'space-between'}>
                           <Text fontWeight={'bold'}>وضعیت:</Text>
                           <Text>{item?.status}</Text>
-                        </HStack>
+                        </HStack> */}
                       </CardHeader>
                       <CardFooter>
-                        <Image src={`https://cdn.d.aiengines.ir/${item?.media_path}`} h={'200px'} w={'100%'} objectFit={'contain'} />
+                        <Image src={item?.url} h={'200px'} w={'100%'} objectFit={'contain'} />
                       </CardFooter>
                     </Card>
                   </GridItem>
