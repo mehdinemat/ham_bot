@@ -275,7 +275,7 @@ const Main = () => {
                                     </HStack>
                                     <Divider />
 
-                                    <HStack spacing={2} justifyContent={'space-between'} w={'100%'} >
+                                    {/* <HStack spacing={2} justifyContent={'space-between'} w={'100%'} >
                                       <HStack w={'100%'} alignItems={'start'}>
                                         <BsGenderAmbiguous />
                                         <Text fontSize="sm" fontWeight="bold"
@@ -295,7 +295,7 @@ const Main = () => {
                                           </Text>
                                         </HStack>
                                       </>}
-                                    </HStack>
+                                    </HStack> */}
 
                                     {item?._source?.gender2_class && (
                                       <HStack spacing={2} justifyContent={'space-between'} w={'100%'}>
@@ -347,10 +347,10 @@ const Main = () => {
                                       <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
                                     </HStack>
-                                    <HStack w={'100%'} justifyContent={'space-between'}>
+                                    {/* <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>درصد یکتایی:</Text>
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.temp_unique_cosine?.toFixed(3) || 0)}</Text>
-                                    </HStack>
+                                    </HStack> */}
                                   </VStack>
 
                                   {/* Timestamp & Confidence */}
