@@ -27,13 +27,21 @@ import Pagination from '../../components/Pagination';
 import MapWithAccordion from '../../components/ui/MapWithAccordion'
 import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
 
-const deviceType = [{
-  name: 'سخت افزار1', label: 'G0',
-}, {
-  name: 'سخت افزار2', label: 'G1',
-}, {
-  name: 'سخت افزار3', label: 'G2',
-}]
+const deviceType = [
+  {
+    name: '...', label: '',
+  },
+  {
+    name: 'CPU', label: 'cpu',
+  },
+  {
+    name: 'GPU0', label: 'G0',
+  },
+  {
+    name: 'GPU1', label: 'G1',
+  }, {
+    name: 'GPU2', label: 'G2',
+  }]
 
 const postRequest = (url, { arg }) => {
   const api = getApi(); // getApi uses getConfig() safely
