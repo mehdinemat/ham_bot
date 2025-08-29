@@ -29,9 +29,6 @@ import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
 
 const deviceType = [
   {
-    name: '...', label: '',
-  },
-  {
     name: 'CPU', label: 'cpu',
   },
   {
@@ -42,6 +39,7 @@ const deviceType = [
   }, {
     name: 'GPU2', label: 'G2',
   }]
+
 
 const postRequest = (url, { arg }) => {
   const api = getApi(); // getApi uses getConfig() safely
