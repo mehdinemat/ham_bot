@@ -25,6 +25,15 @@ import { getApi } from '../../components/lib/api';
 import axios from 'axios';
 import Pagination from '../../components/Pagination';
 import MapWithAccordion from '../../components/ui/MapWithAccordion'
+import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
+
+const deviceType = [{
+  name: 'سخت افزار1', label: 'G0',
+}, {
+  name: 'سخت افزار2', label: 'G1',
+}, {
+  name: 'سخت افزار3', label: 'G2',
+}]
 
 const postRequest = (url, { arg }) => {
   const api = getApi(); // getApi uses getConfig() safely
@@ -81,6 +90,10 @@ const Main = () => {
   const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
 
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const { isOpen: isOpenExcel, onOpen: onOpenExcel, onClose: onCloseExcel } = useDisclosure()
+
+  const [file, setFile] = useState(null);
+
 
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
 
@@ -128,6 +141,31 @@ const Main = () => {
     }
   })
 
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setFile(e.target.files[0]);
+    }
+  };
+
+  const handleUploadExcel = async () => {
+    if (!file) return alert("لطفاً فایل انتخاب کنید");
+    const api = getApi()
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await api.post("/v2/stream/file", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+
+      console.log("Upload success:", res.data);
+      onCloseExcel();
+    } catch (err) {
+      console.error("Upload error:", err);
+    }
+  };
+
+
   const handleImageClick = (src) => {
     setImageSrc(src);
     setIsModalOpen(true);
@@ -171,6 +209,7 @@ const Main = () => {
     setValue('kind', item?.kind)
     setValue('name_1', item?.name_1)
     setValue('name_2', item?.name_2)
+    setValue('device_type', item?.device_type)
     if (item?.lat && item?.lng) {
       setClickedPosition({ lat: item?.lat, lng: item?.lng })
     } else {
@@ -198,11 +237,20 @@ const Main = () => {
     setFilters({ page: e })
   }
 
+
+
+  const downloadExcelFile = () => {
+
+  }
+
   return (
     <MainLayout>
       <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <HStack w={'100%'} justifyContent={'end'} >
+            <Button rightIcon={<PiMicrosoftExcelLogoDuotone />} as="a" backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} href="/sample_streams.csv"
+              download>فایل نمونه</Button>
+            <Button rightIcon={<PiMicrosoftExcelLogoDuotone />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={e => onOpenExcel()}>آپلود اکسل</Button>
             <Button rightIcon={<IoAdd />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={onOpen}>افزودن دروبین</Button>
           </HStack>
           <Card w={'100%'}>
@@ -312,6 +360,18 @@ const Main = () => {
                 <Text fontWeight={'bold'} w={'100px'}>کیفیت دوربین:</Text>
                 <Input {...register('quality')} w={'200px'} />
               </HStack>
+
+              <HStack>
+                <Text fontWeight={'bold'} w={'100px'}>سخت افزار:</Text>
+                <Select {...register('device_type')} w={'200px'}>
+                  {
+                    deviceType?.map((item) => (
+                      <option value={item?.label}>{item?.name}</option>
+                    ))
+                  }
+                </Select>
+              </HStack>
+
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>نوع:</Text>
                 <RadioGroup defaultValue='1' {...register('kind')}>
@@ -332,6 +392,8 @@ const Main = () => {
         </ModalContent>
       </Modal>
 
+
+
       <Modal isOpen={isOpenDelete} onClose={onCloseDelete}>
         <ModalOverlay />
         <ModalContent>
@@ -346,6 +408,24 @@ const Main = () => {
             <Button colorScheme='red' mr={3} onClick={e => handleDeleteClick()} >
               حذف
             </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      <Modal isOpen={isOpenExcel} onClose={onCloseExcel}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>آپلود اکسل</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <Input type='file' onChange={handleFileChange} />
+          </ModalBody>
+
+          <ModalFooter>
+            <Button colorScheme='blue' mr={3} onClick={onCloseExcel}>
+              بستن
+            </Button>
+            <Button variant='ghost' onClick={e => handleUploadExcel()}>آپلود</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
