@@ -337,7 +337,7 @@ const Main = () => {
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>شناسه هویت:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, ''))}</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')).slice(0,12)}</Text>
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
