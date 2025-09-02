@@ -458,7 +458,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             </HStack>
             <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <Text color={'black'} fontSize={'xs'}>زمان بارگذاری:</Text>
-              <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+              <Text color={'black'} fontSize={'xs'}>{item?.created_at && convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
               {type == 'archive' && <Text color={'black'}>|</Text>}
               {type == 'archive' && <Text color={'black'} fontSize={'xs'}>ثبت:</Text>}
               {type == 'archive' && <Text color={'black'} fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
