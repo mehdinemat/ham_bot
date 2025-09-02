@@ -28,7 +28,9 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
-    online: withDefault(StringParam, '')
+    online: withDefault(StringParam, ''),
+    surface: withDefault(StringParam, ''),
+    fscore: withDefault(StringParam, '')
   })
   const location = useLocation();
 
@@ -134,7 +136,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
             <VStack>
               <HStack w={'100%'} justifyContent={'space-between'} >
                 <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
-               <Tooltip label='فیلتر سریع'> <IconButton icon={<IoFlashOutline />} onClick={e => handleSetFilter()} /></Tooltip>
+                <Tooltip label='فیلتر سریع'> <IconButton icon={<IoFlashOutline />} onClick={e => handleSetFilter()} /></Tooltip>
               </HStack>
 
               <VStack w={'100%'} alignItems={'start'}>
@@ -193,8 +195,11 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                     </Checkbox>
                   </Stack>
                 </CheckboxGroup>
-                <Text mt={'10px'}>نام گروه:</Text>
-                <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} >
+                <Text mt={'10px'}>fscore:</Text>
+                <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} />
+                <Text mt={'10px'}>surface:</Text>
+                <Input type='number' onChange={e => setFilters({ surface: e.target.value })} value={filters?.surface} />
+                <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} mt={'20px'}>
                   <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
                   {
                     dataGroup?.camera_groups?.map((item) => (
