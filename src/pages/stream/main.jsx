@@ -73,10 +73,12 @@ const Main = () => {
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
-    online: withDefault(StringParam, '')
+    online: withDefault(StringParam, ''),
+    surface: withDefault(StringParam, ''),
+    fscore: withDefault(StringParam, '')
   });
 
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}`, null, { refreshInterval: !flag ? 1000 : false })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}&surface=${filters?.surface || ''}&fscore=${filters?.fscore || ''}`, null, { refreshInterval: !flag ? 1000 : false })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
@@ -337,7 +339,7 @@ const Main = () => {
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>شناسه هویت:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')).slice(0,12)}</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')).slice(0, 12)}</Text>
                                     </HStack>
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
