@@ -35,6 +35,7 @@ import CameraCityChropleth from './pages/map/city-identity'
 import CameraCountryChropleth from './pages/map/country-identity'
 import Stream from './pages/stream/main'
 import Settings from './pages/settings/index'
+import Generals from './pages/generals/index'
 import Dashboard from './pages/dashboard/main'
 import Statistics from './pages/statistics/index'
 import { isConfigLoaded } from './config'
@@ -98,6 +99,7 @@ function App() {
             {/* <Route path='/addidentity' element={<ProtectedRoute><AddIdentity /></ProtectedRoute>} /> */}
             <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />
             <Route path='/settings' element={<ProtectedRoute><Settings /></ProtectedRoute>} />
+            <Route path='/generals' element={<ProtectedRoute><Generals /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>
         </SWRConfig>

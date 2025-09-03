@@ -1,7 +1,7 @@
 import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson, IoMenu } from "react-icons/io5";
+import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson, IoMenu, IoSettings } from "react-icons/io5";
 import { IoIosArrowDown, IoIosArrowForward, IoMdPricetags } from "react-icons/io";
 import SubLayout from './sub-layout';
 import Eng from '../../../public/eng.png'
@@ -34,6 +34,7 @@ const menuList = [
   { title: 'اضافه کردن دوربین', icon: <IoCamera />, status: true, link: 'addstream' },
   { title: 'اضافه کردن هویت', icon: <IoPerson />, status: true, link: 'identity' },
   { title: 'مدیریت کاربران', icon: <IoPerson />, status: true, link: 'settings' },
+  { title: 'تنظیمات', icon: <IoSettings />, status: true, link: 'generals' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },

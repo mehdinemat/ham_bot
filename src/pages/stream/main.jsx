@@ -78,7 +78,7 @@ const Main = () => {
     fscore: withDefault(StringParam, '')
   });
 
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}&surface=${filters?.surface || ''}&fscore=${filters?.fscore || ''}`, null, { refreshInterval: !flag ? 1000 : false })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}`, null, { refreshInterval: !flag ? 1000 : false })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
