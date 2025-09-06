@@ -40,8 +40,6 @@ import Dashboard from './pages/dashboard/main'
 import Statistics from './pages/statistics/index'
 import { isConfigLoaded } from './config'
 import Identity from './pages/identity'
-import ChatBot from './pages/chat_bot/index'
-// import Camera from './pages/report/camera'
 function App() {
   const [count, setCount] = useState(0)
   const [ready, setReady] = useState(isConfigLoaded());
