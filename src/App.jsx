@@ -65,12 +65,6 @@ function App() {
             <Route path='/' element={<ProtectedRoute><Main /></ProtectedRoute>}>
             </Route>
             <Route path='/' element={<ProtectedRoute><Main /></ProtectedRoute>} />
-            <Route path='/chatbot' element={
-              <Flex justify="center" bg="#E5E0FF" minH="100vh" py={6} >
-                <Box w="100%" maxW="768px" p={4}>
-                  <ChatBot />
-                </Box>
-              </Flex>} />
             <Route path='/entezami' element={<ProtectedRoute><Entezami /></ProtectedRoute>} />
             {/* <Route path='/camera' element={<ProtectedRoute><Camera /></ProtectedRoute>} /> */}
             <Route path='/mobile' element={<ProtectedRoute><Mobile /></ProtectedRoute>} />
