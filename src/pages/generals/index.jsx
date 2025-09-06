@@ -58,24 +58,27 @@ const Index = () => {
 
   return (
     <MainLayout>
-      <HStack colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
-        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-          {
-            dataSetting?.map((item) => (
-              <VStack alignItems={'start'} w={'100%'} as={'form'} height={'90vh'} justifyContent={'space-between'} onSubmit={handleSubmit(addSetting)}>
-                <VStack w={'100%'} alignItems={'start'}>
-                  {item?.key?.split('>')?.[0] && <Text fontWeight={'bold'} fontSize={'25px'}>{item?.key?.split('>')?.[0]}</Text>}
-                  {
-                    item?.type == "duration" && <VStack pr={'10px'} w={'100%'} alignItems={'start'} >
-                      <Text>{item?.key?.split('>')?.[1]}: </Text>
-                      <Input bgColor={'white'}  {...register(`${item?.key}`)} defaultValue={item?.value} w={'200px'} />
-                    </VStack>
-                  }
+      <HStack colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'} >
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'90vh'} alignItems={'start'} >
+          <VStack w={'100%'} alignItems={'start'}>
+            {
+              dataSetting?.map((item) => (
+                <VStack alignItems={'start'} w={'100%'} as={'form'} justifyContent={'space-between'} onSubmit={handleSubmit(addSetting)}>
+                  <VStack w={'100%'} alignItems={'start'}>
+                    {item?.key?.split('>')?.[0] && <Text fontWeight={'bold'} fontSize={'25px'}>{item?.key?.split('>')?.[0]}</Text>}
+                    {
+                      item?.type == "duration" && <VStack pr={'10px'} w={'100%'} alignItems={'start'} >
+                        <Text>{item?.label}: </Text>
+                        <Input bgColor={'white'}  {...register(`${item?.key}`)} defaultValue={item?.value} w={'200px'} />
+                      </VStack>
+                    }
+                  </VStack>
                 </VStack>
-                <Button type='submit' bgColor='#0F172A' color={'white'}>ارسال</Button>
-              </VStack>
-            ))
-          }
+              ))
+            }
+          
+          </VStack>
+          <Button type='submit' bgColor='#0F172A' color={'white'}>ارسال</Button>
         </VStack>
       </HStack>
     </MainLayout>
