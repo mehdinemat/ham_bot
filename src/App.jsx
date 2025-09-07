@@ -40,6 +40,7 @@ import Dashboard from './pages/dashboard/main'
 import Statistics from './pages/statistics/index'
 import { isConfigLoaded } from './config'
 import Identity from './pages/identity'
+
 function App() {
   const [count, setCount] = useState(0)
   const [ready, setReady] = useState(isConfigLoaded());
