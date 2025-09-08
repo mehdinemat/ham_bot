@@ -31,9 +31,8 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
 
   const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
   const buttonBg = useColorModeValue('#0F172A', '#1A202C');
-
   const { trigger, data, error, isMutating } = useSWRMutation(
-    '/v2/vectorize/',
+    '/v2/stream/archive_videos',
     UploadFile, {
     onSuccess: () => {
       toast({
@@ -131,11 +130,11 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
     }
 
     try {
-      if(identity){
+      if (identity) {
         await triggerPhoto({ ...e, files, clickedPosition });
-      }else{
+      } else {
         await triggerArchivePhoto({ ...e, files, clickedPosition });
-        
+
       }
     } catch (err) {
       console.error('Upload error:', err);
@@ -374,7 +373,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         </ModalContent>
       </Modal>
 
-     {!identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
+      {!identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
         <ModalOverlay />
         <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
           <ModalHeader>آپلود عکس</ModalHeader>
@@ -506,7 +505,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         </ModalContent>
       </Modal>}
 
-     {identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
+      {identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
         <ModalOverlay />
         <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
           <ModalHeader>آپلود عکس</ModalHeader>
