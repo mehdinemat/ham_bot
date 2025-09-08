@@ -70,6 +70,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
     '/v2/stream/archive_images',
     UploadFile, {
     onSuccess: () => {
+      
       toast({
         title: 'موفق.',
         description: "عملیات با موفقیت انجام شد .",
