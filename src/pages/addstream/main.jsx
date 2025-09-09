@@ -26,6 +26,8 @@ import axios from 'axios';
 import Pagination from '../../components/Pagination';
 import MapWithAccordion from '../../components/ui/MapWithAccordion'
 import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
+import { RiResetLeftFill } from "react-icons/ri";
+import useSWRMutation from 'swr/mutation';
 
 const deviceType = [
   {
@@ -72,6 +74,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
   })
   // return axios.put(baseUrl + url + arg)
 }
+
 
 const Main = () => {
 
@@ -146,6 +149,8 @@ const Main = () => {
       onClose()
     }
   })
+
+  const { trigger: triggerReset, isMutating } = useSWRMutation(`/v2/stream/refresh-streams`, postRequest)
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -243,7 +248,9 @@ const Main = () => {
     setFilters({ page: e })
   }
 
-
+  const handleClickReset = () => {
+    triggerReset()
+  }
 
   const downloadExcelFile = () => {
 
@@ -258,6 +265,7 @@ const Main = () => {
               download>فایل نمونه</Button>
             <Button rightIcon={<PiMicrosoftExcelLogoDuotone />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={e => onOpenExcel()}>آپلود اکسل</Button>
             <Button rightIcon={<IoAdd />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={onOpen}>افزودن دروبین</Button>
+            <IconButton icon={<RiResetLeftFill color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickReset()} />
           </HStack>
           <Card w={'100%'}>
             <TableContainer w={'100%'}>
