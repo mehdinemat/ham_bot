@@ -36,6 +36,7 @@ const Frame = () => {
     setFilters({ page: pageNumber })
   };
 
+  
   useEffect(() => {
     setParams({
       page: filters?.page,
