@@ -28,6 +28,7 @@ import MapWithAccordion from '../../components/ui/MapWithAccordion'
 import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
 import { RiResetLeftFill } from "react-icons/ri";
 import useSWRMutation from 'swr/mutation';
+import { AiOutlineDelete } from 'react-icons/ai';
 
 const deviceType = [
   {
@@ -63,6 +64,16 @@ const deleteRequest = (url, { arg }) => {
   })
 }
 
+const deleteRequestQuery = (url, { arg: { stream_type, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  return api.delete(url + `?stream_type=${stream_type}`, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+}
+
 const updateRequest = (url, { arg: { id, ...data } }) => {
   const api = getApi(); // getApi uses getConfig() safely
 
@@ -82,6 +93,7 @@ const Main = () => {
 
   const { isOpen: isOpenDelete, onOpen: onOpenDelete, onClose: onCloseDelete } = useDisclosure()
 
+  const { isOpen: isOpenDeleteGpu, onOpen: onOpenDeleteGpu, onClose: onCloseDeleteGpu } = useDisclosure()
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [imageSrc, setImageSrc] = useState('');
@@ -102,7 +114,7 @@ const Main = () => {
   const { isOpen: isOpenExcel, onOpen: onOpenExcel, onClose: onCloseExcel } = useDisclosure()
 
   const [file, setFile] = useState(null);
-
+  const [deleteDevice, setDeleteDevice] = useState('GPU')
 
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
 
@@ -151,6 +163,19 @@ const Main = () => {
   })
 
   const { trigger: triggerReset, isMutating } = useSWRMutation(`/v2/stream/refresh-streams`, postRequest)
+
+  const { trigger: triggerDelete, isMutating: isMutatingDelete } = useSWRMutation(`/v2/stream/streams`, deleteRequestQuery, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      onCloseDeleteGpu()
+    }
+  })
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files[0]) {
@@ -251,6 +276,12 @@ const Main = () => {
   const handleClickReset = () => {
     triggerReset()
   }
+  const handleClickDelete = () => {
+    onOpenDeleteGpu()
+  }
+  const submitDeleteDevice = () => {
+    triggerDelete({ stream_type: deleteDevice })
+  }
 
   const downloadExcelFile = () => {
 
@@ -266,6 +297,7 @@ const Main = () => {
             <Button rightIcon={<PiMicrosoftExcelLogoDuotone />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={e => onOpenExcel()}>آپلود اکسل</Button>
             <Button rightIcon={<IoAdd />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={onOpen}>افزودن دروبین</Button>
             <IconButton icon={<RiResetLeftFill color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickReset()} />
+            <IconButton icon={<AiOutlineDelete color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickDelete()} />
           </HStack>
           <Card w={'100%'}>
             <TableContainer w={'100%'}>
@@ -440,6 +472,28 @@ const Main = () => {
               بستن
             </Button>
             <Button variant='ghost' onClick={e => handleUploadExcel()}>آپلود</Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+
+      <Modal isOpen={isOpenDeleteGpu} onClose={onCloseDeleteGpu}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>حذف</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <RadioGroup onChange={e => setDeleteDevice(e)} value={deleteDevice}>
+              <Radio value='GPU'>GPU</Radio>
+              <Radio value='CPU'>CPU</Radio>
+            </RadioGroup>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button variant={'ghost'} mr={3} onClick={onCloseDeleteGpu}>
+              بستن
+            </Button>
+            <Button colorScheme='blue' onClick={e => submitDeleteDevice()} isLoading={isMutatingDelete}>ارسال</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>
