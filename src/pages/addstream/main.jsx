@@ -162,7 +162,7 @@ const Main = () => {
     }
   })
 
-  const { trigger: triggerReset, isMutating } = useSWRMutation(`/v2/stream/refresh-streams`, postRequest)
+  const { trigger: triggerReset, isMutating } = useSWRMutation(`/v2/stream/reset_streams?stream_list_empty=false`, postRequest)
 
   const { trigger: triggerDelete, isMutating: isMutatingDelete } = useSWRMutation(`/v2/stream/streams`, deleteRequestQuery, {
     onSuccess: () => {
