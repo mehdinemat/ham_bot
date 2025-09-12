@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Grid, GridItem, HStack, IconButton, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
+import { Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Grid, GridItem, HStack, IconButton, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, Tooltip, useToast, VStack } from '@chakra-ui/react';
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 
 import useSWR from 'swr';
@@ -29,6 +29,7 @@ import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
 import { RiResetLeftFill } from "react-icons/ri";
 import useSWRMutation from 'swr/mutation';
 import { AiOutlineDelete } from 'react-icons/ai';
+import { BiReset } from "react-icons/bi";
 
 const deviceType = [
   {
@@ -162,7 +163,28 @@ const Main = () => {
     }
   })
 
-  const { trigger: triggerReset, isMutating } = useSWRMutation(`/v2/stream/reset_streams?stream_list_empty=false`, postRequest)
+  const { trigger: triggerRefresh, isMutating } = useSWRMutation(`/v2/stream/refresh-streams`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  })
+  const { trigger: triggerReset, isMutating: isMutatingReset } = useSWRMutation(`/v2/stream/reset_streams?stream_list_empty=false`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  })
 
   const { trigger: triggerDelete, isMutating: isMutatingDelete } = useSWRMutation(`/v2/stream/streams`, deleteRequestQuery, {
     onSuccess: () => {
@@ -273,6 +295,9 @@ const Main = () => {
     setFilters({ page: e })
   }
 
+  const handleClickRefresh = () => {
+    triggerRefresh()
+  }
   const handleClickReset = () => {
     triggerReset()
   }
@@ -296,7 +321,12 @@ const Main = () => {
               download>فایل نمونه</Button>
             <Button rightIcon={<PiMicrosoftExcelLogoDuotone />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={e => onOpenExcel()}>آپلود اکسل</Button>
             <Button rightIcon={<IoAdd />} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} onClick={onOpen}>افزودن دروبین</Button>
-            <IconButton icon={<RiResetLeftFill color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickReset()} />
+            <Tooltip label='ریست hls'>
+              <IconButton icon={<BiReset color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickReset()} />
+            </Tooltip>
+            <Tooltip label='رفرش'>
+              <IconButton icon={<RiResetLeftFill color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickRefresh()} />
+            </Tooltip>
             <IconButton icon={<AiOutlineDelete color='white' />} backgroundColor={'#0F172A'} onClick={e => handleClickDelete()} />
           </HStack>
           <Card w={'100%'}>
