@@ -100,7 +100,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const parsedResult = item?.polygon?.result && JSON.parse(item?.polygon?.result);
 
   const labels = [];
-  parsedResult.forEach(item => {
+  parsedResult?.forEach(item => {
     item.result.forEach(ann => {
       const polygonlabels = ann.value.polygonlabels;
       if (polygonlabels && polygonlabels.length) {
