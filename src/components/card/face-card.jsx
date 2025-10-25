@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Badge, Wrap } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -23,6 +23,8 @@ import { FaChildDress } from 'react-icons/fa6';
 import { BsGenderAmbiguous } from 'react-icons/bs';
 import { keyframes } from '@emotion/react';
 import { getApi } from '../lib/api';
+import AnnotatedImage from '../../components/annotatedImage'
+
 
 
 const settings = {
@@ -95,6 +97,19 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
     trigger({ edited_gender, edited_hijab, id })
   }
 
+  const parsedResult = item?.polygon?.result && JSON.parse(item?.polygon?.result);
+
+  const labels = [];
+  parsedResult.forEach(item => {
+    item.result.forEach(ann => {
+      const polygonlabels = ann.value.polygonlabels;
+      if (polygonlabels && polygonlabels.length) {
+        labels.push(...polygonlabels);
+      }
+    });
+  });
+
+  console.log(labels);
   return (
     <Card backgroundColor="white">
       <CardBody as={VStack} alignItems={'center'} p={1}>
@@ -156,6 +171,10 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
                   borderRadius='md'
                 />
+                <Box as={HStack} w={'400px'}>
+                  {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} />}
+
+                </Box>
                 <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
 
                 <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
@@ -208,6 +227,19 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   {item ? <SliderShahrood item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
 
                 </Stack>}
+                <VStack w={'100%'} alignItems={'start'}>
+
+                  <Text fontWeight={'bold'}>برچسب ها:</Text>
+                  <Wrap>
+                    {
+                      labels?.length > 0 ? labels?.map((lab) => (
+                        <Badge colorScheme='blue'>
+                          {lab}
+                        </Badge>
+                      )) : <Text>برچسبی موجود نیست</Text>
+                    }
+                  </Wrap>
+                </VStack>
               </GridItem>
 
             </Grid>

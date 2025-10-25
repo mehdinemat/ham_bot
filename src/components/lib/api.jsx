@@ -45,7 +45,6 @@ export function getApi() {
   return apiInstance;
 }
 
-// Generic fetcher using the API instance
 export const fetcher = async (url) => {
   const api = getApi(); // Assumes config has already been loaded
   const response = await api.get(url);
