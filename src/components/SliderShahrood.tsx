@@ -1,5 +1,8 @@
-import { Box, HStack, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
+import { Box, Flex, HStack, Icon, IconButton, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React from 'react'
+import { FiEdit2 } from 'react-icons/fi';
+import { IoArrowBack } from 'react-icons/io5';
+import { MdArrowOutward } from 'react-icons/md';
 import Slider from "react-slick";
 
 const colors = ['red', 'green']
@@ -36,8 +39,33 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                     transition: 'transform 0.3s ease-in-out',
                     '&:hover': { transform: 'scale(1.1)' },
                   }}
+                  _hover={{ shadow: 'sm' }}
                 />
 
+                {/* Your target box */}
+                <Box
+                  position="absolute"
+                  top="5px"
+                  right="5px"
+                  w="40px"
+                  h="40px"
+                  borderRadius="50%"
+                  _groupHover={{
+                    background: "rgba(197, 194, 194, 0.41)",
+                  }}
+                  display="flex"
+                  alignItems="center"
+                  justifyContent="center"
+                >
+                  {/* The icon that only appears on group hover */}
+                  <Box
+                    opacity="0"
+                    _groupHover={{ opacity: 1 }}
+                    transition="opacity 0.2s"
+                  >
+                    <MdArrowOutward size="20px" color='white' cursor={'pointer'} onClick={e => window.open(iden?.rokn_abadi?.face_urls?.[0]?.url, '_blank')} />
+                  </Box>
+                </Box>
                 {/* The glass footer */}
                 <Box
                   h="40px"
