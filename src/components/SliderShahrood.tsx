@@ -1,4 +1,4 @@
-import { Box, HStack, Image, Stack, Text, VStack } from '@chakra-ui/react'
+import { Box, HStack, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React from 'react'
 import Slider from "react-slick";
 
@@ -7,49 +7,90 @@ const colors = ['red', 'green']
 
 const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
 
-  console.log(item, 'this is item')
-
   function getRandomInt(max) {
     return Math.floor(Math.random() * max);
   }
 
   return (
-   true ?
+    true ?
       <Slider {...settings} >
         {
-          item?.identity?.map((iden , index) => ( 
+          item?.identity?.map((iden, index) => (
 
-            <Box h="100%" w={'100%'} key={index}>
-              <VStack justifyContent={'space-between'} h={'200px'} w={'100%'} borderRadius="md"
-                >
+            <Box h="100%" w="100%" key={index} px="0px" role="group">
+              <VStack
+                justifyContent="space-between"
+                h="fit-content"
+                w="fit-content"
+                position="relative"
+              >
                 <Image
-                  height="100px"
+                  height="160px"
                   border="1px"
                   borderColor="gray.200"
-                  w="80px"
+                  borderRadius="15px"
+                  w="150px"
                   fit="fill"
                   src={iden?.rokn_abadi?.face_urls?.[0]?.url}
                   sx={{
-                    transition: 'transform 0.2s ease-in-out',
-                    '&:hover': {
-                      transform: 'scale(1.4)',  // 10% zoom on hover
-                    },
+                    transition: 'transform 0.3s ease-in-out',
+                    '&:hover': { transform: 'scale(1.1)' },
                   }}
                 />
-                <VStack gap={0} mt={'40px'}>
-                  <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.rokn_abadi?.name?.substring(0,10)}</Text>
-                    <Text color={'black'} fontSize={'xs'}>:نام</Text>
-                  </HStack>
-                  <HStack w={'100%'}>
-                    <Text color={'black'} w={'100%'} fontSize={'xs'}>{iden?.rokn_abadi?.face_urls?.[0]?.conf?.toFixed(4)}</Text>
-                    <Text color={'black'} fontSize={'xs'} zIndex={99}>:اعتماد</Text>
-                  </HStack>
-                  {bts && <HStack w={'100%'}>
-                    <Box height={'15px'} width={'15px'} backgroundColor={colors?.[getRandomInt(2)]} borderRadius={'50px'}></Box>
-                    <Text color={'black'} fontSize={'xs'} dir='rtl' whiteSpace={'nowrap'}>تست BTS:</Text>
-                  </HStack>}
-                </VStack>
+
+                {/* The glass footer */}
+                <Box
+                  h="40px"
+                  w="100%"
+                  background="rgba(255, 255, 255, 0.13)"
+                  backdropFilter="blur(6.2px)"
+                  position="absolute"
+                  bottom="0"
+                  borderBottomRadius="15px"
+                  overflow="hidden"
+                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
+                  transition="all 0.3s ease"
+                  _groupHover={{
+                    h: '0px', // collapse when parent (image area) is hovered
+                    opacity: 0,
+                  }}
+                >
+                  <VStack gap={0} mt="0" px="10px"pt={'5px'}>
+                    <HStack w="100%">
+                      <Text color="white" fontSize="xs" fontWeight="bold">
+                        نام:
+                      </Text>
+                      <Tooltip label={iden?.rokn_abadi?.name}>
+                        <Text color="white" w="100%" fontSize="xs">
+                          {iden?.rokn_abadi?.name?.substring(0, 5)}
+                        </Text>
+                      </Tooltip>
+                    </HStack>
+
+                    <HStack w="100%">
+                      <Text color="white" fontSize="xs" zIndex={99} fontWeight="bold">
+                        اعتماد:
+                      </Text>
+                      <Text color="white" w="100%" fontSize="xs">
+                        {iden?.rokn_abadi?.face_urls?.[0]?.conf?.toFixed(4)}
+                      </Text>
+                    </HStack>
+
+                    {bts && (
+                      <HStack w="100%">
+                        <Box
+                          height="15px"
+                          width="15px"
+                          backgroundColor={colors?.[getRandomInt(2)]}
+                          borderRadius="50px"
+                        />
+                        <Text color="black" fontSize="xs" dir="rtl" whiteSpace="nowrap">
+                          تست BTS:
+                        </Text>
+                      </HStack>
+                    )}
+                  </VStack>
+                </Box>
               </VStack>
             </Box>
           ))

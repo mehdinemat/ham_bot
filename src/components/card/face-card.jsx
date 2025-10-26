@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Badge, Wrap } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Badge, Wrap, useColorModeValue } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -24,8 +24,18 @@ import { BsGenderAmbiguous } from 'react-icons/bs';
 import { keyframes } from '@emotion/react';
 import { getApi } from '../lib/api';
 import AnnotatedImage from '../../components/annotatedImage'
+import _ from 'lodash';
 
-
+const classifierList = [
+  'fajr_tak_zan_mu',
+  'fajr_tak_zan_dast',
+  'fajr_tak_zan_gardan',
+  'fajr_tak_zan_raan',
+  'fajr_tak_zan_sharmgah',
+]
+// const classTrans = [
+//   { name:'fajr_tak_zan_mu' , title:'' }
+// ]
 
 const settings = {
 
@@ -100,7 +110,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const parsedResult = item?.polygon?.result && JSON.parse(item?.polygon?.result);
 
   const labels = [];
-  parsedResult?.forEach(item => {
+  _?.isArray(parsedResult) && parsedResult?.forEach(item => {
     item.result.forEach(ann => {
       const polygonlabels = ann.value.polygonlabels;
       if (polygonlabels && polygonlabels.length) {
@@ -109,9 +119,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
     });
   });
 
-  console.log(labels);
+  const borderColor = useColorModeValue("gray.200", "gray.700");
+  const bg = useColorModeValue("whiteAlpha.900", "whiteAlpha.100");
+  const textColor = useColorModeValue("gray.800", "gray.100");
+
   return (
-    <Card backgroundColor="white">
+    <Card shadow={'none'} bgColor={'none'}>
       <CardBody as={VStack} alignItems={'center'} p={1}>
         {onlyFrame
           ? <Grid
@@ -140,9 +153,6 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                 </VStack>
                 <HStack>
-                  {
-                    console.log(item?.gender2_class)
-                  }
                   {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'درصف برچسب'}</Text>}
                   {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
                 </HStack>
@@ -153,41 +163,42 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </Grid>
           : filters?.findface
             ? <Grid
-              templateAreas={`"main main frame find find find find find alavi"
-                            "main main rezo find find find find find alavi"
+              templateAreas={`"main main frame find find find find find find"
+                            "main main rezo find find find find find find"
                             "shahrod shahrod shahrod shahrod2 shahrod2 shahrod2 shahrod3 shahrod3 shahrod3"`}
-              templateRows='repeat(6, 1fr)'
+              templateRows='repeat(3, 1fr)'
               templateColumns='repeat(9, 1fr)'
               gap={1}
               h={'600px'}
               w={'100%'}
             >
-              <GridItem area={'main'} as={Stack} position={'relative'} h={'300px'} >
-                <Image
-                  border={'1px'}
-                  borderColor={'gray'}
-                  w={'100%'}
-                  h={'100%'}
-                  src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
-                  borderRadius='md'
-                />
+              <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
+                <Box position={'relative'}>
+                  <Image
+                    border={'1px'}
+                    borderColor={'gray'}
+                    w={'100%'}
+                    h={'400px'}
+                    src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
+                    borderRadius='md'
+                  />
+                  <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+
+                  <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                    <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
+                    <VStack w={'100%'} alignItems={'start'}>
+                      <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                    </VStack>
+                    <HStack>
+
+                      {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
+                      {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
+                    </HStack>
+                  </VStack>
+                </Box>
                 <Box as={HStack} w={'400px'}>
                   {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} />}
-
                 </Box>
-                <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
-
-                <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                  <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
-                  <VStack w={'100%'} alignItems={'start'}>
-                    <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                  </VStack>
-                  <HStack>
-
-                    {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
-                    {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
-                  </HStack>
-                </VStack>
 
               </GridItem>
               <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
@@ -218,28 +229,136 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 <Box position={'absolute'} borderRadius={'md'} w={'100%'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
                 {(filters.resolution && !filters.detect) && <Text position={'absolute'} bottom={'0'} p={2} color={'white'} boxShadow={10} shadow={10} textShadow={10} fontSize={'xs'}>سوپر رزولوشن</Text>}
               </GridItem>}
-              <GridItem area={'find'} px={'20px'}>
-                {(!filters?.detect && !!filters?.rokn) && <Stack
-                  height={'30px'} pt={'20px'} pb={'10px'}>
-                  <Text color={'black'} w={'100%'} textAlign={'start'} >مدل رکن آبادی:</Text>
-                </Stack>}
-                {(!filters?.detect && !!filters?.rokn) && <Stack className="slider-container" h="calc(100% - 30px)" >
-                  {item ? <SliderShahrood item={item} settings={settings} bts={bts} color={color || ''} /> : <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>}
+              <GridItem
+                as={Box}
+                area="find"
+                px={{ base: 4, md: 6 }}
 
-                </Stack>}
-                <VStack w={'100%'} alignItems={'start'}>
+                _hover={{
+                  transform: "translateY(-4px)",
+                  transition: "all 0.2s ease-in-out",
+                }}
+              >
+                <VStack w={'100%'} shadow={'sm'} borderRadius="xl"
+                  background="rgba(255, 255, 255, 0.15)"
+                  sx={{
+                    backdropFilter: 'blur(28px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                  }}
+                  border={'1px'}
+                  borderColor={'gray.300'} padding={'10px'}
+                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                  {/* Header */}
+                  {(!filters?.detect && !!filters?.rokn) && (
+                    <Stack spacing={2} align="start" w="100%">
+                      <Text
+                        fontSize="lg"
+                        fontWeight="bold"
+                        color={textColor}
+                        borderBottom="1px solid"
+                        w={'100%'}
+                        borderColor={borderColor}
+                        pb={1}
+                      >
+                        مدل رکن آبادی
+                      </Text>
+                    </Stack>
+                  )}
 
-                  <Text fontWeight={'bold'}>برچسب ها:</Text>
-                  <Wrap>
-                    {
-                      labels?.length > 0 ? labels?.map((lab) => (
-                        <Badge colorScheme='blue'>
-                          {lab}
-                        </Badge>
-                      )) : <Text>برچسبی موجود نیست</Text>
-                    }
-                  </Wrap>
+                  {/* Image / Slider Section */}
+                  {(!filters?.detect && !!filters?.rokn) && (
+                    <Stack className="slider-container" w="100%" h="auto" pt={2}>
+                      {item ? (
+                        <SliderShahrood item={item} settings={settings} bts={bts} color={color || ""} />
+                      ) : (
+                        <Stack h="100%" alignItems="center" justifyContent="center" py={6}>
+                          <Text color={textColor} fontWeight="bold" fontSize="lg">
+                            هویت موجود نیست
+                          </Text>
+                        </Stack>
+                      )}
+                    </Stack>
+                  )}
+
                 </VStack>
+                <Divider my={4} borderColor={borderColor} />
+
+                {/* Labels Section */}
+                <HStack w={'100%'}>
+                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="rgba(255, 255, 255, 0.15)"
+                    sx={{
+                      backdropFilter: 'blur(28px)',
+                      WebkitBackdropFilter: 'blur(8px)',
+                    }}
+                    border={'1px'}
+                    borderColor={'gray.300'} padding={'10px'}
+                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                    <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
+                      برچسب polygon
+                    </Text>
+                    <Wrap>
+                      {labels?.length > 0 ? (
+                        labels.map((lab, index) => (
+                          <Badge
+                            key={index}
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="sm"
+                            shadow={'sm'}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >
+                            {lab}
+                          </Badge>
+                        ))
+                      ) : (
+                        <Text fontSize="sm" color="gray.500">
+                          برچسبی موجود نیست
+                        </Text>
+                      )}
+                    </Wrap>
+                  </VStack>
+                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="rgba(255, 255, 255, 0.15)"
+                    sx={{
+                      backdropFilter: 'blur(28px)',
+                      WebkitBackdropFilter: 'blur(8px)',
+                    }}
+                    border={'1px'}
+                    borderColor={'gray.300'} padding={'10px'}
+                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                    <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
+                      برچسب classifier
+                    </Text>
+                    <Wrap>
+                      {
+                        classifierList?.map((cls) => (
+                          <VStack alignItems={'start'}>
+                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                            {item?.[cls] && <Badge
+                              colorScheme="blue"
+                              px={3}
+                              py={1}
+                              borderRadius="full"
+                              fontSize="sm"
+                              shadow={'sm'}
+                              variant="subtle"
+                              _hover={{
+                                transform: "scale(1.05)",
+                                transition: "0.2s",
+                              }}
+                            >{item?.[cls]}</Badge>}
+                          </VStack>
+                        ))
+                      }
+
+                    </Wrap>
+                  </VStack>
+                </HStack>
               </GridItem>
 
             </Grid>
