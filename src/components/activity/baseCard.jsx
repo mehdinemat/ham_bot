@@ -70,7 +70,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <Box display="flex" alignItems="center" gap={1} position={'relative'}>
                 <Image
                   cursor={'pointer'}
-                  src={item?.best_match?.url}
+                  src={item?.related_items?.[0]?._source?.best_match?.url}
                   alt="Green double couch with wooden legs"
                   borderRadius="50%"
                   h="50px"
@@ -80,7 +80,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                   transition="transform 0.3s ease-in-out"
                   transform={rotated ? 'rotate(180deg)' : 'rotate(0deg)'}
                   onClick={e => {
-                    setImageSelected(item?.best_match?.url)
+                    setImageSelected(item?.related_items?.[0]?._source?.best_match?.url)
                     onOpenImageModal()
                   }}
                 />
@@ -96,36 +96,36 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <VStack w={'100%'} alignItems={'start'} gap={0}>
                 <HStack gap={0}>
                   <Text color={'#64748B'} fontSize={'16px'}>نام: </Text>
-                  <Text color={'#64748B'} fontSize={'16px'}>{item?.first_name}</Text>
+                  {/* <Text color={'#64748B'} fontSize={'16px'}>{item?.first_name}</Text> */}
                 </HStack>
                 <HStack gap={0}>
                   <Text color={'#64748B'} fontSize={'14px'}>نام خانوادگی:</Text>
-                  <Text color={'#64748B'} fontSize={'14px'}>{item?.last_name}</Text>
+                  {/* <Text color={'#64748B'} fontSize={'14px'}>{item?.last_name}</Text> */}
                 </HStack>
               </VStack>
             </HStack>
 
             {fileJud && <VStack w={'100%'} alignItems={'start'} pr={'20px'}>
-              <Button as={Link} color={'#0F172A'} variant={'outline'} onClick={e => handleDownloadPdf(item?.id)} w={'150px'}>پرونده قضایی Pdf</Button>
+              <Button as={Link} color={'#0F172A'} variant={'outline'} onClick={e => handleDownloadPdf(item?.identity_id)} w={'150px'}>پرونده قضایی Pdf</Button>
               <Button as={Link} color={'#0F172A'} variant={'outline'} onClick={onOpen} w={'150px'}>پرونده قضایی Html</Button>
             </VStack>}
           </HStack>
 
           <HStack >
             <Text fontSize={'sm'} color={'#64748B'}>کد ملی:</Text>
-            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.national_number)}</Text>
+            {/* <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.national_number)}</Text> */}
           </HStack>
           <HStack >
             <Text fontSize={'sm'} color={'#64748B'}>شناسه هویت:</Text>
-            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.best_match?.identity_id)}</Text>
+            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'} >{convertToPersianNumber(item?.related_items?.[0]?._source?.best_match?.identity_id)}</Text>
           </HStack>
           <HStack >
             <Text fontSize={'sm'} color={'#64748B'}>تلفن(ها):</Text>
-            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{convertToPersianNumber(item?.phone)}</Text>
+            {/* <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{convertToPersianNumber(item?.phone)}</Text> */}
           </HStack>
           <HStack >
             <Text fontSize={'sm'} color={'#64748B'}>آدرس منزل:</Text>
-            <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{item?.address}</Text>
+            {/* <Text fontSize={'12px'} color={'#1E293B'} fontWeight={'Regular'}>{item?.address}</Text> */}
           </HStack>
           <HStack >
             <Text fontSize={'sm'} color={'#64748B'}>آدرس محل کار:</Text>
@@ -133,7 +133,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
           </HStack>
           <HStack>
             <Text fontSize={'sm'} color={'#64748B'}>آخرین تاریخ:</Text>
-            <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+            <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.latest_date).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
           </HStack>
         </CardBody>
       </Card>
@@ -150,7 +150,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
                 </TabPanel>
                 <TabPanel p={0} >
                   <Box position={'relative'} w={'100%'} height={'250px'} alignItems={'center'} justifyContent={'center'}>
-                    <ShowLoc id={item?.id} />
+                    {/* <ShowLoc id={item?.id} /> */}
                   </Box>
                 </TabPanel>
                 <TabPanel p={0}>
@@ -220,7 +220,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
               <HStack mb={'20px'}><Text>رویت گردیده و توسط دوربین نامبرده ثبت گردیده است  یا دوربین های انتظامی رویت گردیده است.</Text></HStack>
               <HStack><Text>تصاویری که ضبط گردیده است به شرح ذیل است :</Text></HStack>
 
-              <Image src={getConfig()?.CDN_BASE_URL + item?.frame_url} w={'100px'} mb={'20px'} />
+              {/* <Image src={getConfig()?.CDN_BASE_URL + item?.frame_url} w={'100px'} mb={'20px'} /> */}
               <HStack><Text>ضمنا فیلم ضبط شده در آدرس سرور ضابط (اطلاعات فراجا ) برای حضرتعالی به نام کاربری : .... و رمز: .... قابل رویت است .</Text></HStack>
               <HStack><Text>ضمنان قبلا پیامک های هشدار در باره همین کشف حجاب به شرح ذیل برای نامبرده ارسال گردیده است .</Text></HStack>
               <TableContainer>

@@ -27,8 +27,8 @@ const All = () => {
     option: withDefault(BooleanParam, 1),
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
-    findface: withDefault(BooleanParam, false),
-    kind : withDefault(StringParam , 'online')
+    findface: withDefault(BooleanParam, true),
+    kind : withDefault(StringParam , 'video-offline')
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)

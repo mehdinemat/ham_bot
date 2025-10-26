@@ -34,7 +34,6 @@ const Activity = () => {
     option: withDefault(BooleanParam, 1),
     page: withDefault(NumberParam, 1),
     menu: withDefault(BooleanParam, true)
-
   })
 
   const [videoIds, setVideoIds] = useState('')
@@ -47,8 +46,8 @@ const Activity = () => {
 
 
   useEffect(() => {
-    setVideoIds(dataTarget?.data?.map((item) => (
-      item?.video_id
+    setVideoIds(dataTarget?.data?.flatMap((item) => (
+      item?.related_items?.map((it) => (it?._source?.video_id))
     )))
   }, [dataTarget])
 

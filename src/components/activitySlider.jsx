@@ -17,7 +17,8 @@ import {
   ModalBody,
   ModalFooter,
   useDisclosure,
-  CloseButton
+  CloseButton,
+  Tooltip
 } from '@chakra-ui/react';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -77,7 +78,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     >
                       شناسه ترک
                     </Text>
-                    <Text fontSize="xs" mr={'10px'}>{item?.track_id}</Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?._source?.track_id}</Text>
                   </VStack>
                   <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'}>
                     <Text
@@ -88,7 +89,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     >
                       شناسه یکتایی
                     </Text>
-                    <Text fontSize="xs" mr={'10px'}>{item?.temp_unique_id?.slice(0, 15)}</Text>
+                    <Text fontSize="xs" mr={'10px'}>{item?._source?.temp_unique_id?.toString()?.slice(0, 15)}</Text>
                   </VStack>
                   <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderRightRadius={'5px'}>
                     <Text
@@ -100,7 +101,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                       تاریخ و ساعت
                     </Text>
                     <Text fontSize="xs" mr={'10px'}>
-                      {new Date(item?.created_at).toLocaleString('fa-IR')}
+                      {new Date(item?._source?.created_at).toLocaleString('fa-IR')}
                     </Text>
                   </VStack>
                 </HStack>
@@ -128,8 +129,9 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                       نام دوربین
                     </Text>
                     <HStack gap={0}>
-                      <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_2}</Text>
-                      <Text fontSize="xs" mr={'10px'}>{item?.camera_info?.name_1}</Text>
+                      <Tooltip label={item?.stream_name}>
+                        <Text fontSize="xs" mr={'10px'}>{item?.stream_name?.slice(0, 20)}</Text>
+                      </Tooltip>
                     </HStack>
                   </VStack>
                   <VStack w="100%" alignItems="end" border={'1px'} borderColor={'gray.200'} padding={'2px'} borderRightRadius={'5px'}>
@@ -166,25 +168,25 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
 
               <HStack justify="center" spacing={4} mt={4}>
                 <Image
-                  src={item.frame_url.startsWith("http") ? item.frame_url : getConfig()?.CDN_BASE_URL + item.frame_url}
+                  src={item?._source?.frame_url.startsWith("http") ? item?._source?.frame_url : getConfig()?.CDN_BASE_URL + item?._source?.frame_url}
                   alt="Frame"
                   boxSize="150px"
                   objectFit="cover"
                   borderRadius="md"
                   onClick={e => {
-                    setImageSelected(item.frame_url.startsWith("http") ? item.frame_url : getConfig()?.CDN_BASE_URL + item.frame_url)
+                    setImageSelected(item?._source?.frame_url.startsWith("http") ? item?._source?.frame_url : getConfig()?.CDN_BASE_URL + item?._source?.frame_url)
                     onOpenImage()
                   }}
                   cursor={'pointer'}
                 />
                 <Image
-                  src={item.face_url?.startsWith("http") ? item.face_url : getConfig()?.CDN_BASE_URL + item.face_url}
+                  src={item?._source?.face_url?.startsWith("http") ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url}
                   alt="Face"
                   boxSize="70px"
                   objectFit="cover"
                   borderRadius="md"
                   onClick={e => {
-                    setImageSelected(item.face_url?.startsWith("http") ? item.face_url : getConfig()?.CDN_BASE_URL + item.face_url)
+                    setImageSelected(item?._source?.face_url?.startsWith("http") ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url)
                     onOpenImageSm()
                   }
                   }

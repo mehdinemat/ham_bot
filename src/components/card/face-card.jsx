@@ -88,12 +88,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const [filters, setFilters] = useQueryParams({
     gender: withDefault(BooleanParam, false),
     hijab: withDefault(BooleanParam, false),
-    findface: withDefault(BooleanParam, false),
-    alavi: withDefault(BooleanParam, false),
+    findface: withDefault(BooleanParam, true),
+    alavi: withDefault(BooleanParam, true),
     detect: withDefault(BooleanParam, false),
     resolution: withDefault(BooleanParam, false),
-    shahrood: withDefault(BooleanParam, false),
-    rokn: withDefault(BooleanParam, false)
+    shahrood: withDefault(BooleanParam, true),
+    rokn: withDefault(BooleanParam, true)
 
   })
 
