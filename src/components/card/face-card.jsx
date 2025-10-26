@@ -448,7 +448,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   </Text>
                   <Wrap>
                     {
-                      classifierList.every(key => !(key in item)) ?
+                      !classifierList.every(key => !(key in item)) ?
                         classifierList?.map((cls) => (
                           <VStack alignItems={'start'}>
                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
