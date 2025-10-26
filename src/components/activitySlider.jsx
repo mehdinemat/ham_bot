@@ -152,13 +152,14 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                         fontWeight="bold"
                         textAlign="end"
                       >
-                        مکان
+                        اعتبار
                       </Text>
                     </HStack>
                     <HStack fontSize="xs" mr={'10px'}>
-
+                      <Text>{item?._source?.best_match?.conf?.toFixed(3)}</Text>
+                      {/* 
                       <Text>{item?.camera_info?.lat},</Text>
-                      <Text>{item?.camera_info?.lng}</Text>
+                      <Text>{item?.camera_info?.lng}</Text> */}
 
                     </HStack>
                   </VStack>

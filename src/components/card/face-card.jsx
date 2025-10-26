@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Badge, Wrap, useColorModeValue } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, Grid, GridItem, Box, Checkbox, RadioGroup, Radio, useToast, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverBody, Badge, Wrap, useColorModeValue, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -72,6 +72,12 @@ const flash = keyframes`
 const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, dataTag, setDataTag, mutate, labeling = false }) => {
   const toast = useToast()
 
+  const { isOpen, onOpen, onClose } = useDisclosure()
+
+  const [image, setImage] = useState('')
+  const [annotation, setAnnotation] = useState('')
+  const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
+
   const { trigger, isLoading } = useSWRMutation(`/v2/analyze/edited_frame`, patchRequest, {
     onSuccess: () => {
       toast({
@@ -84,6 +90,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
       mutate()
     }
   })
+
+  useEffect(() => {
+    if (!isOpen) {
+      setAnnotation('')
+    }
+  }, [isOpen])
 
   const [filters, setFilters] = useQueryParams({
     gender: withDefault(BooleanParam, false),
@@ -144,6 +156,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
                 borderRadius='md'
                 overflow={'hidden'}
+
               />
               <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
 
@@ -186,9 +199,14 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           ? item?.frame_url
                           : getConfig()?.CDN_BASE_URL + item?.frame_url
                       }
+                      cursor={'pointer'}
                       borderRadius="md"
                       transition="transform 0.3s ease-in-out"
                       _groupHover={{ transform: "scale(1.1)" }}
+                      onClick={e => {
+                        setImage(item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url)
+                        onOpen()
+                      }}
                     />
 
                     <Box
@@ -251,9 +269,15 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     w="150px"
                     height="160px"
                     fit={'fill'}
+                    cursor={'pointer'}
                     src={item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url}
                     alt='Green double couch with wooden legs'
                     borderRadius='15px'
+                    onClick={e => {
+                      setImage(item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url)
+                      onOpen()
+                    }
+                    }
                   />
                 </Box>
               </GridItem>
@@ -278,7 +302,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                                     <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.best_match?.identity_id)}</Text>
                                   </HStack> */}
                     <HStack w={'100%'} justifyContent={'space-between'}>
-                      <Text w={'100%'} textAlign={'start'}>شناسه ردیابی:</Text>
+                      <Text w={'100%'} textAlign={'start'}>شناسه ترک:</Text>
                       <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?.track_id)}</Text>
                     </HStack>
                     <HStack w={'100%'} justifyContent={'space-between'}>
@@ -378,7 +402,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               </GridItem>
               <GridItem area={'main2'} as={Stack} position={'relative'} h={'fit-content'} >
                 <Box as={HStack} w={'400px'}>
-                  {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} />}
+                  {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />}
                 </Box>
               </GridItem>
               <GridItem
@@ -635,6 +659,30 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </HStack>
         </CardFooter>
       }
+
+      <Modal isOpen={isOpen} onClose={onClose} isCentered>
+        <ModalOverlay bg="rgba(0,0,0,0.7)" /> {/* optional dark overlay */}
+        <ModalContent
+          bg="transparent"
+          boxShadow="none"
+          maxW="fit-content"
+          overflow="hidden"
+        >
+          <ModalBody p={0} bg="transparent">
+            {!annotation && (
+              <Image src={image} w="100%" h="100%" objectFit="contain" />
+            )}
+            {annotation && (
+              <AnnotatedImage
+                src={image}
+                annotations={annotation}
+                filter={true}
+              />
+            )}
+          </ModalBody>
+        </ModalContent>
+      </Modal>
+
     </Card >
   )
 }

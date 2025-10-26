@@ -135,6 +135,7 @@ const BaseCard = ({ item, userTarget, fileJud = false }) => {
             <Text fontSize={'sm'} color={'#64748B'}>آخرین تاریخ:</Text>
             <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.latest_date).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
           </HStack>
+
         </CardBody>
       </Card>
       <Card width='100%' minH={'min-content'} backgroundColor="white">

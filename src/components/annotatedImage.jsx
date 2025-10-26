@@ -2,12 +2,12 @@
 import { Box, Image as ChakraImage } from "@chakra-ui/react";
 import { useState } from "react";
 
-export default function AnnotatedImage({ src, annotations }) {
+export default function AnnotatedImage({ src, annotations, setImage, onOpen, setAnnotation, filter = false }) {
   const [hoveredIndex, setHoveredIndex] = useState(null); // track hovered polygon
 
   // Original image size
-  const originalWidth = annotations?.[0]?.original_width ?? 100;
-  const originalHeight = annotations?.[0]?.original_height ?? 100;
+  let originalWidth = annotations?.[0]?.original_width ?? 100;
+  let originalHeight = annotations?.[0]?.original_height ?? 100;
 
   // Determine height scaling factor
   let heightDivisor = 1;
@@ -16,8 +16,8 @@ export default function AnnotatedImage({ src, annotations }) {
   else if (originalHeight > 600 && originalHeight <= 1000) heightDivisor = 4;
   else heightDivisor = 4;
 
-  const displayHeight = originalHeight / heightDivisor;
-  const heightScale = displayHeight / originalHeight;
+  let displayHeight = originalHeight / heightDivisor;
+  let heightScale = displayHeight / originalHeight;
 
   // Determine width scaling factor
   let widthDivisor = 1;
@@ -26,8 +26,15 @@ export default function AnnotatedImage({ src, annotations }) {
   if (originalWidth > 400 && originalWidth < 600) widthDivisor = 3;
   if (originalWidth > 600 && originalWidth < 800) widthDivisor = 4;
 
-  const displayWidth = originalWidth / widthDivisor;
-  const widthScale = displayWidth / originalWidth;
+  let displayWidth = originalWidth / widthDivisor;
+  let widthScale = displayWidth / originalWidth;
+
+  if (filter) {
+    displayHeight = originalHeight / 1
+    heightScale = displayHeight / originalHeight
+    displayWidth = originalWidth / 1
+    widthScale = displayWidth / originalWidth
+  }
 
   return (
     <Box position="relative" width={`${displayWidth}px`} height={`${displayHeight}px`}>
@@ -39,6 +46,12 @@ export default function AnnotatedImage({ src, annotations }) {
         h={`${displayHeight}px`}
         objectFit="fill"
         borderRadius="md"
+        onClick={e => {
+          setImage(src)
+          setAnnotation(annotations)
+          onOpen()
+        }}
+        cursor={'pointer'}
       />
 
       {/* SVG Overlay */}
@@ -79,7 +92,7 @@ export default function AnnotatedImage({ src, annotations }) {
               />
               {hoveredIndex === idx && (
                 <text
-                style={{zIndex:9999000}}
+                  style={{ zIndex: 9999000 }}
                   x={cx + 30}
                   y={cy - 2}
                   fontSize={12}
