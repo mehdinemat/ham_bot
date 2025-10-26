@@ -189,25 +189,41 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
                 <Box position={'relative'} overflow={'hidden'}>
                   <Box position="relative" role="group" w="fit-content">
-                    <Image
-                      border="1px"
-                      borderColor="gray"
-                      w="100%"
-                      h="400px"
-                      src={
-                        item?.frame_url?.startsWith("http")
-                          ? item?.frame_url
-                          : getConfig()?.CDN_BASE_URL + item?.frame_url
-                      }
-                      cursor={'pointer'}
-                      borderRadius="md"
-                      transition="transform 0.3s ease-in-out"
-                      _groupHover={{ transform: "scale(1.1)" }}
-                      onClick={e => {
-                        setImage(item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url)
-                        onOpen()
-                      }}
-                    />
+                    <Box p={'5px'} border={'1px'} borderColor={'gray.400'} borderRadius={'10px'}>
+                      <Stack spacing={2} align="start" w="100%">
+                        <Text
+                          fontSize="lg"
+                          fontWeight="bold"
+                          color={textColor}
+                          borderBottom="1px solid"
+                          w={'100%'}
+                          borderColor={borderColor}
+                          pb={2}
+                          mb={'10px'}
+                        >
+                          تصویر اصلی
+                        </Text>
+                      </Stack>
+                      <Image
+                        border="1px"
+                        borderColor="gray"
+                        w="100%"
+                        h="400px"
+                        src={
+                          item?.frame_url?.startsWith("http")
+                            ? item?.frame_url
+                            : getConfig()?.CDN_BASE_URL + item?.frame_url
+                        }
+                        cursor={'pointer'}
+                        borderRadius="md"
+                        transition="transform 0.3s ease-in-out"
+                        _groupHover={{ transform: "scale(1.1)" }}
+                        onClick={e => {
+                          setImage(item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url)
+                          onOpen()
+                        }}
+                      />
+                    </Box>
 
                     <Box
                       h="90px"
@@ -400,8 +416,21 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 {/* Labels Section */}
 
               </GridItem>
-              <GridItem area={'main2'} as={Stack} position={'relative'} h={'fit-content'} >
-                <Box as={HStack} w={'400px'}>
+              <GridItem area={'main2'} as={Stack} position={'relative'} h={'100%'} >
+                <Box as={VStack} h={'100%'} w={'100%'} border={'1px'} borderColor={'gray.400'} padding={'10px'} alignItems={'center'} justifyContent={'start'} borderRadius={'10px'}>
+                  <Stack spacing={2} align="start" w="100%">
+                    <Text
+                      fontSize="lg"
+                      fontWeight="bold"
+                      color={textColor}
+                      borderBottom="1px solid"
+                      w={'100%'}
+                      borderColor={borderColor}
+                      pb={1}
+                    >
+                      تصویر برچسب خورده
+                    </Text>
+                  </Stack>
                   {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />}
                 </Box>
               </GridItem>
@@ -413,7 +442,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   transition: "all 0.2s ease-in-out",
                 }}
               >
-                <HStack w={'100%'} alignItems={'start'} gap={'10px'}>
+                <HStack w={'100%'} alignItems={'start'} gap={'10px'} h={'100%'}>
                   <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="white"
                     sx={{
                       backdropFilter: 'blur(28px)',
@@ -421,7 +450,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     }}
                     border={'1px'}
                     borderColor={'gray.400'} padding={'10px'}
-                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
                     <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
                       برچسب polygon
                     </Text>
@@ -470,7 +499,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   }}
                   border={'1px'}
                   borderColor={'gray.400'} padding={'10px'}
-                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
                   <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
                     برچسب classifier
                   </Text>
