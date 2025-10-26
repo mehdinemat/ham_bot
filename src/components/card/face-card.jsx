@@ -293,6 +293,10 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
                       <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?.temp_similar_to === item?.temp_unique_id ? 'blue.600' : undefined}>{item?.temp_unique_id && item?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
                     </HStack>
+                    <HStack w={'100%'} justifyContent={'space-between'}>
+                      <Text w={'100%'} textAlign={'start'}>شناسه ویدئو:</Text>
+                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} >{item?.video_id}</Text>
+                    </HStack>
                     {/* <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w="100%" textAlign={'start'}>درصد یکتایی:</Text>
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.temp_unique_cosine?.toFixed(3) || 0)}</Text>
