@@ -130,7 +130,7 @@ export default function DetectionSlider({ data, onOpenCoordinate, setClickedPosi
                     </Text>
                     <HStack gap={0}>
                       <Tooltip label={item?.stream_name}>
-                        <Text fontSize="xs" mr={'10px'}>{item?.stream_name?.slice(0, 20)}</Text>
+                        <Text fontSize="xs" mr={'10px'}>{item?.stream_name?.slice(0, 20) || item?._source?.video_id}</Text>
                       </Tooltip>
                     </HStack>
                   </VStack>
