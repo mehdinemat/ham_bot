@@ -284,7 +284,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 <Divider my={4} borderColor={borderColor} />
 
                 {/* Labels Section */}
-                <HStack w={'100%'}>
+                <HStack w={'100%'} alignItems={'start'}>
                   <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="rgba(255, 255, 255, 0.15)"
                     sx={{
                       backdropFilter: 'blur(28px)',
