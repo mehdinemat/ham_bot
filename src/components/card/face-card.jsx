@@ -124,8 +124,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const textColor = useColorModeValue("gray.800", "gray.100");
 
   return (
-    <Card shadow={'none'} bgColor={'none'} height={'fit-content'}>
-      <CardBody as={VStack} alignItems={'center'} p={1}>
+    <Card height={'fit-content'} border={'1px'} borderColor={'gray.400'}>
+      <CardBody as={VStack} alignItems={'center'} p={'10px'}>
         {onlyFrame
           ? <Grid
             templateAreas={`"main ""main "`}
@@ -163,61 +163,88 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </Grid>
           : filters?.findface
             ? <Grid
-              templateAreas={`"main main frame find find find find find find"
-                            "main main rezo find find find find find find"
-                            "shahrod shahrod shahrod shahrod2 shahrod2 shahrod2 shahrod3 shahrod3 shahrod3"`}
-              templateRows='repeat(3, 1fr)'
-              templateColumns='repeat(9, 1fr)'
+              templateAreas={`"main main frame frame find find find find find find"
+                            "main main info info find find find find find find"
+                            "main2 main2 polygon polygon polygon polygon classifier classifier classifier classifier"
+                            "main2 main2 polygon polygon polygon polygon classifier classifier classifier classifier"`}
+              templateRows='repeat(4, 1fr)'
+              templateColumns='repeat(10, 1fr)'
               gap={'10px'}
-              h={'600px'}
+              h={'800px'}
               w={'100%'}
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
-                <Box position={'relative'}>
-                  <Image
-                    border={'1px'}
-                    borderColor={'gray'}
-                    w={'100%'}
-                    h={'400px'}
-                    src={item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url}
-                    borderRadius='md'
-                  />
-                  <Box position={'absolute'} w={'100%'} borderRadius={'md'} style={{ background: `linear-gradient(180deg, rgba(30,31,30,0) 2%, rgba(38,38,38,0.8267682072829132) 86%, rgba(25,25,25,0.7987570028011204) 100%)` }} h={'60px'} bottom={0}></Box>
+                <Box position={'relative'} overflow={'hidden'}>
+                  <Box position="relative" role="group" w="fit-content">
+                    <Image
+                      border="1px"
+                      borderColor="gray"
+                      w="100%"
+                      h="400px"
+                      src={
+                        item?.frame_url?.startsWith("http")
+                          ? item?.frame_url
+                          : getConfig()?.CDN_BASE_URL + item?.frame_url
+                      }
+                      borderRadius="md"
+                      transition="transform 0.3s ease-in-out"
+                      _groupHover={{ transform: "scale(1.1)" }}
+                    />
 
-                  <VStack position={'absolute'} bottom={'0'} p={2} w={'100%'} alignItems={'start'} justifyContent={'start'}>
-                    <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
-                    <VStack w={'100%'} alignItems={'start'}>
-                      <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                    <Box
+                      h="90px"
+                      w="170px"
+                      bg="rgba(60, 134, 53, 0.13)"
+                      backdropFilter="blur(4.2px)"
+                      position="absolute"
+                      bottom="-40px"
+                      right="-40px"
+                      transform="rotate(-30deg)"
+                      borderBottomLeftRadius="15px"
+                      overflow="hidden"
+                      transition="all 0.3s ease"
+                      _groupHover={{
+                        h: "0px", // collapse height
+                        opacity: 0, // fade out
+                      }}
+                    />
+                    <VStack position={'absolute'} bottom={'0'} px={2} w={'100%'} alignItems={'start'} justifyContent={'start'} _groupHover={{
+                      h: "0px", // collapse height
+                      opacity: 0, // fade out
+                    }}>
+                      <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
+                      <VStack w={'100%'} alignItems={'start'}>
+                        <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                      </VStack>
+                      <HStack>
+
+                        {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
+                        {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
+                      </HStack>
                     </VStack>
-                    <HStack>
+                  </Box>
 
-                      {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
-                      {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
-                    </HStack>
-                  </VStack>
                 </Box>
-                <Box as={HStack} w={'400px'}>
-                  {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} />}
-                </Box>
+
 
               </GridItem>
-              <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
-                <Box border={'1px'} borderColor={'gray.300'} borderRadius={'10px'} padding={'10px'}>
-                  <Stack spacing={2} align="start" w="100%">
-                    <Text
-                      fontSize="lg"
-                      fontWeight="bold"
-                      color={textColor}
-                      borderBottom="1px solid"
-                      w={'100%'}
-                      borderColor={borderColor}
-                      pb={1}
-                    >
-                      تصویر چهره
-                    </Text>
-                  </Stack>
+
+              <GridItem as={Stack} position={'relative'} h={'100%'} area={'frame'} border={'1px'} borderColor={'gray.400'} background="white" padding={'10px'} borderRadius={'10px'}>
+                <Stack spacing={2} align="start" w="100%">
+                  <Text
+                    fontSize="lg"
+                    fontWeight="bold"
+                    color={textColor}
+                    borderBottom="1px solid"
+                    w={'100%'}
+                    borderColor={borderColor}
+                    pb={1}
+                  >
+                    تصویر چهره
+                  </Text>
+                </Stack>
+                <Box h={'100%'} display={'flex'} flexDir={'column'} alignItems={'center'} justifyContent={'center'}>
                   <Image
-                    mt={'25px'}
                     mb={'5px'}
                     border={'1px'}
                     borderColor={'gray'}
@@ -228,6 +255,50 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     alt='Green double couch with wooden legs'
                     borderRadius='15px'
                   />
+                </Box>
+              </GridItem>
+              <GridItem as={Stack} position={'relative'} h={'100%'} area={'info'} border={'1px'} borderColor={'gray.400'} background="white" padding={'10px'} borderRadius={'10px'}>
+                <Stack spacing={2} align="start" w="100%">
+                  <Text
+                    fontSize="lg"
+                    fontWeight="bold"
+                    color={textColor}
+                    borderBottom="1px solid"
+                    w={'100%'}
+                    borderColor={borderColor}
+                    pb={1}
+                  >
+                    جزئیات
+                  </Text>
+                </Stack>
+                <Box h={'100%'} display={'flex'} flexDir={'column'} alignItems={'center'} justifyContent={'center'}>
+                  <VStack align="start" spacing={1} fontSize="sm" color="gray.700" mb={4} w={'100%'}>
+                    {/* <HStack w={'100%'} justifyContent={'space-between'}>
+                                    <Text w="100%" textAlign={'start'}>شناسه تطبیق:</Text>
+                                    <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.best_match?.identity_id)}</Text>
+                                  </HStack> */}
+                    <HStack w={'100%'} justifyContent={'space-between'}>
+                      <Text w={'100%'} textAlign={'start'}>شناسه ردیابی:</Text>
+                      <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?.track_id)}</Text>
+                    </HStack>
+                    <HStack w={'100%'} justifyContent={'space-between'}>
+                      <Text w="100%" textAlign={'start'}>شناسه هویت:</Text>
+                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?.face_url, '/')), /\.jpg$/, '')).slice(0, 12)}</Text>
+                    </HStack>
+                    <HStack w={'100%'} justifyContent={'space-between'}>
+                      <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
+                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?.temp_similar_to === item?.temp_unique_id ? 'blue.600' : undefined}>{item?.temp_unique_id && item?.temp_unique_id?.toString()?.slice(0, 15)}</Text>
+                    </HStack>
+                    <HStack w={'100%'} justifyContent={'space-between'}>
+                      <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
+                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?.temp_similar_to === item?.temp_unique_id ? 'blue.600' : undefined}>{item?.temp_unique_id && item?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
+                    </HStack>
+                    {/* <HStack w={'100%'} justifyContent={'space-between'}>
+                                      <Text w="100%" textAlign={'start'}>درصد یکتایی:</Text>
+                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.temp_unique_cosine?.toFixed(3) || 0)}</Text>
+                                    </HStack> */}
+                  </VStack>
+
                 </Box>
               </GridItem>
               {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
@@ -255,14 +326,14 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 }}
               >
                 <VStack w={'100%'} shadow={'sm'} borderRadius="xl"
-                  background="rgba(255, 255, 255, 0.15)"
+                  background="white"
                   sx={{
                     backdropFilter: 'blur(28px)',
                     WebkitBackdropFilter: 'blur(8px)',
                   }}
                   border={'1px'}
-                  borderColor={'gray.300'} padding={'10px'}
-                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                  borderColor={'gray.400'} padding={'10px'}
+                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
                   {/* Header */}
                   {(!filters?.detect && !!filters?.rokn) && (
                     <Stack spacing={2} align="start" w="100%">
@@ -275,7 +346,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         borderColor={borderColor}
                         pb={1}
                       >
-                        مدل رکن آبادی
+                        تشخیص هویت FR
                       </Text>
 
                     </Stack>
@@ -283,7 +354,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
                   {/* Image / Slider Section */}
                   {(!filters?.detect && !!filters?.rokn) && (
-                    <Stack className="slider-container" w="100%" h="auto" pt={2}>
+                    <Stack className="slider-container" w="100%" h="100%" justifyContent={'center'}>
                       {item ? (
                         <SliderShahrood item={item} settings={settings} bts={bts} color={color || ""} />
                       ) : (
@@ -299,14 +370,29 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 </VStack>
 
                 {/* Labels Section */}
-                <HStack w={'100%'} alignItems={'start'} mt={'10px'} gap={'10px'}>
-                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="rgba(255, 255, 255, 0.15)"
+
+              </GridItem>
+              <GridItem area={'main2'} as={Stack} position={'relative'} h={'fit-content'} >
+                <Box as={HStack} w={'400px'}>
+                  {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={item?.polygon?.result ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} />}
+                </Box>
+              </GridItem>
+              <GridItem
+                as={Box}
+                area="polygon"
+                _hover={{
+                  transform: "translateY(-4px)",
+                  transition: "all 0.2s ease-in-out",
+                }}
+              >
+                <HStack w={'100%'} alignItems={'start'} gap={'10px'}>
+                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="white"
                     sx={{
                       backdropFilter: 'blur(28px)',
                       WebkitBackdropFilter: 'blur(8px)',
                     }}
                     border={'1px'}
-                    borderColor={'gray.300'} padding={'10px'}
+                    borderColor={'gray.400'} padding={'10px'}
                     boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
                     <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
                       برچسب polygon
@@ -338,47 +424,56 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       )}
                     </Wrap>
                   </VStack>
-                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="rgba(255, 255, 255, 0.15)"
-                    sx={{
-                      backdropFilter: 'blur(28px)',
-                      WebkitBackdropFilter: 'blur(8px)',
-                    }}
-                    border={'1px'}
-                    borderColor={'gray.300'} padding={'10px'}
-                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
-                    <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
-                      برچسب classifier
-                    </Text>
-                    <Wrap>
-                      {
-                        classifierList.every(key => !(key in item)) ?
-                          classifierList?.map((cls) => (
-                            <VStack alignItems={'start'}>
-                              {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                              {item?.[cls] && <Badge
-                                colorScheme="blue"
-                                px={3}
-                                py={1}
-                                borderRadius="full"
-                                fontSize="sm"
-                                shadow={'sm'}
-                                variant="subtle"
-                                _hover={{
-                                  transform: "scale(1.05)",
-                                  transition: "0.2s",
-                                }}
-                              >{item?.[cls]}</Badge>}
-                            </VStack>
-                          )) : <Text fontSize="sm" color="gray.500">
-                            برچسبی موجود نیست
-                          </Text>
-                      }
 
-                    </Wrap>
-                  </VStack>
                 </HStack>
               </GridItem>
+              <GridItem
+                as={Box}
+                area="classifier"
+                _hover={{
+                  transform: "translateY(-4px)",
+                  transition: "all 0.2s ease-in-out",
+                }}
+              >
+                <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="white"
+                  sx={{
+                    backdropFilter: 'blur(28px)',
+                    WebkitBackdropFilter: 'blur(8px)',
+                  }}
+                  border={'1px'}
+                  borderColor={'gray.400'} padding={'10px'}
+                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)">
+                  <Text fontWeight="semibold" fontSize="md" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
+                    برچسب classifier
+                  </Text>
+                  <Wrap>
+                    {
+                      classifierList.every(key => !(key in item)) ?
+                        classifierList?.map((cls) => (
+                          <VStack alignItems={'start'}>
+                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                            {item?.[cls] && <Badge
+                              colorScheme="blue"
+                              px={3}
+                              py={1}
+                              borderRadius="full"
+                              fontSize="sm"
+                              shadow={'sm'}
+                              variant="subtle"
+                              _hover={{
+                                transform: "scale(1.05)",
+                                transition: "0.2s",
+                              }}
+                            >{item?.[cls]}</Badge>}
+                          </VStack>
+                        )) : <Text fontSize="sm" color="gray.500">
+                          برچسبی موجود نیست
+                        </Text>
+                    }
 
+                  </Wrap>
+                </VStack>
+              </GridItem>
             </Grid>
             : <Grid
               templateAreas={`"main main frame""main main rezo"`}
@@ -536,7 +631,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
           </HStack>
         </CardFooter>
       }
-    </Card>
+    </Card >
   )
 }
 

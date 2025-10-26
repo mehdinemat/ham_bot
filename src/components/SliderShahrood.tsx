@@ -17,7 +17,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
         {
           item?.identity?.map((iden, index) => (
 
-            <Box h="100%" w="100%" key={index} px="0px" role="group">
+            <Box h="100%" w="100%" key={index} px="0px" role="group" py={'40px'}>
               <VStack
                 justifyContent="space-between"
                 h="fit-content"
@@ -42,20 +42,22 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                 <Box
                   h="40px"
                   w="100%"
-                  background="rgba(255, 255, 255, 0.13)"
+                  background="rgba(219, 38, 38, 0.03)"
                   backdropFilter="blur(6.2px)"
                   position="absolute"
-                  bottom="0"
+                  bottom="0px"
                   borderBottomRadius="15px"
                   overflow="hidden"
                   boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
                   transition="all 0.3s ease"
                   _groupHover={{
-                    h: '0px', // collapse when parent (image area) is hovered
-                    opacity: 0,
+                    h: '40px', // collapse when parent (image area) is hovered
+                    bottom: '-40px',
+                    background: 'rgba(109, 106, 82, 0.71)',
+                    opacity: 1,
                   }}
                 >
-                  <VStack gap={0} mt="0" px="10px"pt={'5px'}>
+                  <VStack gap={0} mt="0" px="10px" pt={'5px'}>
                     <HStack w="100%">
                       <Text color="white" fontSize="xs" fontWeight="bold">
                         نام:
