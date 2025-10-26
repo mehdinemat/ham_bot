@@ -183,7 +183,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               templateRows='repeat(4, 1fr)'
               templateColumns='repeat(10, 1fr)'
               gap={'10px'}
-              h={'800px'}
+              h={'1000px'}
               w={'100%'}
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
@@ -382,7 +382,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
                   {/* Image / Slider Section */}
                   {(!filters?.detect && !!filters?.rokn) && (
-                    <Stack className="slider-container" w="100%" h="100%" justifyContent={'center'}>
+                    <Stack className="slider-container" w="100%" h="100%" justifyContent={'start'}>
                       {item ? (
                         <SliderShahrood item={item} settings={settings} bts={bts} color={color || ""} />
                       ) : (

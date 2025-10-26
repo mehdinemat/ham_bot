@@ -1,4 +1,4 @@
-import { Box, Flex, HStack, Icon, IconButton, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
+import { Box, Flex, Grid, HStack, Icon, IconButton, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React from 'react'
 import { FiEdit2 } from 'react-icons/fi';
 import { IoArrowBack } from 'react-icons/io5';
@@ -16,11 +16,11 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
 
   return (
     true ?
-      <Slider {...settings} >
+      <Grid templateColumns='repeat(3, 1fr)' gap={'30px'}>
         {
           item?.identity?.map((iden, index) => (
 
-            <Box h="100%" w="100%" key={index} px="0px" role="group" py={'50px'}>
+            <Box h="100%" w="100%" key={index} px="0px" role="group" py={'10px'}>
               <VStack
                 justifyContent="space-between"
                 h="fit-content"
@@ -128,7 +128,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
           ))
         }
 
-      </Slider> :
+      </Grid> :
       <Stack h={'100%'} alignItems={'center'} justifyContent={'center'}><Text color={'black'} fontWeight={'bold'} fontSize={'xl'}>هویت موجود نیست</Text></Stack>
   )
 }
