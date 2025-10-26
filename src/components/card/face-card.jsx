@@ -403,7 +403,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     </Text>
                     <Wrap>
                       {labels?.length > 0 ? (
-                        labels.map((lab, index) => (
+                        _.uniq(labels)?.map((lab, index) => (
                           <Badge
                             key={index}
                             colorScheme="blue"

@@ -13,7 +13,7 @@ export default function AnnotatedImage({ src, annotations }) {
   let heightDivisor = 1;
   if (originalHeight <= 300) heightDivisor = 1;
   else if (originalHeight > 300 && originalHeight <= 600) heightDivisor = 2;
-  else if (originalHeight > 600 && originalHeight <= 1000) heightDivisor = 3;
+  else if (originalHeight > 600 && originalHeight <= 1000) heightDivisor = 4;
   else heightDivisor = 4;
 
   const displayHeight = originalHeight / heightDivisor;
@@ -21,7 +21,10 @@ export default function AnnotatedImage({ src, annotations }) {
 
   // Determine width scaling factor
   let widthDivisor = 1;
-  if (originalWidth > 250) widthDivisor = 2;
+  if (originalWidth > 100 && originalWidth < 250) widthDivisor = 2;
+  if (originalWidth > 250 && originalWidth < 400) widthDivisor = 2;
+  if (originalWidth > 400 && originalWidth < 600) widthDivisor = 3;
+  if (originalWidth > 600 && originalWidth < 800) widthDivisor = 4;
 
   const displayWidth = originalWidth / widthDivisor;
   const widthScale = displayWidth / originalWidth;
