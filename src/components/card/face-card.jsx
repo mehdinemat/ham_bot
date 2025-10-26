@@ -124,7 +124,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const textColor = useColorModeValue("gray.800", "gray.100");
 
   return (
-    <Card shadow={'none'} bgColor={'none'}>
+    <Card shadow={'none'} bgColor={'none'} height={'fit-content'}>
       <CardBody as={VStack} alignItems={'center'} p={1}>
         {onlyFrame
           ? <Grid
@@ -168,7 +168,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                             "shahrod shahrod shahrod shahrod2 shahrod2 shahrod2 shahrod3 shahrod3 shahrod3"`}
               templateRows='repeat(3, 1fr)'
               templateColumns='repeat(9, 1fr)'
-              gap={1}
+              gap={'10px'}
               h={'600px'}
               w={'100%'}
             >
@@ -202,16 +202,33 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
               </GridItem>
               <GridItem as={Stack} position={'relative'} h={'148px'} area={'frame'}>
-                <Image
-                  border={'1px'}
-                  borderColor={'gray'}
-                  w={'100%'}
-                  h={'100%'}
-                  fit={'fill'}
-                  src={item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url}
-                  alt='Green double couch with wooden legs'
-                  borderRadius='md'
-                />
+                <Box border={'1px'} borderColor={'gray.300'} borderRadius={'10px'} padding={'10px'}>
+                  <Stack spacing={2} align="start" w="100%">
+                    <Text
+                      fontSize="lg"
+                      fontWeight="bold"
+                      color={textColor}
+                      borderBottom="1px solid"
+                      w={'100%'}
+                      borderColor={borderColor}
+                      pb={1}
+                    >
+                      تصویر چهره
+                    </Text>
+                  </Stack>
+                  <Image
+                    mt={'25px'}
+                    mb={'5px'}
+                    border={'1px'}
+                    borderColor={'gray'}
+                    w="150px"
+                    height="160px"
+                    fit={'fill'}
+                    src={item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url}
+                    alt='Green double couch with wooden legs'
+                    borderRadius='15px'
+                  />
+                </Box>
               </GridItem>
               {(filters.resolution && !filters.detect) && <GridItem as={Stack} position={'relative'} h={'148px'} area={'rezo'}>
                 <Image
@@ -232,8 +249,6 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               <GridItem
                 as={Box}
                 area="find"
-                px={{ base: 4, md: 6 }}
-
                 _hover={{
                   transform: "translateY(-4px)",
                   transition: "all 0.2s ease-in-out",
@@ -262,6 +277,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       >
                         مدل رکن آبادی
                       </Text>
+
                     </Stack>
                   )}
 
@@ -281,10 +297,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   )}
 
                 </VStack>
-                <Divider my={4} borderColor={borderColor} />
 
                 {/* Labels Section */}
-                <HStack w={'100%'} alignItems={'start'}>
+                <HStack w={'100%'} alignItems={'start'} mt={'10px'} gap={'10px'}>
                   <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="rgba(255, 255, 255, 0.15)"
                     sx={{
                       backdropFilter: 'blur(28px)',
@@ -336,24 +351,27 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     </Text>
                     <Wrap>
                       {
-                        classifierList?.map((cls) => (
-                          <VStack alignItems={'start'}>
-                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                            {item?.[cls] && <Badge
-                              colorScheme="blue"
-                              px={3}
-                              py={1}
-                              borderRadius="full"
-                              fontSize="sm"
-                              shadow={'sm'}
-                              variant="subtle"
-                              _hover={{
-                                transform: "scale(1.05)",
-                                transition: "0.2s",
-                              }}
-                            >{item?.[cls]}</Badge>}
-                          </VStack>
-                        ))
+                        classifierList.every(key => !(key in item)) ?
+                          classifierList?.map((cls) => (
+                            <VStack alignItems={'start'}>
+                              {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                              {item?.[cls] && <Badge
+                                colorScheme="blue"
+                                px={3}
+                                py={1}
+                                borderRadius="full"
+                                fontSize="sm"
+                                shadow={'sm'}
+                                variant="subtle"
+                                _hover={{
+                                  transform: "scale(1.05)",
+                                  transition: "0.2s",
+                                }}
+                              >{item?.[cls]}</Badge>}
+                            </VStack>
+                          )) : <Text fontSize="sm" color="gray.500">
+                            برچسبی موجود نیست
+                          </Text>
                       }
 
                     </Wrap>

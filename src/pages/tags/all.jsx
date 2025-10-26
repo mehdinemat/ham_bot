@@ -77,7 +77,7 @@ const All = () => {
                   ))
                 }
               </SimpleGrid>
-              : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={4} w={'100%'}>
+              : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'80px'} w={'100%'} mb={'100px'}>
                 {
                   allFrame?.data?.map((item) => (
                     <FaceCard item={item} />
