@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack } from '@chakra-ui/react';
+import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack, Wrap } from '@chakra-ui/react';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -43,6 +43,14 @@ const processDic = {
   "running": ["درحال اجرا", 'green'],
   "failed": ["خطا", 'red'],
 }
+
+const classifierList = [
+  'fajr_tak_zan_mu',
+  'fajr_tak_zan_dast',
+  'fajr_tak_zan_gardan',
+  'fajr_tak_zan_raan',
+  'fajr_tak_zan_sharmgah',
+]
 
 
 
@@ -362,6 +370,46 @@ const Main = () => {
                                   <Text fontSize="xs" color="gray.600">درصد اطمینان:</Text>
                                   <Text fontWeight="bold">{item?._source?.best_match?.conf}</Text>
                                 </VStack> */}
+
+                                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="white"
+                                    sx={{
+                                      backdropFilter: 'blur(28px)',
+                                      WebkitBackdropFilter: 'blur(8px)',
+                                    }}
+                                    border={'1px'}
+                                    borderColor={'gray.400'} padding={'10px'}
+                                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
+                                    <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
+                                      برچسب classifier
+                                    </Text>
+                                    {console.log(item?._source)}
+                                    <Wrap>
+                                      {
+                                        !classifierList.every(key => !(key in item?._source)) ?
+                                          classifierList?.map((cls) => (
+                                            <VStack alignItems={'start'}>
+                                              {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                              {item?._source?.[cls] && <Badge
+                                                colorScheme="blue"
+                                                px={3}
+                                                py={1}
+                                                borderRadius="full"
+                                                fontSize="sm"
+                                                shadow={'sm'}
+                                                variant="subtle"
+                                                _hover={{
+                                                  transform: "scale(1.05)",
+                                                  transition: "0.2s",
+                                                }}
+                                              >{item?._source?.[cls]}</Badge>}
+                                            </VStack>
+                                          )) : <Text fontSize="sm" color="gray.500">
+                                            برچسبی موجود نیست
+                                          </Text>
+                                      }
+
+                                    </Wrap>
+                                  </VStack>
 
                                 </CardBody>
                                 <Divider />
