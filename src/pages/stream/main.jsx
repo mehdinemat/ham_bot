@@ -166,6 +166,18 @@ const Main = () => {
     onOpenMap()
   }
 
+  let parsedResult
+
+  let labels = [];
+  _?.isArray(parsedResult) && parsedResult?.forEach(item => {
+    item.result.forEach(ann => {
+      let polygonlabels = ann.value.polygonlabels;
+      if (polygonlabels && polygonlabels.length) {
+        labels.push(...polygonlabels);
+      }
+    });
+  });
+
   return (
     <MainLayout>
       <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} />} />
@@ -217,6 +229,7 @@ const Main = () => {
                               transition={{ duration: 0.5 }}
                             >
 
+                              {console.log(item?._source?.polygon?.result)}
                               <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
                                 _hover={{
                                   shadow: 'md',
@@ -255,16 +268,6 @@ const Main = () => {
                                     />
                                     <Box position="relative">
                                       <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px" cursor="pointer" borderRadius="md" />
-
-                                      {/* <Image
-                                        borderRadius="md"
-                                        cursor="pointer"
-                                        boxSize="100px"
-                                        src={item?._source?.best_match?.url}
-                                        transition="transform 0.5s ease"
-                                        transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'}
-                                        onClick={() => handleImageClick(item?._source?.best_match?.url)}
-                                      /> */}
                                       <IconButton
                                         icon={<FaRotate />}
                                         position="absolute"
@@ -277,36 +280,11 @@ const Main = () => {
                                       />
                                     </Box>
                                   </HStack>
-
-                                  {/* Gender & Hijab Info */}
                                   <VStack align="start" spacing={2} mb={4} >
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text fontWeight="bold">ویژگی‌های فردی</Text>
                                     </HStack>
                                     <Divider />
-
-                                    {/* <HStack spacing={2} justifyContent={'space-between'} w={'100%'} >
-                                      <HStack w={'100%'} alignItems={'start'}>
-                                        <BsGenderAmbiguous />
-                                        <Text fontSize="sm" fontWeight="bold"
-                                          color={item?._source?.gender_class !== item?._source?.gender2_class ?
-                                            (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                                          {item?._source?.gender_class} ({item?._source?.body_conf?.toFixed(3)})
-                                        </Text>
-                                      </HStack>
-                                      {item?._source?.hijab_class && <>
-                                        <Divider orientation="vertical" />
-                                        <HStack w={'100%'} alignItems={'start'}>
-                                          <FaChildDress />
-                                          <Text fontSize="sm" fontWeight="bold" color={item?._source?.hijab_class !== item?._source?.hijab2_class ?
-                                            (!item?._source?.hijab2_class ? item?._source?.gender_class !== item?._source?.gender2_class ?
-                                              (item?._source?.body_conf > item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?._source?.body_conf > item?._source?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                                            {item?._source?.hijab_class} ({item?._source?.body_conf?.toFixed(3)})
-                                          </Text>
-                                        </HStack>
-                                      </>}
-                                    </HStack> */}
-
                                     {item?._source?.gender2_class && (
                                       <HStack spacing={2} justifyContent={'space-between'} w={'100%'}>
                                         <HStack w={'100%'} alignItems={'start'}>
@@ -331,16 +309,8 @@ const Main = () => {
                                       </HStack>
                                     )}
 
-
-
                                   </VStack>
-
-                                  {/* Metadata Section */}
                                   <VStack align="start" spacing={1} fontSize="sm" color="gray.700" mb={4}>
-                                    {/* <HStack w={'100%'} justifyContent={'space-between'}>
-                                    <Text w="100%" textAlign={'start'}>شناسه تطبیق:</Text>
-                                    <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.best_match?.identity_id)}</Text>
-                                  </HStack> */}
                                     <HStack w={'100%'} justifyContent={'space-between'}>
                                       <Text w={'100%'} textAlign={'start'}>شناسه ترک:</Text>
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.track_id)}</Text>
@@ -357,21 +327,80 @@ const Main = () => {
                                       <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
                                     </HStack>
-                                    {/* <HStack w={'100%'} justifyContent={'space-between'}>
-                                      <Text w="100%" textAlign={'start'}>درصد یکتایی:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.temp_unique_cosine?.toFixed(3) || 0)}</Text>
-                                    </HStack> */}
                                   </VStack>
+                                  {true && (
+                                    (() => {
+                                      let polygonLabels = [];
 
-                                  {/* Timestamp & Confidence */}
+                                      try {
+                                        const parsed = JSON.parse(item?._source?.polygon?.result);
+                                        polygonLabels =
+                                          parsed?.[0]?.result?.map(r => r?.value?.polygonlabels?.[0]) || [];
+                                      } catch (err) {
+                                        console.error("Invalid polygon JSON:", err);
+                                      }
+
+                                      return (
+                                        <VStack
+                                          align="start"
+                                          borderRadius="xl"
+                                          w="100%"
+                                          spacing={2}
+                                          background="white"
+                                          sx={{
+                                            backdropFilter: 'blur(28px)',
+                                            WebkitBackdropFilter: 'blur(8px)',
+                                          }}
+                                          border="1px"
+                                          borderColor="gray.400"
+                                          padding="10px"
+                                          boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
+                                        >
+                                          <Text
+                                            fontWeight="semibold"
+                                            fontSize="md"
+                                            color="black"
+                                            w="100%"
+                                            borderBottom="1px solid"
+                                            borderColor={borderColor}
+                                          >
+                                            برچسب Polygon
+                                          </Text>
+
+                                          <Wrap>
+                                            {polygonLabels.length > 0 ? (
+                                              polygonLabels.map((label, idx) => (
+                                                <Badge
+                                                  key={idx}
+                                                  colorScheme="blue"
+                                                  px={3}
+                                                  py={1}
+                                                  borderRadius="full"
+                                                  fontSize="sm"
+                                                  shadow="sm"
+                                                  variant="subtle"
+                                                  _hover={{
+                                                    transform: 'scale(1.05)',
+                                                    transition: '0.2s',
+                                                  }}
+                                                >
+                                                  {label}
+                                                </Badge>
+                                              ))
+                                            ) : (
+                                              <Text fontSize="sm" color="gray.500">
+                                                برچسبی موجود نیست
+                                              </Text>
+                                            )}
+                                          </Wrap>
+                                        </VStack>
+                                      );
+                                    })()
+                                  )}
 
 
-                                  {/* <VStack align="start" spacing={1}>
-                                  <Text fontSize="xs" color="gray.600">درصد اطمینان:</Text>
-                                  <Text fontWeight="bold">{item?._source?.best_match?.conf}</Text>
-                                </VStack> */}
 
-                                  <VStack align="start" borderRadius="xl" w="100%" spacing={2} background="white"
+                                  <VStack mt={'10px'} align="start" borderRadius="xl" w="100%" spacing={2} background="white"
                                     sx={{
                                       backdropFilter: 'blur(28px)',
                                       WebkitBackdropFilter: 'blur(8px)',
