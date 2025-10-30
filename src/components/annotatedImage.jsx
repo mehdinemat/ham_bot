@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export default function AnnotatedImage({ src, annotations, setImage, onOpen, setAnnotation, filter = false }) {
   const [hoveredIndex, setHoveredIndex] = useState(null); // track hovered polygon
-
+  console.log(annotations)
   // Original image size
   let originalWidth = annotations?.[0]?.original_width ?? 100;
   let originalHeight = annotations?.[0]?.original_height ?? 100;

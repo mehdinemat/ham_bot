@@ -431,8 +431,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       تصویر برچسب خورده
                     </Text>
                   </Stack>
-                  {/* {console.log(JSON.parse(item?.polygon?.result)?.[0]?.result)} */}
-                  {item?.frame_url && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(item?.polygon?.result) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />}
+                  {item?.polygon?.result && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(JSON.parse(item?.polygon?.result)) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />}
                 </Box>
               </GridItem>
               <GridItem
