@@ -369,7 +369,7 @@ const Main = () => {
 
                                           <Wrap>
                                             {polygonLabels.length > 0 ? (
-                                              polygonLabels.map((label, idx) => (
+                                              Array.from(new Set(polygonLabels)).map((label, idx) => (
                                                 <Badge
                                                   key={idx}
                                                   colorScheme="blue"
