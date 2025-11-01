@@ -369,7 +369,9 @@ const Main = () => {
 
                                           <Wrap>
                                             {polygonLabels.length > 0 ? (
-                                              Array.from(new Set(polygonLabels)).map((label, idx) => (
+                                              Array.from(new Set(polygonLabels))
+                                              .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
+                                              .map((label, idx) => (
                                                 <Badge
                                                   key={idx}
                                                   colorScheme="blue"
