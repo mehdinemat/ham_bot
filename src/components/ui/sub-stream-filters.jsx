@@ -89,7 +89,7 @@ const checkboxGroups = [
 
 function SubStreamFilters({ filters, setFilters }) {
   return (
-    <VStack mt={6} gap={6}>
+    <VStack mt={6} gap={6} color={"white"}>
       {checkboxGroups.map((item) => (
         <CheckboxGroupCard
           key={item.checkboxValue}

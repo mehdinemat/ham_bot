@@ -14,6 +14,7 @@ export function getApi() {
   if (!apiInstance) {
     apiInstance = axios.create({
       baseURL: config.API_BASE_URL,
+      // baseURL: "http://192.168.10.153:8003/camera_backend"
     });
 
     // Request interceptor to add token

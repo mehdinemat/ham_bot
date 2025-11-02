@@ -8,7 +8,7 @@ import SubFrame from '../../components/ui/sub-frame'
 import FrameCard from '../../components/card/frame-card'
 import FaceCard from '../../components/card/face-card'
 import { useParams } from 'react-router-dom'
-import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
 import FilterDrawer from '../../components/FilterDrawer'
@@ -28,7 +28,11 @@ const All = () => {
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
     findface: withDefault(BooleanParam, true),
-    kind : withDefault(StringParam , 'video-offline')
+    kind : withDefault(StringParam , 'video-offline'),
+    polygon: withDefault(ArrayParam, []),
+    gender: withDefault(ArrayParam, []),
+    hijab: withDefault(ArrayParam, []),
+    classifier: withDefault(ArrayParam, []),
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -45,14 +49,18 @@ const All = () => {
       size: filters?.size,
       detect: !filters?.detect,
       has_identity: filters?.has_identity,
-      kind: filters?.kind
+      kind: filters?.kind,
+      polygon: filters?.polygon?.toString(),
+      gender: filters?.gender?.toString(),
+      hijab: filters?.hijab?.toString(),
+      classifier: filters?.classifier?.toString(),
     })
   }, [filters])
 
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
+        <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'}>
             <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
