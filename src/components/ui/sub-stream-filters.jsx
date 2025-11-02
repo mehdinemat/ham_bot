@@ -1,7 +1,7 @@
 import { VStack } from "@chakra-ui/react";
 import CheckboxGroupCard from "../card/checkbox-group-card";
 
-const gender = ["زن" , "مرد"];
+const gender = ["زن", "مرد"];
 const hijab = ["با حجاب", "بی حجاب", "حجاب ناقص"];
 
 const polygons = [
@@ -42,7 +42,7 @@ const polygons = [
   "زیر بغل برهنه",
 ];
 
-const classifier = [
+const classifiers = [
   "دست و پا و سایر اعضاء پوشیده",
   "دست و پا و سایر اعضاء عریان ناقص(کما یا کیفا)",
   "دست و پا و سایر اعضاء عریان کامل",
@@ -59,18 +59,45 @@ const classifier = [
   "ران تا بالای زانو عریان کامل",
   "ران تا بالای زانو عریان ناقص(کما یا کیفا)",
 
-  "شرمگاه پوشیده", 
-  "شرمگاه عریان کامل", 
-  "شرمگاه عریان نخی"
-]
+  "شرمگاه پوشیده",
+  "شرمگاه عریان کامل",
+  "شرمگاه عریان نخی",
+];
+
+const checkboxGroups = [
+  {
+    cardTitle: "جنسیت",
+    groupData: gender,
+    checkboxValue: "gender",
+  },
+  {
+    cardTitle: "حجاب",
+    groupData: hijab,
+    checkboxValue: "hijab",
+  },
+  {
+    cardTitle: "برچسب polygon",
+    groupData: polygons,
+    checkboxValue: "polygon",
+  },
+  {
+    cardTitle: "برچسب classifier",
+    groupData: classifiers,
+    checkboxValue: "classifier",
+  },
+];
 
 function SubStreamFilters({ filters, setFilters }) {
   return (
     <VStack mt={6} gap={6}>
-      <CheckboxGroupCard cardTitle={"جنسیت"} filters={filters} setFilters={setFilters} groupData={gender} checkboxValue={"gender"} />
-      <CheckboxGroupCard cardTitle={"حجاب"} filters={filters} setFilters={setFilters} groupData={hijab} checkboxValue={"hijab"} />
-      <CheckboxGroupCard cardTitle={"برچسب polygon"} filters={filters} setFilters={setFilters} groupData={polygons} checkboxValue={"polygon"} />
-      <CheckboxGroupCard cardTitle={"برچسب classifier"} filters={filters} setFilters={setFilters} groupData={classifier} checkboxValue={"classifier"} />
+      {checkboxGroups.map((item) => (
+        <CheckboxGroupCard
+          key={item.checkboxValue}
+          {...item}
+          filters={filters}
+          setFilters={setFilters}
+        />
+      ))}
     </VStack>
   );
 }

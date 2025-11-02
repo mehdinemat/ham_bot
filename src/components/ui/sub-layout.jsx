@@ -137,7 +137,6 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
             <HStack w={"100%"} gap={6} align={"flex-start"}>
               {multiSubNav && (
                 <Box
-                  minW={'350px'}
                   maxW={'360px'}
                   borderLeftWidth={"1px"}
                   borderLeftColor={'gray.500'}
