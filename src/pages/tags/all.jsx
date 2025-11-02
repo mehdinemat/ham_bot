@@ -42,7 +42,7 @@ const All = () => {
   };
 
   useEffect(() => {
-    setParams({
+    const next = {
       page: filters?.page,
       agent_phone_number: filters?.agent_phone_number,
       name: filters?.name,
@@ -54,8 +54,17 @@ const All = () => {
       gender: filters?.gender?.toString(),
       hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
-    })
-  }, [filters])
+    }
+
+    // avoid unnecessary setState if identical
+    try {
+      if (JSON.stringify(next) !== JSON.stringify(params)) {
+        setParams(next)
+      }
+    } catch {
+      setParams(next)
+    }
+  }, [filters]) // params intentionally omitted from deps to avoid feedback loop
 
   return (
     <MainLayout>
@@ -67,8 +76,8 @@ const All = () => {
             {isLoadingFrame
               ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'600px'} paddingY={'20px'} px={'20px'}>
                 {
-                  Array(6).fill().map((item) => (
-                    <GridItem>
+                  Array(6).fill().map((item, idx) => (
+                    <GridItem key={`skeleton-${idx}`}>
                       <HStack w={'100%'} h={'100%'} alignItems={'start'}>
                         <Skeleton
                           height='100%'
@@ -88,7 +97,7 @@ const All = () => {
               : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'30px'} w={'100%'} mb={'10px'}>
                 {
                   allFrame?.data?.map((item) => (
-                    <FaceCard item={item} />
+                    <FaceCard key={item?.id} item={item} />
                   ))
                 }
               </SimpleGrid>}

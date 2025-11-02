@@ -716,4 +716,4 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   )
 }
 
-export default FaceCard
+export default React.memo(FaceCard);
