@@ -7,8 +7,9 @@ import { IoRefresh } from "react-icons/io5";
 import useSWR from 'swr'
 import { IoFlashOutline } from "react-icons/io5";
 import { useLocation } from 'react-router-dom'
+import SubStreamFilters from './sub-stream-filters'
 
-const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming }) => {
+const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters }) => {
 
 
 
@@ -133,83 +134,96 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
 
         <TabPanels >
           <TabPanel>
-            <VStack>
-              <HStack w={'100%'} justifyContent={'space-between'} >
-                <Text textAlign={'start'} w={'100%'} mt={'10px'}>فیلتر کردن بر اساس:</Text>
-                <Tooltip label='فیلتر سریع'> <IconButton icon={<IoFlashOutline />} onClick={e => handleSetFilter()} /></Tooltip>
-              </HStack>
+            <HStack w={"100%"} gap={6} align={"flex-start"}>
+              {multiSubNav && (
+                <Box
+                  maxW={'360px'}
+                  borderLeftWidth={"1px"}
+                  borderLeftColor={'gray.500'}
+                  pl={4}
+                >
+                  <Text mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر بر اساس ویژگی های فردی</Text>
+                  <SubStreamFilters filters={streamFilters} setFilters={setStreamFilters} />
+                </Box>
+              )}
 
-              <VStack w={'100%'} alignItems={'start'}>
+              <VStack flex={1} align={"stretch"} spacing={4}>
+                <HStack w={'100%'} justifyContent={'space-between'} >
+                  <Text textAlign={'start'} w={'100%'} mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر ویژگی های دوربین</Text>
+                  <Tooltip label='فیلتر سریع'> <IconButton icon={<IoFlashOutline />} onClick={e => handleSetFilter()} /></Tooltip>
+                </HStack>
 
-                <Text mt={'10px'}>نوع پردازش:</Text>
-                <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'1'}>
-                      پردازش برخط
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'0'}>
-                      عدم پردازش برخط
-                    </Checkbox>
-                  </Stack>
-                </CheckboxGroup>
+                <VStack w={'100%'} alignItems={'start'}>
+
+                  <Text mt={'10px'}>نوع پردازش:</Text>
+                  <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
+                    <Stack spacing={3} direction="column">
+                      <Checkbox value={'1'}>
+                        پردازش برخط
+                      </Checkbox>
+                    </Stack>
+                    <Stack spacing={3} direction="column">
+                      <Checkbox value={'0'}>
+                        عدم پردازش برخط
+                      </Checkbox>
+                    </Stack>
+                  </CheckboxGroup>
 
 
-                <Text mt={'10px'}>وضعیت برخط بودن:</Text>
-                <CheckboxGroup value={'1'} >
-                  <Stack spacing={3} direction="column">
-                    <Checkbox isChecked={filters?.online == 'true'} onChange={e => {
-                      if (e.target.checked) {
-                        setFilters({ online: 'true' })
-                      } else {
-                        setFilters({ online: '' })
-                      }
-                    }}>
-                      آنلاین
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox isChecked={filters?.online == 'false'} onChange={e => {
-                      if (e.target.checked) {
-                        setFilters({ online: 'false' })
-                      } else {
-                        setFilters({ online: '' })
-                      }
-                    }}>
-                      آفلاین
-                    </Checkbox>
-                  </Stack>
-                </CheckboxGroup>
+                  <Text mt={'10px'}>وضعیت برخط بودن:</Text>
+                  <CheckboxGroup value={'1'} >
+                    <Stack spacing={3} direction="column">
+                      <Checkbox isChecked={filters?.online == 'true'} onChange={e => {
+                        if (e.target.checked) {
+                          setFilters({ online: 'true' })
+                        } else {
+                          setFilters({ online: '' })
+                        }
+                      }}>
+                        آنلاین
+                      </Checkbox>
+                    </Stack>
+                    <Stack spacing={3} direction="column">
+                      <Checkbox isChecked={filters?.online == 'false'} onChange={e => {
+                        if (e.target.checked) {
+                          setFilters({ online: 'false' })
+                        } else {
+                          setFilters({ online: '' })
+                        }
+                      }}>
+                        آفلاین
+                      </Checkbox>
+                    </Stack>
+                  </CheckboxGroup>
 
-                <Text mt={'10px'}>نوع:</Text>
-                <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'0'}>
-                      ثابت
-                    </Checkbox>
-                  </Stack>
-                  <Stack spacing={3} direction="column">
-                    <Checkbox value={'1'}>
-                      مردمی
-                    </Checkbox>
-                  </Stack>
-                </CheckboxGroup>
-                <Text mt={'10px'}>fscore:</Text>
-                <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} />
-                <Text mt={'10px'}>surface:</Text>
-                <Input type='number' onChange={e => setFilters({ surface: e.target.value })} value={filters?.surface} />
-                <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} mt={'20px'}>
-                  <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
-                  {
-                    dataGroup?.camera_groups?.map((item) => (
-                      <option value={item.id} style={{ background: '#1d2939' }}>{item.label}</option>
-                    ))
-                  }
-                </Select>
-
+                  <Text mt={'10px'}>نوع:</Text>
+                  <CheckboxGroup value={filters.kind?.map(String)} onChange={handleChange}>
+                    <Stack spacing={3} direction="column">
+                      <Checkbox value={'0'}>
+                        ثابت
+                      </Checkbox>
+                    </Stack>
+                    <Stack spacing={3} direction="column">
+                      <Checkbox value={'1'}>
+                        مردمی
+                      </Checkbox>
+                    </Stack>
+                  </CheckboxGroup>
+                  <Text mt={'10px'}>fscore:</Text>
+                  <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} />
+                  <Text mt={'10px'}>surface:</Text>
+                  <Input type='number' onChange={e => setFilters({ surface: e.target.value })} value={filters?.surface} />
+                  <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} mt={'20px'}>
+                    <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
+                    {
+                      dataGroup?.camera_groups?.map((item) => (
+                        <option value={item.id} style={{ background: '#1d2939' }}>{item.label}</option>
+                      ))
+                    }
+                  </Select>
+                </VStack>
               </VStack>
-            </VStack>
+            </HStack>
           </TabPanel>
 
         </TabPanels>

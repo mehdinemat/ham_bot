@@ -83,10 +83,14 @@ const Main = () => {
     status: withDefault(StringParam, ''),
     online: withDefault(StringParam, ''),
     surface: withDefault(StringParam, ''),
-    fscore: withDefault(StringParam, '')
+    fscore: withDefault(StringParam, ''),
+    polygon: withDefault(ArrayParam, []),
+    gender: withDefault(ArrayParam, []),
+    hijab: withDefault(ArrayParam, []),
+    classifier: withDefault(ArrayParam, []),
   });
 
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}`, null, { refreshInterval: !flag ? 1000 : false })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`}${filters?.polygon && `&polygon=${filters?.polygon?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`}`, null, { refreshInterval: !flag ? 1000 : false })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
@@ -180,7 +184,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} />} />
+      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} size='xl' sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} multiSubNav streamFilters={filters} setStreamFilters={setFilters} />} />
 
       <HStack backgroundColor={'#f1f5f9'} height={'100vh'}>
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingTop={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>
@@ -369,7 +373,9 @@ const Main = () => {
 
                                           <Wrap>
                                             {polygonLabels.length > 0 ? (
-                                              polygonLabels.map((label, idx) => (
+                                              Array.from(new Set(polygonLabels))
+                                              .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
+                                              .map((label, idx) => (
                                                 <Badge
                                                   key={idx}
                                                   colorScheme="blue"

@@ -4,12 +4,13 @@ import SubLayout from './ui/sub-layout'
 import { IoAdd } from 'react-icons/io5'
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io'
 
-const FilterDrawer = ({ isOpen, onClose, title, sidebar, hasFilter = true }) => {
+const FilterDrawer = ({ isOpen, onClose, title, sidebar, hasFilter = true, size = "xs" }) => {
   return (
     <Drawer
       isOpen={isOpen}
       placement='left'
       onClose={onClose}
+      size={size}
     >
       <DrawerOverlay />
       <DrawerContent backgroundColor={'#0F172A'}>

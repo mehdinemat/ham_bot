@@ -8,7 +8,7 @@ import SubFrame from '../../components/ui/sub-frame'
 import FrameCard from '../../components/card/frame-card'
 import FaceCard from '../../components/card/face-card'
 import { useParams } from 'react-router-dom'
-import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
 import FilterDrawer from '../../components/FilterDrawer'
@@ -28,7 +28,11 @@ const All = () => {
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
     findface: withDefault(BooleanParam, true),
-    kind : withDefault(StringParam , 'video-offline')
+    kind : withDefault(StringParam , 'video-offline'),
+    polygon: withDefault(ArrayParam, []),
+    gender: withDefault(ArrayParam, []),
+    hijab: withDefault(ArrayParam, []),
+    classifier: withDefault(ArrayParam, []),
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -38,29 +42,42 @@ const All = () => {
   };
 
   useEffect(() => {
-    setParams({
+    const next = {
       page: filters?.page,
       agent_phone_number: filters?.agent_phone_number,
       name: filters?.name,
       size: filters?.size,
       detect: !filters?.detect,
       has_identity: filters?.has_identity,
-      kind: filters?.kind
-    })
-  }, [filters])
+      kind: filters?.kind,
+      polygon: filters?.polygon?.toString(),
+      gender: filters?.gender?.toString(),
+      hijab: filters?.hijab?.toString(),
+      classifier: filters?.classifier?.toString(),
+    }
+
+    // avoid unnecessary setState if identical
+    try {
+      if (JSON.stringify(next) !== JSON.stringify(params)) {
+        setParams(next)
+      }
+    } catch {
+      setParams(next)
+    }
+  }, [filters]) // params intentionally omitted from deps to avoid feedback loop
 
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
+        <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'}>
             <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
             {isLoadingFrame
               ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'600px'} paddingY={'20px'} px={'20px'}>
                 {
-                  Array(6).fill().map((item) => (
-                    <GridItem>
+                  Array(6).fill().map((item, idx) => (
+                    <GridItem key={`skeleton-${idx}`}>
                       <HStack w={'100%'} h={'100%'} alignItems={'start'}>
                         <Skeleton
                           height='100%'
@@ -80,7 +97,7 @@ const All = () => {
               : <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'30px'} w={'100%'} mb={'10px'}>
                 {
                   allFrame?.data?.map((item) => (
-                    <FaceCard item={item} />
+                    <FaceCard key={item?.id} item={item} />
                   ))
                 }
               </SimpleGrid>}
