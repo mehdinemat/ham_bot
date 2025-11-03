@@ -50,6 +50,7 @@ const classifierList = [
   'fajr_tak_zan_gardan',
   'fajr_tak_zan_raan',
   'fajr_tak_zan_sharmgah',
+  'fajr_tak_zan_shekam'
 ]
 
 
@@ -374,25 +375,25 @@ const Main = () => {
                                           <Wrap>
                                             {polygonLabels.length > 0 ? (
                                               Array.from(new Set(polygonLabels))
-                                              .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
-                                              .map((label, idx) => (
-                                                <Badge
-                                                  key={idx}
-                                                  colorScheme="blue"
-                                                  px={3}
-                                                  py={1}
-                                                  borderRadius="full"
-                                                  fontSize="sm"
-                                                  shadow="sm"
-                                                  variant="subtle"
-                                                  _hover={{
-                                                    transform: 'scale(1.05)',
-                                                    transition: '0.2s',
-                                                  }}
-                                                >
-                                                  {label}
-                                                </Badge>
-                                              ))
+                                                .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
+                                                .map((label, idx) => (
+                                                  <Badge
+                                                    key={idx}
+                                                    colorScheme="blue"
+                                                    px={3}
+                                                    py={1}
+                                                    borderRadius="full"
+                                                    fontSize="sm"
+                                                    shadow="sm"
+                                                    variant="subtle"
+                                                    _hover={{
+                                                      transform: 'scale(1.05)',
+                                                      transition: '0.2s',
+                                                    }}
+                                                  >
+                                                    {label}
+                                                  </Badge>
+                                                ))
                                             ) : (
                                               <Text fontSize="sm" color="gray.500">
                                                 برچسبی موجود نیست
