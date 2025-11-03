@@ -32,6 +32,7 @@ const classifierList = [
   'fajr_tak_zan_gardan',
   'fajr_tak_zan_raan',
   'fajr_tak_zan_sharmgah',
+  'fajr_tak_zan_shekam'
 ]
 // const classTrans = [
 //   { name:'fajr_tak_zan_mu' , title:'' }
