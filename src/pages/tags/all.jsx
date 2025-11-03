@@ -13,6 +13,7 @@ import useSWR from 'swr'
 import MainLayout from '../../components/ui/main-layout'
 import FilterDrawer from '../../components/FilterDrawer'
 import Headerpages from '../../components/Headerpages'
+import _ from 'lodash'
 
 const All = () => {
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -57,11 +58,7 @@ const All = () => {
     }
 
     // avoid unnecessary setState if identical
-    try {
-      if (JSON.stringify(next) !== JSON.stringify(params)) {
-        setParams(next)
-      }
-    } catch {
+    if (!_.isEqual(next, params)) {
       setParams(next)
     }
   }, [filters]) // params intentionally omitted from deps to avoid feedback loop
