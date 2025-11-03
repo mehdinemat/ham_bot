@@ -188,8 +188,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
                 <Box position={'relative'} overflow={'hidden'}>
-                  <Box position="relative" role="group" w="fit-content">
-                    <Box p={'5px'} border={'1px'} borderColor={'gray.400'} borderRadius={'10px'}>
+                  <Box position="relative" role="group" w="100%">
+                    <Box p={'5px'} border={'1px'} borderColor={'gray.400'} borderRadius={'10px'} w="100%" >
                       <Stack spacing={2} align="start" w="100%">
                         <Text
                           fontSize="lg"
