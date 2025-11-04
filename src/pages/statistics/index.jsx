@@ -329,11 +329,11 @@ const Index = () => {
               <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
               <HStack>
                 {/* <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'}  m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} /> */}
-                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
-                  فیلتر
-                </Button>
                 <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
                   پاسخ فیلتر
+                </Button>
+                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
+                  فیلتر
                 </Button>
                 {/* <IconButton icon={<IoFilter />} /> */}
               </HStack>

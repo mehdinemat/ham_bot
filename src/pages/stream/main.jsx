@@ -79,7 +79,7 @@ const Main = () => {
     number_camera: withDefault(NumberParam, 1),
     unique: withDefault(StringParam, 'true'),
     kind: withDefault(ArrayParam, [0, 1]),
-    is_streaming: withDefault(ArrayParam, [1]),
+    is_streaming: withDefault(ArrayParam, [1, 0]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
@@ -186,7 +186,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} size='xl' sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} multiSubNav streamFilters={filters} setStreamFilters={setFilters} />} />
+      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} size='xl' sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} multiSubNav streamFilters={filters} setStreamFilters={setFilters} fScore={true} />} />
 
       <HStack backgroundColor={'#f1f5f9'} height={'100vh'}>
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingTop={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>
@@ -469,11 +469,11 @@ const Main = () => {
             </GridItem>
             <GridItem w="100%" colSpan={7}>
               <HStack w={'100%'} alignItems={'end'} justifyContent={'end'}>
-                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
-                  فیلتر
-                </Button>
                 <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
                   پاسخ فیلتر
+                </Button>
+                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
+                  فیلتر
                 </Button>
               </HStack>
               <Box

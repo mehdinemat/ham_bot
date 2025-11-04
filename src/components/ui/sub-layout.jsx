@@ -9,7 +9,7 @@ import { IoFlashOutline } from "react-icons/io5";
 import { useLocation } from 'react-router-dom'
 import SubStreamFilters from './sub-stream-filters'
 
-const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters }) => {
+const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false }) => {
 
 
 
@@ -25,7 +25,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
     force_analyze: withDefault(BooleanParam, false),
     sort_field: withDefault(StringParam, 'created_at'),
     kind: withDefault(ArrayParam, [0, 1]),
-    is_streaming: withDefault(ArrayParam, [1]),
+    is_streaming: withDefault(ArrayParam, [1, 0]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
@@ -200,10 +200,10 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                       </Checkbox>
                     </Stack>
                   </CheckboxGroup>
-                  <Text mt={'10px'}>fscore:</Text>
-                  <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} />
-                  <Text mt={'10px'}>surface:</Text>
-                  <Input type='number' onChange={e => setFilters({ surface: e.target.value })} value={filters?.surface} />
+                  {fScore && <Text mt={'10px'}>fscore:</Text>}
+                  {fScore && <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} />}
+                  {/* <Text mt={'10px'}>surface:</Text>
+                  <Input type='number' onChange={e => setFilters({ surface: e.target.value })} value={filters?.surface} /> */}
                   <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} mt={'20px'}>
                     <option value={''} style={{ background: '#1d2939' }}>انتخاب گروه</option>
                     {

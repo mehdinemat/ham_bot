@@ -91,7 +91,7 @@ const Main = () => {
     number_camera: withDefault(NumberParam, 0),
     kind: withDefault(ArrayParam, [0, 1]),
     online: withDefault(ArrayParam, [0, 1]),
-    is_streaming: withDefault(ArrayParam, [1]),
+    is_streaming: withDefault(ArrayParam, [1, 0]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
@@ -189,11 +189,11 @@ const Main = () => {
       <Grid templateColumns='repeat(15, 1fr)' w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'} overflow={'hidden'}>
         <VStack w={'100%'} as={GridItem} colSpan={15} alignItems={'end'}>
           <HStack>
-            <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
-              فیلتر
-            </Button>
             <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
               پاسخ فیلتر
+            </Button>
+            <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
+              فیلتر
             </Button>
           </HStack>
           <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'95vh'} overflowY={'auto'} overflowX={'hidden'}>
