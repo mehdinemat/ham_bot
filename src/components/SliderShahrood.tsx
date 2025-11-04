@@ -1,4 +1,4 @@
-import { Avatar, Box, Center, Flex, Grid, HStack, Icon, IconButton, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
+import { Avatar, Badge, Box, Center, Flex, Grid, HStack, Icon, IconButton, Image, Progress, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
 import React, { useState } from 'react'
 import { FiEdit2 } from 'react-icons/fi';
 import { IoArrowBack, IoPersonOutline } from 'react-icons/io5';
@@ -36,7 +36,7 @@ function SafeImage({ src, alt }) {
         />
       ) : (
         <Center as={VStack} h="100%" w="100%" bg="gray.50">
-          <Icon as={MdOutlineErrorOutline} />
+          <Icon as={MdOutlineErrorOutline} fontSize={'22px'} />
           <Text color="gray.500" fontSize="sm">
             تصویر یافت نشد
           </Text>
@@ -55,6 +55,19 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
   function getRandomInt(max) {
     return Math.floor(Math.random() * max);
   }
+
+  const getConfidenceColor = (value) => {
+    if (value >= 0.9) return "green.400";
+    if (value >= 0.7) return "yellow.400";
+    return "red.400";
+  };
+
+  const getConfidenceLabel = (value) => {
+    if (value >= 0.9) return "خیلی مطمئن";
+    if (value >= 0.7) return "نسبتاً مطمئن";
+    return "کم اعتماد";
+  };
+
 
   return (
     true ?
@@ -101,7 +114,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                 </Box>
                 {/* The glass footer */}
                 <Box
-                  h="40px"
+                  h="50px"
                   w="100%"
                   background="rgba(219, 38, 38, 0.03)"
                   backdropFilter="blur(6.2px)"
@@ -112,33 +125,80 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                   boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
                   transition="all 0.3s ease"
                   _groupHover={{
-                    h: '40px', // collapse when parent (image area) is hovered
-                    bottom: '-45px',
+                    h: '50px', // collapse when parent (image area) is hovered
+                    bottom: '-50px',
                     background: 'rgba(109, 106, 82, 0.71)',
                     opacity: 1,
                     zIndex: '-90'
                   }}
                 >
-                  <VStack gap={0} mt="0" px="10px" pt={'5px'} >
-                    <HStack w="100%">
-                      <Text color="white" fontSize="xs" fontWeight="bold">
-                        نام:
-                      </Text>
-                      <Tooltip label={iden?.rokn_abadi?.name}>
-                        <Text color="white" w="100%" fontSize="xs">
-                          {iden?.rokn_abadi?.name?.substring(0, 5)}
-                        </Text>
-                      </Tooltip>
-                    </HStack>
+                  <VStack gap={0} mt="0" px="10px" pt={'5px'} h={'100%'} >
 
-                    <HStack w="100%">
-                      <Text color="white" fontSize="xs" zIndex={99} fontWeight="bold">
-                        اعتماد:
-                      </Text>
-                      <Text color="white" w="100%" fontSize="xs">
-                        {iden?.rokn_abadi?.face_urls?.[0]?.conf?.toFixed(4)}
-                      </Text>
-                    </HStack>
+                    <VStack align="stretch" spacing={1} w="100%" h={'100%'}>
+                      {/* Name */}
+                      <HStack justify="space-between" w="100%">
+                        <Text color="gray.200" fontSize="xs" fontWeight="bold">
+                          نام:
+                        </Text>
+                        <Tooltip label={iden?.rokn_abadi?.name || "نام نامشخص"} hasArrow bg="gray.700" color="white">
+                          <Text
+                            color="white"
+                            fontSize="xs"
+                            fontWeight="medium"
+                            textAlign="start"
+                            maxW="100px"
+                            whiteSpace="nowrap"
+                            overflow="hidden"
+                            textOverflow="ellipsis"
+                          >
+                            {iden?.rokn_abadi?.name || "نام نامشخص"}
+                          </Text>
+                        </Tooltip>
+                      </HStack>
+
+                      {/* Confidence */}
+                      <HStack justify="space-between" w="100%">
+                        <Text color="white" fontSize="xs" fontWeight="bold">
+                          اعتماد:
+                        </Text>
+                        <Box position="relative" w="100%" h="16px" borderRadius="5px" overflow="hidden" >
+                          <Progress
+                            border={'1px'}
+                            borderColor={'gray.300'}
+                            value={(iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) * 100}
+                            size="sm"
+                            borderRadius="full"
+                            colorScheme={
+                              (iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) >= 0.9
+                                ? "green"
+                                : (iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) >= 0.7
+                                  ? "yellow"
+                                  : "red"
+                            }
+                            bgColor={'gray.100'}
+                            h="100%"
+                          />
+                          <Text
+                            position="absolute"
+                            top="0"
+                            left="0"
+                            right="-10px"
+                            bottom="0"
+                            display="flex"
+                            alignItems="center"
+                            justifyContent="center"
+                            fontSize="10px"
+                            fontWeight="bold"
+                            color="white"
+                          >
+                            {((iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) * 100).toFixed(1)}%
+                          </Text>
+                        </Box>
+                      </HStack>
+
+                      {/* Progress bar with percent label inside */}
+
+                    </VStack>
 
                     {bts && (
                       <HStack w="100%">

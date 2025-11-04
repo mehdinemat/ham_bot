@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -11,7 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
-import { IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
+import { IoFilter, IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
 import Pagination from '../../components/Pagination'
 import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
@@ -24,6 +24,7 @@ import { Base } from '../../api';
 import { getConfig } from '../../config';
 import { AiOutlineFilter } from 'react-icons/ai';
 import { Resizable } from 're-resizable';
+import { CiBoxList } from 'react-icons/ci';
 
 const entezami = [
   'cam-mz-bridge',
@@ -60,6 +61,7 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
 const Main = () => {
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
+  const { isOpen: isOpenResult, onClose: onCloseResult, onOpen: onOpenResult } = useDisclosure()
 
   const [streamCheck, setStreamCheck] = useState(0)
   const [streamList, setStreamList] = useState([])
@@ -88,11 +90,11 @@ const Main = () => {
     selected_camera: withDefault(StringParam, ''),
     number_camera: withDefault(NumberParam, 0),
     kind: withDefault(ArrayParam, [0, 1]),
+    online: withDefault(ArrayParam, [0, 1]),
     is_streaming: withDefault(ArrayParam, [1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
-    online: withDefault(StringParam, '')
   })
 
 
@@ -185,159 +187,168 @@ const Main = () => {
     <MainLayout>
 
       <Grid templateColumns='repeat(15, 1fr)' w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'} overflow={'hidden'}>
-        <HStack as={GridItem} colSpan={12} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'95vh'} overflowY={'auto'} overflowX={'hidden'}>
-          <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} />} />
+        <VStack w={'100%'} as={GridItem} colSpan={15} alignItems={'end'}>
+          <HStack>
+            <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
+              فیلتر
+            </Button>
+            <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
+              پاسخ فیلتر
+            </Button>
+          </HStack>
+          <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'95vh'} overflowY={'auto'} overflowX={'hidden'}>
+            <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} />} />
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
-            {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-            <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
-              <TabList>
-              </TabList>
+            <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
+              {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
+              <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
+                <TabList>
+                </TabList>
 
-              <TabPanels>
-                <TabPanel p={0}>
-                  {
-                    <VStack w={'100%'} justifyContent={'start'}>
-                      {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
+                <TabPanels>
+                  <TabPanel p={0}>
+                    {
+                      <VStack w={'100%'} justifyContent={'start'}>
+                        {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
 
-                      <Resizable
-                        defaultSize={{
-                          width: window.innerWidth > 1600 ? '700px' : '70%',
-                        }}
-                        minWidth={320}
-                        style={{
-                          borderBottom: '3px double #CBD5E0',
-                        }}
+                        <Resizable
+                          defaultSize={{
+                            width: window.innerWidth > 1600 ? '700px' : '70%',
+                          }}
+                          minWidth={320}
+                          style={{
+                            borderBottom: '3px double #CBD5E0',
+                          }}
 
-                        enable={{
-                          top: true,
-                          right: true,
-                          bottom: true,
-                          left: true,
-                          topRight: true,
-                          bottomRight: true,
-                          bottomLeft: true,
-                          topLeft: true,
-                        }}
-                      >
-                        <Box overflow="hidden"
-                          bg="white"
-                          borderWidth="1px"
-                          borderColor="gray.200"
-                          borderRadius="15px"
-                          boxShadow="sm"
-                          w={'100%'}
-                          mt={'20px'}
+                          enable={{
+                            top: true,
+                            right: true,
+                            bottom: true,
+                            left: true,
+                            topRight: true,
+                            bottomRight: true,
+                            bottomLeft: true,
+                            topLeft: true,
+                          }}
                         >
-                          <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' main={true} />
-                        </Box>
-                      </Resizable>
-                      <Grid
-                        templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
-                        gap={2}
-                        px={2}
-                        w="100%"
-                      >
-                        {
-                          dataCameraStream?.data?.map((item, index) => (
-                            <CameraCard type={'entezami'} item={item} mutate={mutate} />
-                          ))
-                        }
-                      </Grid>
-                    </VStack>
-                  }
-                  <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'5px'}>
-                    <Pagination currentPage={filters?.page}
-                      totalPages={Math.ceil(dataCameraStream?.total) / 3}
-                      onPageChange={handleEntezamiPageChange}
-                    />
-                  </HStack>
+                          <Box overflow="hidden"
+                            bg="white"
+                            borderWidth="1px"
+                            borderColor="gray.200"
+                            borderRadius="15px"
+                            boxShadow="sm"
+                            w={'100%'}
+                            mt={'20px'}
+                          >
+                            <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' main={true} />
+                          </Box>
+                        </Resizable>
+                        <Grid
+                          templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
+                          gap={2}
+                          px={2}
+                          w="100%"
+                        >
+                          {
+                            dataCameraStream?.data?.map((item, index) => (
+                              <CameraCard type={'entezami'} item={item} mutate={mutate} />
+                            ))
+                          }
+                        </Grid>
+                      </VStack>
+                    }
+                    <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'5px'}>
+                      <Pagination currentPage={filters?.page}
+                        totalPages={Math.ceil(dataCameraStream?.total) / 3}
+                        onPageChange={handleEntezamiPageChange}
+                      />
+                    </HStack>
 
-                </TabPanel>
-                {/* <TabPanel>
+                  </TabPanel>
+                  {/* <TabPanel>
 
                   <HStack w={'100%'} justifyContent={'space-between'}>
                   
                   </HStack>
             
                 </TabPanel> */}
-              </TabPanels>
-            </Tabs>
+                </TabPanels>
+              </Tabs>
 
-          </VStack>
-        </HStack>
-        <GridItem
-          as={Card}
-          variant="outline"
-          overflowY="auto"
-          colSpan={3}
-          w="100%"
-          p={4}
-          borderRadius="15px"
-          borderColor={'gray.300'}
-          height={'100%'}
-        >
-          <VStack w="100%" spacing={2} align="stretch" height={'100vh'}
-            overflowY="auto" pb={'60px'}
-          >
-            <HStack>
-              <InputGroup>
-                <Input
-                  placeholder="جست و جو..."
-                  onChange={e => setFilters({ search: e.target.value })}
-                  bg="gray.50"
-                  borderRadius="md"
-                  _placeholder={{ color: 'gray.500' }}
-                />
-                <InputRightElement>
-                  <IoSearch color="gray" />
-                </InputRightElement>
-              </InputGroup>
-              <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
-            </HStack>
-            <HStack w={'100%'} alignItems={'start'}>
-              <Text fontWeight={'bold'} color={'gray'}>تعداد دوربین:</Text>
-              <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
-            </HStack>
-            {/* Camera List */}
-            <VStack spacing={4} align="stretch">
-              {dataCameraStream2?.data?.map((item, index) => (
-                <Box
-                  key={item?.id}
-                  p={4}
-                  borderRadius="md"
-                  bg={filters?.camera_selected === item?.id ? 'blue.50' : 'white'}
-                  borderWidth={1}
-                  borderColor={filters?.camera_selected === item?.id ? 'blue.300' : 'gray.200'}
-                  cursor="pointer"
-                  _hover={{ bg: 'gray.50' }}
-                  onClick={e => setFilters({ selected_camera: item?.id, number_camera: index + 1 })}
-                >
-                  <HStack spacing={4}>
-                    <Checkbox
-                      isChecked={filters?.selected_camera == item?.id}
-                      onChange={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
-                      colorScheme="blue"
-                    />
-                    <VStack align="start" spacing={1}>
-                      <Text fontWeight="semibold" color="black">
-                        {item?.name_1}
-                      </Text>
-                      <HStack spacing={2}>
-                        <Icon as={MdOutlineVideoCameraFront} color="gray.600" />
-                        <Text fontSize="sm" color="gray.600">
-                          {item?.name_2}
-                        </Text>
-                      </HStack>
-                    </VStack>
-                  </HStack>
-                </Box>
-              ))}
             </VStack>
-          </VStack>
-        </GridItem>
+
+          </HStack>
+
+        </VStack>
+
+
       </Grid>
       <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} handleClickResetStream={handleClickResetStream} handleCLickRefresh={handleCLickRefresh} />
+
+      <Drawer onClose={onCloseResult} isOpen={isOpenResult} size={'md'} placement='left'>
+        <DrawerOverlay />
+        <DrawerContent>
+          <DrawerBody padding={'20px'}>
+            <VStack w="100%" spacing={2} align="stretch" height={'100vh'}
+              overflowY="auto" pb={'60px'}
+            >
+              <HStack>
+                <InputGroup>
+                  <Input
+                    placeholder="جست و جو..."
+                    onChange={e => setFilters({ search: e.target.value })}
+                    bg="gray.50"
+                    borderRadius="md"
+                    _placeholder={{ color: 'gray.500' }}
+                  />
+                  <InputRightElement>
+                    <IoSearch color="gray" />
+                  </InputRightElement>
+                </InputGroup>
+              </HStack>
+              <HStack w={'100%'} alignItems={'start'}>
+                <Text fontWeight={'bold'} color={'gray'}>تعداد دوربین:</Text>
+                <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
+              </HStack>
+              {/* Camera List */}
+              <VStack align="stretch">
+                {dataCameraStream2?.data?.map((item, index) => (
+                  <Box
+                    key={item?.id}
+                    p={4}
+                    borderRadius="md"
+                    bg={filters?.camera_selected === item?.id ? 'blue.50' : 'white'}
+                    borderWidth={1}
+                    borderColor={filters?.camera_selected === item?.id ? 'blue.300' : 'gray.200'}
+                    cursor="pointer"
+                    _hover={{ bg: 'gray.50' }}
+                    onClick={e => setFilters({ selected_camera: item?.id, number_camera: index + 1 })}
+                  >
+                    <HStack spacing={4}>
+                      <Checkbox
+                        isChecked={filters?.selected_camera == item?.id}
+                        onChange={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
+                        colorScheme="blue"
+                      />
+                      <VStack align="start" spacing={1}>
+                        <Text fontWeight="semibold" color="black">
+                          {item?.name_1}
+                        </Text>
+                        <HStack spacing={2}>
+                          <Icon as={MdOutlineVideoCameraFront} color="gray.600" />
+                          <Text fontSize="sm" color="gray.600">
+                            {item?.name_2}
+                          </Text>
+                        </HStack>
+                      </VStack>
+                    </HStack>
+                  </Box>
+                ))}
+              </VStack>
+            </VStack>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
 
       <Modal isOpen={isOpenModal} onClose={onCloseModal}>
         <ModalOverlay />

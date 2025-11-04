@@ -23,7 +23,7 @@ const menuList = [
   { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
   { title: `کنترل انسانی فریم های برچسب خورده`, link: 'frame_control', status: true, icon: <IoPricetagsOutline /> },
   { title: 'گزارشات دوربین', icon: <IoEarth />, status: true, link: 'report_camera' },
-  { title: 'آمار و ارقام', icon: <IoAnalytics />, link: 'statistics', status: true },
+  // { title: 'آمار و ارقام', icon: <IoAnalytics />, link: 'statistics', status: true },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
   { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />, link: 'sms' },

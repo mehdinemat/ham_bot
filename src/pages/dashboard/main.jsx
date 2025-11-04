@@ -23,6 +23,8 @@ import {
 } from 'react-icons/fa';
 import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
+import Statistics from '../statistics/index'
+
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
   men: { icon: FaMale, color: 'cyan.500' },
@@ -69,9 +71,10 @@ const Main = () => {
     number_camera: withDefault(NumberParam, 0),
     kind: withDefault(ArrayParam, [0, 1]),
     is_streaming: withDefault(ArrayParam, [0, 1]),
+    online: withDefault(ArrayParam, [0, 1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
-
+    duration: withDefault(StringParam, '7200')
   })
 
   useEffect(() => {
@@ -87,7 +90,7 @@ const Main = () => {
   }, []);
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
-    `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}&duration=${filters?.duration}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -240,74 +243,101 @@ const Main = () => {
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(1, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
-        <HStack as={GridItem} colSpan={1} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
-          <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
+      <Tabs marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'}>
+        <TabList>
+          <Tab>داشبورد کلی</Tab>
+          <Tab>آمار و ارقام</Tab>
+        </TabList>
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
+        <TabPanels>
+          <TabPanel>
+            <Grid templateColumns='repeat(1, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+              <HStack as={GridItem} colSpan={1} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+                <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
-            {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-            <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
-            {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
-            <Box w={'100%'}>
-              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
-                <StatCard label="کل افراد" value={total} type="total" />
-                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
-                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" />
-                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
-                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" />
-                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
-              </SimpleGrid>
-            </Box>
-            <Box w={'100%'}>
-              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
-                <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} />
-              </SimpleGrid>
-            </Box>
-            <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
-              <GrowthCard
-                title="بی حجابی نسبت به 24 ساعت گذشته"
-                before={dataDashboardDay?.before}
-                last={dataDashboardDay?.last}
-                percent={dataDashboardDay?.percent}
-              />
-              <GrowthCard
-                title="بی حجابی نسبت به هفت روز گذشته"
-                before={dataDashboardWeek?.before}
-                last={dataDashboardWeek?.last}
-                percent={dataDashboardWeek?.percent}
-              />
-              <GrowthCard
-                title="بی حجابی نسبت به سی روز گذشته"
-                before={dataDashboardMonth?.before}
-                last={dataDashboardMonth?.last}
-                percent={dataDashboardMonth?.percent}
-              />
-            </SimpleGrid>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
-              {dataHourHistogram && (
-                <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
-              )}
-            </Card>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
-              {dataDateHistogram && (
-                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
-              )}
-            </Card>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
-              {dataPercentHistogram && (
-                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
-              )}
-            </Card>
-          </VStack>
-        </HStack>
-      </Grid>
-      <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
+                <VStack transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
+
+                  {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
+                  <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
+                  {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
+                  <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mb={'20px'}>
+                    <Text fontSize={'20px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
+                    <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+                      <StatCard label="کل افراد" value={total} type="total" />
+                      <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
+                      <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" />
+                      <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
+                      <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" />
+                      <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
+                    </SimpleGrid>
+                  </Box>
+                  <Box w={'100%'}>
+                    <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
+                      <Text fontSize={'20px'} fontWeight={'bold'} >آمار نرخ براساس روشن بودن دوربین از </Text>
+                      <HStack>
+                        <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })}>120دقیقه</Button>
+                        <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })}>60دقیقه</Button>
+                        <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })}>30دقیقه</Button>
+                        <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })}>10دقیقه</Button>
+                        <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })}>1دقیقه</Button>
+                      </HStack>
+                    </HStack>
+                    <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+                      <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} />
+                      <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} />
+                      <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} />
+                      <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" up_stream_per_minutes={up_stream_per_minutes} />
+                      <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" up_stream_per_minutes={up_stream_per_minutes} />
+                      <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} />
+                    </SimpleGrid>
+                  </Box>
+                  <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
+                    <GrowthCard
+                      title="بی حجابی نسبت به 24 ساعت گذشته"
+                      before={dataDashboardDay?.before}
+                      last={dataDashboardDay?.last}
+                      percent={dataDashboardDay?.percent}
+                    />
+                    <GrowthCard
+                      title="بی حجابی نسبت به هفت روز گذشته"
+                      before={dataDashboardWeek?.before}
+                      last={dataDashboardWeek?.last}
+                      percent={dataDashboardWeek?.percent}
+                    />
+                    <GrowthCard
+                      title="بی حجابی نسبت به سی روز گذشته"
+                      before={dataDashboardMonth?.before}
+                      last={dataDashboardMonth?.last}
+                      percent={dataDashboardMonth?.percent}
+                    />
+                  </SimpleGrid>
+                  <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+                    {dataHourHistogram && (
+                      <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
+                    )}
+                  </Card>
+                  <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+                    {dataDateHistogram && (
+                      <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
+                    )}
+                  </Card>
+                  <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+                    {dataPercentHistogram && (
+                      <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
+                    )}
+                  </Card>
+                </VStack>
+              </HStack>
+            </Grid>
+          </TabPanel>
+          <TabPanel>
+            <Statistics />
+          </TabPanel>
+        </TabPanels>
+      </Tabs>
+
+
+      {/* <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} /> */}
 
       <Modal isOpen={isOpenModal} onClose={onCloseModal}>
         <ModalOverlay />

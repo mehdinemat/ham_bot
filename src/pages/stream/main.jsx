@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack, Wrap } from '@chakra-ui/react';
+import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack, Wrap } from '@chakra-ui/react';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -25,7 +25,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FiHash } from 'react-icons/fi';
 import { BsGenderAmbiguous } from "react-icons/bs";
 import { FaChildDress } from "react-icons/fa6";
-import { CiPlay1, CiPause1 } from "react-icons/ci";
+import { CiPlay1, CiPause1, CiBoxList } from "react-icons/ci";
 import SubLayout from '../../components/ui/sub-layout';
 import NoFaceRecognition from '../../components/ui/NoFaceRecognition'
 import { Resizable } from 're-resizable';
@@ -66,6 +66,7 @@ const Main = () => {
   const [isStreaming, setStreaming] = useState(false)
   const [kind, setKind] = useState(false)
   const { isOpen: isOpenMap, onOpen: onOpenMap, onClose: onCloseMap } = useDisclosure()
+  const { isOpen: isOpenResult, onOpen: onOpenResult, onClose: onCloseResult } = useDisclosure()
   const [coordinate, setCoordinate] = useState({ lat: 50.861383, lng: 34.619640 })
 
   const { onOpen: onOpenFilter, isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
@@ -82,7 +83,7 @@ const Main = () => {
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
-    online: withDefault(StringParam, ''),
+    online: withDefault(ArrayParam, [0, 1]),
     surface: withDefault(StringParam, ''),
     fscore: withDefault(StringParam, ''),
     polygon: withDefault(ArrayParam, []),
@@ -466,7 +467,15 @@ const Main = () => {
               </Tabs>
 
             </GridItem>
-            <GridItem w="100%" colSpan={5}>
+            <GridItem w="100%" colSpan={7}>
+              <HStack w={'100%'} alignItems={'end'} justifyContent={'end'}>
+                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
+                  فیلتر
+                </Button>
+                <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
+                  پاسخ فیلتر
+                </Button>
+              </HStack>
               <Box
                 as={VStack}
                 justifyContent="space-between"
@@ -601,82 +610,80 @@ const Main = () => {
                 </HStack>
               </Box>
             </GridItem>
-            <GridItem
-              as={Card}
-              variant="outline"
-              overflowY="auto"
-              colSpan={2}
-              w="100%"
-              height={'95%'}
-              p={4}
-              borderRadius="15px"
-              borderColor={'gray.300'}
-            >
-              <VStack w="100%" spacing={2} align="stretch" height={'100vh'}
-                overflowY="auto" pb={'60px'}
-              >
-                <HStack>
-                  <InputGroup>
-                    <Input
-                      placeholder="جست و جو..."
-                      onChange={e => setFilters({ search: e.target.value })}
-                      bg="gray.50"
-                      borderRadius="md"
-                      _placeholder={{ color: 'gray.500' }}
-                    />
-                    <InputRightElement>
-                      <IoSearch color="gray" />
-                    </InputRightElement>
-                  </InputGroup>
-                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
-                </HStack>
-                <HStack w={'100%'} alignItems={'start'}>
-                  <Text fontWeight={'bold'} color={'gray'}>تعداد دوربین:</Text>
-                  <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
-                </HStack>
-                {/* Camera List */}
-                <VStack spacing={4} align="stretch">
-                  {dataCameraStream2?.data?.map((item, index) => (
-                    <Box
-                      key={item?.id}
-                      p={4}
-                      borderRadius="md"
-                      bg={filters?.camera_selected === item?.id ? 'blue.50' : 'white'}
-                      borderWidth={1}
-                      borderColor={filters?.camera_selected === item?.id ? 'blue.300' : 'gray.200'}
-                      cursor="pointer"
-                      _hover={{ bg: 'gray.50' }}
-                      onClick={() => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
-                    >
-                      <HStack spacing={4}>
-                        <Checkbox
-                          isChecked={filters?.camera_selected == item?.id}
-                          onChange={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
-                          colorScheme="blue"
-                        />
-                        <VStack align="start" spacing={1}>
-                          <Text fontWeight="semibold" color="black">
-                            {item?.name_1}
-                          </Text>
-                          <HStack spacing={2}>
-                            <Icon as={MdOutlineVideoCameraFront} color="gray.600" />
-                            <Text fontSize="sm" color="gray.600">
-                              {item?.name_2}
-                            </Text>
-                            <Text fontSize="sm" color="gray.600">
-                              {item?.id ? `(${item?.id})` : ''}
-                            </Text>
-                          </HStack>
-                        </VStack>
-                      </HStack>
-                    </Box>
-                  ))}
-                </VStack>
-              </VStack>
-            </GridItem>
+
           </Grid>
         </VStack>
       </HStack>
+
+      <Drawer onClose={onCloseResult} isOpen={isOpenResult} size={'md'} placement='left'>
+        <DrawerOverlay />
+        <DrawerContent>
+          <DrawerCloseButton />
+          <DrawerBody>
+            <VStack w="100%" spacing={2} align="stretch" height={'100vh'}
+              overflowY="auto" pb={'60px'} padding={'10px'}
+            >
+              <HStack>
+                <InputGroup>
+                  <Input
+                    placeholder="جست و جو..."
+                    onChange={e => setFilters({ search: e.target.value })}
+                    bg="gray.50"
+                    borderRadius="md"
+                    _placeholder={{ color: 'gray.500' }}
+                  />
+                  <InputRightElement>
+                    <IoSearch color="gray" />
+                  </InputRightElement>
+                </InputGroup>
+
+              </HStack>
+              <HStack w={'100%'} alignItems={'start'}>
+                <Text fontWeight={'bold'} color={'gray'}>تعداد دوربین:</Text>
+                <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
+              </HStack>
+              {/* Camera List */}
+              <VStack align="stretch">
+                {dataCameraStream2?.data?.map((item, index) => (
+                  <Box
+                    key={item?.id}
+                    p={4}
+                    borderRadius="md"
+                    bg={filters?.camera_selected === item?.id ? 'blue.50' : 'white'}
+                    borderWidth={1}
+                    borderColor={filters?.camera_selected === item?.id ? 'blue.300' : 'gray.200'}
+                    cursor="pointer"
+                    _hover={{ bg: 'gray.50' }}
+                    onClick={() => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
+                  >
+                    <HStack spacing={4}>
+                      <Checkbox
+                        isChecked={filters?.camera_selected == item?.id}
+                        onChange={e => setFilters({ camera_selected: item?.id, number_camera: index + 1 })}
+                        colorScheme="blue"
+                      />
+                      <VStack align="start" spacing={1}>
+                        <Text fontWeight="semibold" color="black">
+                          {item?.name_1}
+                        </Text>
+                        <HStack spacing={2}>
+                          <Icon as={MdOutlineVideoCameraFront} color="gray.600" />
+                          <Text fontSize="sm" color="gray.600">
+                            {item?.name_2}
+                          </Text>
+                          <Text fontSize="sm" color="gray.600">
+                            {item?.id ? `(${item?.id})` : ''}
+                          </Text>
+                        </HStack>
+                      </VStack>
+                    </HStack>
+                  </Box>
+                ))}
+              </VStack>
+            </VStack>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
 
       <Modal isOpen={isOpenMap} onClose={onCloseMap} >
         <ModalOverlay />

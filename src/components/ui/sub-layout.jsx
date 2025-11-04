@@ -29,7 +29,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
-    online: withDefault(StringParam, ''),
+    online: withDefault(ArrayParam, [1, 0]),
     surface: withDefault(StringParam, ''),
     fscore: withDefault(StringParam, '')
   })
@@ -47,6 +47,9 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
   };
   const handleChangeStreaming = (selected) => {
     setFilters({ is_streaming: selected });
+  };
+  const handleChangeOnline = (selected) => {
+    setFilters({ online: selected });
   };
   const handleChangeCameraType = (selected) => {
     setFilters({ camera_type: selected });
@@ -171,26 +174,14 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
 
 
                   <Text mt={'10px'}>وضعیت برخط بودن:</Text>
-                  <CheckboxGroup value={'1'} >
+                  <CheckboxGroup value={filters.online?.map(String)} onChange={handleChangeOnline}>
                     <Stack spacing={3} direction="column">
-                      <Checkbox isChecked={filters?.online == 'true'} onChange={e => {
-                        if (e.target.checked) {
-                          setFilters({ online: 'true' })
-                        } else {
-                          setFilters({ online: '' })
-                        }
-                      }}>
+                      <Checkbox value={'1'}>
                         آنلاین
                       </Checkbox>
                     </Stack>
                     <Stack spacing={3} direction="column">
-                      <Checkbox isChecked={filters?.online == 'false'} onChange={e => {
-                        if (e.target.checked) {
-                          setFilters({ online: 'false' })
-                        } else {
-                          setFilters({ online: '' })
-                        }
-                      }}>
+                      <Checkbox value={'0'}>
                         آفلاین
                       </Checkbox>
                     </Stack>

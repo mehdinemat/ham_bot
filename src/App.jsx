@@ -75,7 +75,7 @@ function App() {
             <Route path='/frame/:id' element={<ProtectedRoute><Frame /></ProtectedRoute>} />
             <Route path='/cameras' element={<ProtectedRoute><Main /></ProtectedRoute>} />
             <Route path='/dashboard' element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-            <Route path='/statistics' element={<ProtectedRoute><Statistics /></ProtectedRoute>} />
+            {/* <Route path='/statistics' element={<ProtectedRoute><Statistics /></ProtectedRoute>} /> */}
             <Route path='/stream' element={<ProtectedRoute><Stream /></ProtectedRoute>} />
             <Route path='/activity' element={<ProtectedRoute><Activity /></ProtectedRoute>} />
             <Route path='/all' element={<ProtectedRoute><All /></ProtectedRoute>} />

@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -11,7 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
-import { IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
+import { IoFilter, IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
 import Pagination from '../../components/Pagination'
 import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
@@ -40,6 +40,7 @@ import {
 } from 'react-icons/fa';
 import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
+import { CiBoxList } from 'react-icons/ci';
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
   men: { icon: FaMale, color: 'cyan.500' },
@@ -60,11 +61,17 @@ const Index = () => {
   const [fromDate, setFromDate] = useState(weekAgo);
   const [toDate, setToDate] = useState(oneMinuteLater);
 
+
   const [stopRequest, setStopRequest] = useState(false)
+
+  const [mounted, setMounted] = useState('')
+  const [streaming, setStreaming] = useState('')
+  const [kind, setKind] = useState('')
 
   const [params, setParams] = useState(null)
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
+  const { isOpen: isOpenResult, onClose: onCloseResult, onOpen: onOpenResult } = useDisclosure()
 
   const [streamCheck, setStreamCheck] = useState(0)
   const [streamList, setStreamList] = useState([])
@@ -91,8 +98,10 @@ const Index = () => {
     number_camera: withDefault(NumberParam, 0),
     kind: withDefault(ArrayParam, [0, 1]),
     is_streaming: withDefault(ArrayParam, [0, 1]),
+    online: withDefault(ArrayParam, [0, 1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
+    duration: withDefault(StringParam, '7200')
   })
 
   useEffect(() => {
@@ -109,7 +118,7 @@ const Index = () => {
 
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
-    `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}&stream_id=${filters?.selected_camera}`,
+    `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}&stream_id=${filters?.selected_camera}&duration=${filters?.duration}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -117,7 +126,7 @@ const Index = () => {
   );
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
-  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
+  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id || ''}${filters?.online && `&online=${filters?.online}`}`)
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
@@ -310,15 +319,28 @@ const Index = () => {
     <MainLayout>
 
       <Grid templateColumns='repeat(5, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
-        <HStack as={GridItem} colSpan={4} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
-          <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
+        <HStack as={GridItem} colSpan={5} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
+          <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} setMounted={setMounted} setStreaming={setStreaming} setKind={setKind} />} />
 
-          <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
+          <VStack transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
 
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-            <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
+            <HStack w={'100%'} justifyContent={'space-between'}>
+              <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
+              <HStack>
+                {/* <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'}  m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} /> */}
+                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
+                  فیلتر
+                </Button>
+                <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
+                  پاسخ فیلتر
+                </Button>
+                {/* <IconButton icon={<IoFilter />} /> */}
+              </HStack>
+            </HStack>
             {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
-            <Box w={'100%'}>
+            <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mb={'20px'}>
+              <Text fontSize={'20px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
               <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
                 <StatCard label="کل افراد" value={total} type="total" />
                 <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
@@ -328,7 +350,18 @@ const Index = () => {
                 <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
               </SimpleGrid>
             </Box>
-            <Box w={'100%'}>
+            <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'}>
+              <HStack w={'100%'} justifyContent={'start'} mb={'13px'}>
+                <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'}>آمار نرخ براساس روشن بودن دوربین از </Text>
+                <HStack>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })}>120دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })}>60دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })}>30دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })}>10دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })}>1دقیقه</Button>
+                </HStack>
+              </HStack>
+
               <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
                 <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} />
                 <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} />
@@ -337,7 +370,7 @@ const Index = () => {
                 <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" up_stream_per_minutes={up_stream_per_minutes} />
                 <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} />
               </SimpleGrid>
-            </Box>
+            </Box >
             <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
               <GrowthCard
                 title="بی حجابی نسبت به 24 ساعت گذشته"
@@ -379,84 +412,101 @@ const Index = () => {
                 <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
               )}
             </Card>
-          </VStack>
-        </HStack>
-        <Card as={GridItem} colSpan={1} h={'100vh'} w={'100%'} padding={'10px'} variant={'outline'} overflowY={'scroll'} >
-          <HStack>
-            <InputGroup >
-              <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} bg="gray.50"
-                borderRadius="md"
-                _placeholder={{ color: 'gray.500' }} />
-              <InputRightElement>
-                <IoSearch /></InputRightElement>
-            </InputGroup>
-            <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'} backgroundColor={'#0F172A'} color={'white'} m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} />
-          </HStack>
-          <UnorderedList>
+          </VStack >
+        </HStack >
 
-            {
-              dataCameraStream2?.data?.map((item) => {
-                const id = String(item?.id);
-                const selected = filters.selected_camera?.split(',') || [];
-                const isChecked = selected.includes(id);
-                const handleCheckboxChange = (checked) => {
-                  let updated;
+        <Drawer
+          isOpen={isOpenResult}
+          placement='left'
+          onClose={onCloseResult}
+          size={'md'}
+        >
+          <DrawerOverlay />
+          <DrawerContent>
 
-                  if (checked) {
-                    if (!selected.includes(id)) {
-                      updated = [...selected, id];
-                    } else {
-                      updated = selected;
-                    }
-                  } else {
-                    updated = selected.filter(camId => camId !== id);
+            <DrawerBody padding={'0px'} mt={'10px'}>
+              <VStack as={GridItem} colSpan={1} h={'100vh'} w={'100%'} variant={'outline'} overflowY={'scroll'} padding={'20px'}>
+                <HStack mb={'5px'} w={'100%'}>
+                  <InputGroup >
+                    <Input placeholder='جست و جو...' as={DebouncedInput} color={'black'} onChange={e => setFilters({ search: e })} bg="gray.50"
+                      borderRadius="md"
+                      _placeholder={{ color: 'gray.500' }} />
+                    <InputRightElement>
+                      <IoSearch /></InputRightElement>
+                  </InputGroup>
+
+                </HStack>
+                <UnorderedList border={'1px'} borderColor={'gray.200'} borderRadius={'10px'} padding={'10px'} w={'100%'} mr={'0px'}>
+
+                  {
+                    dataCameraStream2?.data?.map((item) => {
+                      const id = String(item?.id);
+                      const selected = filters.selected_camera?.split(',') || [];
+                      const isChecked = selected.includes(id);
+                      const handleCheckboxChange = (checked) => {
+                        let updated;
+
+                        if (checked) {
+                          if (!selected.includes(id)) {
+                            updated = [...selected, id];
+                          } else {
+                            updated = selected;
+                          }
+                        } else {
+                          updated = selected.filter(camId => camId !== id);
+                        }
+
+                        setFilters({
+                          selected_camera: updated.join(','),
+                        });
+                      };
+
+                      return (
+                        <HStack
+                          key={id}
+                          borderBottom="1px"
+                          borderColor="gray.200"
+                          py="10px"
+                          w="100%"
+                          cursor="pointer"
+                          onClick={() => handleCheckboxChange(!isChecked)} // toggle when clicking anywhere on the list item
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}        // use `checked` instead of `isChecked`
+                            onChange={(e) => {
+                              e.stopPropagation();     // stop bubbling so HStack onClick doesn't fire twice
+                              handleCheckboxChange(e.target.checked);
+                            }}
+                          />
+                          <VStack w="100%" alignItems="start">
+                            <HStack w="100%">
+                              <Text color="black" textAlign="start">{item?.name_1}</Text>
+                            </HStack>
+                            <HStack>
+                              <Text>{item?.name_2}</Text>
+                              <MdOutlineVideoCameraFront color="black" />
+                            </HStack>
+                          </VStack>
+                        </HStack>
+                      );
+                    })
                   }
 
-                  setFilters({
-                    selected_camera: updated.join(','),
-                  });
-                };
+                </UnorderedList>
 
-                return (
-                  <HStack
-                    key={id}
-                    borderBottom="1px"
-                    borderColor="gray.200"
-                    py="10px"
-                    w="100%"
-                    cursor="pointer"
-                    onClick={() => handleCheckboxChange(!isChecked)} // toggle when clicking anywhere on the list item
-                  >
-                    <input
-                      type="checkbox"
-                      checked={isChecked}        // use `checked` instead of `isChecked`
-                      onChange={(e) => {
-                        e.stopPropagation();     // stop bubbling so HStack onClick doesn't fire twice
-                        handleCheckboxChange(e.target.checked);
-                      }}
-                    />
-                    <VStack w="100%" alignItems="start">
-                      <HStack w="100%">
-                        <Text color="black" textAlign="start">{item?.name_1}</Text>
-                      </HStack>
-                      <HStack>
-                        <Text>{item?.name_2}</Text>
-                        <MdOutlineVideoCameraFront color="black" />
-                      </HStack>
-                    </VStack>
-                  </HStack>
-                );
-              })
-            }
+              </VStack>
+            </DrawerBody>
 
-          </UnorderedList>
+          </DrawerContent>
+        </Drawer>
 
-        </Card>
 
-      </Grid>
-      <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} />
 
-      <Modal isOpen={isOpenModal} onClose={onCloseModal}>
+      </Grid >
+      {/* <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} /> */}
+
+      < Modal isOpen={isOpenModal} onClose={onCloseModal} >
         <ModalOverlay />
         <ModalContent>
           <ModalBody p={0}>
@@ -464,8 +514,8 @@ const Index = () => {
             <Player1 src={`${getConfig()?.HLS_BASE_URL}${filters?.stream_id}.m3u8`} />
           </ModalBody>
         </ModalContent>
-      </Modal>
-    </MainLayout>
+      </Modal >
+    </MainLayout >
   )
 }
 
