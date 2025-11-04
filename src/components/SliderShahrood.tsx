@@ -1,14 +1,56 @@
-import { Box, Flex, Grid, HStack, Icon, IconButton, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
-import React from 'react'
+import { Avatar, Box, Center, Flex, Grid, HStack, Icon, IconButton, Image, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
+import React, { useState } from 'react'
 import { FiEdit2 } from 'react-icons/fi';
-import { IoArrowBack } from 'react-icons/io5';
-import { MdArrowOutward } from 'react-icons/md';
+import { IoArrowBack, IoPersonOutline } from 'react-icons/io5';
+import { MdArrowOutward, MdOutlineErrorOutline } from 'react-icons/md';
 import Slider from "react-slick";
 
 const colors = ['red', 'green']
 
+function SafeImage({ src, alt }) {
+  const [isError, setIsError] = useState(false);
+
+  return (
+    <Box
+      height="160px"
+      width="150px"
+      border="2px solid"
+      borderColor="gray.200"
+      borderRadius="15px"
+      overflow="hidden"
+      position="relative"
+      _hover={{ shadow: "md" }}
+      sx={{
+        transition: "transform 0.3s ease-in-out",
+        "&:hover": { transform: "scale(1.05)" },
+      }}
+    >
+      {!isError ? (
+        <Image
+          src={src}
+          alt={alt}
+          height="100%"
+          width="100%"
+          objectFit="cover"
+          onError={() => setIsError(true)}
+        />
+      ) : (
+        <Center as={VStack} h="100%" w="100%" bg="gray.50">
+          <Icon as={MdOutlineErrorOutline} />
+          <Text color="gray.500" fontSize="sm">
+            تصویر یافت نشد
+          </Text>
+        </Center>
+      )}
+    </Box>
+  );
+}
+
 
 const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
+
+  const [isError, setIsError] = useState(false);
+
 
   function getRandomInt(max) {
     return Math.floor(Math.random() * max);
@@ -27,20 +69,10 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                 w="fit-content"
                 position="relative"
               >
-                <Image
-                  height="160px"
-                  border="2px"
-                  borderColor="gray.200"
-                  borderRadius="15px"
-                  w="150px"
-                  fit="fill"
+                <SafeImage
+                  key={index}
                   src={iden?.rokn_abadi?.face_urls?.[0]?.url}
-                  sx={{
-                    transition: 'transform 0.3s ease-in-out',
-                    '&:hover': { transform: 'scale(1.1)' },
-                  }}
-                  _hover={{ shadow: 'sm' }}
-                  zIndex={0}
+                  alt={`تصویر ${index + 1}`}
                 />
 
                 {/* Your target box */}

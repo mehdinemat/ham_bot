@@ -405,8 +405,6 @@ const Main = () => {
                                     })()
                                   )}
 
-
-
                                   <VStack mt={'10px'} align="start" borderRadius="xl" w="100%" spacing={2} background="white"
                                     sx={{
                                       backdropFilter: 'blur(28px)',
