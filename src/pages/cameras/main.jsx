@@ -197,7 +197,7 @@ const Main = () => {
             </Button>
           </HStack>
           <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'95vh'} overflowY={'auto'} overflowX={'hidden'}>
-            <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} />} />
+            <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} proccess={true} />} />
 
             <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
               {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}

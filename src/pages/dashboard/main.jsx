@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter } from '@chakra-ui/react'
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
@@ -49,6 +49,8 @@ const Main = () => {
 
   const [firstFetching, setFirstFetching] = useState(false)
   const { isOpen, onClose, onOpen } = useDisclosure()
+  const { isOpen: isOpenRelative, onClose: onCloseRelative, onOpen: onOpenRelative } = useDisclosure()
+  const { isOpen: isOpenRelativePercent, onClose: onCloseRelativePercent, onOpen: onOpenRelativePercent } = useDisclosure()
 
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
@@ -273,7 +275,7 @@ const Main = () => {
                   </Box>
                   <Box w={'100%'}>
                     <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
-                      <Text fontSize={'20px'} fontWeight={'bold'} >آمار نرخ براساس روشن بودن دوربین از </Text>
+                      <Text fontSize={'20px'} fontWeight={'bold'} > نرخ براساس روشن بودن دوربین از </Text>
                       <HStack>
                         <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })}>120دقیقه</Button>
                         <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })}>60دقیقه</Button>
@@ -291,41 +293,43 @@ const Main = () => {
                       <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} />
                     </SimpleGrid>
                   </Box>
-                  <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
-                    <GrowthCard
-                      title="بی حجابی نسبت به 24 ساعت گذشته"
-                      before={dataDashboardDay?.before}
-                      last={dataDashboardDay?.last}
-                      percent={dataDashboardDay?.percent}
-                    />
-                    <GrowthCard
-                      title="بی حجابی نسبت به هفت روز گذشته"
-                      before={dataDashboardWeek?.before}
-                      last={dataDashboardWeek?.last}
-                      percent={dataDashboardWeek?.percent}
-                    />
-                    <GrowthCard
-                      title="بی حجابی نسبت به سی روز گذشته"
-                      before={dataDashboardMonth?.before}
-                      last={dataDashboardMonth?.last}
-                      percent={dataDashboardMonth?.percent}
-                    />
-                  </SimpleGrid>
-                  <Card w={'100%'} height={'700px'} bg={'gray.50'}>
-                    {dataHourHistogram && (
-                      <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
-                    )}
-                  </Card>
-                  <Card w={'100%'} height={'700px'} bg={'gray.50'}>
-                    {dataDateHistogram && (
-                      <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
-                    )}
-                  </Card>
-                  <Card w={'100%'} height={'700px'} bg={'gray.50'}>
-                    {dataPercentHistogram && (
-                      <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
-                    )}
-                  </Card>
+                  <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
+                    <HStack w={'100%'} justifyContent={'start'} mb={'0px'}>
+                      <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'}>
+                        تاریخچه نرخ براساس روشن بودن دوربین
+                      </Text>
+                    </HStack>
+                    <HStack w={'100%'} justifyContent={'end'}>
+                      <Button bgColor="#0F172A" color={'white'} onClick={e => onOpenRelative()}>نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص</Button>
+                      <Button bgColor="#0F172A" color={'white'} onClick={e => onOpenRelativePercent()}>نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص</Button>
+                    </HStack>
+                    <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
+                      <GrowthCard
+                        title="بی حجابی نسبت به 24 ساعت گذشته"
+                        before={dataDashboardDay?.before}
+                        last={dataDashboardDay?.last}
+                        percent={dataDashboardDay?.percent}
+                      />
+                      <GrowthCard
+                        title="بی حجابی نسبت به هفت روز گذشته"
+                        before={dataDashboardWeek?.before}
+                        last={dataDashboardWeek?.last}
+                        percent={dataDashboardWeek?.percent}
+                      />
+                      <GrowthCard
+                        title="بی حجابی نسبت به سی روز گذشته"
+                        before={dataDashboardMonth?.before}
+                        last={dataDashboardMonth?.last}
+                        percent={dataDashboardMonth?.percent}
+                      />
+                    </SimpleGrid>
+                    <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+                      {dataHourHistogram && (
+                        <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
+                      )}
+                    </Card>
+                  </Box>
+
                 </VStack>
               </HStack>
             </Grid>
@@ -335,6 +339,47 @@ const Main = () => {
           </TabPanel>
         </TabPanels>
       </Tabs>
+
+      <Modal isOpen={isOpenRelative} onClose={onCloseRelative} size={'4xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataDateHistogram && (
+                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
+              )}
+            </Card>
+          </ModalBody>
+
+          {/* <ModalFooter>
+            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
+              Close
+            </Button>
+            <Button variant='ghost'>Secondary Action</Button>
+          </ModalFooter> */}
+        </ModalContent>
+      </Modal>
+      <Modal isOpen={isOpenRelativePercent} onClose={onCloseRelativePercent} size={'4xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataPercentHistogram && (
+                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
+              )}
+            </Card>
+          </ModalBody>
+
+          {/* <ModalFooter>
+            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
+              Close
+            </Button>
+            <Button variant='ghost'>Secondary Action</Button>
+          </ModalFooter> */}
+        </ModalContent>
+      </Modal>
 
 
       {/* <DrawerSetting onOpen={onOpen} onClose={onClose} isOpen={isOpen} setFilters={setFilters} filters={filters} /> */}

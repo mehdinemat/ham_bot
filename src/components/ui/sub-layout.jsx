@@ -9,7 +9,7 @@ import { IoFlashOutline } from "react-icons/io5";
 import { useLocation } from 'react-router-dom'
 import SubStreamFilters from './sub-stream-filters'
 
-const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false }) => {
+const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false, proccess = false }) => {
 
 
 
@@ -158,8 +158,8 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
 
                 <VStack w={'100%'} alignItems={'start'}>
 
-                  <Text mt={'10px'}>نوع پردازش:</Text>
-                  <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
+                  {proccess && <Text mt={'10px'}>نوع پردازش:</Text>}
+                  {proccess && <CheckboxGroup value={filters.is_streaming?.map(String)} onChange={handleChangeStreaming}>
                     <Stack spacing={3} direction="column">
                       <Checkbox value={'1'}>
                         پردازش برخط
@@ -170,7 +170,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                         عدم پردازش برخط
                       </Checkbox>
                     </Stack>
-                  </CheckboxGroup>
+                  </CheckboxGroup>}
 
 
                   <Text mt={'10px'}>وضعیت برخط بودن:</Text>
