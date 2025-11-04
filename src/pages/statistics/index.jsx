@@ -11,7 +11,7 @@ import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
-import { IoFilter, IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
+import { IoBarChart, IoFilter, IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
 import Pagination from '../../components/Pagination'
 import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
@@ -381,12 +381,16 @@ const Index = () => {
             </Box >
             <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
               <HStack w={'100%'} justifyContent={'start'} mb={'0px'}>
-                <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'}>
-                  تاریخچه نرخ براساس روشن بودن دوربین                </Text>
-              </HStack>
-              <HStack w={'100%'} justifyContent={'end'}>
-                <Button bgColor="#0F172A" color={'white'} onClick={e => onOpenRelative()}>نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص</Button>
-                <Button bgColor="#0F172A" color={'white'} onClick={e => onOpenRelativePercent()}>نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص</Button>
+                <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'} w={'200px'} textAlign={'start'}>
+                  تاریخچه بی حجابی                </Text>
+                <HStack w={'100%'} justifyContent={'end'}>
+                  <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
+                    <IconButton bgColor="#0F172A" icon={<IoBarChart />} color={'white'} onClick={e => onOpenRelative()} />
+                  </Tooltip>
+                  <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
+                    <IconButton bgColor="#0F172A" icon={<IoBarChart />} color={'white'} onClick={e => onOpenRelativePercent()} />
+                  </Tooltip>
+                </HStack>
               </HStack>
               <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
                 <GrowthCard
@@ -408,12 +412,15 @@ const Index = () => {
                   percent={dataDashboardMonth?.percent}
                 />
               </SimpleGrid>
+              <Text fontSize={'20px'} fontWeight={'bold'} mb={'10px'} w={'400px'} mt={'20px'} textAlign={'start'}>تاریخچه نرخ براساس روشن بودن دوربین
+              </Text>
               <Card w={'100%'} height={'700px'} bg={'gray.50'}>
                 <HStack>
                   <Text></Text>
                 </HStack>
                 {dataChart && <GenderhijabChart data={dataChart} />}
               </Card>
+
               <Card w={'100%'} height={'700px'} bg={'gray.50'}>
                 {dataHourHistogram && (
                   <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />

@@ -24,6 +24,7 @@ import {
 import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
 import Statistics from '../statistics/index'
+import { IoBarChart } from 'react-icons/io5';
 
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
@@ -295,13 +296,17 @@ const Main = () => {
                   </Box>
                   <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
                     <HStack w={'100%'} justifyContent={'start'} mb={'0px'}>
-                      <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'}>
-                        تاریخچه نرخ براساس روشن بودن دوربین
+                      <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'} w={'300px'} textAlign={'start'}>
+                        تاریخچه بی حجابی
                       </Text>
-                    </HStack>
-                    <HStack w={'100%'} justifyContent={'end'}>
-                      <Button bgColor="#0F172A" color={'white'} onClick={e => onOpenRelative()}>نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص</Button>
-                      <Button bgColor="#0F172A" color={'white'} onClick={e => onOpenRelativePercent()}>نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص</Button>
+                      <HStack w={'100%'} justifyContent={'end'}>
+                        <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
+                          <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelative()} />
+                        </Tooltip>
+                        <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
+                          <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelativePercent()} />
+                        </Tooltip>
+                      </HStack>
                     </HStack>
                     <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
                       <GrowthCard
@@ -323,6 +328,8 @@ const Main = () => {
                         percent={dataDashboardMonth?.percent}
                       />
                     </SimpleGrid>
+
+
                     <Card w={'100%'} height={'700px'} bg={'gray.50'}>
                       {dataHourHistogram && (
                         <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
