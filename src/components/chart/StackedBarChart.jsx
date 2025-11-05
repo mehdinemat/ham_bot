@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 import { Box, HStack, Spinner, Text } from '@chakra-ui/react';
-import moment from 'jalali-moment';
-
+import jmoment from 'jalali-moment';
+import moment from 'moment-timezone';
 const StackedBarChart = ({ rawData, loading }) => {
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
@@ -19,7 +19,7 @@ const StackedBarChart = ({ rawData, loading }) => {
 
     // ✅ Format with Persian weekday and Jalali date
     const jalaliDates = dates.map(date =>
-      moment(date, 'YYYY-MM-DD')
+      jmoment(date, 'YYYY-MM-DD')
         .locale('fa')
         .format('dddd - jYYYY/jMM/jDD')
     );
@@ -29,7 +29,7 @@ const StackedBarChart = ({ rawData, loading }) => {
     dates.forEach(date => {
       const subData = rawData[date]?.sub_data || {};
       Object.keys(subData).forEach(timestamp => {
-        const hour = new Date(timestamp).getUTCHours().toString().padStart(2, '0') + ':00';
+        const hour = moment(timestamp).tz("Asia/Tehran").format("HH:00");
         allHoursSet.add(hour);
       });
     });
@@ -44,7 +44,7 @@ const StackedBarChart = ({ rawData, loading }) => {
       data: dates.map(date => {
         const subData = rawData[date]?.sub_data || {};
         const match = Object.entries(subData).find(([k]) => {
-          const h = new Date(k).getUTCHours().toString().padStart(2, '0') + ':00';
+          const h = moment(k).tz("Asia/Tehran").format("HH:00"); // ✅ Iran local hour
           return h === hour;
         });
         return match ? match[1] : 0;
