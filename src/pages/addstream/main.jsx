@@ -134,7 +134,7 @@ const Main = () => {
   const { register: registerStreet, setValue: setValueStreet, getValues: getValuesStreet, handleSubmit: handleSubmitStreet, reset: resetStreet, watch: watchStreet } = useForm()
   const { register: registerTags, setValue: setValueTags, getValues: getValuesTags, handleSubmit: handleSubmitTags, reset: resetTags, watch: watchTags } = useForm()
 
-  const { data: dataCamera, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1,0&kind=0,1&page=${filters?.page}&limit=10`)
+  const { data: dataCamera, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1,0&kind=0,1&page=${filters?.page}&limit=10&online=0,1`)
 
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=sabet`)
   const { data: dataTags, isLoading: isLoadingTags, mutate: mutateTags } = useSWR(`/v2/stream/tags`)
