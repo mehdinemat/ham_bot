@@ -304,10 +304,10 @@ const Main = () => {
                       </Text>
                       <HStack w={'100%'} justifyContent={'end'}>
                         <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                          <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelative()} />
+                          <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine  />} onClick={e => onOpenRelative()} />
                         </Tooltip>
                         <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                          <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelativePercent()} />
+                          <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine  />} onClick={e => onOpenRelativePercent()} />
                         </Tooltip>
                       </HStack>
                     </HStack>
@@ -347,10 +347,10 @@ const Main = () => {
                         </HStack>
                         <HStack w={'fit-content'} justifyContent={'end'}>
                           <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                            <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelative2()} />
+                            <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => onOpenRelative2()} />
                           </Tooltip>
                           <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                            <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelativePercent2()} />
+                            <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => onOpenRelativePercent2()} />
                           </Tooltip>
                         </HStack>
                       </HStack>
