@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, ModalCloseButton, Spinner } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, ModalCloseButton, Spinner, Center } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -354,7 +354,7 @@ const Index = () => {
 
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <HStack w={'100%'} justifyContent={'space-between'}>
-              <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
+              <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.total} />
               <HStack justifyContent={'end'} >
                 <Tooltip label='پاسخ فیلتر'>
                   <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
@@ -508,14 +508,14 @@ const Index = () => {
                 </SimpleGrid>
               </Box>
 
-              <Text fontSize={'20px'} fontWeight={'bold'} mb={'10px'} w={'400px'} mt={'20px'} textAlign={'start'}>تاریخچه نرخ براساس روشن بودن دوربین
+              {/* <Text fontSize={'20px'} fontWeight={'bold'} mb={'10px'} w={'400px'} mt={'20px'} textAlign={'start'}>تاریخچه نرخ براساس روشن بودن دوربین
               </Text>
               <Card w={'100%'} height={'700px'} bg={'gray.50'}>
                 <HStack>
                   <Text></Text>
                 </HStack>
                 {dataChart && <GenderhijabChart data={dataChart} />}
-              </Card>
+              </Card> */}
 
 
 
@@ -636,11 +636,11 @@ const Index = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingDateHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
                 <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
 
           {/* <ModalFooter>
@@ -656,11 +656,11 @@ const Index = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingPercentHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataPercentHistogram && (
                 <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
 
           {/* <ModalFooter>
@@ -678,11 +678,11 @@ const Index = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingDateHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
                 <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} devide={true} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
 
           {/* <ModalFooter>
@@ -699,11 +699,11 @@ const Index = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingPercentHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataPercentHistogram && (
                 <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} devide={true} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
 
           {/* <ModalFooter>

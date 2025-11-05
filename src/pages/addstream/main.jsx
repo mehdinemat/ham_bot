@@ -521,6 +521,16 @@ const Main = () => {
                   <Radio value='0'>مردمی</Radio>
                 </RadioGroup>
               </HStack>
+              <VStack mt={'20px'} w={'full'}>
+                <HStack w={'full'}>
+                  <Text fontWeight={'bold'} w={'100px'}>latitude:</Text>
+                  <Input type='number' value={clickedPosition?.lat} onChange={e => setClickedPosition({ lng: clickedPosition?.lng, lat: e.target.value })} />
+                </HStack>
+                <HStack w={'full'}>
+                  <Text fontWeight={'bold'} w={'100px'}>longitude:</Text>
+                  <Input type='number' value={clickedPosition?.lng} onChange={e => setClickedPosition({ lat: clickedPosition?.lat, lng: e.target.value })} />
+                </HStack>
+              </VStack>
               <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
             </VStack>
 

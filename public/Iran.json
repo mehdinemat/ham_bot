@@ -1,5 +1,313 @@
 [
   {
+    "latitude": "35° 42' 10.465",
+    "longitude": "51° 20' 59.132",
+    "province": "تهران",
+    "state": "تهران",
+    "city": "تهران"
+  },
+  {
+    "latitude": "35° 41' 38.234",
+    "longitude": "52° 2' 49.981",
+    "province": "تهران",
+    "state": "دماوند",
+    "city": "دماوند"
+  },
+  {
+    "latitude": "35° 33' 22.136",
+    "longitude": "52° 9' 46.339",
+    "province": "تهران",
+    "state": "دماوند",
+    "city": "کیلان"
+  },
+  {
+    "latitude": "35° 37' 18.152",
+    "longitude": "52° 9' 0.454",
+    "province": "تهران",
+    "state": "دماوند",
+    "city": "آبسرد"
+  },
+  {
+    "latitude": "35° 44' 15.392",
+    "longitude": "51° 54' 37.530",
+    "province": "تهران",
+    "state": "دماوند",
+    "city": "رودهن"
+  },
+  {
+    "latitude": "35° 45' 34.646",
+    "longitude": "51° 57' 46.649",
+    "province": "تهران",
+    "state": "دماوند",
+    "city": "آبعلی"
+  },
+  {
+    "latitude": "35° 31' 34.489",
+    "longitude": "51° 24' 11.020",
+    "province": "تهران",
+    "state": "ری",
+    "city": "باقرشهر"
+  },
+  {
+    "latitude": "35° 31' 25.730",
+    "longitude": "51° 21' 18.374",
+    "province": "تهران",
+    "state": "ری",
+    "city": "کهریزک"
+  },
+  {
+    "latitude": "35° 41' 28.867",
+    "longitude": "50° 50' 26.498",
+    "province": "تهران",
+    "state": "ملارد",
+    "city": "صفادشت"
+  },
+  {
+    "latitude": "35° 18' 19.994",
+    "longitude": "51° 43' 20.773",
+    "province": "تهران",
+    "state": "پیشوا",
+    "city": "پیشوا"
+  },
+  {
+    "latitude": "35° 30' 57.632",
+    "longitude": "51° 9' 43.880",
+    "province": "تهران",
+    "state": "بهارستان",
+    "city": "گلستان"
+  },
+  {
+    "latitude": "",
+    "longitude": "",
+    "province": "تهران",
+    "state": "بهارستان",
+    "city": "صالحیه"
+  },
+  {
+    "latitude": "35° 33' 31.288",
+    "longitude": "51° 10' 10.168",
+    "province": "تهران",
+    "state": "بهارستان",
+    "city": "نسیم شهر"
+  },
+  {
+    "latitude": "35° 36' 11.484",
+    "longitude": "51° 26' 19.356",
+    "province": "تهران",
+    "state": "ری",
+    "city": "ری"
+  },
+  {
+    "latitude": "35° 54' 6.235",
+    "longitude": "51° 31' 11.406",
+    "province": "تهران",
+    "state": "شمیرانات",
+    "city": "فشم"
+  },
+  {
+    "latitude": "35° 48' 37.368",
+    "longitude": "51° 27' 53.140",
+    "province": "تهران",
+    "state": "شمیرانات",
+    "city": "تجریش"
+  },
+  {
+    "latitude": "",
+    "longitude": "",
+    "province": "تهران",
+    "state": "شمیرانات",
+    "city": "شمشک"
+  },
+  {
+    "latitude": "35° 49' 9.840",
+    "longitude": "51° 38' 14.251",
+    "province": "تهران",
+    "state": "شمیرانات",
+    "city": "لواسان"
+  },
+  {
+    "latitude": "35° 12' 39.100",
+    "longitude": "51° 40' 23.466",
+    "province": "تهران",
+    "state": "ورامین",
+    "city": "جوادآباد"
+  },
+  {
+    "latitude": "35° 19' 45.818",
+    "longitude": "51° 38' 4.870",
+    "province": "تهران",
+    "state": "ورامین",
+    "city": "ورامین"
+  },
+  {
+    "latitude": "35° 37' 58.847",
+    "longitude": "51° 3' 34.934",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "شهریار"
+  },
+  {
+    "latitude": "35° 34' 43.525",
+    "longitude": "51° 6' 51.358",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "صباشهر"
+  },
+  {
+    "latitude": "35° 36' 18.796",
+    "longitude": "51° 1' 33.978",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "وحیدیه"
+  },
+  {
+    "latitude": "35° 34' 18.696",
+    "longitude": "51° 5' 14.575",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "شاهدشهر"
+  },
+  {
+    "latitude": "35° 36' 6.944",
+    "longitude": "51° 3' 47.560",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "فردوسیه"
+  },
+  {
+    "latitude": "35° 38' 4.384",
+    "longitude": "51° 7' 59.351",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "باغستان"
+  },
+  {
+    "latitude": "35° 41' 14.615",
+    "longitude": "51° 1' 20.618",
+    "province": "تهران",
+    "state": "شهریار",
+    "city": "اندیشه"
+  },
+  {
+    "latitude": "35° 35' 46.943",
+    "longitude": "51° 18' 16.430",
+    "province": "تهران",
+    "state": "اسلامشهر",
+    "city": "چهاردانگه"
+  },
+  {
+    "latitude": "35° 30' 3.758",
+    "longitude": "51° 13' 31.973",
+    "province": "تهران",
+    "state": "اسلامشهر",
+    "city": "اسلامشهر"
+  },
+  {
+    "latitude": "35° 30' 3.758",
+    "longitude": "51° 13' 31.973",
+    "province": "تهران",
+    "state": "اسلامشهر",
+    "city": "اسلام شهر"
+  },
+  {
+    "latitude": "35° 30' 3.758",
+    "longitude": "51° 13' 31.973",
+    "province": "تهران",
+    "state": "اسلامشهر",
+    "city": "احمد آباد مستوفی"
+  },
+  {
+    "latitude": "35° 28' 59.520",
+    "longitude": "51° 4' 47.690",
+    "province": "تهران",
+    "state": "رباط کریم",
+    "city": "رباطکریم"
+  },
+  {
+    "latitude": "35° 28' 59.520",
+    "longitude": "51° 4' 47.690",
+    "province": "تهران",
+    "state": "رباط کریم",
+    "city": "نصیرشهر"
+  },
+  {
+    "latitude": "35° 28' 59.520",
+    "longitude": "51° 4' 47.690",
+    "province": "تهران",
+    "state": "رباط کریم",
+    "city": "پرند"
+  },
+  {
+    "latitude": "35° 25' 20.424",
+    "longitude": "51° 47' 9.316",
+    "province": "تهران",
+    "state": "پاکدشت",
+    "city": "شریف آباد"
+  },
+  {
+    "latitude": "35° 28' 27.516",
+    "longitude": "51° 40' 32.527",
+    "province": "تهران",
+    "state": "پاکدشت",
+    "city": "پاکدشت"
+  },
+  {
+    "latitude": "35° 28' 27.516",
+    "longitude": "51° 40' 32.527",
+    "province": "تهران",
+    "state": "پاکدشت",
+    "city": "فرون اباد"
+  },
+  {
+    "latitude": "35° 48' 50.465",
+    "longitude": "52° 30' 49.770",
+    "province": "تهران",
+    "state": "فیروزکوه",
+    "city": "ارجمند"
+  },
+  {
+    "latitude": "35° 45' 16.416",
+    "longitude": "52° 46' 25.946",
+    "province": "تهران",
+    "state": "فیروزکوه",
+    "city": "فیروزکوه"
+  },
+  {
+    "latitude": "35° 42' 44.939",
+    "longitude": "51° 6' 46.408",
+    "province": "تهران",
+    "state": "قدس",
+    "city": "قدس"
+  },
+  {
+    "latitude": "35° 39' 16.931",
+    "longitude": "50° 58' 45.034",
+    "province": "تهران",
+    "state": "ملارد",
+    "city": "ملارد"
+  },
+  {
+    "latitude": "35° 43' 40.249",
+    "longitude": "51° 52' 7.788",
+    "province": "تهران",
+    "state": "پردیس",
+    "city": "بومهن"
+  },
+  {
+    "latitude": "35° 44' 32.453",
+    "longitude": "51° 49' 17.072",
+    "province": "تهران",
+    "state": "پردیس",
+    "city": "پردیس"
+  },
+  {
+    "latitude": "35° 24' 56.866",
+    "longitude": "51° 35' 12.030",
+    "province": "تهران",
+    "state": "قرچک",
+    "city": "قرچک"
+  },
+  {
     "latitude": "34° 31' 24.924",
     "longitude": "50° 0' 20.866",
     "province": "مرکزی",
@@ -7201,314 +7509,6 @@
     "province": "هرمزگان",
     "state": "بشاگرد",
     "city": "گوهران"
-  },
-  {
-    "latitude": "35° 42' 10.465",
-    "longitude": "51° 20' 59.132",
-    "province": "تهران",
-    "state": "تهران",
-    "city": "تهران"
-  },
-  {
-    "latitude": "35° 41' 38.234",
-    "longitude": "52° 2' 49.981",
-    "province": "تهران",
-    "state": "دماوند",
-    "city": "دماوند"
-  },
-  {
-    "latitude": "35° 33' 22.136",
-    "longitude": "52° 9' 46.339",
-    "province": "تهران",
-    "state": "دماوند",
-    "city": "کیلان"
-  },
-  {
-    "latitude": "35° 37' 18.152",
-    "longitude": "52° 9' 0.454",
-    "province": "تهران",
-    "state": "دماوند",
-    "city": "آبسرد"
-  },
-  {
-    "latitude": "35° 44' 15.392",
-    "longitude": "51° 54' 37.530",
-    "province": "تهران",
-    "state": "دماوند",
-    "city": "رودهن"
-  },
-  {
-    "latitude": "35° 45' 34.646",
-    "longitude": "51° 57' 46.649",
-    "province": "تهران",
-    "state": "دماوند",
-    "city": "آبعلی"
-  },
-  {
-    "latitude": "35° 31' 34.489",
-    "longitude": "51° 24' 11.020",
-    "province": "تهران",
-    "state": "ری",
-    "city": "باقرشهر"
-  },
-  {
-    "latitude": "35° 31' 25.730",
-    "longitude": "51° 21' 18.374",
-    "province": "تهران",
-    "state": "ری",
-    "city": "کهریزک"
-  },
-  {
-    "latitude": "35° 41' 28.867",
-    "longitude": "50° 50' 26.498",
-    "province": "تهران",
-    "state": "ملارد",
-    "city": "صفادشت"
-  },
-  {
-    "latitude": "35° 18' 19.994",
-    "longitude": "51° 43' 20.773",
-    "province": "تهران",
-    "state": "پیشوا",
-    "city": "پیشوا"
-  },
-  {
-    "latitude": "35° 30' 57.632",
-    "longitude": "51° 9' 43.880",
-    "province": "تهران",
-    "state": "بهارستان",
-    "city": "گلستان"
-  },
-  {
-    "latitude": "",
-    "longitude": "",
-    "province": "تهران",
-    "state": "بهارستان",
-    "city": "صالحیه"
-  },
-  {
-    "latitude": "35° 33' 31.288",
-    "longitude": "51° 10' 10.168",
-    "province": "تهران",
-    "state": "بهارستان",
-    "city": "نسیم شهر"
-  },
-  {
-    "latitude": "35° 36' 11.484",
-    "longitude": "51° 26' 19.356",
-    "province": "تهران",
-    "state": "ری",
-    "city": "ری"
-  },
-  {
-    "latitude": "35° 54' 6.235",
-    "longitude": "51° 31' 11.406",
-    "province": "تهران",
-    "state": "شمیرانات",
-    "city": "فشم"
-  },
-  {
-    "latitude": "35° 48' 37.368",
-    "longitude": "51° 27' 53.140",
-    "province": "تهران",
-    "state": "شمیرانات",
-    "city": "تجریش"
-  },
-  {
-    "latitude": "",
-    "longitude": "",
-    "province": "تهران",
-    "state": "شمیرانات",
-    "city": "شمشک"
-  },
-  {
-    "latitude": "35° 49' 9.840",
-    "longitude": "51° 38' 14.251",
-    "province": "تهران",
-    "state": "شمیرانات",
-    "city": "لواسان"
-  },
-  {
-    "latitude": "35° 12' 39.100",
-    "longitude": "51° 40' 23.466",
-    "province": "تهران",
-    "state": "ورامین",
-    "city": "جوادآباد"
-  },
-  {
-    "latitude": "35° 19' 45.818",
-    "longitude": "51° 38' 4.870",
-    "province": "تهران",
-    "state": "ورامین",
-    "city": "ورامین"
-  },
-  {
-    "latitude": "35° 37' 58.847",
-    "longitude": "51° 3' 34.934",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "شهریار"
-  },
-  {
-    "latitude": "35° 34' 43.525",
-    "longitude": "51° 6' 51.358",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "صباشهر"
-  },
-  {
-    "latitude": "35° 36' 18.796",
-    "longitude": "51° 1' 33.978",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "وحیدیه"
-  },
-  {
-    "latitude": "35° 34' 18.696",
-    "longitude": "51° 5' 14.575",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "شاهدشهر"
-  },
-  {
-    "latitude": "35° 36' 6.944",
-    "longitude": "51° 3' 47.560",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "فردوسیه"
-  },
-  {
-    "latitude": "35° 38' 4.384",
-    "longitude": "51° 7' 59.351",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "باغستان"
-  },
-  {
-    "latitude": "35° 41' 14.615",
-    "longitude": "51° 1' 20.618",
-    "province": "تهران",
-    "state": "شهریار",
-    "city": "اندیشه"
-  },
-  {
-    "latitude": "35° 35' 46.943",
-    "longitude": "51° 18' 16.430",
-    "province": "تهران",
-    "state": "اسلامشهر",
-    "city": "چهاردانگه"
-  },
-  {
-    "latitude": "35° 30' 3.758",
-    "longitude": "51° 13' 31.973",
-    "province": "تهران",
-    "state": "اسلامشهر",
-    "city": "اسلامشهر"
-  },
-  {
-    "latitude": "35° 30' 3.758",
-    "longitude": "51° 13' 31.973",
-    "province": "تهران",
-    "state": "اسلامشهر",
-    "city": "اسلام شهر"
-  },
-  {
-    "latitude": "35° 30' 3.758",
-    "longitude": "51° 13' 31.973",
-    "province": "تهران",
-    "state": "اسلامشهر",
-    "city": "احمد آباد مستوفی"
-  },
-  {
-    "latitude": "35° 28' 59.520",
-    "longitude": "51° 4' 47.690",
-    "province": "تهران",
-    "state": "رباط کریم",
-    "city": "رباطکریم"
-  },
-  {
-    "latitude": "35° 28' 59.520",
-    "longitude": "51° 4' 47.690",
-    "province": "تهران",
-    "state": "رباط کریم",
-    "city": "نصیرشهر"
-  },
-  {
-    "latitude": "35° 28' 59.520",
-    "longitude": "51° 4' 47.690",
-    "province": "تهران",
-    "state": "رباط کریم",
-    "city": "پرند"
-  },
-  {
-    "latitude": "35° 25' 20.424",
-    "longitude": "51° 47' 9.316",
-    "province": "تهران",
-    "state": "پاکدشت",
-    "city": "شریف آباد"
-  },
-  {
-    "latitude": "35° 28' 27.516",
-    "longitude": "51° 40' 32.527",
-    "province": "تهران",
-    "state": "پاکدشت",
-    "city": "پاکدشت"
-  },
-  {
-    "latitude": "35° 28' 27.516",
-    "longitude": "51° 40' 32.527",
-    "province": "تهران",
-    "state": "پاکدشت",
-    "city": "فرون اباد"
-  },
-  {
-    "latitude": "35° 48' 50.465",
-    "longitude": "52° 30' 49.770",
-    "province": "تهران",
-    "state": "فیروزکوه",
-    "city": "ارجمند"
-  },
-  {
-    "latitude": "35° 45' 16.416",
-    "longitude": "52° 46' 25.946",
-    "province": "تهران",
-    "state": "فیروزکوه",
-    "city": "فیروزکوه"
-  },
-  {
-    "latitude": "35° 42' 44.939",
-    "longitude": "51° 6' 46.408",
-    "province": "تهران",
-    "state": "قدس",
-    "city": "قدس"
-  },
-  {
-    "latitude": "35° 39' 16.931",
-    "longitude": "50° 58' 45.034",
-    "province": "تهران",
-    "state": "ملارد",
-    "city": "ملارد"
-  },
-  {
-    "latitude": "35° 43' 40.249",
-    "longitude": "51° 52' 7.788",
-    "province": "تهران",
-    "state": "پردیس",
-    "city": "بومهن"
-  },
-  {
-    "latitude": "35° 44' 32.453",
-    "longitude": "51° 49' 17.072",
-    "province": "تهران",
-    "state": "پردیس",
-    "city": "پردیس"
-  },
-  {
-    "latitude": "35° 24' 56.866",
-    "longitude": "51° 35' 12.030",
-    "province": "تهران",
-    "state": "قرچک",
-    "city": "قرچک"
   },
   {
     "latitude": "39° 25' 59.441",

@@ -19,9 +19,12 @@ const LineChart = ({ rawData, title, devide = false }) => {
 
     // Convert dates to Jalali format for xAxis labels
     const jalaliDates = dates.map(date =>
-      moment(date, 'YYYY-MM-DD').locale('fa').format('jYYYY/jMM/jDD')
+      moment(date)           // parse ISO UTC timestamp
+        .utc()               // interpret it as UTC
+        .utcOffset(210)      // +3:30 Iran timezone (210 minutes)
+        .locale('fa')
+        .format('jYYYY/jMM/jDD HH:mm')
     );
-
     // Collect all categories dynamically
     const categoriesSet = new Set();
     dates.forEach(date => {
@@ -32,13 +35,12 @@ const LineChart = ({ rawData, title, devide = false }) => {
       });
     });
     const categories = Array.from(categoriesSet);
-    console.log(dates, categories)
 
     // Prepare series data per category
     const series = categories.map(cat => ({
       name: cat,
       type: 'line',
-      data: dates.map(date => rawData[date][cat] / (devide ? rawData[date]?.up_stream_per_minutes : 1) || 0),
+      data: dates.map(date => (rawData[date][cat] / (devide ? rawData[date]?.up_stream_per_minutes : 1))?.toFixed(2) || 0),
       smooth: true,
       showSymbol: false,
     }));

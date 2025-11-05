@@ -100,7 +100,7 @@ const Main = () => {
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false, refreshInterval: 2000 })
 
-  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=300`, null, { refreshInterval: false, revalidateOnFocus: false })
+  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=100`, null, { refreshInterval: false, revalidateOnFocus: false })
 
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
@@ -196,6 +196,10 @@ const Main = () => {
             <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100%'}>
 
               <HStack justifyContent={'end'} w={'100%'}>
+                {dataCameraStream2?.total && <HStack>
+                  <Text fontWeight={'bold'} fontSize={'18px'}>تعداد کل دوربین ها:</Text>
+                  <Text fontWeight={'bold'}>{dataCameraStream2?.total || ''}</Text>
+                </HStack>}
                 <Tooltip label='پاسخ فیلتر'>
                   <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
                 </Tooltip>

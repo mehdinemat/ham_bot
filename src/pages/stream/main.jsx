@@ -101,7 +101,7 @@ const Main = () => {
       }
     }, refreshInterval: 2000, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=300`, null, { refreshInterval: false, revalidateOnFocus: false })
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=100`, null, { refreshInterval: false, revalidateOnFocus: false })
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -469,6 +469,10 @@ const Main = () => {
             </GridItem>
             <GridItem w="100%" colSpan={7}>
               <HStack justifyContent={'end'} w={'100%'}>
+                {dataCameraStream2?.total && <HStack>
+                  <Text fontWeight={'bold'} fontSize={'18px'}>تعداد کل دوربین ها:</Text>
+                  <Text fontWeight={'bold'}>{dataCameraStream2?.total || ''}</Text>
+                </HStack>}
                 <Tooltip label='پاسخ فیلتر'>
                   <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
                 </Tooltip>

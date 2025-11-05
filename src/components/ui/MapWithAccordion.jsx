@@ -45,6 +45,19 @@ const MapWithAccordion = ({ clickedPosition, setClickedPosition }) => {
     setClickedPosition(latlng);
   };
 
+  const UpdateMapCenter = ({ position }) => {
+    const map = useMapEvents({});
+    React.useEffect(() => {
+      if (position?.lat && position?.lng) {
+        map.flyTo([position.lat, position.lng], map.getZoom(), {
+          animate: true,
+          duration: 1.5,
+        });
+      }
+    }, [position]);
+    return null;
+  };
+
   return (
     <Box height="180px" width="100%" borderRadius="15px" overflow="hidden">
       <MapContainer center={[clickedPosition.lat, clickedPosition.lng]} zoom={13} style={{ height: "100%", width: "100%" }}>
@@ -54,16 +67,10 @@ const MapWithAccordion = ({ clickedPosition, setClickedPosition }) => {
         />
 
         <ClickHandler onClick={handleMapClick} />
-
+        <UpdateMapCenter position={clickedPosition} />
 
         {clickedPosition && (
-          <Marker position={[clickedPosition.lat, clickedPosition.lng]}>
-            <Popup>
-              You clicked here: <br />
-              Lat: {clickedPosition?.lat?.toFixed(5)} <br />
-              Lng: {clickedPosition?.lng?.toFixed(5)}
-            </Popup>
-          </Marker>
+          <Marker position={[clickedPosition.lat, clickedPosition.lng]} />
         )}
       </MapContainer>
     </Box>

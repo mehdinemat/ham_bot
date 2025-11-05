@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter, Spinner } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter, Spinner, Center } from '@chakra-ui/react'
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
@@ -279,7 +279,7 @@ const Main = () => {
                 <VStack transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'} >
 
                   {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-                  <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
+                  <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.data?.length} />
                   {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
                   <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mb={'20px'}>
                     <Text fontSize={'20px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
@@ -432,11 +432,11 @@ const Main = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingDateHistogram ? <Center><Spinner /> </Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
                 <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
         </ModalContent>
       </Modal>
@@ -446,11 +446,11 @@ const Main = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingPercentHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataPercentHistogram && (
                 <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
         </ModalContent>
       </Modal>
@@ -460,11 +460,11 @@ const Main = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingDateHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
                 <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} devide={true} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
         </ModalContent>
       </Modal>
@@ -474,11 +474,11 @@ const Main = () => {
         <ModalContent>
           <ModalCloseButton />
           <ModalBody>
-            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+            {isLoadingPercentHistogram ? <Center><Spinner /></Center> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataPercentHistogram && (
                 <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} devide={true} />
               )}
-            </Card>
+            </Card>}
           </ModalBody>
         </ModalContent>
       </Modal>

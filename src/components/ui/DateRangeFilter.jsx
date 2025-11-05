@@ -5,11 +5,11 @@ import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import DateObject from "react-date-object";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
-import { Box, HStack, IconButton, Tooltip } from "@chakra-ui/react";
+import { Box, HStack, IconButton, Text, Tooltip } from "@chakra-ui/react";
 import { IoPlay, IoStop } from "react-icons/io5";
 import { IoIosPause } from "react-icons/io";
 
-const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDate, weekAgo, today, stopRequest, setStopRequest }) => {
+const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDate, weekAgo, today, stopRequest, setStopRequest, Cameralength }) => {
   // Define today and 7 days ago in Jalali
 
 
@@ -85,6 +85,10 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
         </Box>
       </HStack>
       <HStack>
+        {Cameralength && <HStack>
+          <Text fontWeight={'bold'} fontSize={'18px'}>تعداد کل دوربین ها:</Text>
+          <Text fontWeight={'bold'}>{Cameralength || ''}</Text>
+        </HStack>}
         <IconButton
           icon={stopRequest ? <IoPlay color="white" /> : <IoIosPause color="white" />}
           variant="solid"
