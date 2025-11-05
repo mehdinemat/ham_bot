@@ -3,7 +3,7 @@ import * as echarts from 'echarts';
 import { Box, HStack, Text, VStack } from '@chakra-ui/react';
 import moment from 'jalali-moment';
 
-const LineChart = ({ rawData, title }) => {
+const LineChart = ({ rawData, title, devide = false }) => {
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
 
@@ -25,15 +25,20 @@ const LineChart = ({ rawData, title }) => {
     // Collect all categories dynamically
     const categoriesSet = new Set();
     dates.forEach(date => {
-      Object.keys(rawData[date]).forEach(cat => categoriesSet.add(cat));
+      Object.keys(rawData[date]).forEach(cat => {
+        if (cat !== "up_stream_per_minutes") {  // <-- skip this key
+          categoriesSet.add(cat);
+        }
+      });
     });
     const categories = Array.from(categoriesSet);
+    console.log(dates, categories)
 
     // Prepare series data per category
     const series = categories.map(cat => ({
       name: cat,
       type: 'line',
-      data: dates.map(date => rawData[date][cat] || 0),
+      data: dates.map(date => rawData[date][cat] / (devide ? rawData[date]?.up_stream_per_minutes : 1) || 0),
       smooth: true,
       showSymbol: false,
     }));

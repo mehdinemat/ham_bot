@@ -82,6 +82,9 @@ const Index = () => {
   const { isOpen: isOpenRelative, onClose: onCloseRelative, onOpen: onOpenRelative } = useDisclosure()
   const { isOpen: isOpenRelativePercent, onClose: onCloseRelativePercent, onOpen: onOpenRelativePercent } = useDisclosure()
 
+  const { isOpen: isOpenRelative2, onClose: onCloseRelative2, onOpen: onOpenRelative2 } = useDisclosure()
+  const { isOpen: isOpenRelativePercent2, onClose: onCloseRelativePercent2, onOpen: onOpenRelativePercent2 } = useDisclosure()
+
   const toast = useToast()
 
   const [filters, setFilters] = useQueryParams({
@@ -105,7 +108,8 @@ const Index = () => {
     online: withDefault(ArrayParam, [0, 1]),
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
-    duration: withDefault(StringParam, '7200')
+    duration: withDefault(StringParam, '7200'),
+    duration_rate: withDefault(StringParam, '7200'),
   })
 
   useEffect(() => {
@@ -145,9 +149,9 @@ const Index = () => {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
 
-  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR(`/v2/stream/stream_dashboard?period=day&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
-  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR(`/v2/stream/stream_dashboard?period=week&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
-  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}`, { refreshInterval: 3000 })
+  const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR(`/v2/stream/stream_dashboard?period=day&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
+  const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR(`/v2/stream/stream_dashboard?period=week&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
+  const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
 
   const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR(`/v2/stream/stream_dashboard?start_at=${dateRange?.from}&end_at=${dateRange?.to}&dashboard_type=hour_histogram_without_hijab&stream_id=${filters?.selected_camera}`)
   const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}`)
@@ -412,6 +416,52 @@ const Index = () => {
                   percent={dataDashboardMonth?.percent}
                 />
               </SimpleGrid>
+
+              <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
+                <HStack w={'100%'} justifyContent={'space-between'} mb={'0px'}>
+                  <HStack>
+                    <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'} w={'fit-content'} textAlign={'start'}>
+                      تاریخچه نرخ براساس روشن بودن دوربین از
+                    </Text>
+                    <HStack>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '7200' })}>120دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '3600' })}>60دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '1800' })}>30دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '600' })}>10دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })}>1دقیقه</Button>
+                    </HStack>
+                  </HStack>
+                  <HStack w={'fit-content'} justifyContent={'end'}>
+                    <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
+                      <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelative2()} />
+                    </Tooltip>
+                    <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
+                      <IconButton bgColor="#0F172A" color={'white'} icon={<IoBarChart />} onClick={e => onOpenRelativePercent2()} />
+                    </Tooltip>
+                  </HStack>
+                </HStack>
+                <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
+                  <GrowthCard
+                    title="بی حجابی نسبت به 24 ساعت گذشته"
+                    before={dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes}
+                    last={dataDashboardDay?.last / dataDashboardDay?.last_up_stream_per_minutes}
+                    percent={dataDashboardDay?.percent}
+                  />
+                  <GrowthCard
+                    title="بی حجابی نسبت به هفت روز گذشته"
+                    before={dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes}
+                    last={dataDashboardWeek?.last / dataDashboardWeek?.last_up_stream_per_minutes}
+                    percent={dataDashboardWeek?.percent}
+                  />
+                  <GrowthCard
+                    title="بی حجابی نسبت به سی روز گذشته"
+                    before={dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes}
+                    last={dataDashboardMonth?.last / dataDashboardMonth?.last_up_stream_per_minutes}
+                    percent={dataDashboardMonth?.percent}
+                  />
+                </SimpleGrid>
+              </Box>
+
               <Text fontSize={'20px'} fontWeight={'bold'} mb={'10px'} w={'400px'} mt={'20px'} textAlign={'start'}>تاریخچه نرخ براساس روشن بودن دوربین
               </Text>
               <Card w={'100%'} height={'700px'} bg={'gray.50'}>
@@ -421,12 +471,16 @@ const Index = () => {
                 {dataChart && <GenderhijabChart data={dataChart} />}
               </Card>
 
+
+
+
               <Card w={'100%'} height={'700px'} bg={'gray.50'}>
                 {dataHourHistogram && (
                   <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
                 )}
               </Card>
             </Box>
+
             {/* <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
                 <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} />
@@ -559,6 +613,48 @@ const Index = () => {
             <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataPercentHistogram && (
                 <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} />
+              )}
+            </Card>
+          </ModalBody>
+
+          {/* <ModalFooter>
+            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
+              Close
+            </Button>
+            <Button variant='ghost'>Secondary Action</Button>
+          </ModalFooter> */}
+        </ModalContent>
+      </Modal>
+
+
+      <Modal isOpen={isOpenRelative2} onClose={onCloseRelative2} size={'4xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataDateHistogram && (
+                <LineChart rawData={dataDateHistogram} title={'نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'} devide={true} />
+              )}
+            </Card>
+          </ModalBody>
+
+          {/* <ModalFooter>
+            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
+              Close
+            </Button>
+            <Button variant='ghost'>Secondary Action</Button>
+          </ModalFooter> */}
+        </ModalContent>
+      </Modal>
+      <Modal isOpen={isOpenRelativePercent2} onClose={onCloseRelativePercent2} size={'4xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalCloseButton />
+          <ModalBody>
+            <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {dataPercentHistogram && (
+                <LineChart rawData={dataPercentHistogram} title={'نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'} devide={true} />
               )}
             </Card>
           </ModalBody>

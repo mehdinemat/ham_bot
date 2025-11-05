@@ -121,6 +121,8 @@ const Main = () => {
 
   const { data: dataCamera, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1,0&kind=0,1&page=${filters?.page}&limit=10`)
 
+  const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=sabet`)
+
   const { trigger: triggerDeleteCamera, isLoading: isLoadingDeleteCamera } = useMutation('/v2/stream/', deleteRequest, {
     onSuccess: () => {
       toast({
@@ -224,23 +226,11 @@ const Main = () => {
   };
 
 
-  const handleImageClick = (src) => {
-    setImageSrc(src);
-    setIsModalOpen(true);
-    setIsImageLoaded(false); // Reset loading state for new image
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-  };
-
-  const handleImageLoad = () => {
-    setIsImageLoaded(true); // Set to true once the image has loaded
-  };
 
   const handleAddCamera = (e) => {
     cameraTrigger({ ...e, lat: clickedPosition.lat.toFixed(5), lng: clickedPosition.lng.toFixed(5) })
   }
+
   const handleEditRequest = (e) => {
     triggerCameraUpdate({ ...e, id: edit?.id, lat: clickedPosition.lat.toFixed(5), lng: clickedPosition.lng.toFixed(5) })
   }
@@ -284,8 +274,6 @@ const Main = () => {
     }
   }, [isOpen])
 
-
-
   useEffect(() => {
     setFilters({ province: watch('province') })
     setValue('city', IranList?.[watch('province')]?.[0]?.city)
@@ -308,9 +296,6 @@ const Main = () => {
     triggerDelete({ stream_type: deleteDevice })
   }
 
-  const downloadExcelFile = () => {
-
-  }
 
   return (
     <MainLayout>
@@ -412,6 +397,7 @@ const Main = () => {
                   }
                 </Select>
               </HStack>
+
               <HStack >
                 <Text fontWeight={'bold'} w={'100px'}>شهر:</Text>
                 {
@@ -424,10 +410,19 @@ const Main = () => {
                   </Select>
                 }
               </HStack>
-              <HStack>
+              <HStack >
                 <Text fontWeight={'bold'} w={'100px'}>گروه:</Text>
-                <Input {...register('name_1')} w={'200px'} />
+                <Select  {...register('name_1')} w={'200px'}>
+                  <option value={''} >انتخاب گروه</option>
+                  {
+                    dataGroup?.camera_groups?.map((item) => (
+                      <option value={item.id} >{item.label}</option>
+                    ))
+                  }
+                </Select>
               </HStack>
+
+
               <HStack>
                 <Text fontWeight={'bold'} w={'100px'}>نام دوربین:</Text>
                 <Input {...register('name_2')} w={'200px'} />
