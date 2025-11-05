@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, ModalCloseButton } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, ModalCloseButton, Spinner } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
@@ -241,7 +241,7 @@ const Index = () => {
 
   const percent = (num, base) => (((num / base) * 100) || 0).toFixed(1);
 
-  function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes }) {
+  function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes, isLoadingChart }) {
     const bg = useColorModeValue('gray.50', 'gray.800');
     const { icon, color } = config[type] || config.total;
 
@@ -275,7 +275,7 @@ const Index = () => {
             {up_stream_per_minutes != 0 ? (value / up_stream_per_minutes).toFixed(2) : 0}
           </StatNumber> :
             <StatNumber fontSize="4xl" color="gray.900">
-              {value?.toLocaleString()}
+              {isLoadingChart ? <Spinner /> : value?.toLocaleString()}
             </StatNumber>
 
           }
@@ -369,12 +369,12 @@ const Index = () => {
             <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mb={'20px'}>
               <Text fontSize={'20px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
               <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
-                <StatCard label="کل افراد" value={total} type="total" />
-                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" />
-                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" />
-                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" />
-                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" />
-                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" />
+                <StatCard label="کل افراد" value={total} type="total" isLoadingChart={isLoadingChart} />
+                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" isLoadingChart={isLoadingChart} />
+                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" isLoadingChart={isLoadingChart} />
+                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" isLoadingChart={isLoadingChart} />
+                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" isLoadingChart={isLoadingChart} />
+                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" isLoadingChart={isLoadingChart} />
               </SimpleGrid>
             </Box>
             <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'}>
@@ -390,12 +390,12 @@ const Index = () => {
               </HStack>
 
               <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
-                <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" up_stream_per_minutes={up_stream_per_minutes} />
-                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} />
+                <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
+                <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
+                <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
+                <StatCard label="با حجاب" value={withHijab} helpText={`٪${percent(withHijab, women)} از زنان`} type="hijab" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
+                <StatCard label="بی حجاب" value={withoutHijab} helpText={`٪${percent(withoutHijab, women)} از زنان`} type="noHijab" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
+                <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
               </SimpleGrid>
             </Box >
             <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
