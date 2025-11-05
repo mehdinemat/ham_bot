@@ -29,7 +29,7 @@ const LineChart = ({ rawData, title, devide = false }) => {
     const categoriesSet = new Set();
     dates.forEach(date => {
       Object.keys(rawData[date]).forEach(cat => {
-        if (cat !== "up_stream_per_minutes") {  // <-- skip this key
+        if (cat !== "up_stream_per_minutes" && cat !== 'total') {  // <-- skip this key
           categoriesSet.add(cat);
         }
       });
@@ -48,7 +48,26 @@ const LineChart = ({ rawData, title, devide = false }) => {
     const option = {
       tooltip: {
         trigger: 'axis',
-        axisPointer: { type: 'cross' }
+        axisPointer: { type: 'cross' },
+        formatter: function (params) {
+          // params is an array of all series points at the hovered X
+          let total = 0;
+
+          params.forEach(item => {
+            // Convert value to number (they are strings due to .toFixed())
+            total += Number(item.data || 0);
+          });
+
+          let tooltipHtml = `${params[0].axisValue}<br/>`;
+
+          params.forEach(item => {
+            tooltipHtml += `${item.marker} ${item.seriesName}: ${item.data}<br/>`;
+          });
+
+          tooltipHtml += `<b>مجموع: ${total.toFixed(2)}</b>`;
+
+          return tooltipHtml;
+        }
       },
       legend: {
         data: categories,
