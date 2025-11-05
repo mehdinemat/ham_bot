@@ -29,6 +29,13 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
     });
   }, []);
 
+  useEffect(() => {
+    onDateChange({
+      from: getGregorianDateTime(fromDate),
+      to: getGregorianDateTime(toDate),
+    });
+  }, [toDate, fromDate])
+
   const handleFromDateChange = (date) => {
     setFromDate(date);
     onDateChange({
@@ -38,6 +45,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
   };
 
   const handleToDateChange = (date) => {
+    console.log(date)
     setToDate(date);
     onDateChange({
       from: getGregorianDateTime(fromDate),

@@ -86,6 +86,17 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
   })
   // return axios.put(baseUrl + url + arg)
 }
+const updatePostRequest = (url, { arg: { id, ...data } }) => {
+  const api = getApi(); // getApi uses getConfig() safely
+
+
+  return api.post(url, data, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+  // return axios.put(baseUrl + url + arg)
+}
 
 
 const Main = () => {
@@ -112,17 +123,22 @@ const Main = () => {
   const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
 
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const { isOpen: isOpenStreet, onOpen: onOpenStreet, onClose: onCloseStreet } = useDisclosure()
+  const { isOpen: isOpenTags, onOpen: onOpenTags, onClose: onCloseTags } = useDisclosure()
   const { isOpen: isOpenExcel, onOpen: onOpenExcel, onClose: onCloseExcel } = useDisclosure()
 
   const [file, setFile] = useState(null);
   const [deleteDevice, setDeleteDevice] = useState('GPU')
 
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
+  const { register: registerStreet, setValue: setValueStreet, getValues: getValuesStreet, handleSubmit: handleSubmitStreet, reset: resetStreet, watch: watchStreet } = useForm()
+  const { register: registerTags, setValue: setValueTags, getValues: getValuesTags, handleSubmit: handleSubmitTags, reset: resetTags, watch: watchTags } = useForm()
 
   const { data: dataCamera, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1,0&kind=0,1&page=${filters?.page}&limit=10`)
 
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=sabet`)
-
+  const { data: dataTags, isLoading: isLoadingTags, mutate: mutateTags } = useSWR(`/v2/stream/tags`)
+  const { data: dataStreet, isLoading: isLoadingStreet, mutate: mutateStreet } = useSWR(`/v2/stream/streets`)
   const { trigger: triggerDeleteCamera, isLoading: isLoadingDeleteCamera } = useMutation('/v2/stream/', deleteRequest, {
     onSuccess: () => {
       toast({
@@ -136,7 +152,32 @@ const Main = () => {
       mutate()
     }
   })
-
+  const { trigger: triggerTagsUpdate, isLoading: isLoadingTagsUpdate } = useMutation('/v2/stream/tags', updatePostRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      mutateTags()
+      onCloseTags()
+    }
+  })
+  const { trigger: triggerStreetUpdate, isLoading: isLoadingStreetUpdate } = useMutation('/v2/stream/streets', updatePostRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد.",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+      mutateStreet()
+      onCloseStreet()
+    }
+  })
   const { trigger: triggerCameraUpdate, isLoading: isLoadingUpdate } = useMutation('/v2/stream/', updateRequest, {
     onSuccess: () => {
       toast({
@@ -296,6 +337,13 @@ const Main = () => {
     triggerDelete({ stream_type: deleteDevice })
   }
 
+  const sendTagsForm = (e) => {
+    triggerTagsUpdate(e)
+  }
+  const sendStreetForm = (e) => {
+    triggerStreetUpdate(e)
+  }
+
 
   return (
     <MainLayout>
@@ -383,13 +431,13 @@ const Main = () => {
           <ModalBody >
 
             <VStack w={'100%'} alignItems={'start'} >
-              <HStack>
+              <HStack w='full'>
                 <Text fontWeight={'bold'} w={'100px'}>URL:</Text>
-                <Textarea  {...register('stream_url')} w={'200px'} isDisabled={edit} />
+                <Textarea  {...register('stream_url')} isDisabled={edit} />
               </HStack>
-              <HStack>
+              <HStack w={'full'}>
                 <Text fontWeight={'bold'} w={'100px'}>استان:</Text>
-                <Select  {...register('province')} w={'200px'}>
+                <Select  {...register('province')} >
                   {
                     Object.keys(IranList)?.map((item) => (
                       <option value={item}>{item}</option>
@@ -398,10 +446,10 @@ const Main = () => {
                 </Select>
               </HStack>
 
-              <HStack >
+              <HStack w={'full'}>
                 <Text fontWeight={'bold'} w={'100px'}>شهر:</Text>
                 {
-                  <Select  {...register('city')} w={'200px'}>
+                  <Select  {...register('city')} >
                     {
                       IranList?.[filters?.province]?.map((item) => (
                         <option value={item?.city}>{item?.city}</option>
@@ -410,9 +458,21 @@ const Main = () => {
                   </Select>
                 }
               </HStack>
-              <HStack >
+              <HStack w={'full'}>
+                <Text fontWeight={'bold'} w={'100px'}>خیابان:</Text>
+                <Select  {...register('name_1')} >
+                  <option value={''} >انتخاب خیابان</option>
+                  {
+                    dataStreet?.streets?.map((item) => (
+                      <option value={item.id} >{item.label}</option>
+                    ))
+                  }
+                </Select>
+                <IconButton icon={<IoAdd />} onClick={e => onOpenStreet()} />
+              </HStack>
+              <HStack w={'full'}>
                 <Text fontWeight={'bold'} w={'100px'}>گروه:</Text>
-                <Select  {...register('name_1')} w={'200px'}>
+                <Select  {...register('name_1')} >
                   <option value={''} >انتخاب گروه</option>
                   {
                     dataGroup?.camera_groups?.map((item) => (
@@ -421,20 +481,32 @@ const Main = () => {
                   }
                 </Select>
               </HStack>
+              <HStack w={'full'}>
+                <Text fontWeight={'bold'} w={'100px'}>زیر گروه:</Text>
+                <Select  {...register('name_1')} >
+                  <option value={''} >انتخاب زیر گروه</option>
+                  {
+                    dataTags?.tags?.map((item) => (
+                      <option value={item.id} >{item.label}</option>
+                    ))
+                  }
+                </Select>
+                <IconButton icon={<IoAdd />} onClick={e => onOpenTags()} />
+              </HStack>
 
 
-              <HStack>
+              <HStack w={'full'}>
                 <Text fontWeight={'bold'} w={'100px'}>نام دوربین:</Text>
-                <Input {...register('name_2')} w={'200px'} />
+                <Input {...register('name_2')} />
               </HStack>
-              <HStack>
+              <HStack w={'full'}>
                 <Text fontWeight={'bold'} w={'100px'}>کیفیت دوربین:</Text>
-                <Input {...register('quality')} w={'200px'} />
+                <Input {...register('quality')} />
               </HStack>
 
-              <HStack>
+              <HStack w={'full'}>
                 <Text fontWeight={'bold'} w={'100px'}>سخت افزار:</Text>
-                <Select {...register('device_type')} w={'200px'}>
+                <Select {...register('device_type')}>
                   {
                     deviceType?.map((item) => (
                       <option value={item?.label}>{item?.name}</option>
@@ -519,6 +591,56 @@ const Main = () => {
               بستن
             </Button>
             <Button colorScheme='blue' onClick={e => submitDeleteDevice()} isLoading={isMutatingDelete}>ارسال</Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      <Modal isOpen={isOpenTags} onClose={onCloseTags}>
+        <ModalOverlay />
+        <ModalContent as={'form'} onSubmit={handleSubmitTags(sendTagsForm)}>
+          <ModalHeader>افزودن زیرگروه</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody as={VStack} gap={'20px'}>
+            <HStack w={'100%'} justifyContent={'space-between'}>
+              <Text>نام:</Text>
+              <Input w={'200px'} {...registerTags('title')} />
+            </HStack>
+            <HStack w={'100%'} justifyContent={'space-between'}>
+              <Text>برچسب:</Text>
+              <Input w={'200px'}  {...registerTags('label')} />
+            </HStack>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button colorScheme='blue' variant='ghost' mr={3} onClick={onCloseTags}>
+              بستن
+            </Button>
+            <Button colorScheme='blue' type='submit'>ثبت</Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
+      <Modal isOpen={isOpenStreet} onClose={onCloseStreet}>
+        <ModalOverlay />
+        <ModalContent as={'form'} onSubmit={handleSubmitStreet(sendStreetForm)}>
+          <ModalHeader>افزودن خیابان</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody as={VStack} gap={'20px'}>
+            <HStack w={'100%'} justifyContent={'space-between'}>
+              <Text>نام:</Text>
+              <Input w={'200px'} {...registerStreet('title')} />
+            </HStack>
+            <HStack w={'100%'} justifyContent={'space-between'}>
+              <Text>برچسب:</Text>
+              <Input w={'200px'}  {...registerStreet('label')} />
+            </HStack>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button colorScheme='blue' variant='ghost' mr={3} onClick={onCloseStreet}>
+              بستن
+            </Button>
+            <Button colorScheme='blue' type='submit'>ثبت</Button>
           </ModalFooter>
         </ModalContent>
       </Modal>

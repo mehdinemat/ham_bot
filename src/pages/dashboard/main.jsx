@@ -81,6 +81,7 @@ const Main = () => {
     leader_group_id: withDefault(StringParam, ''),
     duration: withDefault(StringParam, '7200'),
     duration_rate: withDefault(StringParam, '7200'),
+    histogram_number: withDefault(StringParam, '1ّ')
   })
 
   useEffect(() => {
@@ -89,7 +90,7 @@ const Main = () => {
       const weekAgo = new DateObject(today.add(2, "minutes")).subtract(1, "days"); // ← fixed this line
       setFromDate(weekAgo)
       setToDate(today);
-    }, 60000); // 20000ms = 20 seconds
+    }, 10000); // 20000ms = 20 seconds
 
     // Cleanup on unmount
     return () => clearInterval(interval);
@@ -112,8 +113,8 @@ const Main = () => {
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
 
   const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab')
-  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab')
-  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab')
+  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}`)
+  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}`)
 
   const [cameras, setCameras] = useState({})
 
@@ -141,6 +142,7 @@ const Main = () => {
   }, [filters?.search])
 
   const handleDateChange = (range) => {
+    console.log(range)
     setDateRange(range);
 
     // You can now filter data based on range.from and range.to
@@ -209,7 +211,7 @@ const Main = () => {
     );
   }
 
-  const GrowthCard = ({ title, before, last, percent }) => {
+  const GrowthCard = ({ title, before, last, percent, onOpenRelativePercent, onOpenRelative, number, filters, setFilters }) => {
     const isPositive = parseFloat(percent) > 0;
     const badgeColor = !isPositive ? 'red' : 'green';
     const bg = useColorModeValue('gray.50', 'gray.700');
@@ -218,10 +220,25 @@ const Main = () => {
       <Card variant="outline" p={5} bg={bg} borderRadius="lg" shadow="sm" _hover={{ shadow: 'lg' }}>
         <VStack align="start" spacing={4}>
           <HStack w="100%" justifyContent="space-between">
-            <Text fontWeight="bold" fontSize="lg">
+            <Text fontWeight="bold" fontSize="md" w={'fit-content'}>
               {title}
             </Text>
-            <Icon as={FaChartLine} color="teal.500" />
+            <HStack justifyContent={'end'}>
+              <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
+                <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => {
+                  setFilters({ histogram_number: number })
+                  onOpenRelative()
+                }} />
+              </Tooltip>
+              <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
+                <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => {
+                  setFilters({ histogram_number: number })
+                  onOpenRelativePercent()
+                }
+                } />
+              </Tooltip>
+            </HStack>
+            {/* <Icon as={FaChartLine} color="teal.500" /> */}
           </HStack>
 
           <HStack w="100%" justifyContent="space-between">
@@ -257,7 +274,7 @@ const Main = () => {
 
         <TabPanels>
           <TabPanel>
-            <Grid templateColumns='repeat(1, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+            <Grid templateColumns='repeat(1, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} >
               <HStack as={GridItem} colSpan={1} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'} >
                 <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
@@ -302,14 +319,7 @@ const Main = () => {
                       <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'} w={'300px'} textAlign={'start'}>
                         تاریخچه بی حجابی
                       </Text>
-                      <HStack w={'100%'} justifyContent={'end'}>
-                        <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                          <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine  />} onClick={e => onOpenRelative()} />
-                        </Tooltip>
-                        <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                          <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine  />} onClick={e => onOpenRelativePercent()} />
-                        </Tooltip>
-                      </HStack>
+
                     </HStack>
                     <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
                       <GrowthCard
@@ -317,18 +327,33 @@ const Main = () => {
                         before={dataDashboardDay?.before}
                         last={dataDashboardDay?.last}
                         percent={dataDashboardDay?.percent}
+                        onOpenRelative={onOpenRelative}
+                        onOpenRelativePercent={onOpenRelativePercent}
+                        setFilters={setFilters}
+                        filters={filters}
+                        number={1}
                       />
                       <GrowthCard
                         title="بی حجابی نسبت به هفت روز گذشته"
                         before={dataDashboardWeek?.before}
                         last={dataDashboardWeek?.last}
                         percent={dataDashboardWeek?.percent}
+                        onOpenRelative={onOpenRelative}
+                        onOpenRelativePercent={onOpenRelativePercent}
+                        setFilters={setFilters}
+                        filters={filters}
+                        number={7}
                       />
                       <GrowthCard
                         title="بی حجابی نسبت به سی روز گذشته"
                         before={dataDashboardMonth?.before}
                         last={dataDashboardMonth?.last}
                         percent={dataDashboardMonth?.percent}
+                        onOpenRelative={onOpenRelative}
+                        onOpenRelativePercent={onOpenRelativePercent}
+                        setFilters={setFilters}
+                        filters={filters}
+                        number={30}
                       />
                     </SimpleGrid>
                     <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
@@ -345,14 +370,7 @@ const Main = () => {
                             <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })}>1دقیقه</Button>
                           </HStack>
                         </HStack>
-                        <HStack w={'fit-content'} justifyContent={'end'}>
-                          <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                            <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => onOpenRelative2()} />
-                          </Tooltip>
-                          <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                            <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => onOpenRelativePercent2()} />
-                          </Tooltip>
-                        </HStack>
+
                       </HStack>
                       <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
                         <GrowthCard
@@ -360,18 +378,33 @@ const Main = () => {
                           before={dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes}
                           last={dataDashboardDay?.last / dataDashboardDay?.last_up_stream_per_minutes}
                           percent={dataDashboardDay?.percent}
+                          onOpenRelative={onOpenRelative2}
+                          onOpenRelativePercent={onOpenRelativePercent2}
+                          setFilters={setFilters}
+                          filters={filters}
+                          number={1}
                         />
                         <GrowthCard
                           title="بی حجابی نسبت به هفت روز گذشته"
                           before={dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes}
                           last={dataDashboardWeek?.last / dataDashboardWeek?.last_up_stream_per_minutes}
                           percent={dataDashboardWeek?.percent}
+                          onOpenRelative={onOpenRelative2}
+                          onOpenRelativePercent={onOpenRelativePercent2}
+                          setFilters={setFilters}
+                          filters={filters}
+                          number={7}
                         />
                         <GrowthCard
                           title="بی حجابی نسبت به سی روز گذشته"
                           before={dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes}
                           last={dataDashboardMonth?.last / dataDashboardMonth?.last_up_stream_per_minutes}
                           percent={dataDashboardMonth?.percent}
+                          onOpenRelative={onOpenRelative2}
+                          onOpenRelativePercent={onOpenRelativePercent2}
+                          setFilters={setFilters}
+                          filters={filters}
+                          number={30}
                         />
                       </SimpleGrid>
 
@@ -407,15 +440,9 @@ const Main = () => {
               )}
             </Card>
           </ModalBody>
-
-          {/* <ModalFooter>
-            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
-              Close
-            </Button>
-            <Button variant='ghost'>Secondary Action</Button>
-          </ModalFooter> */}
         </ModalContent>
       </Modal>
+
       <Modal isOpen={isOpenRelativePercent} onClose={onCloseRelativePercent} size={'4xl'}>
         <ModalOverlay />
         <ModalContent>
@@ -427,13 +454,6 @@ const Main = () => {
               )}
             </Card>
           </ModalBody>
-
-          {/* <ModalFooter>
-            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
-              Close
-            </Button>
-            <Button variant='ghost'>Secondary Action</Button>
-          </ModalFooter> */}
         </ModalContent>
       </Modal>
 
@@ -448,15 +468,9 @@ const Main = () => {
               )}
             </Card>
           </ModalBody>
-
-          {/* <ModalFooter>
-            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
-              Close
-            </Button>
-            <Button variant='ghost'>Secondary Action</Button>
-          </ModalFooter> */}
         </ModalContent>
       </Modal>
+
       <Modal isOpen={isOpenRelativePercent2} onClose={onCloseRelativePercent2} size={'4xl'}>
         <ModalOverlay />
         <ModalContent>
@@ -468,13 +482,6 @@ const Main = () => {
               )}
             </Card>
           </ModalBody>
-
-          {/* <ModalFooter>
-            <Button colorScheme='blue' mr={3} onClick={onCloseRelative}>
-              Close
-            </Button>
-            <Button variant='ghost'>Secondary Action</Button>
-          </ModalFooter> */}
         </ModalContent>
       </Modal>
 

@@ -186,20 +186,23 @@ const Main = () => {
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(15, 1fr)' w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'} overflow={'hidden'}>
+      <Grid templateColumns='repeat(15, 1fr)' w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'} overflowY={'auto'}>
         <VStack w={'100%'} as={GridItem} colSpan={15} alignItems={'end'}>
-          <HStack>
-            <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
-              پاسخ فیلتر
-            </Button>
-            <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
-              فیلتر
-            </Button>
-          </HStack>
-          <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'95vh'} overflowY={'auto'} overflowX={'hidden'}>
+
+          <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'98vh'} overflowY={'auto'} overflowX={'hidden'}>
             <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} proccess={true} />} />
 
-            <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'}>
+            <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100%'}>
+
+              <HStack justifyContent={'end'} w={'100%'}>
+                <Tooltip label='پاسخ فیلتر'>
+                  <IconButton icon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
+                </Tooltip>
+                <Tooltip label='فیلتر'>
+                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} />
+                </Tooltip>
+
+              </HStack>
               {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
               <Tabs w={'100%'} variant='soft-rounded' colorScheme='blue'>
                 <TabList>
@@ -207,47 +210,52 @@ const Main = () => {
 
                 <TabPanels>
                   <TabPanel p={0}>
+
                     {
-                      <VStack w={'100%'} justifyContent={'start'}>
+                      <VStack w={'100%'} justifyContent={'start'} height={'80%'}>
                         {/* <CameraCard type={'entezami'} item={dataCameraStream?.data?.[0]?.hls_url} mutate={mutate} /> */}
+                        <HStack w={'100%'} justifyContent={'center'}>
 
-                        <Resizable
-                          defaultSize={{
-                            width: window.innerWidth > 1600 ? '700px' : '70%',
-                          }}
-                          minWidth={320}
-                          style={{
-                            borderBottom: '3px double #CBD5E0',
-                          }}
+                          <Resizable
+                            defaultSize={{
+                              width: window.innerWidth > 1600 ? '700px' : '70%',
+                            }}
+                            minWidth={320}
+                            style={{
+                              borderBottom: '3px double #CBD5E0',
+                            }}
 
-                          enable={{
-                            top: true,
-                            right: true,
-                            bottom: true,
-                            left: true,
-                            topRight: true,
-                            bottomRight: true,
-                            bottomLeft: true,
-                            topLeft: true,
-                          }}
-                        >
-                          <Box overflow="hidden"
-                            bg="white"
-                            borderWidth="1px"
-                            borderColor="gray.200"
-                            borderRadius="15px"
-                            boxShadow="sm"
-                            w={'100%'}
-                            mt={'20px'}
+                            enable={{
+                              top: true,
+                              right: true,
+                              bottom: true,
+                              left: true,
+                              topRight: true,
+                              bottomRight: true,
+                              bottomLeft: true,
+                              topLeft: true,
+                            }}
                           >
-                            <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' main={true} />
-                          </Box>
-                        </Resizable>
+                            <Box overflow="hidden"
+                              bg="white"
+                              borderWidth="1px"
+                              borderColor="gray.200"
+                              borderRadius="15px"
+                              boxShadow="sm"
+                              w={'100%'}
+                            >
+                              <Player src={dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.hls_url} width='100%' main={true} />
+                            </Box>
+                          </Resizable>
+
+
+                        </HStack>
                         <Grid
                           templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
                           gap={2}
                           px={2}
                           w="100%"
+
                         >
                           {
                             dataCameraStream?.data?.map((item, index) => (

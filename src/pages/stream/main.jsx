@@ -468,13 +468,14 @@ const Main = () => {
 
             </GridItem>
             <GridItem w="100%" colSpan={7}>
-              <HStack w={'100%'} alignItems={'end'} justifyContent={'end'}>
-                <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
-                  پاسخ فیلتر
-                </Button>
-                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
-                  فیلتر
-                </Button>
+              <HStack justifyContent={'end'} w={'100%'}>
+                <Tooltip label='پاسخ فیلتر'>
+                  <IconButton icon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
+                </Tooltip>
+                <Tooltip label='فیلتر'>
+                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} />
+                </Tooltip>
+
               </HStack>
               <Box
                 as={VStack}

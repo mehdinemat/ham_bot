@@ -330,7 +330,7 @@ const Index = () => {
   return (
     <MainLayout>
 
-      <Grid templateColumns='repeat(5, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} pt={'20px'}>
+      <Grid templateColumns='repeat(5, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} >
         <HStack as={GridItem} colSpan={5} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'}>
           <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} setMounted={setMounted} setStreaming={setStreaming} setKind={setKind} />} />
 
@@ -339,15 +339,14 @@ const Index = () => {
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <HStack w={'100%'} justifyContent={'space-between'}>
               <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
-              <HStack>
-                {/* <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} variant={'solid'}  m={'10px'} fontWeight={'soft'} _hover={{ backgroundColor: 'none' }} onClick={onOpenFilter} /> */}
-                <Button rightIcon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} >
-                  پاسخ فیلتر
-                </Button>
-                <Button rightIcon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'}>
-                  فیلتر
-                </Button>
-                {/* <IconButton icon={<IoFilter />} /> */}
+              <HStack justifyContent={'end'} >
+                <Tooltip label='پاسخ فیلتر'>
+                  <IconButton icon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
+                </Tooltip>
+                <Tooltip label='فیلتر'>
+                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} />
+                </Tooltip>
+
               </HStack>
             </HStack>
             {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
