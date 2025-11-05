@@ -4,7 +4,7 @@ import SubLayout from './ui/sub-layout'
 import { IoAdd } from 'react-icons/io5'
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io'
 
-const FilterDrawer = ({ isOpen, onClose, title, sidebar, hasFilter = true, size = "xs" }) => {
+const FilterDrawer = ({ isOpen, onClose, title, sidebar, hasFilter = true, size = "lg" }) => {
   return (
     <Drawer
       isOpen={isOpen}

@@ -1,4 +1,4 @@
-import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Checkbox, RadioGroup, Radio, CheckboxGroup, Stack, Select, Tooltip } from '@chakra-ui/react'
+import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, IconButton, Checkbox, RadioGroup, Radio, CheckboxGroup, Stack, Select, Tooltip, Divider } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
@@ -10,7 +10,6 @@ import { useLocation } from 'react-router-dom'
 import SubStreamFilters from './sub-stream-filters'
 
 const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false, proccess = false }) => {
-
 
 
   const [filters, setFilters] = useQueryParams({
@@ -149,7 +148,34 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                   <SubStreamFilters filters={streamFilters} setFilters={setStreamFilters} />
                 </Box>
               )}
+              <Box
+                flex={1}
+                width={'100%'}
+                borderLeftWidth={"1px"}
+                borderLeftColor={'gray.500'}
+                pl={4}
+                height={'100%'}
+              >
+                <Text mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر بر اساس ویژگی های فردی</Text>
+                <VStack mt={6} gap={6} color={"white"} height={'100%'}>
+                  <Box
+                    bg={"transparent"}
+                    p={4}
+                    borderWidth="1px"
+                    borderColor={"blue.800"}
+                    borderRadius="lg"
+                    boxShadow="md"
+                    minW="100%"
+                    flex="1"
+                    transition="all 0.2s"
+                    _hover={{ boxShadow: "lg" }}
+                    height={'100%'}
+                  >
+                    <Text>salam</Text>
+                  </Box>
 
+                </VStack>
+              </Box>
               <VStack flex={1} align={"stretch"} spacing={4}>
                 <HStack w={'100%'} justifyContent={'space-between'} >
                   <Text textAlign={'start'} w={'100%'} mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر ویژگی های دوربین</Text>

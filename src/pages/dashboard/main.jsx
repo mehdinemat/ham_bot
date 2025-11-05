@@ -90,7 +90,7 @@ const Main = () => {
       const weekAgo = new DateObject(today.add(2, "minutes")).subtract(1, "days"); // ← fixed this line
       setFromDate(weekAgo)
       setToDate(today);
-    }, 10000); // 20000ms = 20 seconds
+    }, 60000); // 20000ms = 20 seconds
 
     // Cleanup on unmount
     return () => clearInterval(interval);

@@ -470,7 +470,7 @@ const Main = () => {
             <GridItem w="100%" colSpan={7}>
               <HStack justifyContent={'end'} w={'100%'}>
                 <Tooltip label='پاسخ فیلتر'>
-                  <IconButton icon={<CiBoxList />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
+                  <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
                 </Tooltip>
                 <Tooltip label='فیلتر'>
                   <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} />
