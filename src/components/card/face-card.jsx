@@ -420,6 +420,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   transition: "all 0.2s ease-in-out",
                 }}
               >
+
                 <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
                   <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>برچسب سه گانه</Text>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
