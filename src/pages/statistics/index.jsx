@@ -331,7 +331,7 @@ const Index = () => {
           <VStack transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'}>
 
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-            <HStack w={'100%'} justifyContent={'space-between'}>
+            <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
               <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.total} />
               <HStack justifyContent={'end'} >
                 <Tooltip label='پاسخ فیلتر'>

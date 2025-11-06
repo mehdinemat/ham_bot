@@ -27,7 +27,7 @@ import Statistics from '../statistics/index'
 import { IoBarChart } from 'react-icons/io5';
 import { PiPresentationChartLight } from "react-icons/pi";
 import { MdOutlineHistoryToggleOff } from "react-icons/md";
-
+import CountUp from 'react-countup';
 
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
@@ -190,6 +190,7 @@ const Main = () => {
           transition: 'all 0.2s ease-in-out'
         }}
       >
+        {console.log('salammmmm')}
         <Icon as={icon} w={6} h={6} mb={2} color={color} />
 
         <Stat>
@@ -279,15 +280,17 @@ const Main = () => {
         </TabList>
 
         <TabPanels>
-          <TabPanel>
+          <TabPanel p={0}>
             <Grid templateColumns='repeat(1, 1fr)' gap={6} w={'100%'} h={'100vh'} alignItems={'start'} pl={'20px'} >
               <HStack as={GridItem} colSpan={1} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'} >
                 <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} />} />
 
                 <VStack transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'} >
+                  <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
+                    {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
+                    <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.data?.length} />
 
-                  {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-                  <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.data?.length} />
+                  </HStack>
                   {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
                   <Box
                     w="100%"
@@ -472,7 +475,7 @@ const Main = () => {
               </HStack>
             </Grid>
           </TabPanel>
-          <TabPanel>
+          <TabPanel p={0}>
             <Statistics />
           </TabPanel>
         </TabPanels>
