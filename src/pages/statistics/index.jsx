@@ -333,7 +333,7 @@ const Index = () => {
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
               <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.total} />
-              <HStack justifyContent={'end'} >
+              <HStack justifyContent={'start'} >
                 <Tooltip label='پاسخ فیلتر'>
                   <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} />
                 </Tooltip>

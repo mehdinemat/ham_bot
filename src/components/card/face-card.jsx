@@ -27,6 +27,7 @@ import AnnotatedImage from '../../components/annotatedImage'
 import _ from 'lodash';
 import InfoCard from '../infoCard';
 import { MdOutlineLabelOff } from 'react-icons/md';
+import PoseTiles from '../../components/poseTiles'
 
 const classifierList = [
   'fajr_tak_zan_mu',
@@ -390,7 +391,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               </GridItem>
               <GridItem area={'main2'} as={Stack} position={'relative'} h={'100%'} >
                 <Box as={VStack} h={'100%'} w={'100%'} border={'1px'} borderColor={'gray.400'} padding={'10px'} alignItems={'center'} justifyContent={'start'} borderRadius={'20px'}>
-                  <Stack spacing={2} align="start" w="100%">
+                  <Stack spacing={2} align="start" w="100%" zIndex={99999999999}>
                     <Text
                       fontSize="lg"
                       fontWeight="bold"
@@ -403,7 +404,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       تصویر برچسب خورده
                     </Text>
                   </Stack>
-                  {item?.polygon?.result && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(JSON.parse(item?.polygon?.result)) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />}
+                  <PoseTiles src={item?.body_url} keypoints={[
+                    { x: 2964, y: 1852, score: 0.95 },
+                    { x: 2996, y: 1802, score: 0.68 },
+                    { x: 2942, y: 1802, score: 0.98 },
+                  ]} />
+                  {/* {item?.polygon?.result && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(JSON.parse(item?.polygon?.result)) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />} */}
                 </Box>
               </GridItem>
               <GridItem
