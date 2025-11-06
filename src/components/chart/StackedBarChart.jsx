@@ -101,7 +101,7 @@ const StackedBarChart = ({ rawData, loading }) => {
   return (
     <Box position="relative" w="100%" h="600px">
       <HStack w="100%" alignItems="start" padding="20px">
-        <Text fontSize="18px" fontWeight="bold">
+        <Text fontSize="15px" fontWeight="bold">
           بی‌حجابی در روزهای هفته و ساعت شبانه‌روز
         </Text>
       </HStack>

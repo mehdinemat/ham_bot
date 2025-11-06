@@ -225,9 +225,9 @@ const Index = () => {
     return (
       <Box
         p={5}
-        shadow="md"
-        borderWidth="1px"
-        borderRadius="lg"
+        border={'1px'}
+        borderRadius="30px"
+        borderColor={'gray.300'}
         bg={bg}
         textAlign="center"
         alignItems={'center'}
@@ -274,7 +274,7 @@ const Index = () => {
     const bg = useColorModeValue('gray.50', 'gray.700');
 
     return (
-      <Card variant="outline" p={5} bg={bg} borderRadius="lg" shadow="sm" _hover={{ shadow: 'lg' }}>
+      <Card variant="outline" p={5} bg={bg} borderRadius="30px" shadow="none" border={'1px'} borderColor={'gray.300'}  _hover={{ shadow: 'lg' }}>
         <VStack align="start" spacing={4}>
           <HStack w="100%" justifyContent="space-between">
             <Text fontWeight="bold" fontSize="md">
@@ -282,13 +282,13 @@ const Index = () => {
             </Text>
             <HStack justifyContent={'end'}>
               <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => {
+                <IconButton bgColor="#0F172A" color={'white'} borderRadius={'12px'} icon={<FaChartLine />} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelative()
                 }} />
               </Tooltip>
               <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} onClick={e => {
+                <IconButton bgColor="#0F172A" color={'white'} borderRadius={'12px'} icon={<FaChartLine />} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelativePercent()
                 }
@@ -310,7 +310,7 @@ const Index = () => {
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">درصد تغییر</Text>
-            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2}>
+            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="8px" px={2}>
               {percent}٪
             </Badge>
           </HStack>
@@ -343,9 +343,20 @@ const Index = () => {
               </HStack>
             </HStack>
             {/* {dataChart && <GenderhijabChart data={dataChart} />} */}
-            <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mb={'20px'}>
-              <Text fontSize={'20px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
-              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+            <Box
+              w="100%"
+              as={VStack}
+              align="start"
+              spacing={4}
+              p={6}
+              borderRadius={'30px'}
+              borderWidth="1px"
+              borderColor="gray.200"
+              bg="white"
+              mb={8}
+            >
+              <Text fontSize={'15px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
+              <SimpleGrid columns={[1, null, 3, 6]} spacing={5} w="100%">
                 <StatCard label="کل افراد" value={total} type="total" isLoadingChart={isLoadingChart} />
                 <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" isLoadingChart={isLoadingChart} />
                 <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" isLoadingChart={isLoadingChart} />
@@ -354,19 +365,30 @@ const Index = () => {
                 <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" isLoadingChart={isLoadingChart} />
               </SimpleGrid>
             </Box>
-            <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'}>
-              <HStack w={'100%'} justifyContent={'start'} mb={'13px'}>
-                <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'}> نرخ براساس روشن بودن دوربین از </Text>
+            <Box
+              w="100%"
+              as={VStack}
+              align="start"
+              spacing={4}
+              p={6}
+              borderRadius={'30px'}
+              borderWidth="1px"
+              borderColor="gray.200"
+              bg="white"
+              mb={8}
+            >
+              <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
+                <Text fontSize={'15px'} fontWeight={'bold'} mb={'0px'}> نرخ براساس روشن بودن دوربین از </Text>
                 <HStack>
-                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })}>120دقیقه</Button>
-                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })}>60دقیقه</Button>
-                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })}>30دقیقه</Button>
-                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })}>10دقیقه</Button>
-                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })}>1دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'12px'}>120دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'12px'}>60دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'12px'}>30دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'12px'}>10دقیقه</Button>
+                  <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'12px'}>1دقیقه</Button>
                 </HStack>
               </HStack>
 
-              <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+              <SimpleGrid columns={[1, null, 3, 6]} spacing={5} w="100%">
                 <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
                 <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
                 <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
@@ -375,9 +397,20 @@ const Index = () => {
                 <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
               </SimpleGrid>
             </Box >
-            <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
+            <Box
+              w="100%"
+              as={VStack}
+              align="start"
+              spacing={4}
+              p={6}
+              borderRadius={'30px'}
+              borderWidth="1px"
+              borderColor="gray.200"
+              bg="white"
+              mb={8}
+            >
               <HStack w={'100%'} justifyContent={'start'} mb={'0px'}>
-                <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'} w={'200px'} textAlign={'start'}>
+                <Text fontSize={'15px'} fontWeight={'bold'} mb={'10px'} w={'200px'} textAlign={'start'}>
                   تاریخچه بی حجابی
                 </Text>
                 {/* <HStack w={'100%'} justifyContent={'end'}>
@@ -426,17 +459,17 @@ const Index = () => {
               </SimpleGrid>
 
               <Box w={'100%'} as={VStack} justifyContent={'start'} alignItems={'start'} mt={'20px'}>
-                <HStack w={'100%'} justifyContent={'space-between'} mb={'0px'}>
+                <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'}>
                   <HStack>
-                    <Text fontSize={'20px'} fontWeight={'bold'} mb={'0px'} w={'fit-content'} textAlign={'start'}>
+                    <Text fontSize={'15px'} fontWeight={'bold'} mb={'0px'} w={'fit-content'} textAlign={'start'}>
                       تاریخچه نرخ براساس روشن بودن دوربین از
                     </Text>
                     <HStack>
-                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '7200' })}>120دقیقه</Button>
-                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '3600' })}>60دقیقه</Button>
-                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '1800' })}>30دقیقه</Button>
-                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '600' })}>10دقیقه</Button>
-                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })}>1دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '7200' })} borderRadius={'12px'}>120دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '3600' })} borderRadius={'12px'}>60دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '1800' })} borderRadius={'12px'}>30دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '600' })} borderRadius={'12px'}>10دقیقه</Button>
+                      <Button fontSize={'xs'} colorScheme='blue' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })} borderRadius={'12px'}>1دقیقه</Button>
                     </HStack>
                   </HStack>
                   {/* <HStack w={'fit-content'} justifyContent={'end'}>
@@ -497,7 +530,7 @@ const Index = () => {
 
 
 
-              {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} bg={'gray.50'} boxShadow={'none'} borderRadius={'30px'} border={'1px'} borderColor={'gray.300'}>
                 {dataHourHistogram && (
                   <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
                 )}
