@@ -66,7 +66,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', marginRight: '15px', marginLeft: '15px' }}
+            style={{ height: '35px', marginRight: '15px', marginLeft: '15px', borderRadius: '12px' }}
 
           />
         </Box>
@@ -80,19 +80,20 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', marginRight: '15px' }}
+            style={{ height: '35px', marginRight: '15px', borderRadius: '12px' }}
           />
         </Box>
       </HStack>
-      <HStack>
-        {Cameralength && <HStack>
-          <Text fontWeight={'bold'} fontSize={'18px'}>تعداد کل دوربین ها:</Text>
+      <HStack w={'fit-content'}>
+        {Cameralength && <HStack w={'fit-content'}>
+          <Text fontWeight={'bold'} fontSize={'14px'} w={'fit-content'}>تعداد کل دوربین ها:</Text>
           <Text fontWeight={'bold'}>{Cameralength || ''}</Text>
         </HStack>}
         <IconButton
           icon={stopRequest ? <IoPlay color="white" /> : <IoIosPause color="white" />}
           variant="solid"
           bgColor="#0F172A"
+          borderRadius={'12px'}
           onClick={() => setStopRequest(!stopRequest)}
         />
       </HStack>
