@@ -5,9 +5,10 @@ import TimePicker from "react-multi-date-picker/plugins/time_picker";
 import DateObject from "react-date-object";
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
-import { Box, HStack, IconButton, Text, Tooltip } from "@chakra-ui/react";
+import { Box, HStack, Icon, IconButton, Text, Tooltip } from "@chakra-ui/react";
 import { IoPlay, IoStop } from "react-icons/io5";
 import { IoIosPause } from "react-icons/io";
+import { CiCalendarDate, CiFilter } from "react-icons/ci";
 
 const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDate, weekAgo, today, stopRequest, setStopRequest, Cameralength }) => {
   // Define today and 7 days ago in Jalali
@@ -54,10 +55,11 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
   };
 
   return (
-    <HStack style={{ display: "flex", gap: "1rem", margin: "1rem 0" }} w="100%" alignItems="start" justifyContent="space-between">
+    <HStack style={{ display: "flex", gap: "1rem", margin: "1rem 0" }} w="100%" alignItems="start" justifyContent="space-between" bgColor={'white'} padding={'10px'} pr={'10px'} borderRadius={'24px'} border={'1px'} borderColor={'gray.200'} shadow={'sm'}>
       <HStack>
         <Box as={HStack} height="35px" fontWeight={'bold'} alignItems={'center'} justifyContent={'start'}>
-          <Text w={'fit-content'} fontSize={'12px'}> از تاریخ و ساعت:</Text>
+          <Icon as={CiCalendarDate } fontSize={'35px'}/>
+          <Text w={'fit-content'} fontSize={'12px'} color={'gray'}> از تاریخ و ساعت:</Text>
           <DatePicker
             value={fromDate}
             onChange={handleFromDateChange}
@@ -66,12 +68,12 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', marginLeft: '15px', borderRadius: '12px' }}
+            style={{ height: '35px', marginLeft: '15px', borderRadius: '12px', backgroundColor: '#f5f2f25b' }}
 
           />
         </Box>
         <Box as={HStack} height="35px" fontWeight={'bold'} alignItems={'center'} justifyContent={'start'}>
-          <Text w={'fit-content'} fontSize={'12px'}> تا تاریخ و ساعت:</Text>
+          <Text w={'fit-content'} fontSize={'12px'} color={'gray'}> تا تاریخ و ساعت:</Text>
           <DatePicker
             value={toDate}
             onChange={handleToDateChange}
@@ -80,7 +82,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', borderRadius: '12px' }}
+            style={{ height: '35px', borderRadius: '12px', backgroundColor: '#f5f2f25b' }}
           />
         </Box>
       </HStack>
