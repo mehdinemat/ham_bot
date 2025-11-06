@@ -25,6 +25,9 @@ import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
 import Statistics from '../statistics/index'
 import { IoBarChart } from 'react-icons/io5';
+import { PiPresentationChartLight } from "react-icons/pi";
+import { MdOutlineHistoryToggleOff } from "react-icons/md";
+
 
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
@@ -298,9 +301,12 @@ const Main = () => {
                     bg="white"
                     mb={6}
                   >
-                    <Text fontSize="15px" fontWeight="bold" mb={'20px'}>
-                      آمار براساس 24 ساعت گذشته
-                    </Text>
+                    <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
+                      <Text fontSize="15px" fontWeight="bold" >
+                        آمار براساس 24 ساعت گذشته
+                      </Text>
+                      <Icon as={PiPresentationChartLight} fontSize={'35px'} />
+                    </HStack>
 
                     <SimpleGrid columns={[1, 2, 3, 6]} spacing={5} w="100%">
                       <StatCard label="کل افراد" value={total} type="total" isLoadingChart={isLoadingChart} />
@@ -324,17 +330,20 @@ const Main = () => {
                     bg="white"
                     mb={6}
                   >
-                    <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
-                      <Text fontSize={'15px'} fontWeight={'bold'} > نرخ براساس روشن بودن دوربین از </Text>
-                      <HStack>
-                        <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'8px'}>120دقیقه</Button>
-                        <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'8px'}>60دقیقه</Button>
-                        <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'8px'}>30دقیقه</Button>
-                        <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'8px'}>10دقیقه</Button>
-                        <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'8px'}>1دقیقه</Button>
+                    <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
+                      <HStack w={'100%'} justifyContent={'start'} >
+                        <Text fontSize={'15px'} fontWeight={'bold'} > نرخ براساس روشن بودن دوربین از </Text>
+                        <HStack>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'8px'}>120دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'8px'}>60دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'8px'}>30دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'8px'}>10دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'8px'}>1دقیقه</Button>
+                        </HStack>
                       </HStack>
+                      <Icon as={PiPresentationChartLight} fontSize={'35px'} />
                     </HStack>
-                    <SimpleGrid columns={[1, null, 3, 6]} spacing={6} w="100%">
+                    <SimpleGrid columns={[1, null, 3, 6]} spacing={5} w="100%">
                       <StatCard label="کل افراد" value={total} type="total" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
                       <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
                       <StatCard label="تعداد زنان" value={women} helpText={`٪${percent(women, total)} از کل`} type="women" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
@@ -355,11 +364,11 @@ const Main = () => {
                     bg="white"
                     mb={6}
                   >
-                    <HStack w={'100%'} justifyContent={'start'} mb={'10px'}>
+                    <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'} >
                       <Text fontSize={'15px'} fontWeight={'bold'} mb={'0px'} w={'300px'} textAlign={'start'}>
                         تاریخچه بی حجابی
                       </Text>
-
+                      <Icon as={MdOutlineHistoryToggleOff} fontSize={'35px'} />
                     </HStack>
                     <SimpleGrid columns={[1, null, 3]} spacing={6} w="100%" dir="rtl">
                       <GrowthCard

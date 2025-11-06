@@ -14,7 +14,7 @@ import FilterDrawer from '../../components/FilterDrawer';
 import { IoBarChart, IoFilter, IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
 import Pagination from '../../components/Pagination'
 import { DebouncedInput } from '../../components/base/input';
-import { MdOutlineVideoCameraFront } from 'react-icons/md';
+import { MdOutlineHistoryToggleOff, MdOutlineVideoCameraFront } from 'react-icons/md';
 import useMutation from 'swr/mutation'
 import axios from 'axios';
 import { getApi } from '../../components/lib/api';
@@ -41,6 +41,7 @@ import {
 import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
 import { CiBoxList } from 'react-icons/ci';
+import { PiPresentationChartLight } from 'react-icons/pi';
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
   men: { icon: FaMale, color: 'cyan.500' },
@@ -334,7 +335,7 @@ const Index = () => {
               <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.total} />
               <HStack justifyContent={'end'} >
                 <Tooltip label='پاسخ فیلتر'>
-                  <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'}  borderRadius={'12px'}/>
+                  <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} />
                 </Tooltip>
                 <Tooltip label='فیلتر'>
                   <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} />
@@ -355,7 +356,12 @@ const Index = () => {
               bg="white"
               mb={6}
             >
-              <Text fontSize={'15px'} fontWeight={'bold'} mb={'20px'}>آمار براساس 24 ساعت گذشته</Text>
+              <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
+                <Text fontSize="15px" fontWeight="bold" >
+                  آمار براساس 24 ساعت گذشته
+                </Text>
+                <Icon as={PiPresentationChartLight} fontSize={'35px'} />
+              </HStack>
               <SimpleGrid columns={[1, null, 3, 6]} spacing={5} w="100%">
                 <StatCard label="کل افراد" value={total} type="total" isLoadingChart={isLoadingChart} />
                 <StatCard label="تعداد مردان" value={men} helpText={`٪${percent(men, total)} از کل`} type="men" isLoadingChart={isLoadingChart} />
@@ -377,15 +383,18 @@ const Index = () => {
               bg="white"
               mb={6}
             >
-              <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
-                <Text fontSize={'15px'} fontWeight={'bold'} mb={'0px'}> نرخ براساس روشن بودن دوربین از </Text>
-                <HStack>
-                  <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'12px'}>120دقیقه</Button>
-                  <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'12px'}>60دقیقه</Button>
-                  <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'12px'}>30دقیقه</Button>
-                  <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'12px'}>10دقیقه</Button>
-                  <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'12px'}>1دقیقه</Button>
+              <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
+                <HStack w={'100%'} justifyContent={'start'} >
+                  <Text fontSize={'15px'} fontWeight={'bold'} mb={'0px'}> نرخ براساس روشن بودن دوربین از </Text>
+                  <HStack>
+                    <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'8px'}>120دقیقه</Button>
+                    <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'8px'}>60دقیقه</Button>
+                    <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'8px'}>30دقیقه</Button>
+                    <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'8px'}>10دقیقه</Button>
+                    <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'8px'}>1دقیقه</Button>
+                  </HStack>
                 </HStack>
+                <Icon as={PiPresentationChartLight} fontSize={'35px'} />
               </HStack>
 
               <SimpleGrid columns={[1, null, 3, 6]} spacing={5} w="100%">
@@ -410,9 +419,12 @@ const Index = () => {
               mb={6}
             >
               <HStack w={'100%'} justifyContent={'start'} mb={'0px'}>
-                <Text fontSize={'15px'} fontWeight={'bold'} mb={'10px'} w={'200px'} textAlign={'start'}>
-                  تاریخچه بی حجابی
-                </Text>
+                <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'} >
+                  <Text fontSize={'15px'} fontWeight={'bold'} mb={'0px'} w={'300px'} textAlign={'start'}>
+                    تاریخچه بی حجابی
+                  </Text>
+                  <Icon as={MdOutlineHistoryToggleOff} fontSize={'35px'} />
+                </HStack>
                 {/* <HStack w={'100%'} justifyContent={'end'}>
                   <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
                     <IconButton bgColor="#0F172A" icon={<FaChartLine />} color={'white'} onClick={e => onOpenRelative()} />
