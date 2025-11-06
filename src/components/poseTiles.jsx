@@ -22,6 +22,7 @@ export default function PoseTiles({ src, keypoints }) {
 
   // Display scaled size (same scaling logic as before)
   let widthDivisor = 1;
+  if (originalWidth > 200 && originalWidth < 400) widthDivisor = 2;
   if (originalWidth > 400 && originalWidth < 600) widthDivisor = 2;
   if (originalWidth >= 600 && originalWidth < 1000) widthDivisor = 3;
   if (originalWidth >= 1000) widthDivisor = 4;

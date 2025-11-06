@@ -90,13 +90,13 @@ const Main = () => {
     online: withDefault(ArrayParam, [0, 1]),
     surface: withDefault(StringParam, ''),
     fscore: withDefault(StringParam, ''),
-    polygon: withDefault(ArrayParam, []),
+    nudities: withDefault(ArrayParam, []),
     gender: withDefault(ArrayParam, []),
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
   });
 
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`}${filters?.polygon && `&polygon=${filters?.polygon?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`}`, null, { refreshInterval: !flag ? 1000 : false })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`}${filters?.nudities && `&nudities=${filters?.nudities?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`}`, null, { refreshInterval: !flag ? 1000 : false })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
@@ -187,6 +187,20 @@ const Main = () => {
       }
     });
   });
+
+  useEffect(() => {
+    const savedFilters = localStorage.getItem("camera_filters");
+    if (savedFilters) {
+      setFilters(JSON.parse(savedFilters));
+    }
+  }, [])
+
+  useEffect(() => {
+    if (filters) {
+      localStorage.setItem("camera_filters", JSON.stringify(filters));
+    }
+  }, [filters]);
+
 
   return (
     <MainLayout>
@@ -743,6 +757,10 @@ const Main = () => {
                     </HStack>
                   </Box>
                 ))}
+                <Pagination currentPage={2}
+                  totalPages={5}
+                  onPageChange={handlePageChange}
+                  limitPage={6} />
               </VStack>
             </VStack>
           </DrawerBody>

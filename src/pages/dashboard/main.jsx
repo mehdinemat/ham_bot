@@ -190,6 +190,13 @@ const Main = () => {
     mutateHourHistogram()
   }, [mutateHourHistogram])
 
+  useEffect(() => {
+    if (filters) {
+      localStorage.setItem("camera_filters", JSON.stringify(filters));
+    }
+  }, [filters]);
+
+
   const handleDateChange = (range) => {
     console.log(range)
     setDateRange(range);

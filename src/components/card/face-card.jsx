@@ -41,6 +41,10 @@ const classifierList = [
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
 
+const transNudity =
+  { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+
+
 const settings = {
 
   infinite: false,
@@ -404,11 +408,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       تصویر برچسب خورده
                     </Text>
                   </Stack>
-                  <PoseTiles src={item?.body_url} keypoints={[
-                    { x: 2964, y: 1852, score: 0.95 },
-                    { x: 2996, y: 1802, score: 0.68 },
-                    { x: 2942, y: 1802, score: 0.98 },
-                  ]} />
+                  <PoseTiles src={item?.body_url} keypoints={item?.keypoints || []} />
                   {/* {item?.polygon?.result && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(JSON.parse(item?.polygon?.result)) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />} */}
                 </Box>
               </GridItem>
@@ -420,7 +420,64 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   transition: "all 0.2s ease-in-out",
                 }}
               >
-                <HStack w={'100%'} alignItems={'start'} gap={'10px'} h={'100%'}>
+                <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
+                  <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>برچسب سه گانه</Text>
+                  <Box as={VStack} w={'100%'} alignItems={'start'}>
+                    <Text fontWeight={'bold'}>بالا تنه:</Text>
+                    {<Badge
+                      colorScheme="blue"
+                      px={3}
+                      py={1}
+                      borderRadius="full"
+                      fontSize="sm"
+                      shadow={'sm'}
+                      variant="subtle"
+                      _hover={{
+                        transform: "scale(1.05)",
+                        transition: "0.2s",
+                      }}
+                    >
+                      {transNudity?.[item?.nudity?.upper_body?.label] || 'برچسبی موجود نیست'}
+                    </Badge>}
+                  </Box>
+                  <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
+                    <Text fontWeight={'bold'}>میان تنه:</Text>
+                    <Badge
+                      colorScheme="blue"
+                      px={3}
+                      py={1}
+                      borderRadius="full"
+                      fontSize="sm"
+                      shadow={'sm'}
+                      variant="subtle"
+                      _hover={{
+                        transform: "scale(1.05)",
+                        transition: "0.2s",
+                      }}
+                    >
+                      {transNudity?.[item?.nudity?.lower_body?.label] || 'برچسبی موجود نیست'}
+                    </Badge>
+                  </Box>
+                  <Box as={VStack} w={'100%'} alignItems={'start'}>
+                    <Text fontWeight={'bold'}>پایین تنه:</Text>
+                    <Badge
+                      colorScheme="blue"
+                      px={3}
+                      py={1}
+                      borderRadius="full"
+                      fontSize="sm"
+                      shadow={'sm'}
+                      variant="subtle"
+                      _hover={{
+                        transform: "scale(1.05)",
+                        transition: "0.2s",
+                      }}
+                    >
+                      {transNudity?.[item?.nudity?.lower_leg?.label] || 'برچسبی موجود نیست'}
+                    </Badge>
+                  </Box>
+                </Box>
+                {/* <HStack w={'100%'} alignItems={'start'} gap={'10px'} h={'100%'}>
                   <VStack align="start" borderRadius="20px" w="100%" spacing={2} background="white"
                     sx={{
                       backdropFilter: 'blur(28px)',
@@ -464,7 +521,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     </Wrap>
                   </VStack>
 
-                </HStack>
+                </HStack> */}
               </GridItem>
               <GridItem
                 as={Box}
