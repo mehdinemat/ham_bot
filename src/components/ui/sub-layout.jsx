@@ -148,7 +148,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                   <SubStreamFilters filters={streamFilters} setFilters={setStreamFilters} />
                 </Box>
               )}
-              <Box
+              {/* <Box
                 flex={1}
                 width={'100%'}
                 borderLeftWidth={"1px"}
@@ -175,7 +175,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                   </Box>
 
                 </VStack>
-              </Box>
+              </Box> */}
               <VStack flex={1} align={"stretch"} spacing={4}>
                 <HStack w={'100%'} justifyContent={'space-between'} >
                   <Text textAlign={'start'} w={'100%'} mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر ویژگی های دوربین</Text>

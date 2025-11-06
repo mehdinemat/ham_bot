@@ -28,18 +28,7 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
 
   return (
     <HStack w={"100%"} gap={6} align={"flex-start"}>
-      {multiSubNav && (
-        <Box
-          maxW={'360px'}
-          borderLeftWidth={"1px"}
-          borderLeftColor={'gray.500'}
-          pl={4}
-          color={"white"}
-        >
-          <Text mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر بر اساس ویژگی های فردی</Text>
-          <SubStreamFilters filters={frameFilters} setFilters={setFrameFilters} />
-        </Box>
-      )}
+ 
       <VStack flex={"1"} align={"stretch"} gap={"20px"}>
         {/* <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text> */}
         <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
