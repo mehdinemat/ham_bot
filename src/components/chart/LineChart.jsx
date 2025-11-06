@@ -40,7 +40,7 @@ const LineChart = ({ rawData, title, devide = false }) => {
     const series = categories.map(cat => ({
       name: cat,
       type: 'line',
-      data: dates.map(date => (rawData[date][cat] / (devide ? rawData[date]?.up_stream_per_minutes : 1))?.toFixed(2) || 0),
+      data: dates.map(date => (rawData[date][cat] / (devide ? (rawData[date]?.up_stream_per_minutes || 1) : 1))?.toFixed(2) || 0),
       smooth: true,
       showSymbol: false,
     }));

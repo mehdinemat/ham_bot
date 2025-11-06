@@ -155,8 +155,8 @@ const Index = () => {
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
 
   const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR(`/v2/stream/stream_dashboard?start_at=${dateRange?.from}&end_at=${dateRange?.to}&dashboard_type=hour_histogram_without_hijab&stream_id=${filters?.selected_camera}`)
-  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}&date_histogram_number=${filters?.histogram_number}`)
-  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&stream_id=${filters?.selected_camera}&date_histogram_number=${filters?.histogram_number}`)
+  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
+  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&stream_id=${filters?.selected_camera}&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
 
 
   const [cameras, setCameras] = useState({})
@@ -202,6 +202,10 @@ const Index = () => {
 
     // You can now filter data based on range.from and range.to
   };
+
+  useEffect(() => {
+    mutateHourHistogram()
+  }, [mutateHourHistogram])
 
   const selectedArray = filters.selected_camera
     ? filters.selected_camera.split(',').filter(Boolean)
@@ -520,11 +524,11 @@ const Index = () => {
 
 
 
-              <Card w={'100%'} height={'700px'} bg={'gray.50'}>
+              {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} bg={'gray.50'}>
                 {dataHourHistogram && (
                   <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
                 )}
-              </Card>
+              </Card>}
             </Box>
 
             {/* <Card w={'100%'} height={'700px'} bg={'gray.50'}>

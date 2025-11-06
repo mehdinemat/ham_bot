@@ -113,8 +113,8 @@ const Main = () => {
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
 
   const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab')
-  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}`)
-  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}`)
+  const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
+  const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
 
   const [cameras, setCameras] = useState({})
 
@@ -140,6 +140,10 @@ const Main = () => {
       setFilters({ selected_camera: dataCameraStream2?.data?.[0]?.id, page: 1 })
     }
   }, [filters?.search])
+
+  useEffect(() => {
+    mutateHourHistogram()
+  }, [mutateHourHistogram])
 
   const handleDateChange = (range) => {
     console.log(range)
@@ -409,11 +413,11 @@ const Main = () => {
 
                     </Box>
 
-                    <Card w={'100%'} height={'700px'} bg={'gray.50'} mt={'10px'}>
+                    {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} bg={'gray.50'} mt={'10px'}>
                       {dataHourHistogram && (
                         <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
                       )}
-                    </Card>
+                    </Card>}
                   </Box>
 
 
