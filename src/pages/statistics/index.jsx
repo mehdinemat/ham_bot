@@ -73,9 +73,6 @@ const Index = () => {
   const { isOpen, onClose, onOpen } = useDisclosure()
   const { isOpen: isOpenResult, onClose: onCloseResult, onOpen: onOpenResult } = useDisclosure()
 
-  const [streamCheck, setStreamCheck] = useState(0)
-  const [streamList, setStreamList] = useState([])
-
   const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
   const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
 
@@ -142,14 +139,6 @@ const Index = () => {
   })
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
-  const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
-
-  const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_hls', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
-
   const { data: dataDashboardDay, isLoading: isLoadingDashboardDay, mutate: mutateDashboardDay } = useSWR(`/v2/stream/stream_dashboard?period=day&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
   const { data: dataDashboardWeek, isLoading: isLoadingDashboardWeek, mutate: mutateDashboardWeek } = useSWR(`/v2/stream/stream_dashboard?period=week&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
   const { data: dataDashboardMonth, isLoading: isLoadingDashboardMonth, mutate: mutateDashboardMonth } = useSWR(`/v2/stream/stream_dashboard?period=month&dashboard_type=statistics&stream_id=${filters?.selected_camera}&duration=${filters?.duration_rate}`, { refreshInterval: 3000 })
@@ -163,10 +152,6 @@ const Index = () => {
       setFilters({ stream_id: '' })
     }
   }, [isOpenModal])
-
-  const handleEntezamiPageChange = (e) => {
-    setFilters({ page: e })
-  }
 
   useEffect(() => {
     if (dataCameraStream?.data && !firstFetching) {
@@ -184,13 +169,6 @@ const Index = () => {
       setFilters({ selected_camera: dataCameraStream2?.data?.[0]?.id, page: 1 })
     }
   }, [filters?.search])
-
-  const handleCLickRefresh = () => {
-    mutateUpdate()
-  }
-  const handleClickResetStream = () => {
-    mutateReset()
-  }
 
   const handleDateChange = (range) => {
     setDateRange(range);

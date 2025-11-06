@@ -268,7 +268,7 @@ const Main = () => {
   return (
     <MainLayout>
 
-      <Tabs marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'}>
+      <Tabs marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} isLazy>
         <TabList>
           <Tab>داشبورد کلی</Tab>
           <Tab>آمار و ارقام</Tab>
