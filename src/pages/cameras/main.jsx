@@ -183,6 +183,21 @@ const Main = () => {
     setKind(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    const savedFilters = localStorage.getItem("camera_filters");
+    if (savedFilters) {
+      setFilters(JSON.parse(savedFilters));
+    }
+  }, [])
+
+  useEffect(() => {
+    if (filters) {
+      localStorage.setItem("camera_filters", JSON.stringify(filters));
+    }
+  }, [filters]);
+
+
+
   return (
     <MainLayout>
 

@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter, Spinner, Center } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter, Spinner, Center, Image } from '@chakra-ui/react'
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import React, { useState, useRef, useEffect } from 'react'
@@ -29,6 +29,16 @@ import { PiPresentationChartLight } from "react-icons/pi";
 import { MdOutlineHistoryToggleOff } from "react-icons/md";
 import CountUp from 'react-countup';
 
+import Shoulder1Icon from "/shoulder-1.svg"
+import Shoulder2Icon from "/shoulder-2.svg"
+import Shoulder3Icon from "/shoulder-3.svg"
+import Belly1Icon from "/belly-1.svg"
+import Belly2Icon from "/belly-2.svg"
+import Belly3Icon from "/belly-3.svg"
+import Leg1Icon from "/leg-1.svg"
+import Leg2Icon from "/leg-2.svg"
+import Leg3Icon from "/leg-3.svg"
+
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
   men: { icon: FaMale, color: 'cyan.500' },
@@ -36,7 +46,31 @@ const config = {
   hijab: { icon: FaUserShield, color: 'green.500' },
   noHijab: { icon: FaUserTimes, color: 'red.500' },
   partial: { icon: FaUserAltSlash, color: 'orange.400' },
+
+  upperBodyNudity: { icon: Shoulder1Icon, color: 'purple.500' },
+  upperBodyCoverage: { icon: Shoulder2Icon, color: 'teal.500' },
+  upperBodyHidden: { icon: Shoulder3Icon, color: 'blue.500' },
+
+  midBodyNudity: { icon: Belly1Icon, color: 'yellow.500' },
+  midBodyCoverage: { icon: Belly2Icon, color: 'cyan.500' },
+  midBodyHidden: { icon: Belly3Icon, color: 'pink.500' },
+
+  lowerBodyNudity: { icon: Leg1Icon, color: 'gray.500' },
+  lowerBodyCoverage: { icon: Leg2Icon, color: 'green.500' },
+  lowerBodyHidden: { icon: Leg3Icon, color: 'red.500' },
 };
+
+const bodyList = [
+  { label: "عریانی بالا تنه و بازو", type: "upperBodyNudity" },
+  { label: "پوشش بالا تنه و بازو", type: "upperBodyCoverage" },
+  { label: "ناپیدا بالا تنه و بازو", type: "upperBodyHidden" },
+  { label: "عریانی میان تنه و ساق", type: "midBodyNudity" },
+  { label: "پوشش میان تنه و ساق", type: "midBodyCoverage" },
+  { label: "ناپیدا میان تنه و ساق", type: "midBodyHidden" },
+  { label: "عریانی پایین تنه و ساق", type: "lowerBodyNudity" },
+  { label: "پوشش پایین تنه و ساق", type: "lowerBodyCoverage" },
+  { label: "ناپیدا پایین تنه و ساق", type: "lowerBodyHidden" },
+]
 
 const Main = () => {
 
@@ -107,6 +141,14 @@ const Main = () => {
     }
   );
 
+  const { data: bodyStatsData, isLoading: isLoadingBodyStats } = useSWR(
+    `/v2/stream/new_classifier_dashboard`,
+    {
+      refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
+      revalidateOnFocus: false, // Optional: disable revalidation on focus
+    }
+  );
+
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
   const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`)
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
@@ -148,6 +190,13 @@ const Main = () => {
     mutateHourHistogram()
   }, [mutateHourHistogram])
 
+  useEffect(() => {
+    if (filters) {
+      localStorage.setItem("camera_filters", JSON.stringify(filters));
+    }
+  }, [filters]);
+
+
   const handleDateChange = (range) => {
     console.log(range)
     setDateRange(range);
@@ -170,6 +219,8 @@ const Main = () => {
     const bg = useColorModeValue('gray.50', 'gray.800');
     const { icon, color } = config[type] || config.total;
 
+    const isString = typeof icon === "string";
+
     return (
       <Box
         p={5}
@@ -191,7 +242,12 @@ const Main = () => {
         }}
       >
         {console.log('salammmmm')}
-        <Icon as={icon} w={6} h={6} mb={2} color={color} />
+
+        {isString ? (
+          <Image src={icon} alt={label} w={10} h={10} mb={2} />
+        ) : (
+          <Icon as={icon} w={6} h={6} mb={2} color={color} />
+        )}
 
         <Stat>
           <StatLabel fontWeight="bold" fontSize="lg" color={color}>
@@ -355,6 +411,7 @@ const Main = () => {
                       <StatCard label="حجاب ناقص" value={partialHijab} helpText={`٪${percent(partialHijab, women)} از زنان`} type="partial" up_stream_per_minutes={up_stream_per_minutes} isLoadingChart={isLoadingChart} />
                     </SimpleGrid>
                   </Box>
+
                   <Box
                     w="100%"
                     as={VStack}
@@ -470,7 +527,54 @@ const Main = () => {
                     </Card>}
                   </Box>
 
+                  <Box
+                    w="100%"
+                    as={VStack}
+                    align="start"
+                    spacing={8}
+                    p={6}
+                    borderRadius={'30px'}
+                    borderWidth="1px"
+                    borderColor="gray.200"
+                    bg="white"
+                    mb={6}
+                  >
+                    <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
+                      <Text fontSize="15px" fontWeight="bold">
+                        آمار برهنگی
+                      </Text>
+                      <Icon as={PiPresentationChartLight} fontSize={'35px'} />
+                    </HStack>
 
+                    {[
+                      { items: bodyList.slice(0, 3), bg: 'gray.50' },
+                      { items: bodyList.slice(3, 6), bg: 'gray.50' },
+                      { items: bodyList.slice(6, 9), bg: 'gray.50' },
+                    ].map((group, index) => (
+                      <Box
+                        key={`body-group-${index}`}
+                        p={4}
+                        borderRadius="20px"
+                        borderWidth="1px"
+                        borderColor="gray.200"
+                        bg={group.bg}
+                        w="100%"
+                      >
+                        <SimpleGrid columns={[1, 2, 3]} spacing={5} w="100%">
+                          {group.items.map((item) => (
+                            <StatCard
+                              key={item.type}
+                              label={item.label}
+                              type={item.type}
+                              value={bodyStatsData?.[item.label]}
+                              isLoadingChart={isLoadingBodyStats}
+                              helpText={`از ${bodyStatsData?.["عریانی بالا تنه و بازو"] + bodyStatsData?.["پوشش بالا تنه و بازو"] + bodyStatsData?.["ناپیدا بالا تنه و بازو"]} (کل بی حجاب و ناقص حجاب)`}
+                            />
+                          ))}
+                        </SimpleGrid>
+                      </Box>
+                    ))}
+                  </Box>
                 </VStack>
               </HStack>
             </Grid>

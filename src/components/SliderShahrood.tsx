@@ -169,7 +169,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                             size="sm"
                             borderRadius="full"
                             colorScheme={
-                              (iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) >= 0.9
+                              (iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) >= 0.8
                                 ? "green"
                                 : (iden?.rokn_abadi?.face_urls?.[0]?.conf || 0) >= 0.7
                                   ? "yellow"

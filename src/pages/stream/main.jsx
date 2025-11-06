@@ -53,6 +53,10 @@ const classifierList = [
   'fajr_tak_zan_shekam'
 ]
 
+const transNudity =
+  { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+
+
 
 
 const Main = () => {
@@ -86,13 +90,13 @@ const Main = () => {
     online: withDefault(ArrayParam, [0, 1]),
     surface: withDefault(StringParam, ''),
     fscore: withDefault(StringParam, ''),
-    polygon: withDefault(ArrayParam, []),
+    nudities: withDefault(ArrayParam, []),
     gender: withDefault(ArrayParam, []),
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
   });
 
-  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`}${filters?.polygon && `&polygon=${filters?.polygon?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`}`, null, { refreshInterval: !flag ? 1000 : false })
+  const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`}${filters?.nudities && `&nudities=${filters?.nudities?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`}`, null, { refreshInterval: !flag ? 1000 : false })
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
@@ -184,6 +188,20 @@ const Main = () => {
     });
   });
 
+  useEffect(() => {
+    const savedFilters = localStorage.getItem("camera_filters");
+    if (savedFilters) {
+      setFilters(JSON.parse(savedFilters));
+    }
+  }, [])
+
+  useEffect(() => {
+    if (filters) {
+      localStorage.setItem("camera_filters", JSON.stringify(filters));
+    }
+  }, [filters]);
+
+
   return (
     <MainLayout>
       <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} size='xl' sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} multiSubNav streamFilters={filters} setStreamFilters={setFilters} fScore={true} proccess={true} />} />
@@ -234,8 +252,6 @@ const Main = () => {
                               exit={{ opacity: 0, y: -10 }}
                               transition={{ duration: 0.5 }}
                             >
-
-                              {console.log(item?._source?.polygon?.result)}
                               <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
                                 _hover={{
                                   shadow: 'md',
@@ -334,7 +350,64 @@ const Main = () => {
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
                                     </HStack>
                                   </VStack>
-                                  {true && (
+                                  <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
+                                    <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>برچسب سه گانه</Text>
+                                    <Box as={VStack} w={'100%'} alignItems={'start'}>
+                                      <Text fontWeight={'bold'}>بالا تنه:</Text>
+                                      {<Badge
+                                        colorScheme="blue"
+                                        px={3}
+                                        py={1}
+                                        borderRadius="full"
+                                        fontSize="sm"
+                                        shadow={'sm'}
+                                        variant="subtle"
+                                        _hover={{
+                                          transform: "scale(1.05)",
+                                          transition: "0.2s",
+                                        }}
+                                      >
+                                        {transNudity?.[item?._source?.nudity?.upper_body?.label] || 'برچسبی موجود نیست'}
+                                      </Badge>}
+                                    </Box>
+                                    <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
+                                      <Text fontWeight={'bold'}>میان تنه:</Text>
+                                      <Badge
+                                        colorScheme="blue"
+                                        px={3}
+                                        py={1}
+                                        borderRadius="full"
+                                        fontSize="sm"
+                                        shadow={'sm'}
+                                        variant="subtle"
+                                        _hover={{
+                                          transform: "scale(1.05)",
+                                          transition: "0.2s",
+                                        }}
+                                      >
+                                        {transNudity?.[item?._source?.nudity?.lower_body?.label] || 'برچسبی موجود نیست'}
+                                      </Badge>
+                                    </Box>
+                                    <Box as={VStack} w={'100%'} alignItems={'start'}>
+                                      <Text fontWeight={'bold'}>پایین تنه:</Text>
+                                      <Badge
+                                        colorScheme="blue"
+                                        px={3}
+                                        py={1}
+                                        borderRadius="full"
+                                        fontSize="sm"
+                                        shadow={'sm'}
+                                        variant="subtle"
+                                        _hover={{
+                                          transform: "scale(1.05)",
+                                          transition: "0.2s",
+                                        }}
+                                      >
+                                        {transNudity?.[item?._source?.nudity?.lower_leg?.label] || 'برچسبی موجود نیست'}
+                                      </Badge>
+                                    </Box>
+                                  </Box>
+                                  {/* {true && (
                                     (() => {
                                       let polygonLabels = [];
 
@@ -404,9 +477,9 @@ const Main = () => {
                                         </VStack>
                                       );
                                     })()
-                                  )}
+                                  )} */}
 
-                                  <VStack mt={'10px'} align="start" borderRadius="xl" w="100%" spacing={2} background="white"
+                                  <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
                                     sx={{
                                       backdropFilter: 'blur(28px)',
                                       WebkitBackdropFilter: 'blur(8px)',
@@ -417,7 +490,7 @@ const Main = () => {
                                     <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
                                       برچسب classifier
                                     </Text>
-                                    {console.log(item?._source)}
+
                                     <Wrap>
                                       {
                                         !classifierList.every(key => !(key in item?._source)) ?
@@ -684,6 +757,10 @@ const Main = () => {
                     </HStack>
                   </Box>
                 ))}
+                <Pagination currentPage={2}
+                  totalPages={5}
+                  onPageChange={handlePageChange}
+                  limitPage={6} />
               </VStack>
             </VStack>
           </DrawerBody>
