@@ -158,20 +158,15 @@ const Index = () => {
   const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&stream_id=${filters?.selected_camera}&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
   const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&stream_id=${filters?.selected_camera}&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
 
-
-  const [cameras, setCameras] = useState({})
-
   useEffect(() => {
     if (!isOpenModal) {
       setFilters({ stream_id: '' })
     }
   }, [isOpenModal])
 
-
   const handleEntezamiPageChange = (e) => {
     setFilters({ page: e })
   }
-
 
   useEffect(() => {
     if (dataCameraStream?.data && !firstFetching) {
