@@ -408,11 +408,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       تصویر برچسب خورده
                     </Text>
                   </Stack>
-                  <PoseTiles src={item?.body_url} keypoints={[
-                    { x: 2964, y: 1852, score: 0.95 },
-                    { x: 2996, y: 1802, score: 0.68 },
-                    { x: 2942, y: 1802, score: 0.98 },
-                  ]} />
+                  <PoseTiles src={item?.body_url} keypoints={item?.keypoints || []} />
                   {/* {item?.polygon?.result && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(JSON.parse(item?.polygon?.result)) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />} */}
                 </Box>
               </GridItem>
@@ -441,7 +437,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {transNudity?.[item?._source?.nudity?.upper_body?.label] || 'برچسبی موجود نیست'}
+                      {transNudity?.[item?.nudity?.upper_body?.label] || 'برچسبی موجود نیست'}
                     </Badge>}
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
@@ -459,7 +455,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {transNudity?.[item?._source?.nudity?.lower_body?.label] || 'برچسبی موجود نیست'}
+                      {transNudity?.[item?.nudity?.lower_body?.label] || 'برچسبی موجود نیست'}
                     </Badge>
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
@@ -477,7 +473,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {transNudity?.[item?._source?.nudity?.lower_leg?.label] || 'برچسبی موجود نیست'}
+                      {transNudity?.[item?.nudity?.lower_leg?.label] || 'برچسبی موجود نیست'}
                     </Badge>
                   </Box>
                 </Box>

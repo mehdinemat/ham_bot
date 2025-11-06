@@ -757,6 +757,10 @@ const Main = () => {
                     </HStack>
                   </Box>
                 ))}
+                <Pagination currentPage={2}
+                  totalPages={5}
+                  onPageChange={handlePageChange}
+                  limitPage={6} />
               </VStack>
             </VStack>
           </DrawerBody>
