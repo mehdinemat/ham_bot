@@ -58,7 +58,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
     <HStack style={{ display: "flex", gap: "1rem", margin: "1rem 0" }} w="100%" alignItems="start" justifyContent="space-between" bgColor={'white'} padding={'10px'} pr={'10px'} borderRadius={'24px'} border={'1px'} borderColor={'gray.200'} shadow={'sm'}>
       <HStack>
         <Box as={HStack} height="35px" fontWeight={'bold'} alignItems={'center'} justifyContent={'start'}>
-          <Icon as={CiCalendarDate } fontSize={'35px'}/>
+          <Icon as={CiCalendarDate} fontSize={'35px'} />
           <Text w={'fit-content'} fontSize={'12px'} color={'gray'}> از تاریخ و ساعت:</Text>
           <DatePicker
             value={fromDate}
@@ -68,7 +68,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', marginLeft: '15px', borderRadius: '12px', backgroundColor: '#f5f2f25b' }}
+            style={{ height: '35px', marginLeft: '5px', borderRadius: '12px', backgroundColor: '#f5f2f25b', width: '150px' }}
 
           />
         </Box>
@@ -82,14 +82,14 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', borderRadius: '12px', backgroundColor: '#f5f2f25b' }}
+            style={{ height: '35px', borderRadius: '12px', backgroundColor: '#f5f2f25b', width: '150px' }}
           />
         </Box>
       </HStack>
       <HStack w={'fit-content'}>
         {Cameralength && <HStack w={'fit-content'}>
-          <Text fontWeight={'bold'} fontSize={'14px'} w={'fit-content'}>تعداد کل دوربین ها:</Text>
-          <Text fontWeight={'bold'}>{Cameralength || ''}</Text>
+          <Text fontWeight={'bold'} fontSize={'12px'} w={'fit-content'}>تعداد دوربین ها:</Text>
+          <Text fontWeight={'bold'} fontSize={'12px'} color={'gray'}>{Cameralength || ''}</Text>
         </HStack>}
         <IconButton
           icon={stopRequest ? <IoPlay color="white" /> : <IoIosPause color="white" />}
