@@ -21,6 +21,9 @@ const SKELETON = [
   [12, 14], [14, 16]  // Right Leg
 ];
 
+const height = 350
+const width = 180
+
 export default function PoseTiles({ src, keypoints }) {
   const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
 
@@ -38,19 +41,23 @@ export default function PoseTiles({ src, keypoints }) {
 
   const originalWidth = imgSize.width;
   const originalHeight = imgSize.height;
+  let widthDivisor = 1;
+  let heightDivisor = 1;
+  widthDivisor = originalWidth / width
+  heightDivisor = originalHeight / height
 
   // Display scaled size (same scaling logic as before)
-  let widthDivisor = 1;
-  if (originalWidth > 200 && originalWidth < 400) widthDivisor = 3;
-  if (originalWidth > 400 && originalWidth < 600) widthDivisor = 4;
-  if (originalWidth >= 600 && originalWidth < 1000) widthDivisor = 3;
-  if (originalWidth >= 1000) widthDivisor = 4;
 
-  let heightDivisor = 1;
-  if (originalHeight > 250 && originalHeight < 400) heightDivisor = 1.3;
-  if (originalHeight > 400 && originalHeight < 600) heightDivisor = 2;
-  if (originalHeight >= 600 && originalHeight < 1000) heightDivisor = 3;
-  if (originalHeight >= 1000) heightDivisor = 4;
+  // if (originalWidth > 200 && originalWidth < 400) widthDivisor = 3;
+  // if (originalWidth > 400 && originalWidth < 600) widthDivisor = 4;
+  // if (originalWidth >= 600 && originalWidth < 1000) widthDivisor = 3;
+  // if (originalWidth >= 1000) widthDivisor = 4;
+
+
+  // if (originalHeight > 250 && originalHeight < 400) heightDivisor = 1.3;
+  // if (originalHeight > 400 && originalHeight < 600) heightDivisor = 2;
+  // if (originalHeight >= 600 && originalHeight < 1000) heightDivisor = 3;
+  // if (originalHeight >= 1000) heightDivisor = 4;
 
   const displayWidth = originalWidth / widthDivisor;
   const displayHeight = originalHeight / heightDivisor;
