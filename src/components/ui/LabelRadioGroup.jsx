@@ -1,8 +1,8 @@
 import { Radio, RadioGroup, Wrap } from "@chakra-ui/react";
 
-function LabelRadioGroup({ value, onchange, groupData }) {
+function LabelRadioGroup({ value, onChange, groupData }) {
   return (
-    <RadioGroup colorScheme={"blue"} value={value} onChange={onchange}>
+    <RadioGroup colorScheme={"blue"} value={value} onChange={(value) => onChange(value)}>
       <Wrap spacingX={4}>
         {groupData?.map((item) => (
           <Radio
