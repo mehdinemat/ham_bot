@@ -248,10 +248,10 @@ const Main = () => {
                           dataStream?.map((item) => {
                             const bellyLabel = item?._source?.rokn_abadi_classifier?.belly?.label;
                             const probNude = item?._source?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
-                            const bellyLabelPercent = `%${bellyLabel === "شکم پوشیده" ? ((1 - probNude) * 100) : (probNude * 100)}`;
+                            const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude)) : (probNude)}`;
 
                             const handLabel = item?._source?.rokn_abadi_classifier?.hand?.label;
-                            const handLabelPercent = `%${item?._source?.rokn_abadi_classifier?.hand?.prob?.toFixed(2) * 100}`;
+                            const handLabelPercent = `${item?._source?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
 
                             return (
                               <MotionGridItem
