@@ -2,6 +2,25 @@
 import { Box, Image as ChakraImage } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 
+// const FACE_CONNECTIONS = [
+//   [1, 2], // Left Eye ↔ Right Eye
+//   [0, 1], // Nose ↔ Left Eye
+//   [0, 2], // Nose ↔ Right Eye
+//   [1, 3], // Left Eye ↔ Left Ear
+//   [2, 4], // Right Eye ↔ Right Ear
+// ];
+
+const SKELETON = [
+  // ...FACE_CONNECTIONS,
+  [5, 6],   // Shoulders
+  [5, 7], [7, 9],   // Left Arm
+  [6, 8], [8, 10],  // Right Arm
+  [5, 11], [6, 12], // Body
+  [11, 12],         // Hips
+  [11, 13], [13, 15], // Left Leg
+  [12, 14], [14, 16]  // Right Leg
+];
+
 export default function PoseTiles({ src, keypoints }) {
   const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
 
@@ -60,10 +79,31 @@ export default function PoseTiles({ src, keypoints }) {
         left="0"
         pointerEvents="none"
       >
+        {/* Draw Skeleton Lines */}
+        {SKELETON.map(([a, b], i) => {
+          const kpA = keypoints[a];
+          const kpB = keypoints[b];
+          if (kpA?.score > 0.05 && kpB?.score > 0.05) {
+            return (
+              <line
+                key={`line-${i}`}
+                x1={kpA?.x * widthScale}
+                y1={kpA?.y * heightScale}
+                x2={kpB?.x * widthScale}
+                y2={kpB?.y * heightScale}
+                stroke="yellow"
+                strokeWidth="3"
+              />
+            );
+          }
+          return null;
+        })}
+
+        {/* Draw Keypoints */}
         {keypoints.map((kp, i) =>
           kp.score > 0.05 && (
             <circle
-              key={i}
+              key={`kp-${i}`}
               cx={kp.x * widthScale}
               cy={kp.y * heightScale}
               r="6"
@@ -72,6 +112,7 @@ export default function PoseTiles({ src, keypoints }) {
           )
         )}
       </Box>
+
     </Box>
   );
 }
