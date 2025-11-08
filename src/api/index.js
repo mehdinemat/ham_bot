@@ -4,7 +4,7 @@ import axios from "axios";
 // export const BASE_URL = 'http://192.168.10.226:8001';
 const axiosInstance = axios.create({});
 
-export const Base = 'https://api.d.aiengines.ir/camera_backend'
+export const Base = 'http://192.168.10.98:8001/camera_backend'
 axiosInstance.interceptors.request.use(config => {
   const token = localStorage.getItem('token');
 

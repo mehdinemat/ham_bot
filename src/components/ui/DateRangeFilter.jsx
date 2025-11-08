@@ -55,8 +55,8 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
   };
 
   return (
-    <HStack style={{ display: "flex", gap: "1rem", marginBottom:'10px'}} w="100%" alignItems="start" justifyContent="space-between" bgColor={'white'} padding={'10px'} px={'10px'} borderRadius={'28px'} borderTopRadius={'0px'} border={'1px'} borderColor={'red.100'} borderTop={'none'} h={'100%'}>
-      <HStack alignItems={'center'}h={'100%'}>
+    <HStack style={{ display: "flex", gap: "1rem", marginBottom: '10px' }} w="100%" alignItems="start" justifyContent="space-between" bgColor={'white'} padding={'10px'} px={'10px'} borderRadius={'28px'} borderTopRadius={'0px'} border={'1px'} borderColor={'red.100'} borderTop={'none'} h={'100%'}shadow={'sm'}>
+      <HStack alignItems={'center'} h={'100%'}>
         <Box as={HStack} height="45px" fontWeight={'bold'} alignItems={'center'} justifyContent={'start'}>
           <Icon as={CiCalendarDate} fontSize={'35px'} />
           <Text w={'fit-content'} fontSize={'12px'} color={'gray'}> از تاریخ و ساعت:</Text>

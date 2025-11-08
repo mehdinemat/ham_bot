@@ -250,13 +250,13 @@ const Main = () => {
         flexDirection="column"
         justifyContent="center"
         backdropFilter="blur(132px)"
+        shadow={'md'}
         _hover={{
           shadow: 'xl',
           transform: 'scale(1.03)',
           transition: 'all 0.2s ease-in-out'
         }}
       >
-        {console.log('salammmmm')}
 
         {isString ? (
           <Image src={icon} alt={label} w={10} h={10} mb={2} />
@@ -295,10 +295,10 @@ const Main = () => {
     const bg = useColorModeValue('gray.50', 'gray.700');
 
     return (
-      <Card variant="outline" p={5} bg={bg} borderRadius="30px" border={'1px'} borderColor={'gray.300'} _hover={{ shadow: 'lg' }}>
+      <Card variant="outline" p={5} bg={bg} borderRadius="30px" border={'1px'} borderColor={'gray.300'} _hover={{ shadow: 'lg' }} shadow={'md'}>
         <VStack align="start" spacing={4}>
           <HStack w="100%" justifyContent="space-between">
-            <Text fontWeight="bold" fontSize="md" w={'fit-content'}>
+            <Text fontWeight="bold" fontSize="md" w={'fit-content'} textAlign={'start'}>
               {title}
             </Text>
             <HStack justifyContent={'end'}>
@@ -306,14 +306,14 @@ const Main = () => {
                 <IconButton icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelative()
-                }} />
+                }} shadow={'md'}/>
               </Tooltip>
               <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
                 <IconButton icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelativePercent()
                 }
-                } />
+                } shadow={'md'}/>
               </Tooltip>
             </HStack>
             {/* <Icon as={FaChartLine} color="teal.500" /> */}
@@ -331,7 +331,7 @@ const Main = () => {
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">درصد تغییر</Text>
-            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2}>
+            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2} shadow={'sm'}>
               {percent}٪
             </Badge>
           </HStack>
@@ -408,11 +408,11 @@ const Main = () => {
                       <HStack w={'100%'} justifyContent={'start'} >
                         <Text fontSize={'15px'} fontWeight={'bold'} > نرخ براساس روشن بودن دوربین از </Text>
                         <HStack>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'8px'}>120دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'8px'}>60دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'8px'}>30دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'8px'}>10دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'8px'}>1دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'8px'} shadow={'sm'}>120دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'8px'} shadow={'sm'}>60دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'8px'} shadow={'sm'}>30دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'8px'} shadow={'sm'}>10دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'8px'} shadow={'sm'}>1دقیقه</Button>
                         </HStack>
                       </HStack>
                       <Icon as={PiPresentationChartLight} fontSize={'35px'} />
@@ -487,11 +487,11 @@ const Main = () => {
                             تاریخچه نرخ براساس روشن بودن دوربین از
                           </Text>
                           <HStack>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '7200' })} borderRadius={'8px'}>120دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '3600' })} borderRadius={'8px'}>60دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '1800' })} borderRadius={'8px'}>30دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '600' })} borderRadius={'8px'}>10دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })} borderRadius={'8px'}>1دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '7200' })} borderRadius={'8px'} shadow={'sm'}>120دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '3600' })} borderRadius={'8px'} shadow={'sm'}>60دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '1800' })} borderRadius={'8px'} shadow={'sm'}>30دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '600' })} borderRadius={'8px'} shadow={'sm'}>10دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })} borderRadius={'8px'} shadow={'sm'}>1دقیقه</Button>
                           </HStack>
                         </HStack>
 
