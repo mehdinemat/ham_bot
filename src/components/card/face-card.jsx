@@ -42,9 +42,9 @@ const classifierList = [
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
 
-const transNudity =
-  { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+const transNudity = { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
 
+const truncate = (num, decimals) => Math.trunc(num * 10 ** decimals) / 10 ** decimals;
 
 const settings = {
 
@@ -150,11 +150,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const textColor = useColorModeValue("gray.800", "gray.100");
 
   const bellyLabel = item?.rokn_abadi_classifier?.belly?.label;
-  const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
-  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude).toFixed(2)) : (probNude)}`;
+  const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
+  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? truncate(1 - probNude, 2) : truncate(probNude, 2)}`;
 
   const handLabel = item?.rokn_abadi_classifier?.hand?.label;
-  const handLabelPercent = `${item?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
+  const handLabelPercent = `${truncate(item?.rokn_abadi_classifier?.hand?.prob, 2)}`;
 
   return (
     <Card height={'fit-content'} border={'1px'} borderColor={'gray.400'} borderRadius={'30px'} bgColor={'gray.50'}>

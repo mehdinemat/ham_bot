@@ -53,11 +53,9 @@ const classifierList = [
   'fajr_tak_zan_shekam'
 ]
 
-const transNudity =
-  { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+const transNudity = { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
 
-
-
+const truncate = (num, decimals) => Math.trunc(num * 10 ** decimals) / 10 ** decimals;
 
 const Main = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -247,11 +245,11 @@ const Main = () => {
                         {
                           dataStream?.map((item) => {
                             const bellyLabel = item?._source?.rokn_abadi_classifier?.belly?.label;
-                            const probNude = item?._source?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
-                            const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude).toFixed(2)) : (probNude)}`;
+                            const probNude = item?._source?.rokn_abadi_classifier?.belly?.prob_nude;
+                            const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? truncate(1 - probNude, 2) : truncate(probNude, 2)}`;
 
                             const handLabel = item?._source?.rokn_abadi_classifier?.hand?.label;
-                            const handLabelPercent = `${item?._source?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
+                            const handLabelPercent = `${truncate(item?._source?.rokn_abadi_classifier?.hand?.prob, 2)}`;
 
                             return (
                               <MotionGridItem
