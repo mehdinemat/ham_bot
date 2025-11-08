@@ -25,6 +25,7 @@ import { getConfig } from '../../config';
 import { AiOutlineFilter } from 'react-icons/ai';
 import { Resizable } from 're-resizable';
 import { CiBoxList } from 'react-icons/ci';
+import useSWRMutation from 'swr/mutation';
 
 const entezami = [
   'cam-mz-bridge',
@@ -56,6 +57,16 @@ const updateRequest = (url, { arg: { id, ...data } }) => {
     }
   })
   // return axios.put(baseUrl + url + arg)
+}
+
+const postRequest = (url, { arg }) => {
+  const api = getApi(); // getApi uses getConfig() safely
+
+  return api.post(url, arg, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
 }
 
 const Main = () => {
@@ -108,9 +119,7 @@ const Main = () => {
   const { data: dataUpdate, isLoading: isLoadingUpdate, mutate: mutateUpdate } = useSWR('/v2/stream/update_hls', null, {
     refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
   })
-  const { data: dataReset, isLoading: isReset, mutate: mutateReset } = useSWR('/v2/stream/reset_streams?stream_list_empty=false', null, {
-    refreshInterval: 0, refreshWhenHidden: false, revalidateOnMount: false, revalidateOnFocus: false, revalidateIfStale: false
-  })
+
 
   const { trigger: triggerCameraUpdate } = useMutation('/v2/stream/', updateRequest, {
     onSuccess: () => {
@@ -125,6 +134,19 @@ const Main = () => {
       mutateStream()
     }
   })
+
+  const { trigger: triggerReset, isMutating: isMutatingReset } = useSWRMutation(`/v2/stream/reset_streams?stream_list_empty=false`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد",
+        status: 'success',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  })
+
 
   const [cameras, setCameras] = useState({})
 
@@ -166,7 +188,7 @@ const Main = () => {
     mutateUpdate()
   }
   const handleClickResetStream = () => {
-    mutateReset()
+    triggerReset()
   }
 
   const location = useLocation();
@@ -206,7 +228,7 @@ const Main = () => {
 
           <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'98vh'} overflowY={'auto'} overflowX={'hidden'}>
 
-            <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} proccess={true} />}  />
+            <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلم آنلاین'} sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} proccess={true} manageHls={true} handleClickResetStream={handleClickResetStream} handleCLickRefresh={handleCLickRefresh} />} size='xl' />
 
             <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100%'}>
 

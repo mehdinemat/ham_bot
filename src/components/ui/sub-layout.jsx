@@ -8,8 +8,9 @@ import useSWR from 'swr'
 import { IoFlashOutline } from "react-icons/io5";
 import { useLocation } from 'react-router-dom'
 import SubStreamFilters from './sub-stream-filters'
+import { MdOutlineResetTv } from 'react-icons/md'
 
-const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false, proccess = false, proccessFilter = true }) => {
+const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false, proccess = false, proccessFilter = true, manageHls = false, handleClickResetStream, handleCLickRefresh }) => {
 
 
   const [filters, setFilters] = useQueryParams({
@@ -148,6 +149,22 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                   <SubStreamFilters filters={streamFilters} setFilters={setStreamFilters} />
                 </Box>
               )}
+              {
+                manageHls && <Box
+                  maxW={'360px'}
+                  borderLeftWidth={"1px"}
+                  borderLeftColor={'gray.500'}
+                  pl={4} w={'100%'}
+                >
+                  <Text mb={3} fontSize={"16px"} fontWeight="semibold">مدیریت استریم ها</Text>
+                  <HStack mt={6} gap={6} color={"white"} w={'100%'}>
+                  
+                    <Tooltip label='ریست'>
+                      <IconButton icon={<MdOutlineResetTv />} colorScheme='blue' onClick={e => handleClickResetStream()} />
+                    </Tooltip>
+                  </HStack>
+                </Box>
+              }
               {/* <Box
                 flex={1}
                 width={'100%'}
