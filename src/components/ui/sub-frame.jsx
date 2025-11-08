@@ -8,8 +8,8 @@ import SubStreamFilters from './sub-stream-filters'
 const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
 
   const [filters, setFilters] = useQueryParams({
-    gender: withDefault(BooleanParam, false),
-    hijab: withDefault(BooleanParam, false),
+    gender: withDefault(BooleanParam, true),
+    hijab: withDefault(BooleanParam, true),
     detect: withDefault(BooleanParam, false),
     resolution: withDefault(BooleanParam, false),
     findface: withDefault(BooleanParam, true),

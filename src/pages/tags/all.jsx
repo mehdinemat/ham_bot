@@ -32,8 +32,8 @@ const All = () => {
     findface: withDefault(BooleanParam, true),
     kind: withDefault(StringParam, 'video-offline'),
     polygon: withDefault(ArrayParam, []),
-    gender: withDefault(ArrayParam, []),
-    hijab: withDefault(ArrayParam, []),
+    gender: withDefault(BooleanParam, true),
+    hijab: withDefault(BooleanParam, true),
     classifier: withDefault(ArrayParam, []),
     video_id: withDefault(StringParam, ''),
     tab: withDefault(NumberParam, 0)

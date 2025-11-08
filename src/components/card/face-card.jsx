@@ -61,9 +61,9 @@ const settings = {
 };
 
 const nudityLabelGroup = [
-  { value: "nude", label: "عریان"},
-  { value: "covered", label: "پوشیده"},
-  { value: "hide", label: "نامعلوم"},
+  { value: "nude", label: "عریان" },
+  { value: "covered", label: "پوشیده" },
+  { value: "hide", label: "نامعلوم" },
 ]
 
 const cdn = 'https://cdn.d.aiengines.ir/'
@@ -136,8 +136,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   }, [isOpen])
 
   const [filters, setFilters] = useQueryParams({
-    gender: withDefault(BooleanParam, false),
-    hijab: withDefault(BooleanParam, false),
+    gender: withDefault(BooleanParam, true),
+    hijab: withDefault(BooleanParam, true),
     findface: withDefault(BooleanParam, true),
     alavi: withDefault(BooleanParam, true),
     detect: withDefault(BooleanParam, false),
@@ -485,10 +485,10 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
                         {item?.nudity?.upper_body?.prob?.toFixed(2)}
                       </Badge>}
-                      <LabelRadioGroup 
-                        groupData={nudityLabelGroup} 
-                        value={item?.nudity?.upper_body?.label} 
-                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.upper_body", new_label: labelValue })} 
+                      <LabelRadioGroup
+                        groupData={nudityLabelGroup}
+                        value={item?.nudity?.upper_body?.label}
+                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.upper_body", new_label: labelValue })}
                       />
                     </HStack>
                   </Box>
@@ -511,9 +511,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
                         {item?.nudity?.lower_body?.prob?.toFixed(2)}
                       </Badge>
-                      <LabelRadioGroup 
-                        groupData={nudityLabelGroup} 
-                        value={item?.nudity?.lower_body?.label} 
+                      <LabelRadioGroup
+                        groupData={nudityLabelGroup}
+                        value={item?.nudity?.lower_body?.label}
                         onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_body", new_label: labelValue })}
                       />
                     </HStack>
@@ -537,10 +537,10 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
                         {item?.nudity?.lower_leg?.prob?.toFixed(2)}
                       </Badge>
-                      <LabelRadioGroup 
-                        groupData={nudityLabelGroup} 
-                        value={item?.nudity?.lower_leg?.label} 
-                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_leg", new_label: labelValue })} 
+                      <LabelRadioGroup
+                        groupData={nudityLabelGroup}
+                        value={item?.nudity?.lower_leg?.label}
+                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_leg", new_label: labelValue })}
                       />
                     </HStack>
                   </Box>
