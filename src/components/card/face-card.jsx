@@ -19,7 +19,7 @@ import axios from 'axios';
 import { getConfig } from '../../config';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
-import { FaChildDress } from 'react-icons/fa6';
+import { FaChildDress, FaUserShield } from 'react-icons/fa6';
 import { BsGenderAmbiguous } from 'react-icons/bs';
 import { keyframes } from '@emotion/react';
 import { getApi } from '../lib/api';
@@ -29,6 +29,7 @@ import InfoCard from '../infoCard';
 import { MdOutlineLabelOff } from 'react-icons/md';
 import PoseTiles from '../../components/poseTiles'
 import LabelRadioGroup from '../ui/LabelRadioGroup';
+import { FaMale } from 'react-icons/fa';
 
 const classifierList = [
   'fajr_tak_zan_mu',
@@ -303,12 +304,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       <HStack w={'100%'} justifyContent={'space-between'}>
                         <VStack w={'100%'} alignItems={'start'}>
                           <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
-                          <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                          <Text color={'white'} fontSize={'8px'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                         </VStack>
-                        <HStack>
-                          {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
-                          {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
-                        </HStack>
+                        <VStack w={'100%'} alignItems={'start'}>
+                          {filters.gender && <HStack><Icon as={FaMale} color={'white'} /> <Text pr={'5px'} color={'white'} fontSize={'10px'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text></HStack>}
+                          {filters.hijab && <HStack><Icon as={FaUserShield} color={'white'} /><Text color={'white'} w={'fit-content'} fontSize={'10px'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text></HStack>}
+                        </VStack>
                       </HStack>
                     </VStack>
                   </Box>
