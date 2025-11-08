@@ -312,8 +312,8 @@ const Index = () => {
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">درصد تغییر</Text>
-            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="8px" px={2}shadow={'sm'}>
-              {percent}٪
+            <Badge colorScheme={badgeColor} fontSize="md" borderRadius="8px" px={2} shadow={'sm'}>
+              {percent?.toFixed(2)}٪
             </Badge>
           </HStack>
         </VStack>
@@ -336,10 +336,10 @@ const Index = () => {
               <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.total} />
               <HStack justifyContent={'start'} >
                 <Tooltip label='پاسخ فیلتر'>
-                  <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} shadow={'md'}/>
+                  <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} shadow={'md'} />
                 </Tooltip>
                 <Tooltip label='فیلتر'>
-                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'}  shadow={'md'}/>
+                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} shadow={'md'} />
                 </Tooltip>
 
               </HStack>
@@ -499,7 +499,7 @@ const Index = () => {
                     title="بی حجابی نسبت به 24 ساعت گذشته"
                     before={dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes}
                     last={dataDashboardDay?.last / dataDashboardDay?.last_up_stream_per_minutes}
-                    percent={dataDashboardDay?.percent}
+                    percent={(dataDashboardDay?.last / dataDashboardDay?.last_up_stream_per_minutes) - (dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes) / (dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes)}
                     onOpenRelative={onOpenRelative2}
                     onOpenRelativePercent={onOpenRelativePercent2}
                     setFilters={setFilters}
@@ -510,7 +510,7 @@ const Index = () => {
                     title="بی حجابی نسبت به هفت روز گذشته"
                     before={dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes}
                     last={dataDashboardWeek?.last / dataDashboardWeek?.last_up_stream_per_minutes}
-                    percent={dataDashboardWeek?.percent}
+                    percent={(dataDashboardWeek?.last / dataDashboardWeek?.last_up_stream_per_minutes) - (dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes) / (dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes)}
                     onOpenRelative={onOpenRelative2}
                     onOpenRelativePercent={onOpenRelativePercent2}
                     setFilters={setFilters}
@@ -521,7 +521,7 @@ const Index = () => {
                     title="بی حجابی نسبت به سی روز گذشته"
                     before={dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes}
                     last={dataDashboardMonth?.last / dataDashboardMonth?.last_up_stream_per_minutes}
-                    percent={dataDashboardMonth?.percent}
+                    percent={(dataDashboardMonth?.last / dataDashboardMonth?.last_up_stream_per_minutes) - (dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes) / (dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes)}
                     onOpenRelative={onOpenRelative2}
                     onOpenRelativePercent={onOpenRelativePercent2}
                     setFilters={setFilters}

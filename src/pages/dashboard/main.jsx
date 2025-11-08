@@ -306,14 +306,14 @@ const Main = () => {
                 <IconButton icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelative()
-                }} shadow={'md'}/>
+                }} shadow={'md'} />
               </Tooltip>
               <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
                 <IconButton icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelativePercent()
                 }
-                } shadow={'md'}/>
+                } shadow={'md'} />
               </Tooltip>
             </HStack>
             {/* <Icon as={FaChartLine} color="teal.500" /> */}
@@ -332,7 +332,7 @@ const Main = () => {
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">درصد تغییر</Text>
             <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2} shadow={'sm'}>
-              {percent}٪
+              {percent?.toFixed(2)}٪
             </Badge>
           </HStack>
         </VStack>
@@ -501,7 +501,7 @@ const Main = () => {
                           title="بی حجابی نسبت به 24 ساعت گذشته"
                           before={dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes}
                           last={dataDashboardDay?.last / dataDashboardDay?.last_up_stream_per_minutes}
-                          percent={dataDashboardDay?.percent}
+                          percent={(dataDashboardDay?.last / dataDashboardDay?.last_up_stream_per_minutes) - (dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes) / (dataDashboardDay?.before / dataDashboardDay?.before_up_stream_per_minutes)}
                           onOpenRelative={onOpenRelative2}
                           onOpenRelativePercent={onOpenRelativePercent2}
                           setFilters={setFilters}
@@ -512,7 +512,7 @@ const Main = () => {
                           title="بی حجابی نسبت به هفت روز گذشته"
                           before={dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes}
                           last={dataDashboardWeek?.last / dataDashboardWeek?.last_up_stream_per_minutes}
-                          percent={dataDashboardWeek?.percent}
+                          percent={(dataDashboardWeek?.last / dataDashboardWeek?.last_up_stream_per_minutes) - (dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes) / (dataDashboardWeek?.before / dataDashboardWeek?.before_up_stream_per_minutes)}
                           onOpenRelative={onOpenRelative2}
                           onOpenRelativePercent={onOpenRelativePercent2}
                           setFilters={setFilters}
@@ -523,7 +523,7 @@ const Main = () => {
                           title="بی حجابی نسبت به سی روز گذشته"
                           before={dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes}
                           last={dataDashboardMonth?.last / dataDashboardMonth?.last_up_stream_per_minutes}
-                          percent={dataDashboardMonth?.percent}
+                          percent={(dataDashboardMonth?.last / dataDashboardMonth?.last_up_stream_per_minutes) - (dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes) / (dataDashboardMonth?.before / dataDashboardMonth?.before_up_stream_per_minutes)}
                           onOpenRelative={onOpenRelative2}
                           onOpenRelativePercent={onOpenRelativePercent2}
                           setFilters={setFilters}

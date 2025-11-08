@@ -422,78 +422,7 @@ const Main = () => {
                                         </Badge>
                                       </Box>
                                     </Box>}
-                                    {/* {true && (
-                                      (() => {
-                                        let polygonLabels = [];
-
-                                        try {
-                                          const parsed = JSON.parse(item?._source?.polygon?.result);
-                                          polygonLabels =
-                                            parsed?.[0]?.result?.map(r => r?.value?.polygonlabels?.[0]) || [];
-                                        } catch (err) {
-                                          console.error("Invalid polygon JSON:", err);
-                                        }
-
-                                        return (
-                                          <VStack
-                                            align="start"
-                                            borderRadius="xl"
-                                            w="100%"
-                                            spacing={2}
-                                            background="white"
-                                            sx={{
-                                              backdropFilter: 'blur(28px)',
-                                              WebkitBackdropFilter: 'blur(8px)',
-                                            }}
-                                            border="1px"
-                                            borderColor="gray.400"
-                                            padding="10px"
-                                            boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
-                                          >
-                                            <Text
-                                              fontWeight="semibold"
-                                              fontSize="md"
-                                              color="black"
-                                              w="100%"
-                                              borderBottom="1px solid"
-                                              borderColor={borderColor}
-                                            >
-                                              برچسب Polygon
-                                            </Text>
-
-                                            <Wrap>
-                                              {polygonLabels.length > 0 ? (
-                                                Array.from(new Set(polygonLabels))
-                                                  .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
-                                                  .map((label, idx) => (
-                                                    <Badge
-                                                      key={idx}
-                                                      colorScheme="blue"
-                                                      px={3}
-                                                      py={1}
-                                                      borderRadius="full"
-                                                      fontSize="sm"
-                                                      shadow="sm"
-                                                      variant="subtle"
-                                                      _hover={{
-                                                        transform: 'scale(1.05)',
-                                                        transition: '0.2s',
-                                                      }}
-                                                    >
-                                                      {label}
-                                                    </Badge>
-                                                  ))
-                                              ) : (
-                                                <Text fontSize="sm" color="gray.500">
-                                                  برچسبی موجود نیست
-                                                </Text>
-                                              )}
-                                            </Wrap>
-                                          </VStack>
-                                        );
-                                      })()
-                                    )} */}
-
+                                  
                                     {item?._source?.gender2_class != 'مرد' && <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
                                       sx={{
                                         backdropFilter: 'blur(28px)',
@@ -687,7 +616,7 @@ const Main = () => {
                         </Text>
                         <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
                           <Tooltip label='نمایش مختصات'>
-                            <IconButton icon={<MdLocationOn />} onClick={e => handleOpenMap(item?.lat || 50.861383, item?.lng || 34.619640)} />
+                            <IconButton icon={<MdLocationOn />} onClick={e => handleOpenMap(item?.lat || 50.861383, item?.lng || 34.619640)} shadow={'sm'}/>
                           </Tooltip>
                           <Text>
                             {item?.province}، {item?.city}
