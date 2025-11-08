@@ -52,8 +52,8 @@ const All = () => {
       has_identity: filters?.has_identity,
       kind: filters?.kind,
       polygon: filters?.polygon?.toString(),
-      gender: filters?.gender?.toString(),
-      hijab: filters?.hijab?.toString(),
+      // gender: filters?.gender?.toString(),
+      // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
     }
 

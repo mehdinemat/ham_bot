@@ -196,8 +196,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               w={'100%'}
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
-                <Box position={'relative'} overflow={'hidden'}>
-                  <Box position="relative" role="group" w="100%">
+                <Box position={'relative'} overflow={'hidden'} w={'100%'} borderRadius={'20px'}>
+                  <Box position="relative" role="group" w="100%" >
                     <Box p={'5px'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} w="100%" h={'fit-content'}>
                       <Stack spacing={2} align="start" w="100%">
                         <Text
@@ -236,16 +236,18 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
                     <Box
                       h="90px"
-                      w="170px"
-                      bg="rgba(60, 134, 53, 0.13)"
-                      backdropFilter="blur(4.2px)"
+                      w="100%"
+                      background="rgba(50, 53, 49, 0.17)"
+                      backdropFilter="blur(6.2px)"
                       position="absolute"
                       bottom="-40px"
-                      right="-40px"
-                      transform="rotate(-30deg)"
                       borderBottomLeftRadius="15px"
                       overflow="hidden"
                       transition="all 0.3s ease"
+                      borderRadius={'10px'}
+                      borderTop={'1px'}
+                      borderColor={'white'}
+                      shadow={'sm'}
                       _groupHover={{
                         h: "0px", // collapse height
                         opacity: 0, // fade out
@@ -255,14 +257,15 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       h: "0px", // collapse height
                       opacity: 0, // fade out
                     }}>
-                      <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
-                      <VStack w={'100%'} alignItems={'start'}>
-                        <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                      </VStack>
-                      <HStack>
-
-                        {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
-                        {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
+                      <HStack w={'100%'} justifyContent={'space-between'}>
+                        <VStack w={'100%'} alignItems={'start'}>
+                          <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
+                          <Text color={'white'} fontSize={'xs'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                        </VStack>
+                        <HStack>
+                          {filters.gender && <Text pr={'5px'} color={'white'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text>}
+                          {filters.hijab && <Text borderRight={'1px'} pr={'5px'} color={'white'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text>}
+                        </HStack>
                       </HStack>
                     </VStack>
                   </Box>
