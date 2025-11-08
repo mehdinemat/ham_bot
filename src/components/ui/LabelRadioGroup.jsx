@@ -7,9 +7,8 @@ function LabelRadioGroup({ value, onchange, groupData }) {
         {groupData?.map((item) => (
           <Radio
             p={"0.5"}
-            size={"sm"}
             key={item?.value}
-            value={item?.label}
+            value={item?.value}
             colorScheme="blue"
           >
             {item?.label}

@@ -28,6 +28,7 @@ import _ from 'lodash';
 import InfoCard from '../infoCard';
 import { MdOutlineLabelOff } from 'react-icons/md';
 import PoseTiles from '../../components/poseTiles'
+import LabelRadioGroup from '../ui/LabelRadioGroup';
 
 const classifierList = [
   'fajr_tak_zan_mu',
@@ -59,6 +60,11 @@ const settings = {
   rtl: false,
 };
 
+const nudityLabelGroup = [
+  { value: "nude", label: "عریان"},
+  { value: "covered", label: "پوشیده"},
+  { value: "hide", label: "نامعلوم"},
+]
 
 const cdn = 'https://cdn.d.aiengines.ir/'
 
@@ -145,7 +151,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
   const bellyLabel = item?.rokn_abadi_classifier?.belly?.label;
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
-  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude)) : (probNude)}`;
+  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude).toFixed(2)) : (probNude)}`;
 
   const handLabel = item?.rokn_abadi_classifier?.hand?.label;
   const handLabelPercent = `${item?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
@@ -434,60 +440,69 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>classifier nudity</Text>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
                     <Text fontWeight={'bold'}>بالا تنه:</Text>
-                    {<Badge
-                      colorScheme="blue"
-                      px={3}
-                      py={1}
-                      borderRadius="full"
-                      fontSize="sm"
-                      shadow={'sm'}
-                      variant="subtle"
-                      _hover={{
-                        transform: "scale(1.05)",
-                        transition: "0.2s",
-                      }}
-                    >
-                      {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                      {item?.nudity?.upper_body?.prob?.toFixed(2)}
-                    </Badge>}
+                    <HStack gap={4}>
+                      {<Badge
+                        colorScheme="blue"
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        fontSize="sm"
+                        shadow={'sm'}
+                        variant="subtle"
+                        _hover={{
+                          transform: "scale(1.05)",
+                          transition: "0.2s",
+                        }}
+                      >
+                        {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                        {item?.nudity?.upper_body?.prob?.toFixed(2)}
+                      </Badge>}
+                      <LabelRadioGroup groupData={nudityLabelGroup} value={item?.nudity?.upper_body?.label} onchange={() => {}} />
+                    </HStack>
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
                     <Text fontWeight={'bold'}>میان تنه:</Text>
-                    <Badge
-                      colorScheme="blue"
-                      px={3}
-                      py={1}
-                      borderRadius="full"
-                      fontSize="sm"
-                      shadow={'sm'}
-                      variant="subtle"
-                      _hover={{
-                        transform: "scale(1.05)",
-                        transition: "0.2s",
-                      }}
-                    >
-                      {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                      {item?.nudity?.lower_body?.prob?.toFixed(2)}
-                    </Badge>
+                    <HStack gap={4}>
+                      <Badge
+                        colorScheme="blue"
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        fontSize="sm"
+                        shadow={'sm'}
+                        variant="subtle"
+                        _hover={{
+                          transform: "scale(1.05)",
+                          transition: "0.2s",
+                        }}
+                      >
+                        {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                        {item?.nudity?.lower_body?.prob?.toFixed(2)}
+                      </Badge>
+                      <LabelRadioGroup groupData={nudityLabelGroup} value={item?.nudity?.lower_body?.label} onchange={() => {}} />
+                    </HStack>
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
                     <Text fontWeight={'bold'}>پایین تنه:</Text>
-                    <Badge
-                      colorScheme="blue"
-                      px={3}
-                      py={1}
-                      borderRadius="full"
-                      fontSize="sm"
-                      shadow={'sm'}
-                      variant="subtle"
-                      _hover={{
-                        transform: "scale(1.05)",
-                        transition: "0.2s",
-                      }}
-                    >
-                      {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                      {item?.nudity?.lower_leg?.prob?.toFixed(2)}
-                    </Badge>
+                    <HStack gap={4}>
+                      <Badge
+                        colorScheme="blue"
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        fontSize="sm"
+                        shadow={'sm'}
+                        variant="subtle"
+                        _hover={{
+                          transform: "scale(1.05)",
+                          transition: "0.2s",
+                        }}
+                      >
+                        {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                        {item?.nudity?.lower_leg?.prob?.toFixed(2)}
+                      </Badge>
+                      <LabelRadioGroup groupData={nudityLabelGroup} value={item?.nudity?.lower_leg?.label} onchange={() => {}} />
+                    </HStack>
                   </Box>
                 </Box>
                 {/* <HStack w={'100%'} alignItems={'start'} gap={'10px'} h={'100%'}>
@@ -592,7 +607,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                             transform: "scale(1.05)",
                             transition: "0.2s",
                           }}
-                        >{bellyLabel}: {handLabelPercent}</Badge>
+                        >{handLabel}: {handLabelPercent}</Badge>
                       </VStack> : <Text fontSize="sm" color="gray.500">
                         برچسبی موجود نیست
                       </Text>

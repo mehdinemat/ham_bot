@@ -248,7 +248,7 @@ const Main = () => {
                           dataStream?.map((item) => {
                             const bellyLabel = item?._source?.rokn_abadi_classifier?.belly?.label;
                             const probNude = item?._source?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
-                            const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude)) : (probNude)}`;
+                            const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude).toFixed(2)) : (probNude)}`;
 
                             const handLabel = item?._source?.rokn_abadi_classifier?.hand?.label;
                             const handLabelPercent = `${item?._source?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
