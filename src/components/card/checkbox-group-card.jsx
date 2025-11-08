@@ -30,29 +30,30 @@ function CheckboxGroupCard({
       >
         {cardTitle}
       </Text>
-        <CheckboxGroup
-          colorScheme={"blue"}
-          value={filters?.[checkboxValue]}
-          onChange={(value) =>
-            setFilters({
-              [checkboxValue]: value,
-            })
-          }
-        >
-          <Wrap spacingX={4}>
-            {groupData?.map((item) => (
-              <Checkbox
-                p={"0.5"}
-                size={"sm"}
-                key={item}
-                value={item}
-                colorScheme="blue"
-              >
-                {item}
-              </Checkbox>
-            ))}
-          </Wrap>
-        </CheckboxGroup>
+      <CheckboxGroup
+        colorScheme={"blue"}
+        value={filters?.[checkboxValue]}
+        onChange={(value) =>
+          setFilters({
+            [checkboxValue]: value,
+          })
+        }
+      >
+        {console.log(groupData)}
+        <Wrap spacingX={4}>
+          {groupData?.map((item) => (
+            <Checkbox
+              p={"0.5"}
+              size={"sm"}
+              key={item}
+              value={item}
+              colorScheme="blue"
+            >
+              {item}
+            </Checkbox>
+          ))}
+        </Wrap>
+      </CheckboxGroup>
     </Box>
   );
 }

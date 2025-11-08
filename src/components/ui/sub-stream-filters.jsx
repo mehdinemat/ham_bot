@@ -43,7 +43,7 @@ const checkboxGroups = [
     checkboxValue: "hijab",
   },
   {
-    cardTitle: "برچسب polygon",
+    cardTitle: "classifier nudity",
     groupData: polygons,
     checkboxValue: "nudities",
   },

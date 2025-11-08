@@ -36,7 +36,11 @@ const All = () => {
     hijab: withDefault(BooleanParam, true),
     classifier: withDefault(ArrayParam, []),
     video_id: withDefault(StringParam, ''),
-    tab: withDefault(NumberParam, 0)
+    tab: withDefault(NumberParam, 0),
+    nudities: withDefault(ArrayParam, []),
+    gender: withDefault(ArrayParam, []),
+    hijab: withDefault(ArrayParam, []),
+    classifier: withDefault(ArrayParam, []),
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate: mutateFilterProcess } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -57,6 +61,9 @@ const All = () => {
       polygon: filters?.polygon?.toString(),
       video_id: filters?.video_id,
       is_unique: !filters?.tab,
+      hijab: filters?.hijab?.toString(),
+      gender: filters?.gender?.toString(),
+      nudities: filters?.nudities?.toString(),
       // gender: filters?.gender?.toString(),
       // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
@@ -71,7 +78,7 @@ const All = () => {
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
-        <FilterDrawer size='md' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
+        <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'} alignItems={'start'}>
 
