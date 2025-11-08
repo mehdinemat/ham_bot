@@ -177,6 +177,9 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
   const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? truncate(1 - probNude, 2) : truncate(probNude, 2)}`;
 
+  const chestLabel = item?.rokn_abadi_classifier?.chest?.label
+  const chestPercent = `${truncate(item?.rokn_abadi_classifier?.chest?.prob, 2)}`
+
   const handLabel = item?.rokn_abadi_classifier?.hand?.label;
   const handLabelPercent = `${truncate(item?.rokn_abadi_classifier?.hand?.prob, 2)}`;
 
@@ -629,7 +632,27 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           }}
                         >{bellyLabel}: {bellyLabelPercent}</Badge>
                       </VStack> : <Text fontSize="sm" color="gray.500">
-                        برچسبی موجود نیست
+                        برچسب شکم موجود نیست
+                      </Text>
+                    }
+                    {
+                      chestLabel ? <VStack alignItems={'start'}>
+                        {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                        <Badge
+                          colorScheme="blue"
+                          px={3}
+                          py={1}
+                          borderRadius="full"
+                          fontSize="sm"
+                          shadow={'sm'}
+                          variant="subtle"
+                          _hover={{
+                            transform: "scale(1.05)",
+                            transition: "0.2s",
+                          }}
+                        >{chestLabel}: {chestPercent}</Badge>
+                      </VStack> : <Text fontSize="sm" color="gray.500">
+                        برچسب گردن و سینه موجود نیست
                       </Text>
                     }
                     {
@@ -649,7 +672,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           }}
                         >{handLabel}: {handLabelPercent}</Badge>
                       </VStack> : <Text fontSize="sm" color="gray.500">
-                        برچسبی موجود نیست
+                        برچسب دست موجود نیست
                       </Text>
                     }
                   </Wrap>

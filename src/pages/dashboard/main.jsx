@@ -535,7 +535,7 @@ const Main = () => {
 
                     </Box>
 
-                    {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} boxShadow={'none'} border={'1px'} borderColor={'gray.300'} borderRadius={'30px'} bg={'gray.50'} mt={'10px'}>
+                    {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} boxShadow={'none'} border={'1px'} borderColor={'gray.300'} borderRadius={'30px'} bg={'gray.50'} mt={'10px'} shadow={'md'}>
                       {dataHourHistogram && (
                         <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
                       )}

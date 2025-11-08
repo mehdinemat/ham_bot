@@ -543,7 +543,7 @@ const Index = () => {
 
 
 
-              {isLoadingHourHistogram ? <Spinner /> : <Card w={'100%'} height={'700px'} bg={'gray.50'} boxShadow={'none'} borderRadius={'30px'} border={'1px'} borderColor={'gray.300'}>
+              {isLoadingHourHistogram ? <Spinner /> : <Card shadow={'md'} w={'100%'} height={'700px'} bg={'gray.50'} boxShadow={'none'} borderRadius={'30px'} border={'1px'} borderColor={'gray.300'}>
                 {dataHourHistogram && (
                   <StackedBarChart rawData={dataHourHistogram} loading={isLoadingHourHistogram} />
                 )}

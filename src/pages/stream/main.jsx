@@ -249,6 +249,10 @@ const Main = () => {
                             const probNude = item?._source?.rokn_abadi_classifier?.belly?.prob_nude;
                             const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? truncate(1 - probNude, 2) : truncate(probNude, 2)}`;
 
+                            const chestLabel = item?._source?.rokn_abadi_classifier?.chest?.label
+                            const chestProb = item?._source?.rokn_abadi_classifier?.chest?.prob
+                            const chestProbPercent = `${truncate(item?._source?.rokn_abadi_classifier?.chest?.prob, 2)}`
+
                             const handLabel = item?._source?.rokn_abadi_classifier?.hand?.label;
                             const handLabelPercent = `${truncate(item?._source?.rokn_abadi_classifier?.hand?.prob, 2)}`;
 
@@ -422,7 +426,7 @@ const Main = () => {
                                         </Badge>
                                       </Box>
                                     </Box>}
-                                  
+
                                     {item?._source?.gender2_class != 'مرد' && <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
                                       sx={{
                                         backdropFilter: 'blur(28px)',
@@ -452,6 +456,24 @@ const Main = () => {
                                                 transition: "0.2s",
                                               }}
                                             >{bellyLabel}: {bellyLabelPercent}</Badge>
+                                          </VStack>
+                                        }
+                                        {chestLabel &&
+                                          <VStack alignItems={'start'}>
+                                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                            <Badge
+                                              colorScheme="blue"
+                                              px={3}
+                                              py={1}
+                                              borderRadius="full"
+                                              fontSize="sm"
+                                              shadow={'sm'}
+                                              variant="subtle"
+                                              _hover={{
+                                                transform: "scale(1.05)",
+                                                transition: "0.2s",
+                                              }}
+                                            >{chestLabel}: {chestProbPercent}</Badge>
                                           </VStack>
                                         }
                                         {handLabel &&
@@ -616,7 +638,7 @@ const Main = () => {
                         </Text>
                         <HStack spacing={2} color="gray.500" fontSize="sm" alignItems="center">
                           <Tooltip label='نمایش مختصات'>
-                            <IconButton icon={<MdLocationOn />} onClick={e => handleOpenMap(item?.lat || 50.861383, item?.lng || 34.619640)} shadow={'sm'}/>
+                            <IconButton icon={<MdLocationOn />} onClick={e => handleOpenMap(item?.lat || 50.861383, item?.lng || 34.619640)} shadow={'sm'} />
                           </Tooltip>
                           <Text>
                             {item?.province}، {item?.city}
