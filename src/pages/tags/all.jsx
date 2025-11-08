@@ -56,12 +56,12 @@ const All = () => {
       kind: filters?.kind,
       polygon: filters?.polygon?.toString(),
       video_id: filters?.video_id,
-      is_unique: filters?.tab,
+      is_unique: !filters?.tab,
       // gender: filters?.gender?.toString(),
       // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
     }
-
+    console.log(next)
     // avoid unnecessary setState if identical
     if (!_.isEqual(next, params)) {
       setParams(next)
@@ -71,16 +71,17 @@ const All = () => {
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
-        <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
+        <FilterDrawer size='md' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
           <VStack w={'100%'} h={'100%'} alignItems={'start'}>
+
+            <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
             <Tabs variant='soft-rounded' colorScheme='blue' onChange={e => setFilters({ tab: e })}>
               <TabList>
                 <Tab>منحصر به فرد</Tab>
                 <Tab>همه</Tab>
               </TabList>
             </Tabs>
-            <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
             {isLoadingFrame
               ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'600px'} paddingY={'20px'} px={'20px'}>
                 {
