@@ -303,13 +303,13 @@ const Main = () => {
             </Text>
             <HStack justifyContent={'end'}>
               <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} borderRadius={'12px'} onClick={e => {
+                <IconButton  icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelative()
                 }} />
               </Tooltip>
               <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                <IconButton bgColor="#0F172A" color={'white'} icon={<FaChartLine />} borderRadius={'12px'} onClick={e => {
+                <IconButton  icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelativePercent()
                 }
