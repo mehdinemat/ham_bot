@@ -425,7 +425,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               >
 
                 <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
-                  <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>برچسب سه گانه</Text>
+                  <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>classifier nudity</Text>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
                     <Text fontWeight={'bold'}>بالا تنه:</Text>
                     {<Badge
@@ -441,7 +441,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {transNudity?.[item?.nudity?.upper_body?.label] || 'برچسبی موجود نیست'}
+                      {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                      {item?.nudity?.upper_body?.prob?.toFixed(2)}
                     </Badge>}
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
@@ -459,7 +460,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {transNudity?.[item?.nudity?.lower_body?.label] || 'برچسبی موجود نیست'}
+                      {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                      {item?.nudity?.lower_body?.prob?.toFixed(2)}
                     </Badge>
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
@@ -477,7 +479,8 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {transNudity?.[item?.nudity?.lower_leg?.label] || 'برچسبی موجود نیست'}
+                      {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                      {item?.nudity?.lower_leg?.prob?.toFixed(2)}
                     </Badge>
                   </Box>
                 </Box>
