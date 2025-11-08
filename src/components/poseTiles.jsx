@@ -1,5 +1,5 @@
 "use client";
-import { Box, Image as ChakraImage } from "@chakra-ui/react";
+import { Box, Image as ChakraImage, Modal, ModalBody, ModalContent, ModalOverlay, useDisclosure } from "@chakra-ui/react";
 import { useEffect, useState } from "react";
 
 // const FACE_CONNECTIONS = [
@@ -25,6 +25,9 @@ const height = 350
 const width = 180
 
 export default function PoseTiles({ src, keypoints }) {
+
+  const { isOpen, onClose, onOpen } = useDisclosure()
+
   const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
 
   // Load real image dimensions
@@ -66,7 +69,7 @@ export default function PoseTiles({ src, keypoints }) {
   const heightScale = displayHeight / originalHeight;
 
   return (
-    <Box position="relative" width={`${displayWidth}px`} height={`${displayHeight}px`}>
+    <Box position="relative" width={`${displayWidth}px`} height={`${displayHeight}px`} onClick={e => onOpen()} cursor={'pointer'}>
       {/* Base Image */}
       <ChakraImage
         src={src}
@@ -120,6 +123,25 @@ export default function PoseTiles({ src, keypoints }) {
           )
         )}
       </Box>
+
+      <Modal isOpen={isOpen} onClose={onClose} isCentered>
+        <ModalOverlay bg="rgba(0,0,0,0.7)" /> {/* optional dark overlay */}
+        <ModalContent
+          bg="transparent"
+          boxShadow="none"
+          maxW="fit-content"
+          overflow="hidden"
+        >
+          <ModalBody p={0} bg="transparent">
+            <ChakraImage
+              src={src}
+              alt="Pose Image"
+              objectFit="fill"
+              borderRadius="md"
+            />
+          </ModalBody>
+        </ModalContent>
+      </Modal>
 
     </Box>
   );
