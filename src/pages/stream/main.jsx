@@ -57,7 +57,6 @@ const transNudity =
   { nude: 'عریان', covered: 'پوشیده', hide: 'نامعلوم' }
 
 
-
 const truncate = (num, decimals) => Math.trunc(num * 10 ** decimals) / 10 ** decimals;
 
 const Main = () => {
@@ -559,7 +558,8 @@ const Main = () => {
                                   </CardFooter>
                                 </Card>
                               </MotionGridItem>
-                          )})
+                            )
+                          })
                         }
                       </AnimatePresence>
 
