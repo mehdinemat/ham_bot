@@ -143,6 +143,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   const bg = useColorModeValue("whiteAlpha.900", "whiteAlpha.100");
   const textColor = useColorModeValue("gray.800", "gray.100");
 
+  const bellyLabel = item?.rokn_abadi_classifier?.belly?.label;
+  const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
+  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude)) : (probNude)}`;
+
+  const handLabel = item?.rokn_abadi_classifier?.hand?.label;
+  const handLabelPercent = `${item?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
 
   return (
     <Card height={'fit-content'} border={'1px'} borderColor={'gray.400'} borderRadius={'30px'} bgColor={'gray.50'}>
@@ -552,7 +558,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   </Text>
                   <Wrap>
                     {
-                      item?.rokn_abadi_classifier?.belly?.label ? <VStack alignItems={'start'}>
+                      bellyLabel ? <VStack alignItems={'start'}>
                         {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                         <Badge
                           colorScheme="blue"
@@ -566,12 +572,31 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                             transform: "scale(1.05)",
                             transition: "0.2s",
                           }}
-                        >{item?.rokn_abadi_classifier?.belly?.label}: {item?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2)}</Badge>
+                        >{bellyLabel}: {bellyLabelPercent}</Badge>
                       </VStack> : <Text fontSize="sm" color="gray.500">
                         برچسبی موجود نیست
                       </Text>
                     }
-
+                    {
+                      handLabel ? <VStack alignItems={'start'}>
+                        {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                        <Badge
+                          colorScheme="blue"
+                          px={3}
+                          py={1}
+                          borderRadius="full"
+                          fontSize="sm"
+                          shadow={'sm'}
+                          variant="subtle"
+                          _hover={{
+                            transform: "scale(1.05)",
+                            transition: "0.2s",
+                          }}
+                        >{bellyLabel}: {handLabelPercent}</Badge>
+                      </VStack> : <Text fontSize="sm" color="gray.500">
+                        برچسبی موجود نیست
+                      </Text>
+                    }
                   </Wrap>
                 </VStack>
               </GridItem>

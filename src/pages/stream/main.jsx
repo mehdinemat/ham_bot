@@ -245,298 +245,320 @@ const Main = () => {
                     >
                       <AnimatePresence mode="popLayout">
                         {
-                          dataStream?.map((item) => (
-                            <MotionGridItem
-                              key={item._id}
-                              colSpan={3}
-                              borderColor={'gray.200'}
+                          dataStream?.map((item) => {
+                            const bellyLabel = item?._source?.rokn_abadi_classifier?.belly?.label;
+                            const probNude = item?._source?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2);
+                            const bellyLabelPercent = `${bellyLabel === "شکم پوشیده" ? ((1 - probNude)) : (probNude)}`;
 
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -10 }}
-                              transition={{ duration: 0.5 }}
-                            >
-                              <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
-                                _hover={{
-                                  shadow: 'md',
-                                  transform: 'translateY(-6px) scale(1.02)',
-                                  cursor: 'pointer',
-                                }}
-                                transition={'transform 0.1s ease-in-out'}
+                            const handLabel = item?._source?.rokn_abadi_classifier?.hand?.label;
+                            const handLabelPercent = `${item?._source?.rokn_abadi_classifier?.hand?.prob?.toFixed(2)}`;
+
+                            return (
+                              <MotionGridItem
+                                key={item._id}
+                                colSpan={3}
+                                borderColor={'gray.200'}
+
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ duration: 0.5 }}
                               >
-                                <CardHeader bg="gray.50" borderBottom="1px solid" borderColor={borderColor} py={2}>
-                                  <HStack spacing={4} w={'100%'} justifyContent={'space-between'}>
-                                    {/* <Text fontSize="md" fontWeight="bold">شناسه:</Text> */}
-                                    <Tooltip label='شناسه تطبیق'>
-                                      <HStack>
-                                        <FiHash />
-                                        <Text fontWeight="semibold" whiteSpace={'wrap'} overflowWrap={'break-word'} w={'80px'} >{item?._source?.best_match?.identity_id}</Text>
-                                      </HStack>
-                                    </Tooltip>
-                                    <VStack alignItems={'center'} justifyContent={'center'} gap={0}>
-                                      <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
-                                        <ScoreCircles score={item?._source?.best_match?.conf} />
-                                      </Tooltip>
-                                      <Text fontSize={'xs'}>{item?._source?.best_match?.conf?.toFixed(5)}</Text>
-                                    </VStack>
-                                  </HStack>
-                                </CardHeader>
-
-                                <CardBody>
-                                  {/* Image Section */}
-                                  <HStack spacing={4} mb={4} align="center" w={'100%'} justifyContent={'center'}>
-                                    <Image
-                                      borderRadius="md"
-                                      cursor="pointer"
-                                      boxSize="100px"
-                                      src={item?._source?.face_url?.startsWith('http') ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url}
-                                      onClick={() => handleImageClick(item?._source?.body_url)}
-                                    />
-                                    <Box position="relative">
-                                      <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px" cursor="pointer" borderRadius="md" />
-                                      <IconButton
-                                        icon={<FaRotate />}
-                                        position="absolute"
-                                        top="0"
-                                        left="0"
-                                        size="sm"
-                                        aria-label="Rotate"
-                                        variant="ghost"
-                                        onClick={() => handleRotate(item._id)}
-                                      />
-                                    </Box>
-                                  </HStack>
-                                  <VStack align="start" spacing={2} mb={4} >
-                                    <HStack w={'100%'} justifyContent={'space-between'}>
-                                      <Text fontWeight="bold">ویژگی‌های فردی</Text>
-                                    </HStack>
-                                    <Divider />
-                                    {item?._source?.gender2_class && (
-                                      <HStack spacing={2} justifyContent={'space-between'} w={'100%'}>
-                                        <HStack w={'100%'} alignItems={'start'}>
-                                          <BsGenderAmbiguous />
-                                          <Text fontSize="sm" fontWeight="bold"
-                                            color={item?._source?.gender_class !== item?._source?.gender2_class ?
-                                              (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                                            {item?._source?.gender2_class} ({item?._source?.gender2_conf?.toFixed(3)})
-                                          </Text>
+                                <Card borderWidth="1px" borderColor={'gray.300'} borderRadius="lg" overflow="hidden" shadow="md" mb={5}
+                                  _hover={{
+                                    shadow: 'md',
+                                    transform: 'translateY(-6px) scale(1.02)',
+                                    cursor: 'pointer',
+                                  }}
+                                  transition={'transform 0.1s ease-in-out'}
+                                >
+                                  <CardHeader bg="gray.50" borderBottom="1px solid" borderColor={borderColor} py={2}>
+                                    <HStack spacing={4} w={'100%'} justifyContent={'space-between'}>
+                                      {/* <Text fontSize="md" fontWeight="bold">شناسه:</Text> */}
+                                      <Tooltip label='شناسه تطبیق'>
+                                        <HStack>
+                                          <FiHash />
+                                          <Text fontWeight="semibold" whiteSpace={'wrap'} overflowWrap={'break-word'} w={'80px'} >{item?._source?.best_match?.identity_id}</Text>
                                         </HStack>
-                                        {item?._source?.hijab2_class != " " && <>
-                                          <Divider orientation="vertical" />
-                                          <HStack alignItems={'start'} w={'100%'}>
-                                            <FaChildDress />
-                                            <Text fontSize="sm" fontWeight="bold" color={!item?._source?.hijab_class ? item?._source?.gender_class !== item?._source?.gender2_class ?
-                                              (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?._source?.hijab_class !== item?._source?.hijab2_class ?
-                                              (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
-                                              {item?._source?.hijab2_class} ({item?._source?.hijab2_conf?.toFixed(3)})
+                                      </Tooltip>
+                                      <VStack alignItems={'center'} justifyContent={'center'} gap={0}>
+                                        <Tooltip label={item?._source?.best_match?.conf} cursor={'pointer'}>
+                                          <ScoreCircles score={item?._source?.best_match?.conf} />
+                                        </Tooltip>
+                                        <Text fontSize={'xs'}>{item?._source?.best_match?.conf?.toFixed(5)}</Text>
+                                      </VStack>
+                                    </HStack>
+                                  </CardHeader>
+
+                                  <CardBody>
+                                    {/* Image Section */}
+                                    <HStack spacing={4} mb={4} align="center" w={'100%'} justifyContent={'center'}>
+                                      <Image
+                                        borderRadius="md"
+                                        cursor="pointer"
+                                        boxSize="100px"
+                                        src={item?._source?.face_url?.startsWith('http') ? item?._source?.face_url : getConfig()?.CDN_BASE_URL + item?._source?.face_url}
+                                        onClick={() => handleImageClick(item?._source?.body_url)}
+                                      />
+                                      <Box position="relative">
+                                        <SafeImage src={item?._source?.best_match?.url} alt={item.name} key={item.id} onClick={() => handleImageClick(item?._source?.best_match?.url)} transform={rotations[item._id] ? 'rotate(180deg)' : 'rotate(0deg)'} transition="transform 0.5s ease" boxSize="100px" cursor="pointer" borderRadius="md" />
+                                        <IconButton
+                                          icon={<FaRotate />}
+                                          position="absolute"
+                                          top="0"
+                                          left="0"
+                                          size="sm"
+                                          aria-label="Rotate"
+                                          variant="ghost"
+                                          onClick={() => handleRotate(item._id)}
+                                        />
+                                      </Box>
+                                    </HStack>
+                                    <VStack align="start" spacing={2} mb={4} >
+                                      <HStack w={'100%'} justifyContent={'space-between'}>
+                                        <Text fontWeight="bold">ویژگی‌های فردی</Text>
+                                      </HStack>
+                                      <Divider />
+                                      {item?._source?.gender2_class && (
+                                        <HStack spacing={2} justifyContent={'space-between'} w={'100%'}>
+                                          <HStack w={'100%'} alignItems={'start'}>
+                                            <BsGenderAmbiguous />
+                                            <Text fontSize="sm" fontWeight="bold"
+                                              color={item?._source?.gender_class !== item?._source?.gender2_class ?
+                                                (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                                              {item?._source?.gender2_class} ({item?._source?.gender2_conf?.toFixed(3)})
                                             </Text>
                                           </HStack>
-                                        </>}
-                                      </HStack>
-                                    )}
-
-                                  </VStack>
-                                  <VStack align="start" spacing={1} fontSize="sm" color="gray.700" mb={4}>
-                                    <HStack w={'100%'} justifyContent={'space-between'}>
-                                      <Text w={'100%'} textAlign={'start'}>شناسه ترک:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.track_id)}</Text>
-                                    </HStack>
-                                    <HStack w={'100%'} justifyContent={'space-between'}>
-                                      <Text w="100%" textAlign={'start'}>شناسه هویت:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')).slice(0, 12)}</Text>
-                                    </HStack>
-                                    <HStack w={'100%'} justifyContent={'space-between'}>
-                                      <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_unique_id?.toString()?.slice(0, 15)}</Text>
-                                    </HStack>
-                                    <HStack w={'100%'} justifyContent={'space-between'}>
-                                      <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
-                                      <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
-                                    </HStack>
-                                  </VStack>
-
-                                  {item?._source?.gender2_class != 'مرد' && <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
-                                    <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>classifier nudity</Text>
-                                    <Box as={VStack} w={'100%'} alignItems={'start'}>
-                                      <Text fontWeight={'bold'}>بالا تنه:</Text>
-                                      {<Badge
-                                        colorScheme="blue"
-                                        px={3}
-                                        py={1}
-                                        borderRadius="full"
-                                        fontSize="sm"
-                                        shadow={'sm'}
-                                        variant="subtle"
-                                        _hover={{
-                                          transform: "scale(1.05)",
-                                          transition: "0.2s",
-                                        }}
-                                      >
-                                        {item?._source?.nudity?.upper_body?.label ? transNudity?.[item?._source?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                                        {item?._source?.nudity?.upper_body?.prob?.toFixed(2)}
-                                      </Badge>}
-                                    </Box>
-                                    <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
-                                      <Text fontWeight={'bold'}>میان تنه:</Text>
-                                      <Badge
-                                        colorScheme="blue"
-                                        px={3}
-                                        py={1}
-                                        borderRadius="full"
-                                        fontSize="sm"
-                                        shadow={'sm'}
-                                        variant="subtle"
-                                        _hover={{
-                                          transform: "scale(1.05)",
-                                          transition: "0.2s",
-                                        }}
-                                      >
-                                        {item?._source?.nudity?.lower_body?.label ? transNudity?.[item?._source?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                                        {item?._source?.nudity?.lower_body?.prob?.toFixed(2)}
-                                      </Badge>
-                                    </Box>
-                                    <Box as={VStack} w={'100%'} alignItems={'start'}>
-                                      <Text fontWeight={'bold'}>پایین تنه:</Text>
-                                      <Badge
-                                        colorScheme="blue"
-                                        px={3}
-                                        py={1}
-                                        borderRadius="full"
-                                        fontSize="sm"
-                                        shadow={'sm'}
-                                        variant="subtle"
-                                        _hover={{
-                                          transform: "scale(1.05)",
-                                          transition: "0.2s",
-                                        }}
-                                      >
-                                        {item?._source?.nudity?.lower_leg?.label ? transNudity?.[item?._source?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                                        {item?._source?.nudity?.lower_leg?.prob?.toFixed(2)}
-                                      </Badge>
-                                    </Box>
-                                  </Box>}
-                                  {/* {true && (
-                                    (() => {
-                                      let polygonLabels = [];
-
-                                      try {
-                                        const parsed = JSON.parse(item?._source?.polygon?.result);
-                                        polygonLabels =
-                                          parsed?.[0]?.result?.map(r => r?.value?.polygonlabels?.[0]) || [];
-                                      } catch (err) {
-                                        console.error("Invalid polygon JSON:", err);
-                                      }
-
-                                      return (
-                                        <VStack
-                                          align="start"
-                                          borderRadius="xl"
-                                          w="100%"
-                                          spacing={2}
-                                          background="white"
-                                          sx={{
-                                            backdropFilter: 'blur(28px)',
-                                            WebkitBackdropFilter: 'blur(8px)',
-                                          }}
-                                          border="1px"
-                                          borderColor="gray.400"
-                                          padding="10px"
-                                          boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
-                                        >
-                                          <Text
-                                            fontWeight="semibold"
-                                            fontSize="md"
-                                            color="black"
-                                            w="100%"
-                                            borderBottom="1px solid"
-                                            borderColor={borderColor}
-                                          >
-                                            برچسب Polygon
-                                          </Text>
-
-                                          <Wrap>
-                                            {polygonLabels.length > 0 ? (
-                                              Array.from(new Set(polygonLabels))
-                                                .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
-                                                .map((label, idx) => (
-                                                  <Badge
-                                                    key={idx}
-                                                    colorScheme="blue"
-                                                    px={3}
-                                                    py={1}
-                                                    borderRadius="full"
-                                                    fontSize="sm"
-                                                    shadow="sm"
-                                                    variant="subtle"
-                                                    _hover={{
-                                                      transform: 'scale(1.05)',
-                                                      transition: '0.2s',
-                                                    }}
-                                                  >
-                                                    {label}
-                                                  </Badge>
-                                                ))
-                                            ) : (
-                                              <Text fontSize="sm" color="gray.500">
-                                                برچسبی موجود نیست
+                                          {item?._source?.hijab2_class != " " && <>
+                                            <Divider orientation="vertical" />
+                                            <HStack alignItems={'start'} w={'100%'}>
+                                              <FaChildDress />
+                                              <Text fontSize="sm" fontWeight="bold" color={!item?._source?.hijab_class ? item?._source?.gender_class !== item?._source?.gender2_class ?
+                                                (item?._source?.body_conf < item?._source?.gender2_conf ? 'blue.500' : 'red.500') : 'gray.800' : item?._source?.hijab_class !== item?._source?.hijab2_class ?
+                                                (item?._source?.body_conf < item?._source?.hijab2_conf ? 'blue.500' : 'red.500') : 'gray.800'}>
+                                                {item?._source?.hijab2_class} ({item?._source?.hijab2_conf?.toFixed(3)})
                                               </Text>
-                                            )}
-                                          </Wrap>
-                                        </VStack>
-                                      );
-                                    })()
-                                  )} */}
+                                            </HStack>
+                                          </>}
+                                        </HStack>
+                                      )}
 
-                                  {item?._source?.gender2_class != 'مرد' && <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
-                                    sx={{
-                                      backdropFilter: 'blur(28px)',
-                                      WebkitBackdropFilter: 'blur(8px)',
-                                    }}
-                                    border={'1px'}
-                                    borderColor={'gray.400'} padding={'10px'}
-                                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
-                                    <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
-                                      برچسب classifier
-                                    </Text>
+                                    </VStack>
+                                    <VStack align="start" spacing={1} fontSize="sm" color="gray.700" mb={4}>
+                                      <HStack w={'100%'} justifyContent={'space-between'}>
+                                        <Text w={'100%'} textAlign={'start'}>شناسه ترک:</Text>
+                                        <Text fontWeight="bold" w={'100%'} textAlign={'start'}>{convertToPersianNumber(item?._source?.track_id)}</Text>
+                                      </HStack>
+                                      <HStack w={'100%'} justifyContent={'space-between'}>
+                                        <Text w="100%" textAlign={'start'}>شناسه هویت:</Text>
+                                        <Text fontWeight="bold" w={'100%'} textAlign={'start'} whiteSpace={'wrap'} wordBreak={'break-word'}>{convertToPersianNumber(_.replace(_.last(_.split(item?._source?.face_url, '/')), /\.jpg$/, '')).slice(0, 12)}</Text>
+                                      </HStack>
+                                      <HStack w={'100%'} justifyContent={'space-between'}>
+                                        <Text w="100%" textAlign={'start'}>شناسه یکتا:</Text>
+                                        <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_unique_id?.toString()?.slice(0, 15)}</Text>
+                                      </HStack>
+                                      <HStack w={'100%'} justifyContent={'space-between'}>
+                                        <Text w={'100%'} textAlign={'start'}>مشابه به:</Text>
+                                        <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
+                                      </HStack>
+                                    </VStack>
 
-                                    <Wrap>
-                                      {
-                                        item?._source?.rokn_abadi_classifier?.belly?.label ? <VStack alignItems={'start'}>
-                                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                                          <Badge
-                                            colorScheme="blue"
-                                            px={3}
-                                            py={1}
-                                            borderRadius="full"
-                                            fontSize="sm"
-                                            shadow={'sm'}
-                                            variant="subtle"
-                                            _hover={{
-                                              transform: "scale(1.05)",
-                                              transition: "0.2s",
+                                    {item?._source?.gender2_class != 'مرد' && <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
+                                      <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>classifier nudity</Text>
+                                      <Box as={VStack} w={'100%'} alignItems={'start'}>
+                                        <Text fontWeight={'bold'}>بالا تنه:</Text>
+                                        {<Badge
+                                          colorScheme="blue"
+                                          px={3}
+                                          py={1}
+                                          borderRadius="full"
+                                          fontSize="sm"
+                                          shadow={'sm'}
+                                          variant="subtle"
+                                          _hover={{
+                                            transform: "scale(1.05)",
+                                            transition: "0.2s",
+                                          }}
+                                        >
+                                          {item?._source?.nudity?.upper_body?.label ? transNudity?.[item?._source?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                                          {item?._source?.nudity?.upper_body?.prob?.toFixed(2)}
+                                        </Badge>}
+                                      </Box>
+                                      <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
+                                        <Text fontWeight={'bold'}>میان تنه:</Text>
+                                        <Badge
+                                          colorScheme="blue"
+                                          px={3}
+                                          py={1}
+                                          borderRadius="full"
+                                          fontSize="sm"
+                                          shadow={'sm'}
+                                          variant="subtle"
+                                          _hover={{
+                                            transform: "scale(1.05)",
+                                            transition: "0.2s",
+                                          }}
+                                        >
+                                          {item?._source?.nudity?.lower_body?.label ? transNudity?.[item?._source?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                                          {item?._source?.nudity?.lower_body?.prob?.toFixed(2)}
+                                        </Badge>
+                                      </Box>
+                                      <Box as={VStack} w={'100%'} alignItems={'start'}>
+                                        <Text fontWeight={'bold'}>پایین تنه:</Text>
+                                        <Badge
+                                          colorScheme="blue"
+                                          px={3}
+                                          py={1}
+                                          borderRadius="full"
+                                          fontSize="sm"
+                                          shadow={'sm'}
+                                          variant="subtle"
+                                          _hover={{
+                                            transform: "scale(1.05)",
+                                            transition: "0.2s",
+                                          }}
+                                        >
+                                          {item?._source?.nudity?.lower_leg?.label ? transNudity?.[item?._source?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                                          {item?._source?.nudity?.lower_leg?.prob?.toFixed(2)}
+                                        </Badge>
+                                      </Box>
+                                    </Box>}
+                                    {/* {true && (
+                                      (() => {
+                                        let polygonLabels = [];
+
+                                        try {
+                                          const parsed = JSON.parse(item?._source?.polygon?.result);
+                                          polygonLabels =
+                                            parsed?.[0]?.result?.map(r => r?.value?.polygonlabels?.[0]) || [];
+                                        } catch (err) {
+                                          console.error("Invalid polygon JSON:", err);
+                                        }
+
+                                        return (
+                                          <VStack
+                                            align="start"
+                                            borderRadius="xl"
+                                            w="100%"
+                                            spacing={2}
+                                            background="white"
+                                            sx={{
+                                              backdropFilter: 'blur(28px)',
+                                              WebkitBackdropFilter: 'blur(8px)',
                                             }}
-                                          >{item?._source?.rokn_abadi_classifier?.belly?.label}: {item?._source?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2)}</Badge>
-                                        </VStack> : <Text fontSize="sm" color="gray.500">
-                                          برچسبی موجود نیست
-                                        </Text>
-                                      }
+                                            border="1px"
+                                            borderColor="gray.400"
+                                            padding="10px"
+                                            boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)"
+                                          >
+                                            <Text
+                                              fontWeight="semibold"
+                                              fontSize="md"
+                                              color="black"
+                                              w="100%"
+                                              borderBottom="1px solid"
+                                              borderColor={borderColor}
+                                            >
+                                              برچسب Polygon
+                                            </Text>
 
-                                    </Wrap>
-                                  </VStack>}
+                                            <Wrap>
+                                              {polygonLabels.length > 0 ? (
+                                                Array.from(new Set(polygonLabels))
+                                                  .filter(label => !(item?._source?.gender2_class === 'زن' && label === 'صورت مرد'))
+                                                  .map((label, idx) => (
+                                                    <Badge
+                                                      key={idx}
+                                                      colorScheme="blue"
+                                                      px={3}
+                                                      py={1}
+                                                      borderRadius="full"
+                                                      fontSize="sm"
+                                                      shadow="sm"
+                                                      variant="subtle"
+                                                      _hover={{
+                                                        transform: 'scale(1.05)',
+                                                        transition: '0.2s',
+                                                      }}
+                                                    >
+                                                      {label}
+                                                    </Badge>
+                                                  ))
+                                              ) : (
+                                                <Text fontSize="sm" color="gray.500">
+                                                  برچسبی موجود نیست
+                                                </Text>
+                                              )}
+                                            </Wrap>
+                                          </VStack>
+                                        );
+                                      })()
+                                    )} */}
 
-                                </CardBody>
-                                <Divider />
-                                <CardFooter py={0}>
-                                  <HStack w={'100%'} alignItems={'end'} justify="end" py={2} px={1}>
-                                    <Text fontSize="xs" fontWeight={'bold'}>
-                                      {convertToPersianNumber(moment(item?._source?.created_at).format('jYYYY/jM/jD-HH:mm:ss'))}
-                                    </Text>
-                                  </HStack>
-                                </CardFooter>
-                              </Card>
-                            </MotionGridItem>
+                                    {item?._source?.gender2_class != 'مرد' && <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
+                                      sx={{
+                                        backdropFilter: 'blur(28px)',
+                                        WebkitBackdropFilter: 'blur(8px)',
+                                      }}
+                                      border={'1px'}
+                                      borderColor={'gray.400'} padding={'10px'}
+                                      boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
+                                      <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
+                                        برچسب classifier
+                                      </Text>
 
-                          ))
+                                      <Wrap>
+                                        {bellyLabel &&
+                                          <VStack alignItems={'start'}>
+                                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                            <Badge
+                                              colorScheme="blue"
+                                              px={3}
+                                              py={1}
+                                              borderRadius="full"
+                                              fontSize="sm"
+                                              shadow={'sm'}
+                                              variant="subtle"
+                                              _hover={{
+                                                transform: "scale(1.05)",
+                                                transition: "0.2s",
+                                              }}
+                                            >{bellyLabel}: {bellyLabelPercent}</Badge>
+                                          </VStack>
+                                        }
+                                        {handLabel &&
+                                          <VStack alignItems={'start'}>
+                                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                            <Badge
+                                              colorScheme="blue"
+                                              px={3}
+                                              py={1}
+                                              borderRadius="full"
+                                              fontSize="sm"
+                                              shadow={'sm'}
+                                              variant="subtle"
+                                              _hover={{
+                                                transform: "scale(1.05)",
+                                                transition: "0.2s",
+                                              }}
+                                            >{handLabel}: {handLabelPercent}</Badge>
+                                          </VStack>
+                                        }
+                                      </Wrap>
+                                    </VStack>}
+
+                                  </CardBody>
+                                  <Divider />
+                                  <CardFooter py={0}>
+                                    <HStack w={'100%'} alignItems={'end'} justify="end" py={2} px={1}>
+                                      <Text fontSize="xs" fontWeight={'bold'}>
+                                        {convertToPersianNumber(moment(item?._source?.created_at).format('jYYYY/jM/jD-HH:mm:ss'))}
+                                      </Text>
+                                    </HStack>
+                                  </CardFooter>
+                                </Card>
+                              </MotionGridItem>
+                          )})
                         }
                       </AnimatePresence>
 
