@@ -441,7 +441,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                      {item?.nudity_status ? item?.nudity_status == "pending" ? 'درصف پردازش' : transNudity?.[item?.nudity?.upper_body?.label] + ':    ' : 'برچسبی موجود نیست'}
                       {item?.nudity?.upper_body?.prob?.toFixed(2)}
                     </Badge>}
                   </Box>
@@ -460,7 +460,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                      {item?.nudity_status ? item?.nudity_status == "pending" ? 'درصف پردازش' : transNudity?.[item?.nudity?.lower_body?.label] + ':    ' : 'برچسبی موجود نیست'}
                       {item?.nudity?.lower_body?.prob?.toFixed(2)}
                     </Badge>
                   </Box>
@@ -479,7 +479,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         transition: "0.2s",
                       }}
                     >
-                      {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                      {item?.nudity_status ? item?.nudity_status == "pending" ? 'درصف پردازش' : transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' : 'برچسبی موجود نیست'}
                       {item?.nudity?.lower_leg?.prob?.toFixed(2)}
                     </Badge>
                   </Box>
