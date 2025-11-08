@@ -53,7 +53,7 @@ const classifierList = [
   'fajr_tak_zan_shekam'
 ]
 
-const transNudity = { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+const transNudity = { nude: 'عریان', covered: 'پوشیده', hide: 'نامعلوم' }
 
 const truncate = (num, decimals) => Math.trunc(num * 10 ** decimals) / 10 ** decimals;
 

@@ -42,7 +42,7 @@ const classifierList = [
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
 
-const transNudity = { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+const transNudity = { nude: 'عریان', covered: 'پوشیده', hide: 'نامعلوم' }
 
 const truncate = (num, decimals) => Math.trunc(num * 10 ** decimals) / 10 ** decimals;
 
@@ -78,6 +78,17 @@ const patchRequest = (url, { arg: { edited_gender, edited_hijab, id, ...data } }
   })
 }
 
+const patchRequest2 = async (url, { arg }) => {
+  const api = getApi();
+
+  const res = await api.patch(url, arg, {
+    headers: {
+      Authorization: 'Bearer ' + localStorage.getItem('tokencameratracker')
+    }
+  })
+  return res;
+}
+
 const flash = keyframes`
   0% { opacity: 1; }
   50% { opacity: 0.1; }
@@ -99,6 +110,19 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
         description: "برچسب با موفقیت ثبت شد  .",
         status: 'success',
         duration: 9000,
+        isClosable: true,
+      })
+      mutate()
+    }
+  })
+
+  const { trigger: triggerLabelReview } = useSWRMutation(`/v2/analyze/label_review`, patchRequest2, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "برچسب با موفقیت ویرایش شد",
+        status: 'success',
+        duration: 5000,
         isClosable: true,
       })
       mutate()
@@ -155,6 +179,10 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
   const handLabel = item?.rokn_abadi_classifier?.hand?.label;
   const handLabelPercent = `${truncate(item?.rokn_abadi_classifier?.hand?.prob, 2)}`;
+
+  const handleUpdateLabel = async ({ elastic_id, model_name, new_label }) => {
+    await triggerLabelReview({ elastic_id, model_name, new_label })
+  }
 
   return (
     <Card height={'fit-content'} border={'1px'} borderColor={'gray.400'} borderRadius={'30px'} bgColor={'gray.50'}>
@@ -457,7 +485,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
                         {item?.nudity?.upper_body?.prob?.toFixed(2)}
                       </Badge>}
-                      <LabelRadioGroup groupData={nudityLabelGroup} value={item?.nudity?.upper_body?.label} onchange={() => {}} />
+                      <LabelRadioGroup 
+                        groupData={nudityLabelGroup} 
+                        value={item?.nudity?.upper_body?.label} 
+                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.upper_body", new_label: labelValue })} 
+                      />
                     </HStack>
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
@@ -479,7 +511,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
                         {item?.nudity?.lower_body?.prob?.toFixed(2)}
                       </Badge>
-                      <LabelRadioGroup groupData={nudityLabelGroup} value={item?.nudity?.lower_body?.label} onchange={() => {}} />
+                      <LabelRadioGroup 
+                        groupData={nudityLabelGroup} 
+                        value={item?.nudity?.lower_body?.label} 
+                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_body", new_label: labelValue })}
+                      />
                     </HStack>
                   </Box>
                   <Box as={VStack} w={'100%'} alignItems={'start'}>
@@ -501,7 +537,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
                         {item?.nudity?.lower_leg?.prob?.toFixed(2)}
                       </Badge>
-                      <LabelRadioGroup groupData={nudityLabelGroup} value={item?.nudity?.lower_leg?.label} onchange={() => {}} />
+                      <LabelRadioGroup 
+                        groupData={nudityLabelGroup} 
+                        value={item?.nudity?.lower_leg?.label} 
+                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_leg", new_label: labelValue })} 
+                      />
                     </HStack>
                   </Box>
                 </Box>
