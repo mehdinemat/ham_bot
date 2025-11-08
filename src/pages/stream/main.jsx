@@ -99,14 +99,14 @@ const Main = () => {
 
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(`/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || 'false'}${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`}${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`}${filters?.nudities && `&nudities=${filters?.nudities?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`}`, null, { refreshInterval: !flag ? 1000 : false })
 
-  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
+  const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?is_streaming=1&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, {
     onSuccess: (data) => {
       if (!filters?.camera_selected) {
         setFilters({ camera_selected: data?.data?.[0]?.id })
       }
     }, refreshInterval: 2000, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=400`, null, { refreshInterval: false, revalidateOnFocus: false })
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=1&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=400`, null, { refreshInterval: false, revalidateOnFocus: false })
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -208,7 +208,7 @@ const Main = () => {
 
   return (
     <MainLayout>
-      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} size='xl' sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} multiSubNav streamFilters={filters} setStreamFilters={setFilters} fScore={true} proccess={true} />} />
+      <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'فیلترها'} size='xl' sidebar={<SubLayout dataGroup={dataGroup} mounted={mounted} setMounted={setMounted} setKind={setKind} kind={kind} setStreaming={setStreaming} isStreaming={isStreaming} multiSubNav streamFilters={filters} setStreamFilters={setFilters} fScore={true} proccess={true} proccessFilter={false} />} />
 
       <HStack backgroundColor={'#f1f5f9'} height={'100vh'}>
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingTop={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} height={'100vh'}>

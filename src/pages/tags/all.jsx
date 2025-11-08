@@ -29,11 +29,12 @@ const All = () => {
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
     findface: withDefault(BooleanParam, true),
-    kind : withDefault(StringParam , 'video-offline'),
+    kind: withDefault(StringParam, 'video-offline'),
     polygon: withDefault(ArrayParam, []),
     gender: withDefault(ArrayParam, []),
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
+    video_id: withDefault(StringParam, '')
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -52,6 +53,7 @@ const All = () => {
       has_identity: filters?.has_identity,
       kind: filters?.kind,
       polygon: filters?.polygon?.toString(),
+      video_id: filters?.video_id,
       // gender: filters?.gender?.toString(),
       // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
