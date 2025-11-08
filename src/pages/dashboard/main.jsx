@@ -303,13 +303,13 @@ const Main = () => {
             </Text>
             <HStack justifyContent={'end'}>
               <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                <IconButton  icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={e => {
+                <IconButton icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelative()
                 }} />
               </Tooltip>
               <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                <IconButton  icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={e => {
+                <IconButton icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={e => {
                   setFilters({ histogram_number: number })
                   onOpenRelativePercent()
                 }
@@ -561,7 +561,7 @@ const Main = () => {
                       <Icon as={PiPresentationChartLight} fontSize={'35px'} />
                     </HStack>
 
-                    <Grid w={"100%"} gap={6} templateColumns={{ base: "repeat(1, 1fr)", "2xl": "repeat(2, 1fr)"}}>
+                    <Grid w={"100%"} gap={6} templateColumns={{ base: "repeat(1, 1fr)", "2xl": "repeat(2, 1fr)" }}>
                       {groupedBody.map((group, index) => {
                         const total = groupTotals?.[index];
 
