@@ -79,6 +79,7 @@ const Main = () => {
     menu: withDefault(BooleanParam, true),
     camera_selected: withDefault(StringParam, '1'),
     page: withDefault(NumberParam, 1),
+    page_stream: withDefault(NumberParam, 1),
     search: withDefault(StringParam, ''),
     number_camera: withDefault(NumberParam, 1),
     unique: withDefault(StringParam, 'true'),
@@ -105,7 +106,7 @@ const Main = () => {
       }
     }, refreshInterval: 2000, revalidateIfStale: false, revalidateOnFocus: false
   },)
-  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=100`, null, { refreshInterval: false, revalidateOnFocus: false })
+  const { data: dataCameraStream2, isLoading: isLoading2, mutate: mutate2 } = useSWR(`/v2/stream/?is_streaming=${filters?.is_streaming}&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id}&search_param=${filters?.search || ''}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=400`, null, { refreshInterval: false, revalidateOnFocus: false })
 
   const { data: dataCamera, mutate: mutateStream } = useSWR(`/v2/stream/${localStorage.getItem("live_stream")}`)
 
@@ -137,6 +138,9 @@ const Main = () => {
 
   const handlePageChange = (e) => {
     setFilters({ page: e })
+  }
+  const handlePageChange2 = (e) => {
+    setFilters({ page_stream: e })
   }
 
   useEffect(() => {
@@ -497,27 +501,24 @@ const Main = () => {
 
                                     <Wrap>
                                       {
-                                        !classifierList.every(key => !(key in item?._source)) ?
-                                          classifierList?.map((cls) => (
-                                            <VStack alignItems={'start'}>
-                                              {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                                              {item?._source?.[cls] && <Badge
-                                                colorScheme="blue"
-                                                px={3}
-                                                py={1}
-                                                borderRadius="full"
-                                                fontSize="sm"
-                                                shadow={'sm'}
-                                                variant="subtle"
-                                                _hover={{
-                                                  transform: "scale(1.05)",
-                                                  transition: "0.2s",
-                                                }}
-                                              >{item?._source?.[cls]}</Badge>}
-                                            </VStack>
-                                          )) : <Text fontSize="sm" color="gray.500">
-                                            برچسبی موجود نیست
-                                          </Text>
+                                        item?._source?.rokn_abadi_classifier?.belly?.label ? <VStack alignItems={'start'}>
+                                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                          <Badge
+                                            colorScheme="blue"
+                                            px={3}
+                                            py={1}
+                                            borderRadius="full"
+                                            fontSize="sm"
+                                            shadow={'sm'}
+                                            variant="subtle"
+                                            _hover={{
+                                              transform: "scale(1.05)",
+                                              transition: "0.2s",
+                                            }}
+                                          >{item?._source?.rokn_abadi_classifier?.belly?.label}: {item?._source?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2)}</Badge>
+                                        </VStack> : <Text fontSize="sm" color="gray.500">
+                                          برچسبی موجود نیست
+                                        </Text>
                                       }
 
                                     </Wrap>
@@ -722,10 +723,10 @@ const Main = () => {
               </HStack>
               <HStack w={'100%'} alignItems={'start'}>
                 <Text fontWeight={'bold'} color={'gray'}>تعداد دوربین:</Text>
-                <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
+                <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.total}</Text>
               </HStack>
               {/* Camera List */}
-              <VStack align="stretch">
+              {isLoading2 ? <Spinner bgColor={'black'} /> : <VStack align="stretch">
                 {dataCameraStream2?.data?.map((item, index) => (
                   <Box
                     key={item?.id}
@@ -761,11 +762,11 @@ const Main = () => {
                     </HStack>
                   </Box>
                 ))}
-                <Pagination currentPage={2}
-                  totalPages={5}
-                  onPageChange={handlePageChange}
+                <Pagination currentPage={filters?.page_stream}
+                  totalPages={Math?.ceil(dataCameraStream2?.total / 100)}
+                  onPageChange={handlePageChange2}
                   limitPage={6} />
-              </VStack>
+              </VStack>}
             </VStack>
           </DrawerBody>
         </DrawerContent>

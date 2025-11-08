@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, Spinner } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -100,7 +100,7 @@ const Main = () => {
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false, refreshInterval: 2000 })
 
-  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=100`, null, { refreshInterval: false, revalidateOnFocus: false })
+  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}${filters?.status && `&status=${filters?.status}`}${filters?.online && `&online=${filters?.online}`}&limit=400`, null, { refreshInterval: false, revalidateOnFocus: false })
 
   const { data: dataGroup, isLoading: isLoadingGroup, mutate: mutateGroup } = useSWR(`/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1 ? '' : filters?.kind == '1' ? 'mardomi' : 'sabet'}`)
 
@@ -270,7 +270,7 @@ const Main = () => {
 
 
                         </HStack>
-                        <Grid
+                        {isLoading ? <Spinner /> : <Grid
                           templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
                           gap={2}
                           px={2}
@@ -282,7 +282,7 @@ const Main = () => {
                               <CameraCard type={'entezami'} item={item} mutate={mutate} />
                             ))
                           }
-                        </Grid>
+                        </Grid>}
                       </VStack>
                     }
                     <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'5px'}>
@@ -339,7 +339,7 @@ const Main = () => {
                 <Text fontWeight={'bold'} color={'gray'}>{dataCameraStream2?.data?.length}</Text>
               </HStack>
               {/* Camera List */}
-              <VStack align="stretch">
+              {isLoadingStream ? <Spinner /> : <VStack align="stretch">
                 {dataCameraStream2?.data?.map((item, index) => (
                   <Box
                     key={item?.id}
@@ -372,7 +372,7 @@ const Main = () => {
                     </HStack>
                   </Box>
                 ))}
-              </VStack>
+              </VStack>}
             </VStack>
           </DrawerBody>
         </DrawerContent>
