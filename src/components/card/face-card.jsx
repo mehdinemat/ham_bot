@@ -550,33 +550,26 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     fontWeight="bold" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
                     برچسب classifier
                   </Text>
-                  <Wrap w={'100%'} >
+                  <Wrap>
                     {
-                      !classifierList.every(key => !(key in item)) ?
-                        classifierList?.map((cls) => (
-                          <VStack alignItems={'start'}>
-                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                            {item?.[cls] && <Badge
-                              colorScheme="blue"
-                              px={3}
-                              py={1}
-                              borderRadius="full"
-                              fontSize="sm"
-                              shadow={'sm'}
-                              variant="subtle"
-                              _hover={{
-                                transform: "scale(1.05)",
-                                transition: "0.2s",
-                              }}
-                            >{item?.[cls]}</Badge>}
-                          </VStack>
-                        )) :
-                        <VStack w={'100%'} h={'100%'} justifyContent={'center'} alignItems={'center'} mt={'50px'}>
-                          <Icon as={MdOutlineLabelOff} fontSize={'40px'} />
-                          <Text fontSize="sm" color="gray.500">
-                            برچسبی موجود نیست
-                          </Text>
-                        </VStack>
+                      item?.rokn_abadi_classifier?.belly?.label ? <VStack alignItems={'start'}>
+                        {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                        <Badge
+                          colorScheme="blue"
+                          px={3}
+                          py={1}
+                          borderRadius="full"
+                          fontSize="sm"
+                          shadow={'sm'}
+                          variant="subtle"
+                          _hover={{
+                            transform: "scale(1.05)",
+                            transition: "0.2s",
+                          }}
+                        >{item?.rokn_abadi_classifier?.belly?.label}: {item?.rokn_abadi_classifier?.belly?.prob_nude?.toFixed(2)}</Badge>
+                      </VStack> : <Text fontSize="sm" color="gray.500">
+                        برچسبی موجود نیست
+                      </Text>
                     }
 
                   </Wrap>

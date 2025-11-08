@@ -19,7 +19,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
   }
 
   return (
-    <HStack spacing={2} alignItems={'center'} justifyContent={'center'} backgroundColor={'white'} borderRadius={'5px'} p={'5px'} border={'1px'}borderColor={'gray.200'}>
+    <HStack spacing={2} alignItems={'center'} justifyContent={'center'} backgroundColor={'white'} borderRadius={'5px'} p={'5px'} border={'1px'} borderColor={'gray.200'}>
 
       <IconButton
         onClick={() => onPageChange(currentPage - 1)}
@@ -32,7 +32,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange, showPages = true, l
       />
       <Text>صفحه</Text>
 
-      <Input as={DebouncedInput} w={'60px'} value={filters?.page} textAlign={'center'} onChange={e => {
+      <Input as={DebouncedInput} w={'60px'} value={currentPage} textAlign={'center'} onChange={e => {
         setPage(e)
         setFilters({ page: e })
       }
