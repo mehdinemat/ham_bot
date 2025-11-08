@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import MainLayout from '../../components/ui/main-layout';
-import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack, Wrap } from '@chakra-ui/react';
+import { Badge, Box, Button, Card, CardBody, CardFooter, CardHeader, Checkbox, Divider, Drawer, DrawerBody, DrawerCloseButton, DrawerContent, DrawerHeader, DrawerOverlay, Grid, GridItem, HStack, Icon, IconButton, Image, Input, InputGroup, InputRightElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalHeader, ModalOverlay, Spinner, Stack, Tab, TabList, TabPanel, TabPanels, Tabs, Text, Tooltip, UnorderedList, useBoolean, useColorModeValue, useDisclosure, VStack, Wrap } from '@chakra-ui/react';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import LoadingDots from '../../components/utils/LoadingDots'
 import Zoom from 'react-medium-image-zoom'
@@ -350,7 +350,8 @@ const Main = () => {
                                       <Text fontWeight="bold" w={'100%'} textAlign={'start'} color={item?._source?.temp_similar_to === item?._source?.temp_unique_id ? 'blue.600' : undefined}>{item?._source?.temp_unique_id && item?._source?.temp_similar_to?.toString()?.slice(0, 15)}</Text>
                                     </HStack>
                                   </VStack>
-                                  <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
+
+                                  {item?._source?.gender2_class != 'مرد' && <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
                                     <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>برچسب سه گانه</Text>
                                     <Box as={VStack} w={'100%'} alignItems={'start'}>
                                       <Text fontWeight={'bold'}>بالا تنه:</Text>
@@ -406,7 +407,7 @@ const Main = () => {
                                         {transNudity?.[item?._source?.nudity?.lower_leg?.label] || 'برچسبی موجود نیست'}
                                       </Badge>
                                     </Box>
-                                  </Box>
+                                  </Box>}
                                   {/* {true && (
                                     (() => {
                                       let polygonLabels = [];
@@ -479,7 +480,7 @@ const Main = () => {
                                     })()
                                   )} */}
 
-                                  <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
+                                  {item?._source?.gender2_class != 'مرد' && <VStack mt={'10px'} align="start" borderRadius="20px" w="100%" spacing={2} background="white"
                                     sx={{
                                       backdropFilter: 'blur(28px)',
                                       WebkitBackdropFilter: 'blur(8px)',
@@ -517,7 +518,7 @@ const Main = () => {
                                       }
 
                                     </Wrap>
-                                  </VStack>
+                                  </VStack>}
 
                                 </CardBody>
                                 <Divider />
@@ -598,7 +599,7 @@ const Main = () => {
                   </Box>
                 </Resizable>
                 {/* Camera Cards Grid */}
-                <Grid
+                {isLoading ? <Spinner /> : <Grid
                   templateColumns={['1fr', 'repeat(2, 1fr)', 'repeat(3, 1fr)']}
                   gap={2}
                   px={2}
@@ -675,7 +676,7 @@ const Main = () => {
                       </VStack>
                     </VStack>
                   ))}
-                </Grid>
+                </Grid>}
 
                 {/* Pagination */}
                 <HStack w="100%" justify="center" mt={4}>

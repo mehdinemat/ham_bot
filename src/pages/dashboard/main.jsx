@@ -1,7 +1,7 @@
 import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter, Spinner, Center, Image } from '@chakra-ui/react'
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useMemo } from 'react'
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
 import DrawerSetting from '../../components/DrawerSetting';
@@ -29,15 +29,17 @@ import { PiPresentationChartLight } from "react-icons/pi";
 import { MdOutlineHistoryToggleOff } from "react-icons/md";
 import CountUp from 'react-countup';
 
-import Shoulder1Icon from "/shoulder-1.svg"
-import Shoulder2Icon from "/shoulder-2.svg"
-import Shoulder3Icon from "/shoulder-3.svg"
-import Belly1Icon from "/belly-1.svg"
-import Belly2Icon from "/belly-2.svg"
-import Belly3Icon from "/belly-3.svg"
-import Leg1Icon from "/leg-1.svg"
-import Leg2Icon from "/leg-2.svg"
-import Leg3Icon from "/leg-3.svg"
+import {
+  Shoulder1,
+  Shoulder2,
+  Shoulder3,
+  Belly1,
+  Belly2,
+  Belly3,
+  Leg1,
+  Leg2,
+  Leg3,
+} from '../../assets/icons/local-icons';
 
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
@@ -47,17 +49,17 @@ const config = {
   noHijab: { icon: FaUserTimes, color: 'red.500' },
   partial: { icon: FaUserAltSlash, color: 'orange.400' },
 
-  upperBodyNudity: { icon: Shoulder1Icon, color: 'purple.500' },
-  upperBodyCoverage: { icon: Shoulder2Icon, color: 'teal.500' },
-  upperBodyHidden: { icon: Shoulder3Icon, color: 'blue.500' },
+  upperBodyNudity: { icon: Shoulder1, color: 'purple.500' },
+  upperBodyCoverage: { icon: Shoulder2, color: 'teal.500' },
+  upperBodyHidden: { icon: Shoulder3, color: 'blue.500' },
 
-  midBodyNudity: { icon: Belly1Icon, color: 'yellow.500' },
-  midBodyCoverage: { icon: Belly2Icon, color: 'cyan.500' },
-  midBodyHidden: { icon: Belly3Icon, color: 'pink.500' },
+  midBodyNudity: { icon: Belly1, color: 'yellow.500' },
+  midBodyCoverage: { icon: Belly2, color: 'cyan.500' },
+  midBodyHidden: { icon: Belly3, color: 'pink.500' },
 
-  lowerBodyNudity: { icon: Leg1Icon, color: 'gray.500' },
-  lowerBodyCoverage: { icon: Leg2Icon, color: 'green.500' },
-  lowerBodyHidden: { icon: Leg3Icon, color: 'red.500' },
+  lowerBodyNudity: { icon: Leg1, color: 'gray.500' },
+  lowerBodyCoverage: { icon: Leg2, color: 'green.500' },
+  lowerBodyHidden: { icon: Leg3, color: 'red.500' },
 };
 
 const bodyList = [
@@ -214,6 +216,19 @@ const Main = () => {
   const partialHijab = hijabData['حجاب ناقص'] || 0;
 
   const percent = (num, base) => (((num / base) * 100) || 0).toFixed(1);
+
+  let groupedBody = [];
+  for (let i = 0; i < bodyList.length; i += 3) {
+    groupedBody.push(bodyList.slice(i, i + 3));
+  }
+
+  const groupTotals = useMemo(() => {
+    return groupedBody.map(group =>
+      group.reduce((sum, item) => {
+        return sum + bodyStatsData?.[item.label];
+      }, 0)
+    );
+  }, [bodyStatsData, groupedBody]);
 
   function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes, isLoadingChart }) {
     const bg = useColorModeValue('gray.50', 'gray.800');
@@ -541,39 +556,47 @@ const Main = () => {
                   >
                     <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
                       <Text fontSize="15px" fontWeight="bold">
-                        آمار برهنگی
+                        آمار برهنگی (تعداد کل: {groupTotals?.[0]})
                       </Text>
                       <Icon as={PiPresentationChartLight} fontSize={'35px'} />
                     </HStack>
 
-                    {[
-                      { items: bodyList.slice(0, 3), bg: 'gray.50' },
-                      { items: bodyList.slice(3, 6), bg: 'gray.50' },
-                      { items: bodyList.slice(6, 9), bg: 'gray.50' },
-                    ].map((group, index) => (
-                      <Box
-                        key={`body-group-${index}`}
-                        p={4}
-                        borderRadius="20px"
-                        borderWidth="1px"
-                        borderColor="gray.200"
-                        bg={group.bg}
-                        w="100%"
-                      >
-                        <SimpleGrid columns={[1, 2, 3]} spacing={5} w="100%">
-                          {group.items.map((item) => (
-                            <StatCard
-                              key={item.type}
-                              label={item.label}
-                              type={item.type}
-                              value={bodyStatsData?.[item.label]}
-                              isLoadingChart={isLoadingBodyStats}
-                              helpText={`از ${bodyStatsData?.["عریانی بالا تنه و بازو"] + bodyStatsData?.["پوشش بالا تنه و بازو"] + bodyStatsData?.["ناپیدا بالا تنه و بازو"]} (کل بی حجاب و ناقص حجاب)`}
-                            />
-                          ))}
-                        </SimpleGrid>
-                      </Box>
-                    ))}
+                    <Grid w={"100%"} gap={6} templateColumns={{ base: "repeat(1, 1fr)", "2xl": "repeat(2, 1fr)"}}>
+                      {groupedBody.map((group, index) => {
+                        const total = groupTotals?.[index];
+
+                        return (
+                          <Box
+                            key={`body-group-${index}`}
+                            p={4}
+                            borderRadius="20px"
+                            borderWidth="1px"
+                            borderColor="gray.300"
+                            bg="gray.50"
+                            w="100%"
+                          >
+                            <SimpleGrid columns={[1, 2, 3]} spacing={5} w="100%">
+                              {group.map((item) => {
+                                const value = bodyStatsData?.[item.label];
+                                const percentOfGroup = percent(value, total);
+                                const helpText = `٪${percentOfGroup} از کل بی حجاب و ناقص حجاب`
+
+                                return (
+                                  <StatCard
+                                    key={item.type}
+                                    label={item.label}
+                                    type={item.type}
+                                    value={value}
+                                    isLoadingChart={isLoadingBodyStats}
+                                    helpText={helpText}
+                                  />
+                                )
+                              })}
+                            </SimpleGrid>
+                          </Box>
+                        )
+                      })}
+                    </Grid>
                   </Box>
                 </VStack>
               </HStack>
