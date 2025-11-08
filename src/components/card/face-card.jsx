@@ -43,7 +43,7 @@ const classifierList = [
 // ]
 
 const transNudity =
-  { nude: 'عریان', covered: 'پوشیده', hide: 'پنهان' }
+  { nude: 'عریان', covered: 'پوشیده', hide: 'نامعلوم' }
 
 
 const settings = {
