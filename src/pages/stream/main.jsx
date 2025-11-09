@@ -15,7 +15,7 @@ import FilterDrawer from '../../components/FilterDrawer';
 import StreamList from '../../components/ui/strem-list';
 import Headerpages from '../../components/Headerpages';
 import { FaDisplay, FaRotate } from 'react-icons/fa6';
-import Pagination from '../../components/Pagination';
+import Pagination from '../../components/Pagination2';
 import { IoIosArrowForward } from 'react-icons/io';
 import { AiOutlineFilter } from 'react-icons/ai';
 import { MdLocationOn, MdOutlineVideoCameraFront } from 'react-icons/md';
@@ -661,7 +661,7 @@ const Main = () => {
                     currentPage={filters?.page}
                     totalPages={Math.ceil(dataCameraStream?.total / 3)}
                     onPageChange={handlePageChange}
-                    limitPage={6}
+                    totalCount={dataCameraStream?.total}
                   />
                 </HStack>
               </Box>
@@ -735,10 +735,13 @@ const Main = () => {
                     </HStack>
                   </Box>
                 ))}
-                <Pagination currentPage={filters?.page_stream}
+                <Pagination 
+                  currentPage={filters?.page_stream}
                   totalPages={Math?.ceil(dataCameraStream2?.total / 100)}
                   onPageChange={handlePageChange2}
-                  limitPage={6} />
+                  totalCount={dataCameraStream2?.total}
+                  textSize="12px"
+                />
               </VStack>}
             </VStack>
           </DrawerBody>

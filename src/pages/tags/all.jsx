@@ -1,7 +1,7 @@
-import { Grid, GridItem, HStack, SimpleGrid, Skeleton, Tab, TabList, Tabs, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { Grid, GridItem, HStack, SimpleGrid, Skeleton, Stack, Tab, TabList, Tabs, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
-import Pagination from '../../components/Pagination'
+import Pagination from '../../components/Pagination2'
 import SubArchive from '../../components/ui/sub-archive'
 import SubLayout from '../../components/ui/sub-layout'
 import SubFrame from '../../components/ui/sub-frame'
@@ -79,8 +79,19 @@ const All = () => {
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
-        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
-          <VStack w={'100%'} h={'100%'} alignItems={'start'}>
+        <VStack 
+          marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} 
+          transition={'.5s'} 
+          minH={'100vh'} 
+          maxH={'100vh'} 
+          paddingY={'20px'} 
+          px={'20px'} 
+          w={'100%'} 
+          gap={'20px'} 
+          overflow={'hidden'} 
+          align="stretch"
+        >
+          <VStack w={'100%'} alignItems={'start'} flex={1} overflowY={"auto"}>
 
             <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
             <Tabs variant='soft-rounded' colorScheme='blue' onChange={e => setFilters({ tab: e })}>
@@ -120,9 +131,11 @@ const All = () => {
                 }
               </SimpleGrid>}
           </VStack>
-          <Pagination currentPage={filters?.page}
-            totalPages={allFrame?.total_counts / 10}
+          <Pagination
+            currentPage={filters?.page}
+            totalPages={Math.ceil((allFrame?.total_counts) / 10)}
             onPageChange={handlePageChange}
+            totalCount={allFrame?.total_counts}
           />
         </VStack>
       </HStack>
