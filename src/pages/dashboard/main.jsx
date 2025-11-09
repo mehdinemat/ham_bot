@@ -13,54 +13,15 @@ import DateRangeFilter from '../../components/ui/DateRangeFilter'
 import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 import DateObject from "react-date-object";
-import {
-  FaUsers,
-  FaMale,
-  FaFemale,
-  FaUserShield,
-  FaUserTimes,
-  FaUserAltSlash, FaChartLine
-} from 'react-icons/fa';
+import { FaChartLine } from 'react-icons/fa';
 import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
 import Statistics from '../statistics/index'
-import { IoBarChart } from 'react-icons/io5';
 import { PiPresentationChartLight } from "react-icons/pi";
 import { MdOutlineHistoryToggleOff } from "react-icons/md";
 import CountUp from 'react-countup';
-
-import {
-  Shoulder1,
-  Shoulder2,
-  Shoulder3,
-  Belly1,
-  Belly2,
-  Belly3,
-  Leg1,
-  Leg2,
-  Leg3,
-} from '../../assets/icons/local-icons';
-
-const config = {
-  total: { icon: FaUsers, color: 'blue.500' },
-  men: { icon: FaMale, color: 'cyan.500' },
-  women: { icon: FaFemale, color: 'pink.400' },
-  hijab: { icon: FaUserShield, color: 'green.500' },
-  noHijab: { icon: FaUserTimes, color: 'red.500' },
-  partial: { icon: FaUserAltSlash, color: 'orange.400' },
-
-  upperBodyNudity: { icon: Shoulder1, color: 'purple.500' },
-  upperBodyCoverage: { icon: Shoulder2, color: 'teal.500' },
-  upperBodyHidden: { icon: Shoulder3, color: 'blue.500' },
-
-  midBodyNudity: { icon: Belly1, color: 'yellow.500' },
-  midBodyCoverage: { icon: Belly2, color: 'cyan.500' },
-  midBodyHidden: { icon: Belly3, color: 'pink.500' },
-
-  lowerBodyNudity: { icon: Leg1, color: 'gray.500' },
-  lowerBodyCoverage: { icon: Leg2, color: 'green.500' },
-  lowerBodyHidden: { icon: Leg3, color: 'red.500' },
-};
+import StatCard from '../../components/ui/StatCard';
+import NudityStats from '../../components/ui/NudityStats';
 
 const bodyList = [
   { label: "عریانی بالا تنه و بازو", type: "upperBodyNudity" },
@@ -73,6 +34,24 @@ const bodyList = [
   { label: "پوشش پایین تنه و ساق", type: "lowerBodyCoverage" },
   { label: "ناپیدا پایین تنه و ساق", type: "lowerBodyHidden" },
 ]
+
+const roknAbadiBodyList = [
+  { label: "عریانی گردن و سینه", type: "chestNudity" },
+  { label: "نیمه عریانی گردن و سینه", type: "chestPartial" },
+  { label: "پوشیدگی گردن و سینه", type: "chestCoverage" },
+
+  { label: "عریانی دست", type: "handNudity" },
+  { label: "نیمه عریانی دست", type: "handPartial" },
+  { label: "پوشیدگی دست", type: "handCoverage" },
+
+  { label: "عریانی پا", type: "legNudity" },
+  { label: "نیمه عریانی پا", type: "legPartial" },
+  { label: "پوشیدگی پا", type: "legCoverage" },
+
+  { label: "عریانی شکم", type: "bellyNudity" },
+  { label: "نیمه عریانی شکم", type: "bellyPartial" },
+  { label: "پوشیدگی شکم", type: "bellyCoverage" },
+];
 
 const Main = () => {
 
@@ -144,7 +123,15 @@ const Main = () => {
   );
 
   const { data: bodyStatsData, isLoading: isLoadingBodyStats } = useSWR(
-    `/v2/stream/new_classifier_dashboard`,
+    `/v2/stream/new_classifier_dashboard?classifier_type=nudity&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    {
+      refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
+      revalidateOnFocus: false, // Optional: disable revalidation on focus
+    }
+  );
+
+  const { data: roknAbadiStatsData, isLoading: isLoadingRoknData } = useSWR(
+    `/v2/stream/new_classifier_dashboard?classifier_type=rokn_abadi&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -217,77 +204,18 @@ const Main = () => {
 
   const percent = (num, base) => (((num / base) * 100) || 0).toFixed(1);
 
-  let groupedBody = [];
-  for (let i = 0; i < bodyList.length; i += 3) {
-    groupedBody.push(bodyList.slice(i, i + 3));
+  let roknAbadigroupedBody = [];
+  for (let i = 0; i < roknAbadiBodyList.length; i += 3) {
+    roknAbadigroupedBody.push(roknAbadiBodyList.slice(i, i + 3));
   }
 
-  const groupTotals = useMemo(() => {
-    return groupedBody.map(group =>
+  const roknAbadigroupTotals = useMemo(() => {
+    return roknAbadigroupedBody.map(group =>
       group.reduce((sum, item) => {
-        return sum + bodyStatsData?.[item.label];
+        return sum + roknAbadiStatsData?.[item.label];
       }, 0)
     );
-  }, [bodyStatsData, groupedBody]);
-
-  function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes, isLoadingChart }) {
-    const bg = useColorModeValue('gray.50', 'gray.800');
-    const { icon, color } = config[type] || config.total;
-
-    const isString = typeof icon === "string";
-
-    return (
-      <Box
-        p={5}
-        borderRadius="30px"
-        border={'1px'}
-        borderColor={`${color.replace('.500', '.200')?.replace('.400', '.200')}`}
-        bg={`${color.replace('.500', '.50')?.replace('.400', '.50')}`}
-        textAlign="center"
-        alignItems={'center'}
-        minH="160px"
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        backdropFilter="blur(132px)"
-        shadow={'md'}
-        _hover={{
-          shadow: 'xl',
-          transform: 'scale(1.03)',
-          transition: 'all 0.2s ease-in-out'
-        }}
-      >
-
-        {isString ? (
-          <Image src={icon} alt={label} w={10} h={10} mb={2} />
-        ) : (
-          <Icon as={icon} w={6} h={6} mb={2} color={color} />
-        )}
-
-        <Stat>
-          <StatLabel fontWeight="bold" fontSize="lg" color={color}>
-            {label}
-          </StatLabel>
-
-          {up_stream_per_minutes != undefined ? <StatNumber fontSize="4xl" color="gray.900">
-            {up_stream_per_minutes != 0 ? (value / up_stream_per_minutes).toFixed(2) : 0}
-          </StatNumber> :
-            <StatNumber fontSize="4xl" color="gray.900">
-              {isLoadingChart ? <Spinner /> : value?.toLocaleString()}
-            </StatNumber>
-
-          }
-
-          {helpText && (
-            <StatHelpText fontSize="sm" color="gray.500" fontWeight={'bold'} mt={1}>
-              {helpText}
-            </StatHelpText>
-
-          )}
-        </Stat>
-      </Box>
-    );
-  }
+  }, [roknAbadiStatsData, roknAbadigroupedBody]);
 
   const GrowthCard = ({ title, before, last, percent, onOpenRelativePercent, onOpenRelative, number, filters, setFilters }) => {
     const isPositive = parseFloat(percent) > 0;
@@ -541,63 +469,9 @@ const Main = () => {
                       )}
                     </Card>}
                   </Box>
-
-                  <Box
-                    w="100%"
-                    as={VStack}
-                    align="start"
-                    spacing={8}
-                    p={6}
-                    borderRadius={'30px'}
-                    borderWidth="1px"
-                    borderColor="gray.200"
-                    bg="white"
-                    mb={6}
-                  >
-                    <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
-                      <Text fontSize="15px" fontWeight="bold">
-                        آمار برهنگی (تعداد کل: {groupTotals?.[0]})
-                      </Text>
-                      <Icon as={PiPresentationChartLight} fontSize={'35px'} />
-                    </HStack>
-
-                    <Grid w={"100%"} gap={6} templateColumns={{ base: "repeat(1, 1fr)", "2xl": "repeat(2, 1fr)" }}>
-                      {groupedBody.map((group, index) => {
-                        const total = groupTotals?.[index];
-
-                        return (
-                          <Box
-                            key={`body-group-${index}`}
-                            p={4}
-                            borderRadius="20px"
-                            borderWidth="1px"
-                            borderColor="gray.300"
-                            bg="gray.50"
-                            w="100%"
-                          >
-                            <SimpleGrid columns={[1, 2, 3]} spacing={5} w="100%">
-                              {group.map((item) => {
-                                const value = bodyStatsData?.[item.label];
-                                const percentOfGroup = percent(value, total);
-                                const helpText = `٪${percentOfGroup} از کل بی حجاب و ناقص حجاب`
-
-                                return (
-                                  <StatCard
-                                    key={item.type}
-                                    label={item.label}
-                                    type={item.type}
-                                    value={value}
-                                    isLoadingChart={isLoadingBodyStats}
-                                    helpText={helpText}
-                                  />
-                                )
-                              })}
-                            </SimpleGrid>
-                          </Box>
-                        )
-                      })}
-                    </Grid>
-                  </Box>
+                  
+                  <NudityStats bodyList={bodyList} statsData={bodyStatsData} isLoading={isLoadingBodyStats} title={"آمار برهنگی"} isNudity />
+                  <NudityStats bodyList={roknAbadiBodyList} statsData={roknAbadiStatsData} isLoading={isLoadingRoknData} title={"آمار برهنگی (رکن آبادی)"} />
                 </VStack>
               </HStack>
             </Grid>

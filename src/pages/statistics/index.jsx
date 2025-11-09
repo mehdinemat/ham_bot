@@ -42,6 +42,8 @@ import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
 import { CiBoxList } from 'react-icons/ci';
 import { PiPresentationChartLight } from 'react-icons/pi';
+import NudityStats from '../../components/ui/NudityStats';
+
 const config = {
   total: { icon: FaUsers, color: 'blue.500' },
   men: { icon: FaMale, color: 'cyan.500' },
@@ -50,6 +52,36 @@ const config = {
   noHijab: { icon: FaUserTimes, color: 'red.500' },
   partial: { icon: FaUserAltSlash, color: 'orange.400' },
 };
+
+const bodyList = [
+  { label: "عریانی بالا تنه و بازو", type: "upperBodyNudity" },
+  { label: "پوشش بالا تنه و بازو", type: "upperBodyCoverage" },
+  { label: "ناپیدا بالا تنه و بازو", type: "upperBodyHidden" },
+  { label: "عریانی میان تنه و ساق", type: "midBodyNudity" },
+  { label: "پوشش میان تنه و ساق", type: "midBodyCoverage" },
+  { label: "ناپیدا میان تنه و ساق", type: "midBodyHidden" },
+  { label: "عریانی پایین تنه و ساق", type: "lowerBodyNudity" },
+  { label: "پوشش پایین تنه و ساق", type: "lowerBodyCoverage" },
+  { label: "ناپیدا پایین تنه و ساق", type: "lowerBodyHidden" },
+]
+
+const roknAbadiBodyList = [
+  { label: "عریانی گردن و سینه", type: "chestNudity" },
+  { label: "نیمه عریانی گردن و سینه", type: "chestPartial" },
+  { label: "پوشیدگی گردن و سینه", type: "chestCoverage" },
+
+  { label: "عریانی دست", type: "handNudity" },
+  { label: "نیمه عریانی دست", type: "handPartial" },
+  { label: "پوشیدگی دست", type: "handCoverage" },
+
+  { label: "عریانی پا", type: "legNudity" },
+  { label: "نیمه عریانی پا", type: "legPartial" },
+  { label: "پوشیدگی پا", type: "legCoverage" },
+
+  { label: "عریانی شکم", type: "bellyNudity" },
+  { label: "نیمه عریانی شکم", type: "bellyPartial" },
+  { label: "پوشیدگی شکم", type: "bellyCoverage" },
+];
 
 const Index = () => {
 
@@ -126,6 +158,22 @@ const Index = () => {
 
   const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
     `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}&stream_id=${filters?.selected_camera}&duration=${filters?.duration}`,
+    {
+      refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
+      revalidateOnFocus: false, // Optional: disable revalidation on focus
+    }
+  );
+
+  const { data: bodyStatsData, isLoading: isLoadingBodyStats } = useSWR(
+    `/v2/stream/new_classifier_dashboard?classifier_type=nudity&start_at=${dateRange?.from}&end_at=${dateRange?.to}&stream_id=${filters?.selected_camera}`,
+    {
+      refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
+      revalidateOnFocus: false, // Optional: disable revalidation on focus
+    }
+  );
+
+  const { data: roknAbadiStatsData, isLoading: isLoadingRoknData } = useSWR(
+    `/v2/stream/new_classifier_dashboard?classifier_type=rokn_abadi&start_at=${dateRange?.from}&end_at=${dateRange?.to}&stream_id=${filters?.selected_camera}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -549,6 +597,9 @@ const Index = () => {
                 )}
               </Card>}
             </Box>
+
+            <NudityStats bodyList={bodyList} statsData={bodyStatsData} isLoading={isLoadingBodyStats} title={"آمار برهنگی"} isNudity />
+            <NudityStats bodyList={roknAbadiBodyList} statsData={roknAbadiStatsData} isLoading={isLoadingRoknData} title={"آمار برهنگی (رکن آبادی)"} />
 
             {/* <Card w={'100%'} height={'700px'} bg={'gray.50'}>
               {dataDateHistogram && (
