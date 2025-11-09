@@ -1,17 +1,14 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Stat, StatLabel, StatNumber, StatHelpText, useColorModeValue, Icon, Badge, ModalHeader, ModalCloseButton, ModalFooter, Spinner, Center, Image } from '@chakra-ui/react'
+import { Box, Text, SimpleGrid, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Tooltip, useColorModeValue, Icon, Badge, ModalCloseButton, Spinner, Center } from '@chakra-ui/react'
 import SubLayout from '../../components/ui/sub-layout';
 import { ArrayParam, BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
-import React, { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import useSWR from 'swr';
 import MainLayout from '../../components/ui/main-layout';
-import DrawerSetting from '../../components/DrawerSetting';
 import Player1 from '../../components/players';
-import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
 import { getConfig } from '../../config';
 import DateRangeFilter from '../../components/ui/DateRangeFilter'
 import persian from "react-date-object/calendars/persian";
-import persian_fa from "react-date-object/locales/persian_fa";
 import DateObject from "react-date-object";
 import { FaChartLine } from 'react-icons/fa';
 import StackedBarChart from '../../components/chart/StackedBarChart'
@@ -19,7 +16,6 @@ import LineChart from '../../components/chart/LineChart'
 import Statistics from '../statistics/index'
 import { PiPresentationChartLight } from "react-icons/pi";
 import { MdOutlineHistoryToggleOff } from "react-icons/md";
-import CountUp from 'react-countup';
 import StatCard from '../../components/ui/StatCard';
 import NudityStats from '../../components/ui/NudityStats';
 
@@ -67,14 +63,13 @@ const Main = () => {
   const [stopRequest, setStopRequest] = useState(false)
 
   const [firstFetching, setFirstFetching] = useState(false)
-  const { isOpen, onClose, onOpen } = useDisclosure()
   const { isOpen: isOpenRelative, onClose: onCloseRelative, onOpen: onOpenRelative } = useDisclosure()
   const { isOpen: isOpenRelative2, onClose: onCloseRelative2, onOpen: onOpenRelative2 } = useDisclosure()
   const { isOpen: isOpenRelativePercent, onClose: onCloseRelativePercent, onOpen: onOpenRelativePercent } = useDisclosure()
   const { isOpen: isOpenRelativePercent2, onClose: onCloseRelativePercent2, onOpen: onOpenRelativePercent2 } = useDisclosure()
 
-  const { isOpen: isOpenFilter, onClose: onCloseFilter, onOpen: onOpenFilter } = useDisclosure()
-  const { isOpen: isOpenModal, onClose: onCloseModal, onOpen: onOpenModal } = useDisclosure()
+  const { isOpen: isOpenFilter, onClose: onCloseFilter } = useDisclosure()
+  const { isOpen: isOpenModal, onClose: onCloseModal } = useDisclosure()
 
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, '') || '',
@@ -114,7 +109,7 @@ const Main = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const { data: dataChart, isLoading: isLoadingChart, error: errorChart } = useSWR(
+  const { data: dataChart, isLoading: isLoadingChart } = useSWR(
     `/v2/stream/stream_chart?start_at=${dateRange?.from}&end_at=${dateRange?.to}&duration=${filters?.duration}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
@@ -149,8 +144,6 @@ const Main = () => {
   const { data: dataHourHistogram, isLoading: isLoadingHourHistogram, mutate: mutateHourHistogram } = useSWR('/v2/stream/stream_dashboard?dashboard_type=hour_histogram_without_hijab')
   const { data: dataDateHistogram, isLoading: isLoadingDateHistogram, mutate: mutateDateHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
   const { data: dataPercentHistogram, isLoading: isLoadingPercentHistogram, mutate: mutatePercentHistogram } = useSWR(`/v2/stream/stream_dashboard?dashboard_type=percent_date_histogram_status_hijab&date_histogram_number=${filters?.histogram_number}&duration=${filters?.duration_rate}`)
-
-  const [cameras, setCameras] = useState({})
 
   useEffect(() => {
     if (!isOpenModal) {
@@ -204,20 +197,7 @@ const Main = () => {
 
   const percent = (num, base) => (((num / base) * 100) || 0).toFixed(1);
 
-  let roknAbadigroupedBody = [];
-  for (let i = 0; i < roknAbadiBodyList.length; i += 3) {
-    roknAbadigroupedBody.push(roknAbadiBodyList.slice(i, i + 3));
-  }
-
-  const roknAbadigroupTotals = useMemo(() => {
-    return roknAbadigroupedBody.map(group =>
-      group.reduce((sum, item) => {
-        return sum + roknAbadiStatsData?.[item.label];
-      }, 0)
-    );
-  }, [roknAbadiStatsData, roknAbadigroupedBody]);
-
-  const GrowthCard = ({ title, before, last, percent, onOpenRelativePercent, onOpenRelative, number, filters, setFilters }) => {
+  const GrowthCard = ({ title, before, last, percent, onOpenRelativePercent, onOpenRelative, number, setFilters }) => {
     const isPositive = parseFloat(percent) > 0;
     const badgeColor = !isPositive ? 'red' : 'green';
     const bg = useColorModeValue('gray.50', 'gray.700');
@@ -231,13 +211,13 @@ const Main = () => {
             </Text>
             <HStack justifyContent={'end'}>
               <Tooltip label='نسبت تعداد بی حجاب به تعداد با حجاب و تعداد حجاب ناقص'>
-                <IconButton icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={e => {
+                <IconButton icon={<FaChartLine />} borderRadius={'12px'} colorScheme='teal' variant={'outline'} onClick={() => {
                   setFilters({ histogram_number: number })
                   onOpenRelative()
                 }} shadow={'md'} />
               </Tooltip>
               <Tooltip label='نسبت درصد بی حجاب به درصد با حجاب و درصد حجاب ناقص'>
-                <IconButton icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={e => {
+                <IconButton icon={<FaChartLine />} colorScheme='teal' variant={'outline'} borderRadius={'12px'} onClick={() => {
                   setFilters({ histogram_number: number })
                   onOpenRelativePercent()
                 }
@@ -336,11 +316,11 @@ const Main = () => {
                       <HStack w={'100%'} justifyContent={'start'} >
                         <Text fontSize={'15px'} fontWeight={'bold'} > نرخ براساس روشن بودن دوربین از </Text>
                         <HStack>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '7200' })} borderRadius={'8px'} shadow={'sm'}>120دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '3600' })} borderRadius={'8px'} shadow={'sm'}>60دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '1800' })} borderRadius={'8px'} shadow={'sm'}>30دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '600' })} borderRadius={'8px'} shadow={'sm'}>10دقیقه</Button>
-                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration: '60' })} borderRadius={'8px'} shadow={'sm'}>1دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration: '7200' })} borderRadius={'8px'} shadow={'sm'}>120دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration: '3600' })} borderRadius={'8px'} shadow={'sm'}>60دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration: '1800' })} borderRadius={'8px'} shadow={'sm'}>30دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '600' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration: '600' })} borderRadius={'8px'} shadow={'sm'}>10دقیقه</Button>
+                          <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration == '60' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration: '60' })} borderRadius={'8px'} shadow={'sm'}>1دقیقه</Button>
                         </HStack>
                       </HStack>
                       <Icon as={PiPresentationChartLight} fontSize={'35px'} />
@@ -415,11 +395,11 @@ const Main = () => {
                             تاریخچه نرخ براساس روشن بودن دوربین از
                           </Text>
                           <HStack>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '7200' })} borderRadius={'8px'} shadow={'sm'}>120دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '3600' })} borderRadius={'8px'} shadow={'sm'}>60دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '1800' })} borderRadius={'8px'} shadow={'sm'}>30دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '600' })} borderRadius={'8px'} shadow={'sm'}>10دقیقه</Button>
-                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={e => setFilters({ duration_rate: '60' })} borderRadius={'8px'} shadow={'sm'}>1دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '7200' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration_rate: '7200' })} borderRadius={'8px'} shadow={'sm'}>120دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '3600' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration_rate: '3600' })} borderRadius={'8px'} shadow={'sm'}>60دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '1800' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration_rate: '1800' })} borderRadius={'8px'} shadow={'sm'}>30دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '600' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration_rate: '600' })} borderRadius={'8px'} shadow={'sm'}>10دقیقه</Button>
+                            <Button fontSize={'xs'} size={'xs'} colorScheme='teal' variant={filters?.duration_rate == '60' ? 'solid' : 'outline'} border={'1px'} onClick={() => setFilters({ duration_rate: '60' })} borderRadius={'8px'} shadow={'sm'}>1دقیقه</Button>
                           </HStack>
                         </HStack>
 
