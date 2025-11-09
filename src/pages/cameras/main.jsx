@@ -12,7 +12,7 @@ import Player1 from '../../components/players';
 import Headerpages from '../../components/Headerpages';
 import FilterDrawer from '../../components/FilterDrawer';
 import { IoFilter, IoMenu, IoRefresh, IoSearch } from 'react-icons/io5';
-import Pagination from '../../components/Pagination'
+import Pagination from '../../components/Pagination2'
 import { DebouncedInput } from '../../components/base/input';
 import { MdOutlineVideoCameraFront } from 'react-icons/md';
 import useMutation from 'swr/mutation'
@@ -308,9 +308,11 @@ const Main = () => {
                       </VStack>
                     }
                     <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'5px'}>
-                      <Pagination currentPage={filters?.page}
+                      <Pagination 
+                        currentPage={filters?.page}
                         totalPages={Math.ceil(dataCameraStream?.total) / 3}
                         onPageChange={handleEntezamiPageChange}
+                        totalCount={dataCameraStream?.total}
                       />
                     </HStack>
 
