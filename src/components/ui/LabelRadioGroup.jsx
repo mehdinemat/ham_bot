@@ -1,4 +1,4 @@
-import { Radio, RadioGroup, Wrap } from "@chakra-ui/react";
+import { Radio, RadioGroup, Text, Wrap } from "@chakra-ui/react";
 
 function LabelRadioGroup({ value, onChange, groupData }) {
   return (
@@ -11,7 +11,7 @@ function LabelRadioGroup({ value, onChange, groupData }) {
             value={item?.value}
             colorScheme="blue"
           >
-            {item?.label}
+            <Text fontSize={'10px'}>{item?.label}</Text>
           </Radio>
         ))}
       </Wrap>

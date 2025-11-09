@@ -140,7 +140,7 @@ const Index = () => {
     leader_group_id: withDefault(StringParam, ''),
     duration: withDefault(StringParam, '7200'),
     duration_rate: withDefault(StringParam, '7200'),
-    histogram_number: withDefault(StringParam, '1ّ')
+    histogram_number: withDefault(StringParam, '1')
   })
 
   useEffect(() => {
@@ -181,7 +181,7 @@ const Index = () => {
   );
 
   const { data: dataCameraStream, isLoading, mutate } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&limit=3&page=${filters?.page}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id}`, null, { revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false })
-  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id || ''}${filters?.online && `&online=${filters?.online}`}`, null, {
+  const { data: dataCameraStream2, isLoading: isLoadingStream, mutate: mutateStream } = useSWR(`/v2/stream/?status=true&search_param=${filters?.search || ''}&kind=${filters?.kind}&is_streaming=${filters?.is_streaming}&leader_group_id=${filters?.leader_group_id || ''}${filters?.online && `&online=${filters?.online}`}&limit=400`, null, {
     revalidateIfStale: false, revalidateOnFocus: false, revalidateOnReconnect: false, onSuccess: (data) => {
       setFilters({ selected_camera: data?.data?.map((it) => (it?.id)) })
     }
@@ -350,18 +350,18 @@ const Index = () => {
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">قبل</Text>
-            <Text fontWeight="medium">{before?.toLocaleString()}</Text>
+            <Text fontWeight="medium">{before ? before?.toLocaleString() : ''}</Text>
           </HStack>
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">فعلی</Text>
-            <Text fontWeight="medium">{last?.toLocaleString()}</Text>
+            <Text fontWeight="medium">{last ? last?.toLocaleString() : ''}</Text>
           </HStack>
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">درصد تغییر</Text>
             <Badge colorScheme={badgeColor} fontSize="md" borderRadius="8px" px={2} shadow={'sm'}>
-              {percent?.toFixed(2)}٪
+              {percent ? percent?.toFixed(2) : 0}٪
             </Badge>
           </HStack>
         </VStack>
@@ -381,7 +381,7 @@ const Index = () => {
 
             {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
             <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
-              <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.total} />
+              <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={filters?.selected_camera?.split(',')?.length} />
               <HStack justifyContent={'start'} >
                 <Tooltip label='پاسخ فیلتر'>
                   <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} borderRadius={'12px'} shadow={'md'} />
@@ -635,7 +635,7 @@ const Index = () => {
                   </InputGroup>
 
                 </HStack>
-                <UnorderedList border={'1px'} borderColor={'gray.200'} borderRadius={'10px'} padding={'10px'} w={'100%'} mr={'0px'}>
+                {isLoadingStream ? <Center><Spinner /></Center> : <UnorderedList border={'1px'} borderColor={'gray.200'} borderRadius={'10px'} padding={'10px'} w={'100%'} mr={'0px'}>
 
                   {
                     dataCameraStream2?.data?.map((item) => {
@@ -692,7 +692,7 @@ const Index = () => {
                     })
                   }
 
-                </UnorderedList>
+                </UnorderedList>}
 
               </VStack>
             </DrawerBody>
