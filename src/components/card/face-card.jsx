@@ -574,68 +574,96 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     fontWeight="bold" color={textColor} w={'100%'} borderColor={borderColor}>
                     برچسب classifier
                   </Text>
-                  <Wrap bgColor={'blue.50'} h={'100%'} w={'100%'} borderRadius={'15px'} padding={'10px'} shadow={'sm'}>
+                  <VStack bgColor={'blue.50'} h={'100%'} w={'100%'} borderRadius={'15px'} padding={'10px'} shadow={'sm'} alignItems={'start'} gap={'20px'}>
                     {
-                      bellyLabel ? <VStack alignItems={'start'}>
-                        {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                        <Badge
-                          colorScheme="blue"
-                          px={3}
-                          py={1}
-                          borderRadius="full"
-                          fontSize="sm"
-                          shadow={'sm'}
-                          variant="subtle"
-                          _hover={{
-                            transform: "scale(1.05)",
-                            transition: "0.2s",
-                          }}
-                        >{bellyLabel}: {bellyLabelPercent}</Badge>
-                      </VStack> : <Text fontSize="sm" color="gray.500">
-                        برچسب شکم موجود نیست
-                      </Text>
+                      <HStack>
+                        {bellyLabel ? <VStack alignItems={'start'}>
+                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                          <Badge
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="sm"
+                            shadow={'sm'}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >{bellyLabel}: {bellyLabelPercent}</Badge>
+                        </VStack> : <Text fontSize="sm" color="gray.500">
+                          برچسب شکم موجود نیست
+                        </Text>}
+                        <RadioGroup value={bellyLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.belly", new_label: labelValue })}>
+                          <Radio value='شکم پوشیده'><Text fontSize={'10px'}>شکم پوشیده</Text></Radio>
+                          <Radio value='شکم نیمه پوشیده'><Text fontSize={'10px'}>شکم نیمه پوشیده</Text></Radio>
+                          <Radio value='شکم عریان کامل'><Text fontSize={'10px'}>شکم عریان کامل</Text></Radio>
+                        </RadioGroup>
+                      </HStack>
                     }
                     {
-                      chestLabel ? <VStack alignItems={'start'}>
-                        {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                        <Badge
-                          colorScheme="blue"
-                          px={3}
-                          py={1}
-                          borderRadius="full"
-                          fontSize="sm"
-                          shadow={'sm'}
-                          variant="subtle"
-                          _hover={{
-                            transform: "scale(1.05)",
-                            transition: "0.2s",
-                          }}
-                        >{chestLabel}: {chestPercent}</Badge>
-                      </VStack> : <Text fontSize="sm" color="gray.500">
-                        برچسب گردن و سینه موجود نیست
-                      </Text>
+                      <HStack alignItems={'start'} justifyContent={'start'}>
+                        {chestLabel ? <VStack alignItems={'start'}>
+                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                          <Badge
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="sm"
+                            shadow={'sm'}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >{chestLabel}: {chestPercent}</Badge>
+                        </VStack> : <Text fontSize="sm" color="gray.500">
+                          برچسب گردن و سینه موجود نیست
+                        </Text>}
+                        <RadioGroup value={chestLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.chest", new_label: labelValue })}>
+                          <Radio value='گردن و سینه پوشیده'><Text fontSize={'10px'}>گردن و سینه پوشیده</Text></Radio>
+                          <Radio value='گردن و سینه نیمه پوشیده'><Text fontSize={'10px'}>گردن و سینه نیمه پوشیده</Text></Radio>
+                          <Radio value='گردن و سینه برهنه'><Text fontSize={'10px'}>گردن و سینه برهنه</Text></Radio>
+                        </RadioGroup>
+                      </HStack>
                     }
                     {
-                      handLabel ? <VStack alignItems={'start'}>
-                        {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                        <Badge
-                          colorScheme="blue"
-                          px={3}
-                          py={1}
-                          borderRadius="full"
-                          fontSize="sm"
-                          shadow={'sm'}
-                          variant="subtle"
-                          _hover={{
-                            transform: "scale(1.05)",
-                            transition: "0.2s",
-                          }}
-                        >{handLabel}: {handLabelPercent}</Badge>
-                      </VStack> : <Text fontSize="sm" color="gray.500">
-                        برچسب دست موجود نیست
-                      </Text>
+                      <HStack alignItems={'start'}>
+                        {handLabel ? <VStack alignItems={'start'}>
+                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                          <Badge
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="sm"
+                            shadow={'sm'}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >{handLabel}: {handLabelPercent}</Badge>
+                        </VStack> : <Text fontSize="sm" color="gray.500">
+                          برچسب دست موجود نیست
+                        </Text>}
+                        <RadioGroup value={handLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.hand", new_label: labelValue })}>
+                          <Radio value='دست پوشیده'><Text fontSize={'10px'}>دست پوشیده</Text></Radio>
+                          <Radio value='دست نیمه پوشیده'><Text fontSize={'10px'}>دست نیمه پوشیده</Text></Radio>
+                          <Radio value='دست برهنه'><Text fontSize={'10px'}>دست برهنه</Text></Radio>
+                        </RadioGroup>
+                      </HStack>
                     }
-                  </Wrap>
+                    <HStack alignItems={'start'}>
+                      <RadioGroup value={handLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.hand", new_label: labelValue })}>
+                        <Radio value='پا پوشیده'><Text fontSize={'10px'}>پا پوشیده</Text></Radio>
+                        <Radio value='پا نیمه پوشیده'><Text fontSize={'10px'}>پا نیمه پوشیده</Text></Radio>
+                        <Radio value='پا برهنه'><Text fontSize={'10px'}>پا برهنه</Text></Radio>
+                      </RadioGroup>
+                    </HStack>
+                  </VStack>
                 </VStack>
               </GridItem>
             </Grid>
