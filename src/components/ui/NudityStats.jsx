@@ -1,14 +1,26 @@
-import { Box, Grid, HStack, Icon, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import {
+  Box,
+  Grid,
+  HStack,
+  Icon,
+  SimpleGrid,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
 import { useMemo } from "react";
 import { PiPresentationChartLight } from "react-icons/pi";
 import StatCard from "./StatCard";
 
 function NudityStats({ bodyList, statsData, isLoading, title, isNudity }) {
-  let groupedBody = [];
+  const groupedBody = useMemo(() => {
+    const groups = [];
 
-  for (let i = 0; i < bodyList.length; i += 3) {
-    groupedBody.push(bodyList.slice(i, i + 3));
-  }
+    for (let i = 0; i < bodyList.length; i += 3) {
+      groups.push(bodyList.slice(i, i + 3));
+    }
+
+    return groups;
+  }, [bodyList]);
 
   const groupTotals = useMemo(() => {
     return groupedBody.map((group) =>
@@ -18,9 +30,9 @@ function NudityStats({ bodyList, statsData, isLoading, title, isNudity }) {
     );
   }, [statsData, groupedBody]);
 
-  const firstTotal = `(تعداد کل: ${groupTotals?.[0]})`
+  const firstTotal = `(تعداد کل: ${groupTotals?.[0]})`;
 
-  const percent = (num, base) => (((num / base) * 100) || 0).toFixed(1);
+  const percent = (num, base) => ((num / base) * 100 || 0).toFixed(1);
 
   return (
     <Box
