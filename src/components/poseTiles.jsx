@@ -69,7 +69,7 @@ export default function PoseTiles({ src, keypoints }) {
   const heightScale = displayHeight / originalHeight;
 
   return (
-    <Box position="relative" width={`${displayWidth}px`} height={`${displayHeight}px`} onClick={e => onOpen()} cursor={'pointer'}>
+    <Box position="relative" width={`${displayWidth}px`} height={`${displayHeight}px`} onClick={e => onOpen()} cursor={'pointer'} shadow={'sm'} padding={'2px'} borderRadius="15px">
       {/* Base Image */}
       <ChakraImage
         src={src}
