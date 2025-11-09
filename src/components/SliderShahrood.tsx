@@ -19,6 +19,7 @@ function SafeImage({ src, alt }) {
       borderRadius="15px"
       overflow="hidden"
       position="relative"
+      shadow={'sm'}
       _hover={{ shadow: "md" }}
       sx={{
         transition: "transform 0.3s ease-in-out",
@@ -96,6 +97,7 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                   w="40px"
                   h="40px"
                   borderRadius="50%"
+                  shadow={'md'}
                   _groupHover={{
                     background: "rgba(197, 194, 194, 0.41)",
                   }}

@@ -21,8 +21,8 @@ const SKELETON = [
   [12, 14], [14, 16]  // Right Leg
 ];
 
-const height = 350
-const width = 180
+const height = 310
+const width = 130
 
 export default function PoseTiles({ src, keypoints }) {
 
@@ -77,7 +77,7 @@ export default function PoseTiles({ src, keypoints }) {
         width={displayWidth}
         height={displayHeight}
         objectFit="fill"
-        borderRadius="md"
+        borderRadius="15px"
       />
 
       {/* Draw Keypoints */}

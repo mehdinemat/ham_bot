@@ -120,7 +120,7 @@ const Main = () => {
     leader_group_id: withDefault(StringParam, ''),
     duration: withDefault(StringParam, '7200'),
     duration_rate: withDefault(StringParam, '7200'),
-    histogram_number: withDefault(StringParam, '1ّ')
+    histogram_number: withDefault(StringParam, '1')
   })
 
   useEffect(() => {
@@ -321,18 +321,18 @@ const Main = () => {
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">قبل</Text>
-            <Text fontWeight="medium">{before?.toLocaleString()}</Text>
+            <Text fontWeight="medium">{before ? before?.toLocaleString() : ''}</Text>
           </HStack>
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">فعلی</Text>
-            <Text fontWeight="medium">{last?.toLocaleString()}</Text>
+            <Text fontWeight="medium">{last ? last?.toLocaleString() : ''}</Text>
           </HStack>
 
           <HStack w="100%" justifyContent="space-between">
             <Text color="gray.600">درصد تغییر</Text>
             <Badge colorScheme={badgeColor} fontSize="md" borderRadius="md" px={2} shadow={'sm'}>
-              {percent?.toFixed(2)}٪
+              {percent ? percent?.toFixed(2) : 0}٪
             </Badge>
           </HStack>
         </VStack>
@@ -359,7 +359,7 @@ const Main = () => {
                 <VStack transition={'.5s'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100vh'} alignItems={'start'} >
                   <HStack w={'100%'} justifyContent={'start'} mb={'20px'}>
                     {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}
-                    <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} Cameralength={dataCameraStream2?.data?.length} />
+                    <DateRangeFilter stopRequest={stopRequest} setStopRequest={setStopRequest} onDateChange={handleDateChange} setToDate={setToDate} toDate={toDate} setFromDate={setFromDate} fromDate={fromDate} weekAgo={weekAgo} today={today} />
 
                   </HStack>
                   {/* {dataChart && <GenderhijabChart data={dataChart} />} */}

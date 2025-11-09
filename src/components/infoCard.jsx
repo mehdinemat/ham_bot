@@ -18,16 +18,16 @@ export default function InfoCard({ item, convertToPersianNumber }) {
     <Box
       w="100%"
       bg={bg}
-      border="1px solid"
       borderColor={border}
       borderRadius="16px"
       p={5}
-      boxShadow="md"
       transition="all 0.2s ease"
       _hover={{ boxShadow: "xl", transform: "translateY(-2px)" }}
       dir="rtl"
+      bgColor={'blue.50'}
+      shadow={'sm'}
     >
-      <VStack align="stretch" spacing={3} fontSize="sm" color={valueColor}>
+      <VStack align="stretch" spacing={3} fontSize="sm" color={valueColor} >
         <DataRow
           label="شناسه ترک"
           value={convertToPersianNumber(item?.track_id)}

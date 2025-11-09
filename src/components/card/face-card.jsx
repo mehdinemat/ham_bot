@@ -189,7 +189,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
   }
 
   return (
-    <Card height={'fit-content'} border={'1px'} borderColor={'gray.400'} borderRadius={'30px'} bgColor={'gray.50'}>
+    <Card height={'fit-content'} border={'1px'} borderColor={'gray.200'} shadow={'none'} borderRadius={'30px'} backgroundColor={'#fff5ee36'} backdropFilter="blur(12.2px)">
       <CardBody as={VStack} alignItems={'center'} p={'10px'}>
         {onlyFrame
           ? <Grid
@@ -240,15 +240,14 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
               w={'100%'}
             >
               <GridItem area={'main'} as={Stack} position={'relative'} h={'fit-content'} >
-                <Box position={'relative'} overflow={'hidden'} w={'100%'} borderRadius={'20px'}>
+                <Box position={'relative'} overflow={'hidden'} w={'100%'} borderRadius={'20px'} shadow={'md'}>
                   <Box position="relative" role="group" w="100%" >
-                    <Box p={'5px'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} w="100%" h={'fit-content'}>
+                    <Box p={'15px'} border={'1px'} borderColor={'gray.200'} borderRadius={'20px'} w="100%" h={'fit-content'} bgColor={'white'} >
                       <Stack spacing={2} align="start" w="100%">
                         <Text
-                          fontSize="lg"
+                          fontSize="14px"
                           fontWeight="bold"
                           color={textColor}
-                          borderBottom="1px solid"
                           w={'100%'}
                           borderColor={borderColor}
                           pb={2}
@@ -257,25 +256,25 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           تصویر اصلی
                         </Text>
                       </Stack>
-                      <Image
-                        border="1px"
-                        borderColor="gray"
-                        w="100%"
-                        h="440px"
-                        src={
-                          item?.frame_url?.startsWith("http")
-                            ? item?.frame_url
-                            : getConfig()?.CDN_BASE_URL + item?.frame_url
-                        }
-                        cursor={'pointer'}
-                        borderRadius="15px"
-                        transition="transform 0.3s ease-in-out"
-                        _groupHover={{ transform: "scale(1.1)" }}
-                        onClick={e => {
-                          setImage(item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url)
-                          onOpen()
-                        }}
-                      />
+                      <Box shadow={'md'} border={'1px'} borderColor={'white'}>
+                        <Image
+                          w="100%"
+                          h="440px"
+                          src={
+                            item?.frame_url?.startsWith("http")
+                              ? item?.frame_url
+                              : getConfig()?.CDN_BASE_URL + item?.frame_url
+                          }
+                          cursor={'pointer'}
+                          borderRadius="15px"
+                          transition="transform 0.3s ease-in-out"
+                          _groupHover={{ transform: "scale(1.1)" }}
+                          onClick={e => {
+                            setImage(item?.frame_url?.startsWith('http') ? item?.frame_url : getConfig()?.CDN_BASE_URL + item?.frame_url)
+                            onOpen()
+                          }}
+                        />
+                      </Box>
                     </Box>
 
                     <Box
@@ -291,24 +290,26 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                       borderRadius={'10px'}
                       borderTop={'1px'}
                       borderColor={'white'}
-                      shadow={'sm'}
+                      shadow={'md'}
                       _groupHover={{
                         h: "0px", // collapse height
                         opacity: 0, // fade out
                       }}
                     />
-                    <VStack position={'absolute'} bottom={'0'} px={2} w={'100%'} alignItems={'start'} justifyContent={'start'} _groupHover={{
-                      h: "0px", // collapse height
-                      opacity: 0, // fade out
-                    }}>
-                      <HStack w={'100%'} justifyContent={'space-between'}>
-                        <VStack w={'100%'} alignItems={'start'}>
-                          <Text color={'white'} fontSize={'xs'}>فریم {item?.track_id}</Text>
-                          <Text color={'white'} fontSize={'8px'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                    <VStack position={'absolute'} bottom={'6px'} px={2} w={'100%'} alignItems={'start'} justifyContent={'start'}
+                      _groupHover={{
+                        h: "0px", // collapse height
+                        opacity: 0, // fade out
+                      }}
+                    >
+                      <HStack w={'100%'} justifyContent={'space-between'} gap={0}>
+                        <VStack w={'100%'} alignItems={'start'} gap={0}>
+                          {filters.gender && <HStack gap={0}><Icon as={FaMale} color={'white'} fontSize={'17px'} /> <Text color={'white'} fontSize={'10px'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text></HStack>}
+                          {filters.hijab && <HStack gap={0}><Icon as={FaUserShield} color={'white'} /><Text color={'white'} w={'fit-content'} fontSize={'10px'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text></HStack>}
                         </VStack>
-                        <VStack w={'100%'} alignItems={'start'}>
-                          {filters.gender && <HStack><Icon as={FaMale} color={'white'} /> <Text pr={'5px'} color={'white'} fontSize={'10px'}>{!filters.detect ? item?.gender2_class : item?.gender || 'در صف برچسب'}</Text></HStack>}
-                          {filters.hijab && <HStack><Icon as={FaUserShield} color={'white'} /><Text color={'white'} w={'fit-content'} fontSize={'10px'}>{!filters.detect ? item?.hijab2_class : item?.hijab || 'در صف برچسب'}</Text></HStack>}
+                        <VStack w={'100%'} alignItems={'start'} gap={0}>
+                          <Text color={'white'} fontSize={'10px'}>فریم {item?.track_id}</Text>
+                          <Text color={'white'} fontSize={'10px'} >{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                         </VStack>
                       </HStack>
                     </VStack>
@@ -319,13 +320,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
               </GridItem>
 
-              <GridItem as={Stack} position={'relative'} h={'100%'} area={'frame'} border={'1px'} borderColor={'gray.400'} background="white" padding={'10px'} borderRadius={'20px'}>
+              <GridItem as={Stack} position={'relative'} h={'100%'} area={'frame'} border={'1px'} borderColor={'gray.200'} shadow={'md'} background="white" padding={'15px'} borderRadius={'20px'}>
                 <Stack spacing={2} align="start" w="100%">
                   <Text
-                    fontSize="lg"
+                    fontSize="14px"
                     fontWeight="bold"
                     color={textColor}
-                    borderBottom="1px solid"
                     w={'100%'}
                     borderColor={borderColor}
                     pb={1}
@@ -336,12 +336,11 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 <Box h={'100%'} display={'flex'} flexDir={'column'} alignItems={'center'} justifyContent={'center'}>
                   <Image
                     mb={'5px'}
-                    border={'1px'}
-                    borderColor={'gray'}
                     w="150px"
                     height="160px"
                     fit={'fill'}
                     cursor={'pointer'}
+                    shadow={'sm'}
                     src={item?.face_url?.startsWith('http') ? item?.face_url : getConfig()?.CDN_BASE_URL + item?.face_url}
                     alt='Green double couch with wooden legs'
                     borderRadius='15px'
@@ -353,13 +352,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   />
                 </Box>
               </GridItem>
-              <GridItem as={Stack} position={'relative'} h={'100%'} area={'info'} border={'1px'} borderColor={'gray.400'} background="white" padding={'10px'} borderRadius={'20px'}>
+              <GridItem as={Stack} position={'relative'} h={'100%'} shadow={'md'} area={'info'} border={'1px'} borderColor={'gray.200'} background="white" padding={'15px'} borderRadius={'20px'}>
                 <Stack spacing={2} align="start" w="100%">
                   <Text
-                    fontSize="lg"
+                    fontSize="14px"
                     fontWeight="bold"
                     color={textColor}
-                    borderBottom="1px solid"
                     w={'100%'}
                     borderColor={borderColor}
                     pb={1}
@@ -393,26 +391,29 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                   transition: "all 0.2s ease-in-out",
                 }}
               >
-                <VStack w={'100%'} shadow={'sm'} borderRadius="20px"
+                <VStack w={'100%'}
+                  borderRadius="20px"
+                  border={'1px'}
+                  borderColor={'gray.200'}
                   background="white"
                   sx={{
                     backdropFilter: 'blur(28px)',
                     WebkitBackdropFilter: 'blur(8px)',
                   }}
-                  border={'1px'}
-                  borderColor={'gray.400'} padding={'10px'}
-                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
+                  padding={'15px'}
+                  shadow={'sm'}
+                  h={'100%'}>
                   {/* Header */}
                   {(!filters?.detect && !!filters?.rokn) && (
                     <Stack spacing={2} align="start" w="100%">
                       <Text
-                        fontSize="lg"
+                        fontSize="14px"
                         fontWeight="bold"
                         color={textColor}
-                        borderBottom="1px solid"
                         w={'100%'}
                         borderColor={borderColor}
                         pb={1}
+                        textAlign={'start'}
                       >
                         تشخیص هویت FR
                       </Text>
@@ -422,7 +423,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
                   {/* Image / Slider Section */}
                   {(!filters?.detect && !!filters?.rokn) && (
-                    <Stack className="slider-container" w="100%" h="100%" justifyContent={'start'}>
+                    <Stack className="slider-container" w="100%" h="100%" justifyContent={'start'} borderRadius={'15px'} p={'5px'}>
                       {item ? (
                         <SliderShahrood item={item} settings={settings} bts={bts} color={color || ""} />
                       ) : (
@@ -441,13 +442,12 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
 
               </GridItem>
               <GridItem area={'main2'} as={Stack} position={'relative'} h={'100%'} >
-                <Box as={VStack} h={'100%'} w={'100%'} border={'1px'} borderColor={'gray.400'} padding={'10px'} alignItems={'center'} justifyContent={'start'} borderRadius={'20px'}>
+                <Box as={VStack} h={'100%'} w={'100%'} border={'1px'} borderColor={'gray.200'} bgColor={'white'} padding={'15px'} alignItems={'center'} justifyContent={'start'} borderRadius={'20px'} shadow={'md'}>
                   <Stack spacing={2} align="start" w="100%" zIndex={99999999999}>
                     <Text
-                      fontSize="lg"
+                      fontSize="14px"
                       fontWeight="bold"
                       color={textColor}
-                      borderBottom="1px solid"
                       w={'100%'}
                       borderColor={borderColor}
                       pb={1}
@@ -468,132 +468,90 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                 }}
               >
 
-                <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.400'} borderRadius={'20px'} padding={'10px'}>
-                  <Text fontWeight="semibold" fontSize="md" color={'black'} w={'100%'} borderBottom="1px solid" borderColor={'gray.200'}>classifier nudity</Text>
-                  <Box as={VStack} w={'100%'} alignItems={'start'}>
-                    <Text fontWeight={'bold'}>بالا تنه:</Text>
-                    <HStack gap={4}>
-                      {<Badge
-                        colorScheme="blue"
-                        px={3}
-                        py={1}
-                        borderRadius="full"
-                        fontSize="sm"
-                        shadow={'sm'}
-                        variant="subtle"
-                        _hover={{
-                          transform: "scale(1.05)",
-                          transition: "0.2s",
-                        }}
-                      >
-                        {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                        {item?.nudity?.upper_body?.prob?.toFixed(2)}
-                      </Badge>}
-                      <LabelRadioGroup
-                        groupData={nudityLabelGroup}
-                        value={item?.nudity?.upper_body?.label}
-                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.upper_body", new_label: labelValue })}
-                      />
-                    </HStack>
-                  </Box>
-                  <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
-                    <Text fontWeight={'bold'}>میان تنه:</Text>
-                    <HStack gap={4}>
-                      <Badge
-                        colorScheme="blue"
-                        px={3}
-                        py={1}
-                        borderRadius="full"
-                        fontSize="sm"
-                        shadow={'sm'}
-                        variant="subtle"
-                        _hover={{
-                          transform: "scale(1.05)",
-                          transition: "0.2s",
-                        }}
-                      >
-                        {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                        {item?.nudity?.lower_body?.prob?.toFixed(2)}
-                      </Badge>
-                      <LabelRadioGroup
-                        groupData={nudityLabelGroup}
-                        value={item?.nudity?.lower_body?.label}
-                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_body", new_label: labelValue })}
-                      />
-                    </HStack>
-                  </Box>
-                  <Box as={VStack} w={'100%'} alignItems={'start'}>
-                    <Text fontWeight={'bold'}>پایین تنه:</Text>
-                    <HStack gap={4}>
-                      <Badge
-                        colorScheme="blue"
-                        px={3}
-                        py={1}
-                        borderRadius="full"
-                        fontSize="sm"
-                        shadow={'sm'}
-                        variant="subtle"
-                        _hover={{
-                          transform: "scale(1.05)",
-                          transition: "0.2s",
-                        }}
-                      >
-                        {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
-                        {item?.nudity?.lower_leg?.prob?.toFixed(2)}
-                      </Badge>
-                      <LabelRadioGroup
-                        groupData={nudityLabelGroup}
-                        value={item?.nudity?.lower_leg?.label}
-                        onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_leg", new_label: labelValue })}
-                      />
-                    </HStack>
-                  </Box>
-                </Box>
-                {/* <HStack w={'100%'} alignItems={'start'} gap={'10px'} h={'100%'}>
-                  <VStack align="start" borderRadius="20px" w="100%" spacing={2} background="white"
-                    sx={{
-                      backdropFilter: 'blur(28px)',
-                      WebkitBackdropFilter: 'blur(8px)',
-                    }}
-                    border={'1px'}
-                    borderColor={'gray.400'} padding={'10px'}
-                    boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
-                    <Text fontSize="lg"
-                      fontWeight="bold" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
-                      برچسب polygon
-                    </Text>
-                    <Wrap w={'100%'}>
-                      {labels?.length > 0 ? (
-                        _.uniq(labels)?.map((lab, index) => (
-                          <Badge
-                            key={index}
-                            colorScheme="blue"
-                            px={3}
-                            py={1}
-                            borderRadius="full"
-                            fontSize="sm"
-                            shadow={'sm'}
-                            variant="subtle"
-                            _hover={{
-                              transform: "scale(1.05)",
-                              transition: "0.2s",
-                            }}
-                          >
-                            {lab}
-                          </Badge>
-                        ))
-                      ) : (
-                        <VStack w={'100%'} h={'100%'} justifyContent={'center'} alignItems={'center'} mt={'50px'}>
-                          <Icon as={MdOutlineLabelOff} fontSize={'40px'} />
-                          <Text fontSize="sm" color="gray.500">
-                            برچسبی موجود نیست
-                          </Text>
-                        </VStack>
-                      )}
-                    </Wrap>
+                <Box w={'100%'} h={'100%'} border={'1px'} borderColor={'gray.200'} borderRadius={'20px'} padding={'15px'} bgColor={'white'} display="flex" flexDir={'column'} gap={2} shadow={'md'}>
+                  <Text fontWeight="semibold" fontSize="14px" color={'black'} w={'100%'} borderColor={'gray.200'}>classifier nudity</Text>
+                  <VStack gap={0} bgColor={'blue.50'} borderRadius={'15px'} h={'100%'} padding={'10px'} shadow={'sm'}>
+                    <Box as={VStack} w={'100%'} alignItems={'start'}>
+                      <Text fontWeight={'bold'}>بالا تنه:</Text>
+                      <HStack gap={4}>
+                        {<Badge
+                          colorScheme="blue"
+                          px={3}
+                          py={1}
+                          borderRadius="full"
+                          fontSize="sm"
+                          shadow={'sm'}
+                          variant="subtle"
+                          _hover={{
+                            transform: "scale(1.05)",
+                            transition: "0.2s",
+                          }}
+                        >
+                          {item?.nudity?.upper_body?.label ? transNudity?.[item?.nudity?.upper_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                          {item?.nudity?.upper_body?.prob?.toFixed(2)}
+                        </Badge>}
+                        <LabelRadioGroup
+                          groupData={nudityLabelGroup}
+                          value={item?.nudity?.upper_body?.label}
+                          onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.upper_body", new_label: labelValue })}
+                        />
+                      </HStack>
+                    </Box>
+                    <Box as={VStack} w={'100%'} alignItems={'start'} my={'10px'}>
+                      <Text fontWeight={'bold'}>میان تنه:</Text>
+                      <HStack gap={4}>
+                        <Badge
+                          colorScheme="blue"
+                          px={3}
+                          py={1}
+                          borderRadius="full"
+                          fontSize="sm"
+                          shadow={'sm'}
+                          variant="subtle"
+                          _hover={{
+                            transform: "scale(1.05)",
+                            transition: "0.2s",
+                          }}
+                        >
+                          {item?.nudity?.lower_body?.label ? transNudity?.[item?.nudity?.lower_body?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                          {item?.nudity?.lower_body?.prob?.toFixed(2)}
+                        </Badge>
+                        <LabelRadioGroup
+                          groupData={nudityLabelGroup}
+                          value={item?.nudity?.lower_body?.label}
+                          onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_body", new_label: labelValue })}
+                        />
+                      </HStack>
+                    </Box>
+                    <Box as={VStack} w={'100%'} alignItems={'start'}>
+                      <Text fontWeight={'bold'}>پایین تنه:</Text>
+                      <HStack gap={4}>
+                        <Badge
+                          colorScheme="blue"
+                          px={3}
+                          py={1}
+                          borderRadius="full"
+                          fontSize="sm"
+                          shadow={'sm'}
+                          variant="subtle"
+                          _hover={{
+                            transform: "scale(1.05)",
+                            transition: "0.2s",
+                          }}
+                        >
+                          {item?.nudity?.lower_leg?.label ? transNudity?.[item?.nudity?.lower_leg?.label] + ':    ' || 'برچسبی موجود نیست' : 'برچسبی موجود نیست'}
+                          {item?.nudity?.lower_leg?.prob?.toFixed(2)}
+                        </Badge>
+                        <LabelRadioGroup
+                          groupData={nudityLabelGroup}
+                          value={item?.nudity?.lower_leg?.label}
+                          onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "nudity.lower_leg", new_label: labelValue })}
+                        />
+                      </HStack>
+                    </Box>
                   </VStack>
+                </Box>
 
-                </HStack> */}
               </GridItem>
               <GridItem
                 as={Box}
@@ -609,13 +567,14 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                     WebkitBackdropFilter: 'blur(8px)',
                   }}
                   border={'1px'}
-                  borderColor={'gray.400'} padding={'10px'}
-                  boxShadow="inset 0 1px 0 rgba(255, 255, 255, 0.2)" h={'100%'}>
-                  <Text fontSize="lg"
-                    fontWeight="bold" color={textColor} w={'100%'} borderBottom="1px solid" borderColor={borderColor}>
+                  borderColor={'gray.200'} padding={'15px'}
+                  shadow={'md'}
+                  h={'100%'}>
+                  <Text fontSize="14px"
+                    fontWeight="bold" color={textColor} w={'100%'} borderColor={borderColor}>
                     برچسب classifier
                   </Text>
-                  <Wrap>
+                  <Wrap bgColor={'blue.50'} h={'100%'} w={'100%'} borderRadius={'15px'} padding={'10px'} shadow={'sm'}>
                     {
                       bellyLabel ? <VStack alignItems={'start'}>
                         {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
