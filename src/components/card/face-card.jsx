@@ -479,7 +479,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           px={3}
                           py={1}
                           borderRadius="full"
-                          fontSize="sm"
+                          fontSize="xs"
                           shadow={'sm'}
                           variant="subtle"
                           _hover={{
@@ -505,7 +505,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           px={3}
                           py={1}
                           borderRadius="full"
-                          fontSize="sm"
+                          fontSize="xs"
                           shadow={'sm'}
                           variant="subtle"
                           _hover={{
@@ -531,7 +531,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                           px={3}
                           py={1}
                           borderRadius="full"
-                          fontSize="sm"
+                          fontSize="xs"
                           shadow={'sm'}
                           variant="subtle"
                           _hover={{
@@ -584,7 +584,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                             px={3}
                             py={1}
                             borderRadius="full"
-                            fontSize="sm"
+                            fontSize="xs"
                             shadow={'sm'}
                             variant="subtle"
                             _hover={{
@@ -595,7 +595,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         </VStack> : <Text fontSize="sm" color="gray.500">
                           برچسب شکم موجود نیست
                         </Text>}
-                        <RadioGroup value={bellyLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.belly", new_label: labelValue })}>
+                        <RadioGroup as={HStack} gap={'5px'} value={bellyLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.belly", new_label: labelValue })}>
                           <Radio value='شکم پوشیده'><Text fontSize={'10px'}>شکم پوشیده</Text></Radio>
                           <Radio value='شکم نیمه پوشیده'><Text fontSize={'10px'}>شکم نیمه پوشیده</Text></Radio>
                           <Radio value='شکم عریان کامل'><Text fontSize={'10px'}>شکم عریان کامل</Text></Radio>
@@ -611,7 +611,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                             px={3}
                             py={1}
                             borderRadius="full"
-                            fontSize="sm"
+                            fontSize="xs"
                             shadow={'sm'}
                             variant="subtle"
                             _hover={{
@@ -622,7 +622,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         </VStack> : <Text fontSize="sm" color="gray.500">
                           برچسب گردن و سینه موجود نیست
                         </Text>}
-                        <RadioGroup value={chestLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.chest", new_label: labelValue })}>
+                        <RadioGroup as={HStack} gap={'5px'} value={chestLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.chest", new_label: labelValue })}>
                           <Radio value='گردن و سینه پوشیده'><Text fontSize={'10px'}>گردن و سینه پوشیده</Text></Radio>
                           <Radio value='گردن و سینه نیمه پوشیده'><Text fontSize={'10px'}>گردن و سینه نیمه پوشیده</Text></Radio>
                           <Radio value='گردن و سینه برهنه'><Text fontSize={'10px'}>گردن و سینه برهنه</Text></Radio>
@@ -638,7 +638,7 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                             px={3}
                             py={1}
                             borderRadius="full"
-                            fontSize="sm"
+                            fontSize="xs"
                             shadow={'sm'}
                             variant="subtle"
                             _hover={{
@@ -649,20 +649,18 @@ const FaceCard = ({ item, color, bts = false, onlyFrame = false, isTag = false, 
                         </VStack> : <Text fontSize="sm" color="gray.500">
                           برچسب دست موجود نیست
                         </Text>}
-                        <RadioGroup value={handLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.hand", new_label: labelValue })}>
+                        <RadioGroup as={HStack} gap={'5px'} value={handLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.hand", new_label: labelValue })}>
                           <Radio value='دست پوشیده'><Text fontSize={'10px'}>دست پوشیده</Text></Radio>
                           <Radio value='دست نیمه پوشیده'><Text fontSize={'10px'}>دست نیمه پوشیده</Text></Radio>
                           <Radio value='دست برهنه'><Text fontSize={'10px'}>دست برهنه</Text></Radio>
                         </RadioGroup>
                       </HStack>
                     }
-                    <HStack alignItems={'start'}>
-                      <RadioGroup value={handLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.hand", new_label: labelValue })}>
-                        <Radio value='پا پوشیده'><Text fontSize={'10px'}>پا پوشیده</Text></Radio>
-                        <Radio value='پا نیمه پوشیده'><Text fontSize={'10px'}>پا نیمه پوشیده</Text></Radio>
-                        <Radio value='پا برهنه'><Text fontSize={'10px'}>پا برهنه</Text></Radio>
-                      </RadioGroup>
-                    </HStack>
+                    <RadioGroup as={HStack} gap={'5px'} value={handLabel} onChange={(labelValue) => handleUpdateLabel({ elastic_id: item?.id, model_name: "rokn_abadi_classifier.hand", new_label: labelValue })}>
+                      <Radio value='پا پوشیده'><Text fontSize={'10px'}>پا پوشیده</Text></Radio>
+                      <Radio value='پا نیمه پوشیده'><Text fontSize={'10px'}>پا نیمه پوشیده</Text></Radio>
+                      <Radio value='پا برهنه'><Text fontSize={'10px'}>پا برهنه</Text></Radio>
+                    </RadioGroup>
                   </VStack>
                 </VStack>
               </GridItem>
