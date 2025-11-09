@@ -310,7 +310,7 @@ const Main = () => {
                     <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'5px'}>
                       <Pagination 
                         currentPage={filters?.page}
-                        totalPages={Math.ceil(dataCameraStream?.total) / 3}
+                        totalPages={Math.ceil(dataCameraStream?.total  / 3)}
                         onPageChange={handleEntezamiPageChange}
                         totalCount={dataCameraStream?.total}
                       />
