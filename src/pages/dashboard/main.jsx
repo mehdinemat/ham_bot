@@ -24,7 +24,7 @@ import {
 import StackedBarChart from '../../components/chart/StackedBarChart'
 import LineChart from '../../components/chart/LineChart'
 import Statistics from '../statistics/index'
-import { IoBarChart } from 'react-icons/io5';
+import { IoBarChart, IoHandRightOutline } from 'react-icons/io5';
 import { PiPresentationChartLight } from "react-icons/pi";
 import { MdOutlineHistoryToggleOff } from "react-icons/md";
 import CountUp from 'react-countup';
@@ -39,6 +39,9 @@ import {
   Leg1,
   Leg2,
   Leg3,
+  Neck1,
+  Neck2,
+  Neck3,
 } from '../../assets/icons/local-icons';
 
 const config = {
@@ -60,6 +63,22 @@ const config = {
   lowerBodyNudity: { icon: Leg1, color: 'gray.500' },
   lowerBodyCoverage: { icon: Leg2, color: 'green.500' },
   lowerBodyHidden: { icon: Leg3, color: 'red.500' },
+
+  chestNudity: { icon: Neck1, color: 'purple.500' },
+  chestPartial: { icon: Neck2, color: 'teal.500' },
+  chestCoverage: { icon: Neck3, color: 'blue.500' },
+
+  handNudity: { icon: IoHandRightOutline, color: 'red.500' },
+  handPartial: { icon: IoHandRightOutline, color: 'orange.500' },
+  handCoverage: { icon: IoHandRightOutline, color: 'green.500' },
+
+  legNudity: { icon: Leg1, color: 'gray.500' },
+  legPartial: { icon: Leg2, color: 'green.500' },
+  legCoverage: { icon: Leg3, color: 'red.500' },
+
+  bellyNudity: { icon: Belly1, color: 'yellow.500' },
+  bellyPartial: { icon: Belly2, color: 'cyan.500' },
+  bellyCoverage: { icon: Belly3, color: 'pink.500' },
 };
 
 const bodyList = [
@@ -73,6 +92,24 @@ const bodyList = [
   { label: "پوشش پایین تنه و ساق", type: "lowerBodyCoverage" },
   { label: "ناپیدا پایین تنه و ساق", type: "lowerBodyHidden" },
 ]
+
+const roknAbadiBodyList = [
+  { label: "عریانی گردن و سینه", type: "chestNudity" },
+  { label: "نیمه عریانی گردن و سینه", type: "chestPartial" },
+  { label: "پوشیدگی گردن و سینه", type: "chestCoverage" },
+
+  { label: "عریانی دست", type: "handNudity" },
+  { label: "نیمه عریانی دست", type: "handPartial" },
+  { label: "پوشیدگی دست", type: "handCoverage" },
+
+  { label: "عریانی پا", type: "legNudity" },
+  { label: "نیمه عریانی پا", type: "legPartial" },
+  { label: "پوشیدگی پا", type: "legCoverage" },
+
+  { label: "عریانی شکم", type: "bellyNudity" },
+  { label: "نیمه عریانی شکم", type: "bellyPartial" },
+  { label: "پوشیدگی شکم", type: "bellyCoverage" },
+];
 
 const Main = () => {
 
@@ -144,7 +181,15 @@ const Main = () => {
   );
 
   const { data: bodyStatsData, isLoading: isLoadingBodyStats } = useSWR(
-    `/v2/stream/new_classifier_dashboard`,
+    `/v2/stream/new_classifier_dashboard?classifier_type=nudity&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
+    {
+      refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
+      revalidateOnFocus: false, // Optional: disable revalidation on focus
+    }
+  );
+
+  const { data: roknAbadiStatsData, isLoading: isLoadingRoknData } = useSWR(
+    `/v2/stream/new_classifier_dashboard?classifier_type=rokn_abadi&start_at=${dateRange?.from}&end_at=${dateRange?.to}`,
     {
       refreshInterval: stopRequest ? 0 : 4000, // Pause when stopRequest is true
       revalidateOnFocus: false, // Optional: disable revalidation on focus
@@ -229,6 +274,19 @@ const Main = () => {
       }, 0)
     );
   }, [bodyStatsData, groupedBody]);
+
+  let roknAbadigroupedBody = [];
+  for (let i = 0; i < roknAbadiBodyList.length; i += 3) {
+    roknAbadigroupedBody.push(roknAbadiBodyList.slice(i, i + 3));
+  }
+
+  const roknAbadigroupTotals = useMemo(() => {
+    return roknAbadigroupedBody.map(group =>
+      group.reduce((sum, item) => {
+        return sum + roknAbadiStatsData?.[item.label];
+      }, 0)
+    );
+  }, [roknAbadiStatsData, roknAbadigroupedBody]);
 
   function StatCard({ label, value, helpText, type = 'total', up_stream_per_minutes, isLoadingChart }) {
     const bg = useColorModeValue('gray.50', 'gray.800');
@@ -588,6 +646,63 @@ const Main = () => {
                                     type={item.type}
                                     value={value}
                                     isLoadingChart={isLoadingBodyStats}
+                                    helpText={helpText}
+                                  />
+                                )
+                              })}
+                            </SimpleGrid>
+                          </Box>
+                        )
+                      })}
+                    </Grid>
+                  </Box>
+
+                  <Box
+                    w="100%"
+                    as={VStack}
+                    align="start"
+                    spacing={8}
+                    p={6}
+                    borderRadius={'30px'}
+                    borderWidth="1px"
+                    borderColor="gray.200"
+                    bg="white"
+                    mb={6}
+                  >
+                    <HStack alignItems={'center'} mb={'20px'} justifyContent={'space-between'} w={'100%'}>
+                      <Text fontSize="15px" fontWeight="bold">
+                        آمار برهنگی (رکن آبادی)
+                      </Text>
+                      <Icon as={PiPresentationChartLight} fontSize={'35px'} />
+                    </HStack>
+
+                    <Grid w={"100%"} gap={6} templateColumns={{ base: "repeat(1, 1fr)", "2xl": "repeat(2, 1fr)" }}>
+                      {roknAbadigroupedBody.map((group, index) => {
+                        const total = roknAbadigroupTotals?.[index];
+
+                        return (
+                          <Box
+                            key={`body-group-${index}`}
+                            p={4}
+                            borderRadius="20px"
+                            borderWidth="1px"
+                            borderColor="gray.300"
+                            bg="gray.50"
+                            w="100%"
+                          >
+                            <SimpleGrid columns={[1, 2, 3]} spacing={5} w="100%">
+                              {group.map((item) => {
+                                const value = roknAbadiStatsData?.[item.label];
+                                const percentOfGroup = percent(value, total);
+                                const helpText = `٪${percentOfGroup} از کل بی حجاب و ناقص حجاب`
+
+                                return (
+                                  <StatCard
+                                    key={item.type}
+                                    label={item.label}
+                                    type={item.type}
+                                    value={value}
+                                    isLoadingChart={isLoadingRoknData}
                                     helpText={helpText}
                                   />
                                 )
