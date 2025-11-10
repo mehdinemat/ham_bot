@@ -1,11 +1,22 @@
 import { Box, Checkbox, CheckboxGroup, Text, Wrap } from "@chakra-ui/react";
 
+const classifiersCharge = {
+  "nudity.lower_leg": "nudity(انصاریفرد)پایین تنه",
+  "nudity.upper_body": "nudity(انصاریفرد)بالا تنه",
+  "nudity.lower_body": "nudity(انصاریفرد)میان تنه",
+  "rokn_abadi_classifier.belly": "classifire(رکن آبادی)شکم",
+  "rokn_abadi_classifier.hand": "classifire(رکن آبادی)دست",
+  "rokn_abadi_classifier.leg": "classifire(رکن آبادی)پا",
+  "rokn_abadi_classifier.chest": "classifire(رکن آبادی)گردن و سینه",
+}
+
+
 function CheckboxGroupCard({
   cardTitle,
   filters,
   setFilters,
   groupData,
-  checkboxValue
+  checkboxValue, title
 }) {
   return (
     <Box
@@ -39,7 +50,6 @@ function CheckboxGroupCard({
           })
         }
       >
-        {console.log(groupData)}
         <Wrap spacingX={4}>
           {groupData?.map((item) => (
             <Checkbox
@@ -49,7 +59,7 @@ function CheckboxGroupCard({
               value={item}
               colorScheme="blue"
             >
-              {item}
+              {title == 'label_review_model_name' ? classifiersCharge?.[item] : item}
             </Checkbox>
           ))}
         </Wrap>

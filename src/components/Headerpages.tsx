@@ -703,13 +703,13 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
           <ModalCloseButton />
           <ModalBody>
             <Select {...registerCharge('charge')}>
-              <option value={'nudity.lower_leg'}>nudity.lower_leg</option>
-              <option value={'nudity.upper_body'}>nudity.upper_body</option>
-              <option value={'nudity.lower_body'}>nudity.lower_body</option>
-              <option value={'rokn_abadi_classifier.belly'}>rokn_abadi_classifier.belly</option>
-              <option value={'rokn_abadi_classifier.hand'}>rokn_abadi_classifier.hand</option>
-              <option value={'rokn_abadi_classifier.leg'}>rokn_abadi_classifier.leg</option>
-              <option value={'rokn_abadi_classifier.chest'}>rokn_abadi_classifier.chest</option>
+              <option value={'nudity.lower_leg'}>nudity(انصاریفرد)پایین تنه</option>
+              <option value={'nudity.upper_body'}>nudity(انصاریفرد)بالا تنه</option>
+              <option value={'nudity.lower_body'}>nudity(انصاریفرد)میان تنه</option>
+              <option value={'rokn_abadi_classifier.belly'}>classifire(رکن آبادی)شکم</option>
+              <option value={'rokn_abadi_classifier.hand'}>classifire(رکن آبادی)دست</option>
+              <option value={'rokn_abadi_classifier.leg'}>classifire(رکن آبادی)پا</option>
+              <option value={'rokn_abadi_classifier.chest'}>classifire(رکن آبادی)گردن و سینه</option>
             </Select>
           </ModalBody>
 

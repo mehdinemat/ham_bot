@@ -74,6 +74,7 @@ function SubStreamFilters({ filters, setFilters }) {
       {checkboxGroups.map((item) => (
         <CheckboxGroupCard
           key={item.checkboxValue}
+          title={item.checkboxValue}
           {...item}
           filters={filters}
           setFilters={setFilters}
