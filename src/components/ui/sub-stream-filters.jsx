@@ -30,6 +30,15 @@ const classifiers = [
   "پا نیمه پوشیده",
   "پا برهنه"
 ];
+const classifiersCharge = [
+  "nudity.lower_leg",
+  "nudity.upper_body",
+  "nudity.lower_body",
+  "rokn_abadi_classifier.belly",
+  "rokn_abadi_classifier.hand",
+  "rokn_abadi_classifier.leg",
+  "rokn_abadi_classifier.chest",
+];
 
 const checkboxGroups = [
   {
@@ -51,6 +60,11 @@ const checkboxGroups = [
     cardTitle: "برچسب classifier",
     groupData: classifiers,
     checkboxValue: "classifier",
+  },
+  {
+    cardTitle: "فیلتر شارژ",
+    groupData: classifiersCharge,
+    checkboxValue: "label_review_model_name",
   },
 ];
 

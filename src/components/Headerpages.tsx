@@ -13,24 +13,57 @@ import { useForm } from 'react-hook-form';
 import Iran from '../../public/Iran.json'
 import _ from 'lodash';
 import { MdCameraAlt, MdHighQuality, MdLabel, MdPlace } from 'react-icons/md';
+import { getApi } from './lib/api';
 
+const postRequest = (url, { arg }) => {
+  const api = getApi()
+  return api.post(url, arg)
+}
 
-const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, identity = false, stopRequest, setStopRequest, stopActivity = false, ...props }) => {
+const Headerpages = ({ filterButton, title, filter = true, table = false, openTable = false, upload = false, identity = false, stopRequest, setStopRequest, stopActivity = false, charge = false, ...props }) => {
 
   const toast = useToast()
 
   const { register, setValue, getValues, handleSubmit, reset, watch } = useForm()
-
+  const { register: registerCharge, setValue: setValueCharge, getValues: getValuesCharge, handleSubmit: handleSubmitCharge, reset: resetCharge, watch: watchChargec } = useForm()
 
   const { isOpen: isOpenUpload, onOpen: onOpenUpload, onClose: onCloseUpload } = useDisclosure()
   const { isOpen: isOpenUploadImage, onOpen: onOpenUploadImage, onClose: onCloseUploadImage } = useDisclosure()
 
+  const { isOpen: isOpenCharge, onOpen: onOpenCharge, onClose: onCloseCharge } = useDisclosure()
+  const [chargeType, setChargeType] = useState(0)
+
   const [file, setFile] = useState(null);
   const [files, setFiles] = useState(null);
+
   const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
 
   const IranList = useMemo(() => _.groupBy(Iran, 'province'), [Iran])
   const buttonBg = useColorModeValue('#0F172A', '#1A202C');
+
+  const { trigger: triggerCharge, isMutating: isMtuatingCharge } = useSWRMutation(`/v2/analyze/charge`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد .",
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      })
+    }
+  })
+  const { trigger: triggerComplateCharge, isMutating: isMtuatingComplateCharge } = useSWRMutation(`/v2/analyze/complate_charge`, postRequest, {
+    onSuccess: () => {
+      toast({
+        title: 'موفق.',
+        description: "عملیات با موفقیت انجام شد .",
+        status: 'success',
+        duration: 5000,
+        isClosable: true,
+      })
+    }
+  })
+
   const { trigger, data, error, isMutating } = useSWRMutation(
     '/v2/stream/archive_videos',
     UploadFile, {
@@ -70,7 +103,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
     '/v2/stream/archive_images',
     UploadFile, {
     onSuccess: () => {
-      
+
       toast({
         title: 'موفق.',
         description: "عملیات با موفقیت انجام شد .",
@@ -146,6 +179,19 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
     setFiles(null)
     reset()
   }, [isOpenUploadImage, isOpenUpload])
+
+  const handleCharge = (e) => {
+    triggerCharge({ model_name: e?.charge })
+  }
+
+  const handleEmptyCharge = (e) => {
+    triggerComplateCharge({ model_name: e?.charge })
+  }
+
+  const submitCharge = (e) => {
+    chargeType == 0 ? handleEmptyCharge(e) : handleCharge(e)
+  }
+
   return (
     <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'}>
       <HStack>
@@ -234,6 +280,18 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
             />
           </Tooltip>
         )}
+        {
+          charge && <HStack>
+            <Button bgColor={'#0F172A'} color={'white'} onClick={e => {
+              setChargeType(0)
+              onOpenCharge()
+            }}>خالی کردن</Button>
+            <Button bgColor={'#0F172A'} color={'white'} onClick={e => {
+              setChargeType(1)
+              onOpenCharge()
+            }}>شارژ</Button>
+          </HStack>
+        }
 
         {filter && (
           <Button
@@ -637,6 +695,32 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
           </ModalFooter>
         </ModalContent>
       </Modal>}
+
+      <Modal isOpen={isOpenCharge} onClose={onCloseCharge}>
+        <ModalOverlay />
+        <ModalContent as={'form'} onSubmit={handleSubmitCharge(submitCharge)}>
+          <ModalHeader>{chargeType == 0 ? 'خالی کردن' : 'شارژ'}</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <Select {...registerCharge('charge')}>
+              <option value={'nudity.lower_leg'}>nudity.lower_leg</option>
+              <option value={'nudity.upper_body'}>nudity.upper_body</option>
+              <option value={'nudity.lower_body'}>nudity.lower_body</option>
+              <option value={'rokn_abadi_classifier.belly'}>rokn_abadi_classifier.belly</option>
+              <option value={'rokn_abadi_classifier.hand'}>rokn_abadi_classifier.hand</option>
+              <option value={'rokn_abadi_classifier.leg'}>rokn_abadi_classifier.leg</option>
+              <option value={'rokn_abadi_classifier.chest'}>rokn_abadi_classifier.chest</option>
+            </Select>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button mr={3} colorScheme='blue' variant={'outline'} onClick={onCloseCharge}>
+              بستن
+            </Button>
+            <Button colorScheme='blue' type='submit'>ارسال</Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
 
     </HStack>
   )

@@ -1,4 +1,4 @@
-import { Grid, GridItem, HStack, SimpleGrid, Skeleton, Stack, Tab, TabList, Tabs, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import { Button, Grid, GridItem, HStack, SimpleGrid, Skeleton, Stack, Tab, TabList, Tabs, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination2'
@@ -41,6 +41,7 @@ const All = () => {
     gender: withDefault(ArrayParam, []),
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
+    label_review_model_name: withDefault(ArrayParam, []),
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate: mutateFilterProcess } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -67,6 +68,7 @@ const All = () => {
       // gender: filters?.gender?.toString(),
       // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
+      label_review_model_name: filters?.label_review_model_name?.toString(),
     }
     console.log(next)
     // avoid unnecessary setState if identical
@@ -79,22 +81,23 @@ const All = () => {
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
-        <VStack 
-          marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} 
-          transition={'.5s'} 
-          minH={'100vh'} 
-          maxH={'100vh'} 
-          paddingY={'20px'} 
-          px={'20px'} 
-          w={'100%'} 
-          gap={'20px'} 
-          overflow={'hidden'} 
+
+        <VStack
+          marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'}
+          transition={'.5s'}
+          minH={'100vh'}
+          maxH={'100vh'}
+          paddingY={'20px'}
+          px={'20px'}
+          w={'100%'}
+          gap={'20px'}
+          overflow={'hidden'}
           align="stretch"
         >
           <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
             <VStack w={'100%'} alignItems={'start'} flex={1} overflowY={"auto"}>
 
-              <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
+              <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} charge={true} />
               <Tabs variant='soft-rounded' colorScheme='blue' onChange={e => setFilters({ tab: e })}>
                 <TabList>
                   <Tab>منحصر به فرد</Tab>

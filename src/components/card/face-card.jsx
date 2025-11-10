@@ -117,22 +117,22 @@ const settings = {
           : "160px"
         : "140"
       : window.innerWidth > 1400
-      ? "110px"
-      : window.innerWidth > 1300
-      ? "100px"
-      : window.innerWidth > 1200
-      ? "90px"
-      : window.innerWidth > 1100
-      ? "80px"
-      : window.innerWidth > 1000
-      ? "65px"
-      : window.innerWidth > 900
-      ? "55px"
-      : window.innerWidth > 800
-      ? "40px"
-      : window.innerWidth > 700
-      ? "30px"
-      : "120px", // Adjusts the space around the centered item
+        ? "110px"
+        : window.innerWidth > 1300
+          ? "100px"
+          : window.innerWidth > 1200
+            ? "90px"
+            : window.innerWidth > 1100
+              ? "80px"
+              : window.innerWidth > 1000
+                ? "65px"
+                : window.innerWidth > 900
+                  ? "55px"
+                  : window.innerWidth > 800
+                    ? "40px"
+                    : window.innerWidth > 700
+                      ? "30px"
+                      : "120px", // Adjusts the space around the centered item
   focusOnSelect: true,
   arrows: false,
   variableWidth: false,
@@ -155,9 +155,8 @@ const patchRequest = (
 
   api.post(
     url +
-      `?doc_id=${id}&edited_gender=${edited_gender || ""}&edited_hijab=${
-        edited_hijab || ""
-      }`,
+    `?doc_id=${id}&edited_gender=${edited_gender || ""}&edited_hijab=${edited_hijab || ""
+    }`,
     null,
     {
       headers: {
@@ -283,11 +282,10 @@ const FaceCard = ({
 
   const bellyLabel = item?.rokn_abadi_classifier?.belly?.label;
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
-  const bellyLabelPercent = `${
-    bellyLabel === "شکم پوشیده"
+  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
       ? truncate(1 - probNude, 2)
       : truncate(probNude, 2)
-  }`;
+    }`;
 
   const chestLabel = item?.rokn_abadi_classifier?.chest?.label;
   const chestPercent = `${truncate(
@@ -861,7 +859,7 @@ const FaceCard = ({
                         >
                           {item?.nudity?.upper_body?.label
                             ? transNudity?.[item?.nudity?.upper_body?.label] +
-                                ":    " || "برچسبی موجود نیست"
+                            ":    " || "برچسبی موجود نیست"
                             : "برچسبی موجود نیست"}
                           {item?.nudity?.upper_body?.prob?.toFixed(2)}
                         </Badge>
@@ -897,7 +895,7 @@ const FaceCard = ({
                       >
                         {item?.nudity?.lower_body?.label
                           ? transNudity?.[item?.nudity?.lower_body?.label] +
-                              ":    " || "برچسبی موجود نیست"
+                          ":    " || "برچسبی موجود نیست"
                           : "برچسبی موجود نیست"}
                         {item?.nudity?.lower_body?.prob?.toFixed(2)}
                       </Badge>
@@ -932,7 +930,7 @@ const FaceCard = ({
                       >
                         {item?.nudity?.lower_leg?.label
                           ? transNudity?.[item?.nudity?.lower_leg?.label] +
-                              ":    " || "برچسبی موجود نیست"
+                          ":    " || "برچسبی موجود نیست"
                           : "برچسبی موجود نیست"}
                         {item?.nudity?.lower_leg?.prob?.toFixed(2)}
                       </Badge>
@@ -1383,7 +1381,7 @@ const FaceCard = ({
                     <Text
                       animation={
                         item?.gender_class !== item?.gender2_class &&
-                        item?.body_conf > item?.gender2_conf
+                          item?.body_conf > item?.gender2_conf
                           ? `${flash} 1s infinite`
                           : "none"
                       }
@@ -1415,9 +1413,9 @@ const FaceCard = ({
                           (
                             item?.hijab2_class == " "
                               ? item?.gender_class !== item?.gender2_class &&
-                                item?.body_conf > item?.gender2_conf
+                              item?.body_conf > item?.gender2_conf
                               : item?.hijab_class !== item?.hijab2_class &&
-                                item?.body_conf > item?.hijab2_conf
+                              item?.body_conf > item?.hijab2_conf
                           )
                             ? `${flash} 1s infinite`
                             : "none"
@@ -1433,10 +1431,10 @@ const FaceCard = ({
                                 : "red.500"
                               : "gray.800"
                             : item?.hijab_class !== item?.hijab2_class
-                            ? item?.body_conf > item?.hijab2_conf
-                              ? "blue.500"
-                              : "red.500"
-                            : "gray.800"
+                              ? item?.body_conf > item?.hijab2_conf
+                                ? "blue.500"
+                                : "red.500"
+                              : "gray.800"
                         }
                       >
                         {item?.hijab_class} ({item?.body_conf?.toFixed(3)})
@@ -1458,7 +1456,7 @@ const FaceCard = ({
                       <Text
                         animation={
                           item?.gender_class !== item?.gender2_class &&
-                          item?.body_conf < item?.gender2_conf
+                            item?.body_conf < item?.gender2_conf
                             ? `${flash} 1s infinite`
                             : "none"
                         }
@@ -1489,9 +1487,9 @@ const FaceCard = ({
                             (
                               !item?.hijab_class
                                 ? item?.gender_class !== item?.gender2_class &&
-                                  item?.body_conf < item?.gender2_conf
+                                item?.body_conf < item?.gender2_conf
                                 : item?.hijab_class !== item?.hijab2_class &&
-                                  item?.body_conf < item?.hijab2_conf
+                                item?.body_conf < item?.hijab2_conf
                             )
                               ? `${flash} 1s infinite`
                               : "none"
@@ -1507,10 +1505,10 @@ const FaceCard = ({
                                   : "red.500"
                                 : "gray.800"
                               : item?.hijab_class !== item?.hijab2_class
-                              ? item?.body_conf < item?.hijab2_conf
-                                ? "blue.500"
-                                : "red.500"
-                              : "gray.800"
+                                ? item?.body_conf < item?.hijab2_conf
+                                  ? "blue.500"
+                                  : "red.500"
+                                : "gray.800"
                           }
                         >
                           {item?.hijab2_class} ({item?.hijab2_conf?.toFixed(3)})
