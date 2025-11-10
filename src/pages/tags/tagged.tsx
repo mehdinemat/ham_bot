@@ -1,7 +1,7 @@
 import { Box, GridItem, HStack, SimpleGrid, Skeleton, Stack, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
-import Pagination from '../../components/Pagination'
+import Pagination from '../../components/Pagination2'
 import SubArchive from '../../components/ui/sub-archive'
 import SubLayout from '../../components/ui/sub-layout'
 import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
@@ -57,58 +57,62 @@ const Tagged = () => {
         {/* <SubLayout /> */}
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubLayout mounted={mounted} setMounted={setMounted} setStreaming={setStreaming} isStreaming={isStreaming} setKind={setKind} kind={kind} />} />
 
-        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
-            {isLoadingArchive
-              ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
-                {
-                  Array(6).fill().map((item) => (
-                    <GridItem>
-                      <Skeleton
-                        height='150px'
-                        w={'100%'}
-                        borderRadius={'50px'}
-                      />
-                      <Skeleton
-                        my={2}
-                        height='10px'
-                        w={'100%'}
-                        borderRadius={'50px'} />
-                      <Skeleton
-                        my={2}
-                        height='10px'
-                        w={'100%'}
-                        borderRadius={'50px'} />
-                      <Skeleton
-                        my={2}
-                        height='10px'
-                        w={'100%'}
-                        borderRadius={'50px'} />
-                      <Stack w={'100%'} alignItems={'center'}>
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'hidden'} justifyContent={'space-between'} h={'100vh'} alignItems={"stretch"}>
+          <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
+            <VStack w={"100%"} flex={1} alignItems={"stretch"} spacing={4} overflowY={"auto"}>
+              <Headerpages filterButton={onOpen} title={'فیلم های برچسب خورده'} />
+              {isLoadingArchive
+                ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+                  {
+                    Array(6).fill().map((item) => (
+                      <GridItem>
+                        <Skeleton
+                          height='150px'
+                          w={'100%'}
+                          borderRadius={'50px'}
+                        />
                         <Skeleton
                           my={2}
-                          height='30px'
-                          w={'60%'}
+                          height='10px'
+                          w={'100%'}
                           borderRadius={'50px'} />
-                      </Stack>
-                    </GridItem>
-                  ))
-                }
-              </SimpleGrid>
-              : <SimpleGrid columns={[1, 2]} spacing={4} w={'100%'}  >
-                {
-                  dataArchive1?.data?.map((item, index) => (
-                    <CameraCard type={'tagged'} item={item} key={index + (6 * (filters?.page - 1))} />
+                        <Skeleton
+                          my={2}
+                          height='10px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='10px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Stack w={'100%'} alignItems={'center'}>
+                          <Skeleton
+                            my={2}
+                            height='30px'
+                            w={'60%'}
+                            borderRadius={'50px'} />
+                        </Stack>
+                      </GridItem>
+                    ))
+                  }
+                </SimpleGrid>
+                : <SimpleGrid columns={[1, 2]} spacing={4} w={'100%'}  >
+                  {
+                    dataArchive1?.data?.map((item, index) => (
+                      <CameraCard type={'tagged'} item={item} key={index + (6 * (filters?.page - 1))} />
 
-                  ))
-                }
-              </SimpleGrid>}
+                    ))
+                  }
+                </SimpleGrid>}
+            </VStack>
+            <Pagination
+              currentPage={filters?.page}
+              totalPages={Math.ceil((dataArchive1?.total_counts) / 6)}
+              onPageChange={handlePageChange}
+              totalCount={dataArchive1?.total_counts}
+            />
           </VStack>
-          <Pagination currentPage={filters?.page}
-            totalPages={(dataArchive1?.total_counts) / 6}
-            onPageChange={handlePageChange}
-          />
         </VStack>
       </HStack>
     </MainLayout>

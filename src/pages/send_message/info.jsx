@@ -27,7 +27,7 @@ import {
 import React, { useState } from 'react'
 import { IoIosArrowBack } from 'react-icons/io'
 import CameraCard from '../../components/card/camera-card'
-import Pagination from '../../components/Pagination'
+import Pagination from '../../components/Pagination2'
 import SubLayout from '../../components/ui/sub-layout'
 import MainLayout from '../../components/ui/main-layout'
 import { IoSettingsOutline } from "react-icons/io5";
@@ -141,12 +141,12 @@ const Info = () => {
                 </TableContainer>}
             </VStack>
           </VStack>
-          <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataSms?.total_counts) / 10}
+          <Pagination 
+            currentPage={parseInt(filters?.page)}
+            totalPages={Math.ceil((dataSms?.total_counts) / 10)}
             onPageChange={handlePageChange}
-            limitPage={6}
+            totalCount={dataSms?.total_counts}
           />
-
         </VStack>
       </HStack>
     </MainLayout>

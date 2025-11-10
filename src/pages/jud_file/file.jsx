@@ -18,7 +18,7 @@ import {
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params'
 import SubLayout from '../../components/ui/sub-layout'
 import useSWR from 'swr'
-import Pagination from '../../components/Pagination'
+import Pagination from '../../components/Pagination2'
 import HeaderPages from '../../components/Headerpages'
 import FilterDrawer from '../../components/FilterDrawer'
 const File = () => {
@@ -121,12 +121,12 @@ const File = () => {
 
               </SimpleGrid>}
           </VStack>
-          <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataTarget?.total_counts) / 10}
+          <Pagination 
+            currentPage={parseInt(filters?.page)}
+            totalPages={Math.ceil((dataTarget?.total_counts) / 10)}
             onPageChange={handlePageChange}
-            limitPage={6}
+            totalCount={dataTarget?.total_counts}
           />
-
         </VStack>
       </HStack>
     </MainLayout>

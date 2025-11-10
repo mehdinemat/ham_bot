@@ -1,7 +1,7 @@
 import { Button, Card, CardBody, CardFooter, CardHeader, Grid, GridItem, HStack, Heading, Image, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, SimpleGrid, Skeleton, Text, VStack, useDisclosure, useToast } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../components/card/camera-card'
-import Pagination from '../components/Pagination'
+import Pagination from '../components/Pagination2'
 import SubArchive from '../components/ui/sub-archive'
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
@@ -154,43 +154,46 @@ const Identity = () => {
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'اضافه کردن هویت'} sidebar={<SubArchive />} />
 
-        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <Headerpages filterButton={onOpen} title={'اضافه کردن هویت'} mutate={mutateIdentity} identity={true} isOpen={isOpenModalIdentity} onOpen={onOpenModalIdentity} onClose={onCloseModalIdentity} isOpenLink={isOpenModalLink} onOpenLink={onOpenModalLink} onCloseLink={onCloseModalLink} />
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'hidden'} justifyContent={'space-between'} h={'100vh'} alignItems={"stretch"}>
+          <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
+            <VStack w={'100%'} alignItems={'start'} flex={1} overflowY={"auto"}>
+              <Headerpages filterButton={onOpen} title={'اضافه کردن هویت'} mutate={mutateIdentity} identity={true} isOpen={isOpenModalIdentity} onOpen={onOpenModalIdentity} onClose={onCloseModalIdentity} isOpenLink={isOpenModalLink} onOpenLink={onOpenModalLink} onCloseLink={onCloseModalLink} />
 
-            <Grid templateColumns='repeat(4, 1fr)' gap={6} height={'100%'} w={'100%'} >
-              {
-                dataIdentity?.data?.map((item) => (
-                  <GridItem w='100%' h='10' height={'400px'}>
-                    <Card >
-                      <CardHeader as={VStack} w={'100%'} alignItems={'start'}>
-                        {/* <HStack w={'100%'} justifyContent={'space-between'}>
-                          <Text fontWeight={'bold'}>تاریخ ساخت:</Text>
-                          <Text>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-                        </HStack> */}
-                        <HStack w={'100%'} justifyContent={'space-between'}>
-                          <Text fontWeight={'bold'}>شناسه:</Text>
-                          <Text>{item?.identity_id}</Text>
-                        </HStack>
-                        {/* <HStack w={'100%'} justifyContent={'space-between'}>
-                          <Text fontWeight={'bold'}>وضعیت:</Text>
-                          <Text>{item?.status}</Text>
-                        </HStack> */}
-                      </CardHeader>
-                      <CardFooter>
-                        <Image src={item?.url} h={'200px'} w={'100%'} objectFit={'contain'} />
-                      </CardFooter>
-                    </Card>
-                  </GridItem>
-                ))
-              }
-            </Grid>
+              <Grid templateColumns='repeat(4, 1fr)' gap={6} height={'100%'} w={'100%'} >
+                {
+                  dataIdentity?.data?.map((item) => (
+                    <GridItem w='100%' h='10' height={'400px'}>
+                      <Card >
+                        <CardHeader as={VStack} w={'100%'} alignItems={'start'}>
+                          {/* <HStack w={'100%'} justifyContent={'space-between'}>
+                            <Text fontWeight={'bold'}>تاریخ ساخت:</Text>
+                            <Text>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                          </HStack> */}
+                          <HStack w={'100%'} justifyContent={'space-between'}>
+                            <Text fontWeight={'bold'}>شناسه:</Text>
+                            <Text>{item?.identity_id}</Text>
+                          </HStack>
+                          {/* <HStack w={'100%'} justifyContent={'space-between'}>
+                            <Text fontWeight={'bold'}>وضعیت:</Text>
+                            <Text>{item?.status}</Text>
+                          </HStack> */}
+                        </CardHeader>
+                        <CardFooter>
+                          <Image src={item?.url} h={'200px'} w={'100%'} objectFit={'contain'} />
+                        </CardFooter>
+                      </Card>
+                    </GridItem>
+                  ))
+                }
+              </Grid>
+            </VStack>
+            <Pagination 
+              currentPage={parseInt(filters?.page)}
+              totalPages={Math.ceil((dataIdentity?.pagination?.total) / 25)}
+              onPageChange={handlePageChange}
+              totalCount={dataIdentity?.pagination?.total}
+            />
           </VStack>
-          <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={Math.ceil((dataIdentity?.pagination?.total) / 25)}
-            onPageChange={handlePageChange}
-            limitPage={6}
-          />
         </VStack>
       </HStack>
 

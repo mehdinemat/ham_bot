@@ -23,7 +23,7 @@ import Iran from '../../../public/Iran.json'
 import _ from 'lodash';
 import { getApi } from '../../components/lib/api';
 import axios from 'axios';
-import Pagination from '../../components/Pagination';
+import Pagination from '../../components/Pagination2';
 import MapWithAccordion from '../../components/ui/MapWithAccordion'
 import { PiMicrosoftExcelLogoDuotone } from "react-icons/pi";
 import { RiResetLeftFill } from "react-icons/ri";
@@ -406,10 +406,11 @@ const Main = () => {
               </Table>
             </TableContainer>
           </Card>
-          <Pagination currentPage={parseInt(filters?.page)}
+          <Pagination 
+            currentPage={parseInt(filters?.page)}
             totalPages={Math.ceil(dataCamera?.total / 10)}
             onPageChange={handlePageChange}
-            limitPage={6}
+            totalCount={dataCamera?.total}
           />
         </VStack>
       </HStack>

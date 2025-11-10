@@ -63,7 +63,7 @@ const Pagination = ({
           size={size}
           bg={"blue.100"}
           color="blue.800"
-          _hover={{ bg: "#cbcbe8" }}
+          _hover={{ bg: "blue.200" }}
           onClick={() => onPageChange(currentPage - 1)}
           isDisabled={currentPage == 1}
           icon={<IoChevronForwardOutline />}
@@ -88,7 +88,7 @@ const Pagination = ({
           size={size}
           bg={"blue.100"}
           color="blue.800"
-          _hover={{ bg: "#cbcbe8" }}
+          _hover={{ bg: "blue.200" }}
           onClick={() =>
             onPageChange(arrowOnly ? currentPage : currentPage + 1)
           }

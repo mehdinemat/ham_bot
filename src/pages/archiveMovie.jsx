@@ -1,7 +1,7 @@
 import { Button, GridItem, HStack, SimpleGrid, Skeleton, Text, VStack, useDisclosure } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import CameraCard from '../components/card/camera-card'
-import Pagination from '../components/Pagination'
+import Pagination from '../components/Pagination2'
 import SubArchive from '../components/ui/sub-archive'
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
@@ -72,54 +72,57 @@ const ArchiveMovie = () => {
 
         <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های آرشیو شده'} sidebar={<SubArchive />} />
 
-        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'100vh'}>
-          <VStack h={'100%'} justifyContent={'space-between'} w={'100%'}>
-            <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} upload={true} mutate={mutateArchive} />
+        <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'hidden'} justifyContent={'space-between'} h={'100vh'} alignItems={"stretch"}>
+          <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
+            <VStack w={'100%'} alignItems={'start'} flex={1} overflowY={"auto"}>
+              <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} upload={true} mutate={mutateArchive} />
 
-            {isLoadingArchive
-              ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : parseInt(windowSize) > 900 ? 3 : parseInt(windowSize) > 700 ? 2 : 1 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
-                {
-                  Array(6).fill().map((item) => (
-                    <GridItem>
-                      <Skeleton
-                        height='150px'
-                        w={'100%'}
-                        borderRadius={'50px'}
-                      />
-                      <Skeleton
-                        my={2}
-                        height='10px'
-                        w={'100%'}
-                        borderRadius={'50px'} />
-                      <Skeleton
-                        my={2}
-                        height='10px'
-                        w={'100%'}
-                        borderRadius={'50px'} />
-                      <Skeleton
-                        my={2}
-                        height='10px'
-                        w={'100%'}
-                        borderRadius={'50px'} />
-                    </GridItem>
-                  ))
-                }
-              </SimpleGrid>
-              : <SimpleGrid columns={{ base: 1, md: 1, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'}  >
-                {
-                  dataArchive1?.data?.map((item) => (
-                    <CameraCard type={'archive'} item={item} />
-                  ))
-                }
-              </SimpleGrid>}
+              {isLoadingArchive
+                ? <SimpleGrid columns={{ base: 2, md: 2, lg: 2, xl: parseInt(windowSize) > 1700 ? 4 : parseInt(windowSize) > 900 ? 3 : parseInt(windowSize) > 700 ? 2 : 1 }} spacing={4} w={'100%'} h={'auto'} paddingY={'20px'} px={'20px'}>
+                  {
+                    Array(6).fill().map((item) => (
+                      <GridItem>
+                        <Skeleton
+                          height='150px'
+                          w={'100%'}
+                          borderRadius={'50px'}
+                        />
+                        <Skeleton
+                          my={2}
+                          height='10px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='10px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                        <Skeleton
+                          my={2}
+                          height='10px'
+                          w={'100%'}
+                          borderRadius={'50px'} />
+                      </GridItem>
+                    ))
+                  }
+                </SimpleGrid>
+                : <SimpleGrid columns={{ base: 1, md: 1, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'}  >
+                  {
+                    dataArchive1?.data?.map((item) => (
+                      <CameraCard type={'archive'} item={item} />
+                    ))
+                  }
+                </SimpleGrid>}
 
 
+            </VStack>
+            <Pagination 
+              currentPage={parseInt(filters?.page)}
+              totalPages={Math.ceil((dataArchive1?.total_counts) / 6)}
+              onPageChange={handlePageChange}
+              totalCount={dataArchive1?.total_counts}
+            />
           </VStack>
-          <Pagination currentPage={parseInt(filters?.page)}
-            totalPages={(dataArchive1?.total_counts) / 6}
-            onPageChange={handlePageChange}
-            limitPage={6}
-          />
         </VStack>
       </HStack>
     </MainLayout>

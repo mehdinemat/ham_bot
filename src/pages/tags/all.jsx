@@ -91,52 +91,54 @@ const All = () => {
           overflow={'hidden'} 
           align="stretch"
         >
-          <VStack w={'100%'} alignItems={'start'} flex={1} overflowY={"auto"}>
+          <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
+            <VStack w={'100%'} alignItems={'start'} flex={1} overflowY={"auto"}>
 
-            <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
-            <Tabs variant='soft-rounded' colorScheme='blue' onChange={e => setFilters({ tab: e })}>
-              <TabList>
-                <Tab>منحصر به فرد</Tab>
-                <Tab>همه</Tab>
-              </TabList>
-            </Tabs>
-            {isLoadingFrame
-              ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'600px'} paddingY={'20px'} px={'20px'}>
-                {
-                  Array(6).fill().map((item, idx) => (
-                    <GridItem key={`skeleton-${idx}`}>
-                      <HStack w={'100%'} h={'100%'} alignItems={'start'}>
-                        <Skeleton
-                          height='100%'
-                          w={'100%'}
-                          borderRadius={'10px'}
-                        />
-                        <Skeleton
-                          height='50%'
-                          w={'50%'}
-                          borderRadius={'10px'}
-                        />
-                      </HStack>
-                    </GridItem>
-                  ))
-                }
-              </SimpleGrid>
-              :
+              <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
+              <Tabs variant='soft-rounded' colorScheme='blue' onChange={e => setFilters({ tab: e })}>
+                <TabList>
+                  <Tab>منحصر به فرد</Tab>
+                  <Tab>همه</Tab>
+                </TabList>
+              </Tabs>
+              {isLoadingFrame
+                ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} h={'600px'} paddingY={'20px'} px={'20px'}>
+                  {
+                    Array(6).fill().map((item, idx) => (
+                      <GridItem key={`skeleton-${idx}`}>
+                        <HStack w={'100%'} h={'100%'} alignItems={'start'}>
+                          <Skeleton
+                            height='100%'
+                            w={'100%'}
+                            borderRadius={'10px'}
+                          />
+                          <Skeleton
+                            height='50%'
+                            w={'50%'}
+                            borderRadius={'10px'}
+                          />
+                        </HStack>
+                      </GridItem>
+                    ))
+                  }
+                </SimpleGrid>
+                :
 
-              <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'30px'} w={'100%'} mb={'10px'}>
-                {
-                  allFrame?.data?.map((item) => (
-                    <FaceCard key={item?.id} item={item} mutate={mutateFilterProcess} />
-                  ))
-                }
-              </SimpleGrid>}
+                <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'30px'} w={'100%'} mb={'10px'}>
+                  {
+                    allFrame?.data?.map((item) => (
+                      <FaceCard key={item?.id} item={item} mutate={mutateFilterProcess} />
+                    ))
+                  }
+                </SimpleGrid>}
+            </VStack>
+            <Pagination
+              currentPage={filters?.page}
+              totalPages={Math.ceil((allFrame?.total_counts) / 10)}
+              onPageChange={handlePageChange}
+              totalCount={allFrame?.total_counts}
+            />
           </VStack>
-          <Pagination
-            currentPage={filters?.page}
-            totalPages={Math.ceil((allFrame?.total_counts) / 10)}
-            onPageChange={handlePageChange}
-            totalCount={allFrame?.total_counts}
-          />
         </VStack>
       </HStack>
     </MainLayout>

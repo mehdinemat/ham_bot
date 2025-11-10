@@ -368,9 +368,10 @@ const Main = () => {
           sx={{ "::-webkit-scrollbar": { display: "none" } }}
           w={"100%"}
           gap={"20px"}
-          overflow={"auto"}
+          overflow={"hidden"}
           justifyContent={"space-between"}
           height={"100vh"}
+          alignItems={"stretch"}
         >
           {/* <Headerpages filterButton={onOpenFilter} title={'نمایش استریم ها'} /> */}
 
@@ -1124,201 +1125,202 @@ const Main = () => {
                   />
                 </Tooltip>
               </HStack>
-              <Box
-                as={VStack}
-                justifyContent="space-between"
-                w="100%"
-                height={"100vh"}
-                overflowY="auto"
-                spacing={4}
-                pb={"60px"}
-              >
-                {/* Main Selected Camera View */}
-
-                <Resizable
-                  defaultSize={{
-                    width: window.innerWidth > 1600 ? "600px" : "90%",
-                  }}
-                  minWidth={320}
-                  style={{
-                    borderBottom: "5px double #CBD5E0",
-                    zIndex: "999",
-                  }}
-                  enable={{
-                    top: true,
-                    right: true,
-                    bottom: true,
-                    left: true,
-                    topRight: true,
-                    bottomRight: true,
-                    bottomLeft: true,
-                    topLeft: true,
-                  }}
+              <VStack w={"100%"} h={"calc(100vh - 55px)"} spacing={0} alignItems={"stretch"}>
+                <Box
+                  flex="1"
+                  overflowY="auto"
+                  as={VStack}
+                  justifyContent="space-between"
+                  w="100%"
+                  spacing={4}
+                  pb={"60px"}
                 >
-                  <Box
-                    overflow="hidden"
-                    bg="white"
-                    borderWidth="1px"
-                    borderColor="gray.200"
-                    borderRadius="15px"
-                    boxShadow="sm"
-                    w={"100%"}
+                  {/* Main Selected Camera View */}
+                  <Resizable
+                    defaultSize={{
+                      width: window.innerWidth > 1600 ? "600px" : "90%",
+                    }}
+                    minWidth={320}
+                    style={{
+                      borderBottom: "5px double #CBD5E0",
+                      zIndex: "999",
+                    }}
+                    enable={{
+                      top: true,
+                      right: true,
+                      bottom: true,
+                      left: true,
+                      topRight: true,
+                      bottomRight: true,
+                      bottomLeft: true,
+                      topLeft: true,
+                    }}
                   >
-                    <Player
-                      width={window.innerWidth > 1600 ? "100%" : "100%"}
-                      src={
-                        dataCameraStream?.data?.find?.(
-                          (item) => item?.id == filters?.camera_selected
-                        )?.hls_url
-                      }
-                      main={true}
-                    />
-                  </Box>
-                </Resizable>
-                {/* Camera Cards Grid */}
-                {isLoading ? (
-                  <Spinner />
-                ) : (
-                  <Grid
-                    templateColumns={[
-                      "1fr",
-                      "repeat(2, 1fr)",
-                      "repeat(3, 1fr)",
-                    ]}
-                    gap={2}
-                    px={2}
-                    w="100%"
-                  >
-                    {dataCameraStream?.data?.map((item) => (
-                      <VStack
-                        key={item?.id}
-                        spacing={3}
-                        align="stretch"
-                        borderWidth="1px"
-                        borderColor="gray.300"
-                        borderRadius="15px"
-                        bg="white"
-                        transition="all 0.2s"
-                        _hover={{
-                          shadow: "md",
-                          transform: "translateY(-2px)",
-                          cursor: "pointer",
-                        }}
-                      >
-                        <Box
-                          bg="white"
-                          borderColor="gray.200"
+                    <Box
+                      overflow="hidden"
+                      bg="white"
+                      borderWidth="1px"
+                      borderColor="gray.200"
+                      borderRadius="15px"
+                      boxShadow="sm"
+                      w={"100%"}
+                    >
+                      <Player
+                        width={window.innerWidth > 1600 ? "100%" : "100%"}
+                        src={
+                          dataCameraStream?.data?.find?.(
+                            (item) => item?.id == filters?.camera_selected
+                          )?.hls_url
+                        }
+                        main={true}
+                      />
+                    </Box>
+                  </Resizable>
+                  {/* Camera Cards Grid */}
+                  {isLoading ? (
+                    <Spinner />
+                  ) : (
+                    <Grid
+                      templateColumns={[
+                        "1fr",
+                        "repeat(2, 1fr)",
+                        "repeat(3, 1fr)",
+                      ]}
+                      gap={2}
+                      px={2}
+                      w="100%"
+                    >
+                      {dataCameraStream?.data?.map((item) => (
+                        <VStack
+                          key={item?.id}
+                          spacing={3}
+                          align="stretch"
+                          borderWidth="1px"
+                          borderColor="gray.300"
                           borderRadius="15px"
-                          borderBottomRadius={0}
-                          boxShadow="sm"
-                          overflow="hidden"
+                          bg="white"
+                          transition="all 0.2s"
+                          _hover={{
+                            shadow: "md",
+                            transform: "translateY(-2px)",
+                            cursor: "pointer",
+                          }}
                         >
-                          <Player src={item?.hls_url} width="100%" />
-                        </Box>
-                        <VStack align="start" spacing={2} px={2} pb={2}>
-                          <HStack>
-                            <Text
-                              fontWeight="bold"
-                              fontSize="lg"
-                              color="gray.800"
-                            >
-                              {item?.name_1}
-                            </Text>
-                            <Text fontWeight={"bold"}>
-                              {item?.accessory_type ? `- ` : ""}
-                            </Text>
-                            {item?.kind == "1" || item?.kind == "2" ? (
-                              item?.accessory_icon ? (
-                                <Box
-                                  dangerouslySetInnerHTML={{
-                                    __html: item?.accessory_icon
-                                      .replace(/width="[^"]*"/, `width="20px"`)
-                                      .replace(
-                                        /height="[^"]*"/,
-                                        `height="20px"`
-                                      ),
-                                  }}
-                                />
+                          <Box
+                            bg="white"
+                            borderColor="gray.200"
+                            borderRadius="15px"
+                            borderBottomRadius={0}
+                            boxShadow="sm"
+                            overflow="hidden"
+                          >
+                            <Player src={item?.hls_url} width="100%" />
+                          </Box>
+                          <VStack align="start" spacing={2} px={2} pb={2}>
+                            <HStack>
+                              <Text
+                                fontWeight="bold"
+                                fontSize="lg"
+                                color="gray.800"
+                              >
+                                {item?.name_1}
+                              </Text>
+                              <Text fontWeight={"bold"}>
+                                {item?.accessory_type ? `- ` : ""}
+                              </Text>
+                              {item?.kind == "1" || item?.kind == "2" ? (
+                                item?.accessory_icon ? (
+                                  <Box
+                                    dangerouslySetInnerHTML={{
+                                      __html: item?.accessory_icon
+                                        .replace(/width="[^"]*"/, `width="20px"`)
+                                        .replace(
+                                          /height="[^"]*"/,
+                                          `height="20px"`
+                                        ),
+                                    }}
+                                  />
+                                ) : (
+                                  <svg
+                                    fill="#000000"
+                                    height="20px"
+                                    width="20px"
+                                    version="1.1"
+                                    id="Layer_1"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    viewBox="0 0 512 512"
+                                    xml:space="preserve"
+                                  >
+                                    <g>
+                                      <g>
+                                        <path
+                                          d="M365.157,0H146.843c-24.362,0-44.11,19.748-44.11,44.11V467.89c0,24.361,19.748,44.11,44.11,44.11h218.314
+        c24.361,0,44.11-19.748,44.11-44.11V44.11C409.267,19.748,389.519,0,365.157,0z M136.051,44.627
+        c0.001-5.951,4.612-11.308,10.562-11.308h218.773c5.95,0,10.561,5.358,10.561,11.308v34.227H136.051V44.627z M375.948,468.483
+        c0,5.951-4.611,11.308-10.561,11.308H146.613c-5.95,0-10.561-5.358-10.561-11.308v-54.219h239.896V468.483z M375.948,380.946
+        H136.052V112.174h239.896V380.946z"
+                                        />
+                                      </g>
+                                    </g>
+                                    <g>
+                                      <g>
+                                        <circle
+                                          cx="256"
+                                          cy="445.373"
+                                          r="17.512"
+                                        />
+                                      </g>
+                                    </g>
+                                  </svg>
+                                )
                               ) : (
-                                <svg
-                                  fill="#000000"
-                                  height="20px"
-                                  width="20px"
-                                  version="1.1"
-                                  id="Layer_1"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  xmlns:xlink="http://www.w3.org/1999/xlink"
-                                  viewBox="0 0 512 512"
-                                  xml:space="preserve"
-                                >
-                                  <g>
-                                    <g>
-                                      <path
-                                        d="M365.157,0H146.843c-24.362,0-44.11,19.748-44.11,44.11V467.89c0,24.361,19.748,44.11,44.11,44.11h218.314
-			c24.361,0,44.11-19.748,44.11-44.11V44.11C409.267,19.748,389.519,0,365.157,0z M136.051,44.627
-			c0.001-5.951,4.612-11.308,10.562-11.308h218.773c5.95,0,10.561,5.358,10.561,11.308v34.227H136.051V44.627z M375.948,468.483
-			c0,5.951-4.611,11.308-10.561,11.308H146.613c-5.95,0-10.561-5.358-10.561-11.308v-54.219h239.896V468.483z M375.948,380.946
-			H136.052V112.174h239.896V380.946z"
-                                      />
-                                    </g>
-                                  </g>
-                                  <g>
-                                    <g>
-                                      <circle
-                                        cx="256"
-                                        cy="445.373"
-                                        r="17.512"
-                                      />
-                                    </g>
-                                  </g>
-                                </svg>
-                              )
-                            ) : (
-                              ""
-                            )}
-                          </HStack>
-                          <Text color="gray.600" fontSize="md" noOfLines={1}>
-                            {item?.name_2}
-                          </Text>
-                          <HStack
-                            spacing={2}
-                            color="gray.500"
-                            fontSize="sm"
-                            alignItems="center"
-                          >
-                            <Tooltip label="نمایش مختصات">
-                              <IconButton
-                                icon={<MdLocationOn />}
-                                onClick={(e) =>
-                                  handleOpenMap(
-                                    item?.lat || 50.861383,
-                                    item?.lng || 34.61964
-                                  )
-                                }
-                                shadow={"sm"}
-                              />
-                            </Tooltip>
-                            <Text>
-                              {item?.province}، {item?.city}
+                                ""
+                              )}
+                            </HStack>
+                            <Text color="gray.600" fontSize="md" noOfLines={1}>
+                              {item?.name_2}
                             </Text>
-                          </HStack>
-                          <HStack
-                            spacing={2}
-                            color="gray.500"
-                            fontSize="sm"
-                            alignItems="center"
-                          >
-                            <Text>وضعیت استریم:</Text>
-                            <Badge colorScheme="yellow">
-                              {processDic?.[item?.stream_manager_status]?.[0]}
-                            </Badge>
-                          </HStack>
+                            <HStack
+                              spacing={2}
+                              color="gray.500"
+                              fontSize="sm"
+                              alignItems="center"
+                            >
+                              <Tooltip label="نمایش مختصات">
+                                <IconButton
+                                  icon={<MdLocationOn />}
+                                  onClick={(e) =>
+                                    handleOpenMap(
+                                      item?.lat || 50.861383,
+                                      item?.lng || 34.61964
+                                    )
+                                  }
+                                  shadow={"sm"}
+                                />
+                              </Tooltip>
+                              <Text>
+                                {item?.province}، {item?.city}
+                              </Text>
+                            </HStack>
+                            <HStack
+                              spacing={2}
+                              color="gray.500"
+                              fontSize="sm"
+                              alignItems="center"
+                            >
+                              <Text>وضعیت استریم:</Text>
+                              <Badge colorScheme="yellow">
+                                {processDic?.[item?.stream_manager_status]?.[0]}
+                              </Badge>
+                            </HStack>
+                          </VStack>
                         </VStack>
-                      </VStack>
-                    ))}
-                  </Grid>
-                )}
+                      ))}
+                    </Grid>
+                  )}
 
+                </Box>
                 {/* Pagination */}
                 <HStack w="100%" justify="center" mt={4}>
                   <Pagination
@@ -1328,7 +1330,7 @@ const Main = () => {
                     totalCount={dataCameraStream?.total}
                   />
                 </HStack>
-              </Box>
+              </VStack>
             </GridItem>
           </Grid>
         </VStack>

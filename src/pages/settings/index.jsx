@@ -7,7 +7,7 @@ import { IoAdd, IoAlbumsOutline, IoArchiveOutline, IoCamera, IoCameraOutline, Io
 import useSWR from 'swr'
 import { getApi } from '../../components/lib/api'
 import useMutation from 'swr/mutation'
-import Pagination from '../../components/Pagination'
+import Pagination from '../../components/Pagination2'
 import { AiFillWechat, AiOutlineBank, AiOutlineTag } from 'react-icons/ai'
 import { BsFillChatQuoteFill } from 'react-icons/bs'
 import { FaCommentSms } from 'react-icons/fa6'
@@ -350,10 +350,11 @@ const Index = () => {
               </Table>
             </TableContainer>
             <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
-              <Pagination currentPage={parseInt(page)}
-                totalPages={(dataUser?.total) / 10}
+              <Pagination 
+                currentPage={parseInt(page)}
+                totalPages={Math.ceil((dataUser?.total) / 10)}
                 onPageChange={handlePageChange}
-                limitPage={6}
+                totalCount={dataUser?.total}
               />
             </HStack>
 
