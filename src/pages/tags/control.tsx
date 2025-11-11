@@ -28,10 +28,10 @@ const Control = () => {
     option: withDefault(BooleanParam, 1),
     has_identity: withDefault(BooleanParam, false),
     menu: withDefault(BooleanParam, true),
-    findface: withDefault(BooleanParam, false)
+    findface: withDefault(BooleanParam, true)
   })
 
-  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10&is_difference_hijab=true&is_difference_hijab=true`)
+  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10&is_difference_hijab=true`)
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })

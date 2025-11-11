@@ -29,7 +29,7 @@ const Bts = () => {
       option: withDefault(BooleanParam, 1),
       has_identity: withDefault(BooleanParam, false),
       menu: withDefault(BooleanParam, true),
-      findface: withDefault(BooleanParam, false)
+      findface: withDefault(BooleanParam, true)
     }
   )
 
