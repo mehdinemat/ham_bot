@@ -14,6 +14,7 @@ import Iran from '../../public/Iran.json'
 import _ from 'lodash';
 import { MdCameraAlt, MdHighQuality, MdLabel, MdPlace } from 'react-icons/md';
 import { getApi } from './lib/api';
+import { RiBattery2ChargeFill, RiBattery2ChargeLine } from 'react-icons/ri';
 
 const postRequest = (url, { arg }) => {
   const api = getApi()
@@ -285,11 +286,11 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
             <Button bgColor={'#0F172A'} color={'white'} onClick={e => {
               setChargeType(0)
               onOpenCharge()
-            }}>خالی کردن</Button>
+            }} rightIcon={<RiBattery2ChargeLine />}>خالی کردن</Button>
             <Button bgColor={'#0F172A'} color={'white'} onClick={e => {
               setChargeType(1)
               onOpenCharge()
-            }}>شارژ</Button>
+            }} rightIcon={<RiBattery2ChargeFill />}>شارژ</Button>
           </HStack>
         }
 
@@ -713,8 +714,8 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
             </Select>
           </ModalBody>
 
-          <ModalFooter>
-            <Button mr={3} colorScheme='blue' variant={'outline'} onClick={onCloseCharge}>
+          <ModalFooter as={HStack}>
+            <Button mr={3} colorScheme='blue' variant={'ghost'} onClick={onCloseCharge}>
               بستن
             </Button>
             <Button colorScheme='blue' type='submit'>ارسال</Button>

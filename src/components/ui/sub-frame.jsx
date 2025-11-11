@@ -58,7 +58,6 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
                     <Divider my={'10px'} />
                     <HStack w={'100%'} alignItems={'start'} >
                       <Input color={'white'} placeholder='شناسه ویدئو...' onChange={e => setFrameFilters({ video_id: e.target.value })} />
-
                     </HStack>
                   </Box>
                   <Box border={'1px'} borderRadius={'10px'} borderColor={'blue.800'} w={'100%'} padding={'10px'} >
@@ -254,8 +253,6 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
                 <Input as={DebouncedInput} placeholder='شناسه عامل' onChange={e => setFilters({ id: e })} size={'sm'} />
                 <Input as={DebouncedInput} placeholder='کد ملی' onChange={e => setFilters({ national_number: e })} size={'sm'} />
                 <Input as={DebouncedInput} placeholder='استان یا شهرستان عامل' onChange={e => setFilters({ city: e })} size={'sm'} />
-
-
               </VStack>
             </TabPanel>
             <TabPanel>

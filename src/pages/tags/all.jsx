@@ -71,11 +71,10 @@ const All = () => {
       label_review_model_name: filters?.label_review_model_name?.toString(),
     }
     console.log(next)
-    // avoid unnecessary setState if identical
     if (!_.isEqual(next, params)) {
       setParams(next)
     }
-  }, [filters]) // params intentionally omitted from deps to avoid feedback loop
+  }, [filters])
 
   return (
     <MainLayout>
