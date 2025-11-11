@@ -73,7 +73,7 @@ const Archive = () => {
 
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={"hidden"} justifyContent={'space-between'} h={'100vh'} alignItems={"stretch"}>
           <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
-            <VStack w={"100%"} flex={1} alignItems={"stretch"} spacing={4} overflowY={"auto"}>
+            <VStack w={"100%"} flex={1} alignItems={"stretch"} spacing={4} overflowX={"hidden"}>
               <Headerpages filterButton={onOpen} title={'فیلم های آرشیو شده'} upload={true} mutate={mutateArchive} />
 
               {isLoadingArchive
