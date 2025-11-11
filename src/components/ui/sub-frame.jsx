@@ -25,12 +25,12 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
     kind: withDefault(StringParam, 'video-offline'),
     online: withDefault(StringParam, 'true'),
     video_id: withDefault(StringParam, ''),
-    editor_id: withDefault(StringParam, '0')
+    editor_id: withDefault(StringParam, '0'),
+    edited_type: withDefault(StringParam, 'all'),
   })
 
   return (
     <HStack w={"100%"} gap={6} align={"flex-start"}>
-      {console.log(UsersList)}
       <VStack flex={"1"} align={"stretch"} gap={"20px"}>
         {/* <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text> */}
         <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >

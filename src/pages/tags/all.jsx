@@ -42,7 +42,8 @@ const All = () => {
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
     label_review_model_name: withDefault(ArrayParam, []),
-    editor_id: withDefault(StringParam, '0')
+    editor_id: withDefault(StringParam, '0'),
+    edited_type: withDefault(StringParam, 'all')
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate: mutateFilterProcess } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
@@ -72,6 +73,7 @@ const All = () => {
       // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
       editor_id: filters?.editor_id?.toString(),
+      edited_type: filters?.edited_type?.toString(),
       label_review_model_name: filters?.label_review_model_name?.toString(),
     }
     console.log(next)

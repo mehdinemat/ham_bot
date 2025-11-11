@@ -1,4 +1,4 @@
-import { Box, Select, Text, VStack } from "@chakra-ui/react";
+import { Box, Radio, RadioGroup, Select, Text, VStack } from "@chakra-ui/react";
 import CheckboxGroupCard from "../card/checkbox-group-card";
 
 const gender = ["زن", "مرد"];
@@ -100,16 +100,44 @@ function SubStreamFilters({ filters, setFilters, UsersList }) {
           borderBottom={"1px solid"}
           borderBottomColor={"blue.900"}
         >
-          کاربران
+          کاربران ویرایش کننده
         </Text>
         <Select onChange={e => setFilters({ editor_id: e.target.value })} color={'white'}>
-          <option style={{backgroundColor:'#0f172a'}} value={'0'} color="black">همه</option>
+          <option style={{ backgroundColor: '#0f172a' }} value={'0'} color="black">همه</option>
           {
             UsersList?.map((ite) => (
-              <option style={{backgroundColor:'#0f172a'}} value={ite?.id}>{ite?.first_name} {ite?.last_name}</option>
+              <option style={{ backgroundColor: '#0f172a' }} value={ite?.id}>{ite?.first_name} {ite?.last_name}</option>
             ))
           }
         </Select>
+      </Box>
+      <Box
+        bg={"transparent"}
+        p={4}
+        borderWidth="1px"
+        borderColor={"blue.800"}
+        borderRadius="lg"
+        boxShadow="md"
+        minW="100%"
+        flex="1"
+        transition="all 0.2s"
+        _hover={{ boxShadow: "lg" }}
+      >
+        <Text
+          mb={"10px"}
+          pb={2}
+          textAlign="center"
+          fontSize={"lg"}
+          borderBottom={"1px solid"}
+          borderBottomColor={"blue.900"}
+        >
+          وضعیت ویرایش
+        </Text>
+        <RadioGroup onChange={e => setFilters({ edited_type: e })} value={filters?.edited_type}>
+          <Radio value="all">همه</Radio>
+          <Radio value="edited">تغییر یافته</Radio>
+          <Radio value="non_edited">تغییر نیافته</Radio>
+        </RadioGroup>
       </Box>
     </VStack>
   );
