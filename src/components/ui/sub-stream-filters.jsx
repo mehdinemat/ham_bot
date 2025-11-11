@@ -1,4 +1,4 @@
-import { VStack } from "@chakra-ui/react";
+import { Box, Select, Text, VStack } from "@chakra-ui/react";
 import CheckboxGroupCard from "../card/checkbox-group-card";
 
 const gender = ["زن", "مرد"];
@@ -68,7 +68,7 @@ const checkboxGroups = [
   },
 ];
 
-function SubStreamFilters({ filters, setFilters }) {
+function SubStreamFilters({ filters, setFilters, UsersList }) {
   return (
     <VStack mt={6} gap={6} color={"white"}>
       {checkboxGroups.map((item) => (
@@ -80,6 +80,37 @@ function SubStreamFilters({ filters, setFilters }) {
           setFilters={setFilters}
         />
       ))}
+      <Box
+        bg={"transparent"}
+        p={4}
+        borderWidth="1px"
+        borderColor={"blue.800"}
+        borderRadius="lg"
+        boxShadow="md"
+        minW="100%"
+        flex="1"
+        transition="all 0.2s"
+        _hover={{ boxShadow: "lg" }}
+      >
+        <Text
+          mb={"10px"}
+          pb={2}
+          textAlign="center"
+          fontSize={"lg"}
+          borderBottom={"1px solid"}
+          borderBottomColor={"blue.900"}
+        >
+          کاربران
+        </Text>
+        <Select onChange={e => setFilters({ editor_id: e.target.value })} color={'white'}>
+          <option style={{backgroundColor:'#0f172a'}} value={'0'} color="black">همه</option>
+          {
+            UsersList?.map((ite) => (
+              <option style={{backgroundColor:'#0f172a'}} value={ite?.id}>{ite?.first_name} {ite?.last_name}</option>
+            ))
+          }
+        </Select>
+      </Box>
     </VStack>
   );
 }

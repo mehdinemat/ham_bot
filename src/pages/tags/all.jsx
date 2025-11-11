@@ -42,9 +42,12 @@ const All = () => {
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
     label_review_model_name: withDefault(ArrayParam, []),
+    editor_id: withDefault(StringParam, '0')
   })
 
   const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate: mutateFilterProcess } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
+
+  const { data: UsersList, isLoading: isLoadingList, mutate: mutateUserList } = useSWR(`/v2/analyze/editor`)
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
@@ -68,6 +71,7 @@ const All = () => {
       // gender: filters?.gender?.toString(),
       // hijab: filters?.hijab?.toString(),
       classifier: filters?.classifier?.toString(),
+      editor_id: filters?.editor_id?.toString(),
       label_review_model_name: filters?.label_review_model_name?.toString(),
     }
     console.log(next)
@@ -79,7 +83,7 @@ const All = () => {
   return (
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
-        <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} setFrameFilters={setFilters} />} />
+        <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} UsersList={UsersList} setFrameFilters={setFilters} />} />
 
         <VStack
           marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'}

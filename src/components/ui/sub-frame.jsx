@@ -5,7 +5,7 @@ import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-quer
 import { DebouncedInput } from '../base/input'
 import SubStreamFilters from './sub-stream-filters'
 
-const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
+const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => {
 
   const [filters, setFilters] = useQueryParams({
     gender: withDefault(BooleanParam, true),
@@ -24,12 +24,13 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
     city: withDefault(StringParam, ''),
     kind: withDefault(StringParam, 'video-offline'),
     online: withDefault(StringParam, 'true'),
-    video_id: withDefault(StringParam, '')
+    video_id: withDefault(StringParam, ''),
+    editor_id: withDefault(StringParam, '0')
   })
 
   return (
     <HStack w={"100%"} gap={6} align={"flex-start"}>
-
+      {console.log(UsersList)}
       <VStack flex={"1"} align={"stretch"} gap={"20px"}>
         {/* <Text color={'white'} fontSize={'18px'} textAlign={'start'} w={'100%'} _placeholder={{ textColor: 'white' }}>جستجوی پیشرفته</Text> */}
         <Tabs color={'white'} w={'100%'} variant='unstyled' colorScheme='green' isFitted >
@@ -47,7 +48,7 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters }) => {
                     pl={4}
                   >
                     <Text mb={3} fontSize={"16px"} fontWeight="semibold">فیلتر بر اساس ویژگی های فردی</Text>
-                    <SubStreamFilters filters={frameFilters} setFilters={setFrameFilters} />
+                    <SubStreamFilters filters={frameFilters} setFilters={setFrameFilters} UsersList={UsersList} />
                   </Box>
                 )}
                 <VStack w={'100%'}>
