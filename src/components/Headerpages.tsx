@@ -15,6 +15,7 @@ import _ from 'lodash';
 import { MdCameraAlt, MdHighQuality, MdLabel, MdPlace } from 'react-icons/md';
 import { getApi } from './lib/api';
 import { RiBattery2ChargeFill, RiBattery2ChargeLine } from 'react-icons/ri';
+import { BsPersonVideo } from 'react-icons/bs';
 
 const postRequest = (url, { arg }) => {
   const api = getApi()
@@ -222,7 +223,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         {upload && (
           <>
             <Button
-              leftIcon={<IoVideocamOutline fontSize={'25px'}/>}
+              leftIcon={<IoVideocamOutline fontSize={'25px'} />}
               variant="solid"
               bg={buttonBg}
               color="white"
@@ -232,7 +233,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               اضافه کردن فیلم آفلاین
             </Button>
             <Button
-              leftIcon={<FaImage />}
+              leftIcon={<BsPersonVideo fontSize={'25px'} />}
               variant="solid"
               bg={buttonBg}
               color="white"
