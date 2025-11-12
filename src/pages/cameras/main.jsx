@@ -1,4 +1,4 @@
-import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, Spinner } from '@chakra-ui/react'
+import { Box, Container, Text, SimpleGrid, Stack, VStack, HStack, IconButton, Button, useDisclosure, Modal, ModalOverlay, ModalBody, ModalContent, Skeleton, Grid, GridItem, Card, Tabs, TabList, Tab, TabPanels, TabPanel, Input, InputGroup, InputRightElement, UnorderedList, Checkbox, useToast, Tooltip, Icon, Drawer, DrawerOverlay, DrawerContent, DrawerCloseButton, DrawerHeader, DrawerBody, Spinner, Badge } from '@chakra-ui/react'
 import CameraCard from '../../components/card/camera-card'
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -238,17 +238,22 @@ const Main = () => {
 
             <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} pr={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'0px'} justifyContent={'start'} mt={window.innerWidth > 1600 ? '0px' : '0px'} height={'100%'} overflow={"hidden"} alignItems={"stretch"}>
 
-              <HStack justifyContent={'end'} w={'100%'}>
-                {dataCameraStream2?.total && <HStack>
-                  <Text fontWeight={'bold'} fontSize={'18px'}>تعداد کل دوربین ها:</Text>
-                  <Text fontWeight={'bold'}>{dataCameraStream2?.total || ''}</Text>
-                </HStack>}
-                <Tooltip label='پاسخ فیلتر'>
-                  <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
-                </Tooltip>
-                <Tooltip label='فیلتر'>
-                  <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} />
-                </Tooltip>
+              <HStack justifyContent={'space-between'} w={'100%'}>
+                <HStack>
+                  <Badge fontSize={'15px'} colorScheme="blue">{dataCameraStream?.data?.find?.((item) => (item?.id == filters?.selected_camera))?.name_1}</Badge >
+                </HStack>
+                <HStack>
+                  {dataCameraStream2?.total && <HStack>
+                    <Text fontWeight={'bold'} fontSize={'18px'}>تعداد کل دوربین ها:</Text>
+                    <Text fontWeight={'bold'}>{dataCameraStream2?.total || ''}</Text>
+                  </HStack>}
+                  <Tooltip label='پاسخ فیلتر'>
+                    <IconButton icon={<CiBoxList fontSize={'20px'} />} onClick={onOpenResult} backgroundColor={'#0F172A'} color={'white'} />
+                  </Tooltip>
+                  <Tooltip label='فیلتر'>
+                    <IconButton icon={<AiOutlineFilter fontSize={'20px'} />} onClick={onOpenFilter} backgroundColor={'#0F172A'} color={'white'} />
+                  </Tooltip>
+                </HStack>
 
               </HStack>
               {/* <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} /> */}

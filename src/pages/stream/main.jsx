@@ -1071,35 +1071,43 @@ const Main = () => {
               </Tabs>
             </GridItem>
             <GridItem w="100%" colSpan={7}>
-              <HStack justifyContent={"end"} w={"100%"}>
-                {dataCameraStream2?.total && (
-                  <HStack>
-                    <Text fontWeight={"bold"} fontSize={"18px"}>
-                      تعداد کل دوربین ها:
-                    </Text>
-                    <Text fontWeight={"bold"}>
-                      {dataCameraStream2?.total || ""}
-                    </Text>
-                  </HStack>
-                )}
-                <Tooltip label="پاسخ فیلتر">
-                  <IconButton
-                    icon={<CiBoxList fontSize={"20px"} />}
-                    onClick={onOpenResult}
-                    backgroundColor={"#0F172A"}
-                    color={"white"}
-                  />
-                </Tooltip>
-                <Tooltip label="فیلتر">
-                  <IconButton
-                    icon={<AiOutlineFilter fontSize={"20px"} />}
-                    onClick={onOpenFilter}
-                    backgroundColor={"#0F172A"}
-                    color={"white"}
-                  />
-                </Tooltip>
+              <HStack justifyContent={"space-between"} w={"100%"}>
+                <HStack>
+                  <Badge fontSize={'15px'} colorScheme="blue">{dataCameraStream?.data?.find?.(
+                    (item) => item?.id == filters?.camera_selected
+                  )?.name_1}</Badge >
+                </HStack>
+                <HStack>
+                  {dataCameraStream2?.total && (
+                    <HStack>
+                      <Text fontWeight={"bold"} fontSize={"18px"}>
+                        تعداد کل دوربین ها:
+                      </Text>
+                      <Text fontWeight={"bold"}>
+                        {dataCameraStream2?.total || ""}
+                      </Text>
+                    </HStack>
+                  )}
+                  <Tooltip label="پاسخ فیلتر">
+                    <IconButton
+                      icon={<CiBoxList fontSize={"20px"} />}
+                      onClick={onOpenResult}
+                      backgroundColor={"#0F172A"}
+                      color={"white"}
+                    />
+                  </Tooltip>
+                  <Tooltip label="فیلتر">
+                    <IconButton
+                      icon={<AiOutlineFilter fontSize={"20px"} />}
+                      onClick={onOpenFilter}
+                      backgroundColor={"#0F172A"}
+                      color={"white"}
+                    />
+                  </Tooltip>
+                </HStack>
               </HStack>
               <VStack w={"100%"} h={"calc(100vh - 55px)"} spacing={0} alignItems={"stretch"}>
+
                 <Box
                   flex="1"
                   overflowY="auto"
