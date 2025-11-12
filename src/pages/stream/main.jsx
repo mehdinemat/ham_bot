@@ -171,14 +171,10 @@ const Main = () => {
   });
 
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(
-    `/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${
-      filters?.unique || "false"
-    }${filters?.surface && `&surface=${filters?.surface}`}${
-      filters?.fscore && `&fscore=${filters?.fscore}`
-    }${filters?.gender && `&gender=${filters?.gender?.toString()}`}${
-      filters?.hijab && `&hijab=${filters?.hijab?.toString()}`
-    }${filters?.nudities && `&nudities=${filters?.nudities?.toString()}`}${
-      filters?.classifier && `&classifier=${filters?.classifier?.toString()}`
+    `/v2/stream/live?stream_id=${filters?.camera_selected}&unique=${filters?.unique || "false"
+    }${filters?.surface && `&surface=${filters?.surface}`}${filters?.fscore && `&fscore=${filters?.fscore}`
+    }${filters?.gender && `&gender=${filters?.gender?.toString()}`}${filters?.hijab && `&hijab=${filters?.hijab?.toString()}`
+    }${filters?.nudities && `&nudities=${filters?.nudities?.toString()}`}${filters?.classifier && `&classifier=${filters?.classifier?.toString()}`
     }`,
     null,
     { refreshInterval: !flag ? 1000 : false }
@@ -189,10 +185,8 @@ const Main = () => {
     isLoading,
     mutate,
   } = useSWR(
-    `/v2/stream/?is_streaming=1&kind=${filters?.kind}&leader_group_id=${
-      filters?.leader_group_id
-    }&limit=3&page=${filters?.page}${
-      filters?.status && `&status=${filters?.status}`
+    `/v2/stream/?is_streaming=1&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id
+    }&limit=3&page=${filters?.page}${filters?.status && `&status=${filters?.status}`
     }${filters?.online && `&online=${filters?.online}`}`,
     null,
     {
@@ -211,10 +205,8 @@ const Main = () => {
     isLoading: isLoading2,
     mutate: mutate2,
   } = useSWR(
-    `/v2/stream/?is_streaming=1&kind=${filters?.kind}&leader_group_id=${
-      filters?.leader_group_id
-    }&search_param=${filters?.search || ""}${
-      filters?.status && `&status=${filters?.status}`
+    `/v2/stream/?is_streaming=1&kind=${filters?.kind}&leader_group_id=${filters?.leader_group_id
+    }&search_param=${filters?.search || ""}${filters?.status && `&status=${filters?.status}`
     }${filters?.online && `&online=${filters?.online}`}&limit=400`,
     null,
     { refreshInterval: false, revalidateOnFocus: false }
@@ -229,10 +221,9 @@ const Main = () => {
     isLoading: isLoadingGroup,
     mutate: mutateGroup,
   } = useSWR(
-    `/v2/stream/camera_groups?group_type=${
-      filters?.kind?.length > 1
-        ? ""
-        : filters?.kind == "1"
+    `/v2/stream/camera_groups?group_type=${filters?.kind?.length > 1
+      ? ""
+      : filters?.kind == "1"
         ? "mardomi"
         : "sabet"
     }`
@@ -274,9 +265,9 @@ const Main = () => {
     }
   }, [dataCameraStream?.data]);
 
-  useEffect(() => {
-    setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 });
-  }, [filters?.camera_selected]);
+  // useEffect(() => {
+  //   setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 });
+  // }, [filters?.camera_selected]);
 
   useEffect(() => {
     if (filters?.search) {
@@ -449,7 +440,7 @@ const Main = () => {
                       h={"calc( 100vh - 160px )"}
                       templateColumns="repeat(3, 1fr)"
                       padding={"10px"}
-                      // onMouseEnter={setFlag.on} onMouseLeave={setFlag.off}
+                    // onMouseEnter={setFlag.on} onMouseLeave={setFlag.off}
                     >
                       <AnimatePresence mode="popLayout">
                         {dataStream?.map((item) => {
@@ -458,11 +449,10 @@ const Main = () => {
                           const probNude =
                             item?._source?.rokn_abadi_classifier?.belly
                               ?.prob_nude;
-                          const bellyLabelPercent = `${
-                            bellyLabel === "شکم پوشیده"
+                          const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
                               ? truncate(1 - probNude, 2)
                               : truncate(probNude, 2)
-                          }`;
+                            }`;
 
                           const chestLabel =
                             item?._source?.rokn_abadi_classifier?.chest?.label;
@@ -582,7 +572,7 @@ const Main = () => {
                                         )
                                           ? item?._source?.face_url
                                           : getConfig()?.CDN_BASE_URL +
-                                            item?._source?.face_url
+                                          item?._source?.face_url
                                       }
                                       onClick={() =>
                                         handleImageClick(
@@ -645,7 +635,7 @@ const Main = () => {
                                             fontWeight="bold"
                                             color={
                                               item?._source?.gender_class !==
-                                              item?._source?.gender2_class
+                                                item?._source?.gender2_class
                                                 ? item?._source?.body_conf <
                                                   item?._source?.gender2_conf
                                                   ? "blue.500"
@@ -674,25 +664,25 @@ const Main = () => {
                                                 color={
                                                   !item?._source?.hijab_class
                                                     ? item?._source
-                                                        ?.gender_class !==
+                                                      ?.gender_class !==
                                                       item?._source
                                                         ?.gender2_class
                                                       ? item?._source
-                                                          ?.body_conf <
+                                                        ?.body_conf <
                                                         item?._source
                                                           ?.gender2_conf
                                                         ? "blue.500"
                                                         : "red.500"
                                                       : "gray.800"
                                                     : item?._source
-                                                        ?.hijab_class !==
+                                                      ?.hijab_class !==
                                                       item?._source
                                                         ?.hijab2_class
-                                                    ? item?._source?.body_conf <
-                                                      item?._source?.hijab2_conf
-                                                      ? "blue.500"
-                                                      : "red.500"
-                                                    : "gray.800"
+                                                      ? item?._source?.body_conf <
+                                                        item?._source?.hijab2_conf
+                                                        ? "blue.500"
+                                                        : "red.500"
+                                                      : "gray.800"
                                                 }
                                               >
                                                 {item?._source?.hijab2_class} (
@@ -772,7 +762,7 @@ const Main = () => {
                                         textAlign={"start"}
                                         color={
                                           item?._source?.temp_similar_to ===
-                                          item?._source?.temp_unique_id
+                                            item?._source?.temp_unique_id
                                             ? "blue.600"
                                             : undefined
                                         }
@@ -796,7 +786,7 @@ const Main = () => {
                                         textAlign={"start"}
                                         color={
                                           item?._source?.temp_similar_to ===
-                                          item?._source?.temp_unique_id
+                                            item?._source?.temp_unique_id
                                             ? "blue.600"
                                             : undefined
                                         }
@@ -853,10 +843,10 @@ const Main = () => {
                                             {item?._source?.nudity?.upper_body
                                               ?.label
                                               ? transNudity?.[
-                                                  item?._source?.nudity
-                                                    ?.upper_body?.label
-                                                ] + ":    " ||
-                                                "برچسبی موجود نیست"
+                                              item?._source?.nudity
+                                                ?.upper_body?.label
+                                              ] + ":    " ||
+                                              "برچسبی موجود نیست"
                                               : "برچسبی موجود نیست"}
                                             {item?._source?.nudity?.upper_body?.prob?.toFixed(
                                               2
@@ -889,9 +879,9 @@ const Main = () => {
                                           {item?._source?.nudity?.lower_body
                                             ?.label
                                             ? transNudity?.[
-                                                item?._source?.nudity
-                                                  ?.lower_body?.label
-                                              ] + ":    " || "برچسبی موجود نیست"
+                                            item?._source?.nudity
+                                              ?.lower_body?.label
+                                            ] + ":    " || "برچسبی موجود نیست"
                                             : "برچسبی موجود نیست"}
                                           {item?._source?.nudity?.lower_body?.prob?.toFixed(
                                             2
@@ -922,9 +912,9 @@ const Main = () => {
                                           {item?._source?.nudity?.lower_leg
                                             ?.label
                                             ? transNudity?.[
-                                                item?._source?.nudity?.lower_leg
-                                                  ?.label
-                                              ] + ":    " || "برچسبی موجود نیست"
+                                            item?._source?.nudity?.lower_leg
+                                              ?.label
+                                            ] + ":    " || "برچسبی موجود نیست"
                                             : "برچسبی موجود نیست"}
                                           {item?._source?.nudity?.lower_leg?.prob?.toFixed(
                                             2

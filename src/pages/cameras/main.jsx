@@ -162,6 +162,7 @@ const Main = () => {
   }
 
 
+
   useEffect(() => {
     if (dataCameraStream?.data && !firstFetching) {
       setFirstFetching(true)
@@ -169,9 +170,10 @@ const Main = () => {
     }
   }, [dataCameraStream?.data])
 
-  useEffect(() => {
-    setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 })
-  }, [filters?.selected_camera])
+
+  // useEffect(() => {
+  //   setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 })
+  // }, [filters?.selected_camera])
 
   useEffect(() => {
     if (filters?.search) {
@@ -194,8 +196,9 @@ const Main = () => {
   const location = useLocation();
 
   useEffect(() => {
-    setFilters({ selected_camera: dataCameraStream2?.data?.[0]?.id, number_camera: 1 })
-  }, [dataCameraStream2?.data])
+    console.log(dataCameraStream?.data?.[0]?.id)
+    setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
+  }, [dataCameraStream])
 
 
 
@@ -322,9 +325,9 @@ const Main = () => {
               </Box>
 
               <HStack w={'100%'} alignItems={'center'} justifyContent={'center'} mt={'10px'}>
-                <Pagination 
+                <Pagination
                   currentPage={filters?.page}
-                  totalPages={Math.ceil(dataCameraStream?.total  / 3)}
+                  totalPages={Math.ceil(dataCameraStream?.total / 3)}
                   onPageChange={handleEntezamiPageChange}
                   totalCount={dataCameraStream?.total}
                 />
