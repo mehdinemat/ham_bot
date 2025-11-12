@@ -1,7 +1,7 @@
 import { Button, ButtonGroup, Divider, FormControl, FormLabel, HStack, Icon, IconButton, Input, InputGroup, InputLeftElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, Tooltip, useColorModeValue, useDisclosure, useToast, VStack } from '@chakra-ui/react'
 import React, { useEffect, useMemo, useState } from 'react'
 import { AiOutlineCloudUpload, AiOutlineFilter, AiOutlinePlus } from "react-icons/ai";
-import { IoMenu, IoMagnet, IoPlay } from 'react-icons/io5';
+import { IoMenu, IoMagnet, IoPlay, IoVideocamOutline } from 'react-icons/io5';
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import { IoIosArrowForward, IoIosPause } from "react-icons/io";
 import { FaCity, FaImage, FaTable } from "react-icons/fa";
@@ -222,7 +222,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         {upload && (
           <>
             <Button
-              leftIcon={<AiOutlineCloudUpload />}
+              leftIcon={<IoVideocamOutline fontSize={'25px'}/>}
               variant="solid"
               bg={buttonBg}
               color="white"
