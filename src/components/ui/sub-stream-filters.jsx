@@ -102,7 +102,7 @@ function SubStreamFilters({ filters, setFilters, UsersList }) {
         >
           کاربران ویرایش کننده
         </Text>
-        <Select onChange={e => setFilters({ editor_id: e.target.value })} color={'white'}>
+        <Select onChange={e => setFilters({ editor_id: e.target.value })} color={'white'} value={filters?.editor_id}>
           <option style={{ backgroundColor: '#0f172a' }} value={'0'} color="black">همه</option>
           {
             UsersList?.map((ite) => (
