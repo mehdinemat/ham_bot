@@ -450,8 +450,8 @@ const Main = () => {
                             item?._source?.rokn_abadi_classifier?.belly
                               ?.prob_nude;
                           const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
-                              ? truncate(1 - probNude, 2)
-                              : truncate(probNude, 2)
+                            ? truncate(1 - probNude, 2)
+                            : truncate(probNude, 2)
                             }`;
 
                           const chestLabel =
@@ -991,26 +991,6 @@ const Main = () => {
                                               }}
                                             >
                                               {chestLabel}: {chestProbPercent}
-                                            </Badge>
-                                          </VStack>
-                                        )}
-                                        {handLabel && (
-                                          <VStack alignItems={"start"}>
-                                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
-                                            <Badge
-                                              colorScheme="blue"
-                                              px={3}
-                                              py={1}
-                                              borderRadius="full"
-                                              fontSize="sm"
-                                              shadow={"sm"}
-                                              variant="subtle"
-                                              _hover={{
-                                                transform: "scale(1.05)",
-                                                transition: "0.2s",
-                                              }}
-                                            >
-                                              {handLabel}: {handLabelPercent}
                                             </Badge>
                                           </VStack>
                                         )}
