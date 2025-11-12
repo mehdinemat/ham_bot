@@ -284,10 +284,10 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       shadow="sm"
       _hover={{ shadow: 'md', transform: 'translateY(-2px)', cursor: 'pointer', zIndex: '1', p: '0px' }}
       role="group"
-      height="350px"
+      height={type == 'entezami' ? 'auto':"350px"}
       p={item?.progress_percent && '2px'}
       border={item?.progress_percent == null ? `1px solid` : 'none'} // fallback border
-      borderColor={item?.progress_percent == null ? `${processDic?.[item?.status]?.[1]}.200` : 'none'} // fallback border
+      borderColor={item?.progress_percent == null ? `${type == 'entezami' ? 'blue' : processDic?.[item?.status]?.[1]}.200` : 'gray'} // fallback border
       _before={item?.progress_percent != null ? {
         content: '""',
         position: 'absolute',
