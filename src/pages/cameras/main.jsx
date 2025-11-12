@@ -170,6 +170,10 @@ const Main = () => {
     }
   }, [dataCameraStream?.data])
 
+  useEffect(() => {
+    setFirstFetching(false)
+  }, [filters?.page])
+
 
   // useEffect(() => {
   //   setFilters({ page: Math.ceil(filters?.number_camera / 3) || 1 })
@@ -195,9 +199,9 @@ const Main = () => {
 
   const location = useLocation();
 
-  useEffect(() => {
-    setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
-  }, [dataCameraStream])
+  // useEffect(() => {
+  //   setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
+  // }, [dataCameraStream])
 
 
 
