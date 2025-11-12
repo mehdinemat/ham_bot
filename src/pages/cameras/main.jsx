@@ -196,7 +196,6 @@ const Main = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.log(dataCameraStream?.data?.[0]?.id)
     setFilters({ selected_camera: dataCameraStream?.data?.[0]?.id, number_camera: 1 })
   }, [dataCameraStream])
 

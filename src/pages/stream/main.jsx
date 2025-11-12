@@ -284,10 +284,10 @@ const Main = () => {
 
   useEffect(() => {
     setFilters({
-      camera_selected: dataCameraStream2?.data?.[0]?.id,
+      camera_selected: dataCameraStream?.data?.[0]?.id,
       number_camera: 1,
     });
-  }, [dataCameraStream2?.data]);
+  }, [dataCameraStream?.data]);
 
   const borderColor = useColorModeValue("gray.200", "gray.600");
 
