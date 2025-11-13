@@ -68,7 +68,7 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
   return (
     <AspectRatio maxW='100%' ratio={{ base: 1 / 1, sm: 4 / 3, md: 8 / 3, xl: 8 / 3, '2xl': 6 / 3 }} borderRadius={'20px'}>
       <Box width={width} height="200px" position="relative" bgColor={'black'}>
-        {hasError ? (
+        {false ? (
           <Center
             w="100%"
             h={main ? '300px' : '100%'}
