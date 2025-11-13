@@ -104,12 +104,14 @@ const SliderShahrood = ({ item, settings, bts = false, color = '' }) => {
                   display="flex"
                   alignItems="center"
                   justifyContent="center"
+                  
                 >
                   {/* The icon that only appears on group hover */}
                   <Box
                     opacity="0"
                     _groupHover={{ opacity: 1 }}
                     transition="opacity 0.2s"
+                    
                   >
                     <MdArrowOutward size="20px" color='white' cursor={'pointer'} onClick={e => window.open(iden?.rokn_abadi?.face_urls?.[0]?.url, '_blank')} />
                   </Box>

@@ -68,6 +68,7 @@ const Pagination = ({
           isDisabled={currentPage == 1}
           icon={<IoChevronForwardOutline />}
           fontSize={textSize}
+          shadow={'sm'}
         />
         {showPages &&
           pageNumbers.map((number) => (
@@ -80,6 +81,7 @@ const Pagination = ({
               onClick={() => onPageChange(number)}
               variant={"soft"}
               fontSize={textSize}
+              shadow={'sm'}
             >
               {convertToPersianNumber(number)}
             </Button>
@@ -94,7 +96,7 @@ const Pagination = ({
           }
           isDisabled={currentPage === totalPages}
           icon={<IoChevronBackOutline />}
-          fontSize={textSize}
+          fontSize={textSize} shadow={'sm'}
         />
         <Input
           as={DebouncedInput}

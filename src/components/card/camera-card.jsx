@@ -466,9 +466,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'} right={'0px'}>{toHHMMSS(item?.duration)}</Text>
               <HStack w={'100%'} justifyContent={'end'} position={'relative'} alignItems={'end'}>
                 <HStack>
-                  {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} /> :
-                    <IconButton icon={<IoPause />} onClick={handlePause} />}
-                  <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} />
+                  {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} shadow={'sm'}/> :
+                    <IconButton icon={<IoPause />} onClick={handlePause} shadow={'sm'}/>}
+                  <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} shadow={'sm'}/>
                 </HStack>
               </HStack>
             </HStack>}

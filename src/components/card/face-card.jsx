@@ -144,6 +144,12 @@ const nudityLabelGroup = [
   { value: "covered", label: "پوشیده" },
   { value: "hide", label: "نامعلوم" },
 ];
+const nudityLabelGroup1 = [
+  { value: "nude", label: "عریان" },
+  { value: "semi_nude", label: "نیمه برهنه" },
+  { value: "covered", label: "پوشیده" },
+  { value: "hide", label: "نامعلوم" },
+];
 
 const cdn = "https://cdn.d.aiengines.ir/";
 
@@ -283,8 +289,8 @@ const FaceCard = ({
   const bellyLabel = item?.rokn_abadi_classifier?.belly?.label;
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
   const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
-      ? truncate(1 - probNude, 2)
-      : truncate(probNude, 2)
+    ? truncate(1 - probNude, 2)
+    : truncate(probNude, 2)
     }`;
 
   const chestLabel = item?.rokn_abadi_classifier?.chest?.label;
@@ -935,7 +941,7 @@ const FaceCard = ({
                         {item?.nudity?.lower_leg?.prob?.toFixed(2)}
                       </Badge>
                       <LabelRadioGroup
-                        groupData={nudityLabelGroup}
+                        groupData={nudityLabelGroup1}
                         value={item?.nudity?.lower_leg?.label}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
