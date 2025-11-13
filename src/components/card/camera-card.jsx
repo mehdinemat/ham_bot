@@ -286,7 +286,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       role="group"
       height={type == 'entezami' ? 'auto':"350px"}
       p={item?.progress_percent && '2px'}
-      border={item?.progress_percent == null ? `1px solid` : 'none'} // fallback border
+      border={item?.progress_percent == null ? `1px solid #EEEEEE` : 'none'} // fallback border
       borderColor={item?.progress_percent == null ? `${type == 'entezami' ? 'blue' : processDic?.[item?.status]?.[1]}.200` : 'gray'} // fallback border
       _before={item?.progress_percent != null ? {
         content: '""',

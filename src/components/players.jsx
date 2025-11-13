@@ -68,66 +68,41 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
   return (
     <AspectRatio maxW='100%' ratio={{ base: 1 / 1, sm: 4 / 3, md: 8 / 3, xl: 8 / 3, '2xl': 6 / 3 }} borderRadius={'20px'}>
       <Box width={width} height="200px" position="relative" bgColor={'black'}>
-        {false ? (
-          <Center
-            w="100%"
-            h={main ? '300px' : '100%'}
-            bg="gray.100"
-            border="1px solid"
-            borderColor="gray.200"
-            flexDirection="column"
-            p={4}
-          >
-            <VStack spacing={2}>
-              <Icon as={FiCameraOff} boxSize={12} color="gray.400" />
-              <Text fontSize="sm" color="gray.600" >
-                جریان ویدیو در دسترس نیست
-              </Text>
-              <IconButton
-                icon={<IoIosRefresh />}
-                colorScheme="gray"
-                variant={'outline'}
-                aria-label="Refresh"
-                size="sm"
-                onClick={handleRetry}
-              />
-            </VStack>
-          </Center>
-        ) : (
-          <>
-            {loading && (
-              <Center
-                position="absolute"
-                top="0"
-                left="0"
-                right="0"
-                bottom="0"
-                bg="rgba(255,255,255,0.7)"
-                zIndex="1"
-                borderBottomRadius={0}
-              >
-                <Spinner size="xl" color="blue.500" />
-              </Center>
-            )}
-            <ReactHlsPlayer
-              key={retryKey}
-              playerRef={videoRef}
-              playsInline
-              controls
-              src={src}
-              width="100%"
-              height="100%"
-              muted
-              autoPlay
-              onPlay={() => play(src, videoRef)}
-              style={{
-                objectFit: 'cover',
-                borderBottomRightRadius: '0',
-                borderBottomLeftRadius: '0',
-              }}
-            />
-          </>
-        )}
+
+        <>
+          {loading && (
+            <Center
+              position="absolute"
+              top="0"
+              left="0"
+              right="0"
+              bottom="0"
+              bg="rgba(255,255,255,0.7)"
+              zIndex="1"
+              borderBottomRadius={0}
+            >
+              <Spinner size="xl" color="blue.500" />
+            </Center>
+          )}
+          <ReactHlsPlayer
+            key={retryKey}
+            playerRef={videoRef}
+            playsInline
+            controls
+            src={src}
+            width="100%"
+            height="100%"
+            muted
+            autoPlay
+            onPlay={() => play(src, videoRef)}
+            style={{
+              objectFit: 'cover',
+              borderBottomRightRadius: '0',
+              borderBottomLeftRadius: '0',
+            }}
+          />
+        </>
+
       </Box>
     </AspectRatio>
   );

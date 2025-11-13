@@ -203,7 +203,10 @@ const Main = () => {
     const bg = useColorModeValue('gray.50', 'gray.700');
 
     return (
-      <Card variant="outline" p={5} bg={bg} borderRadius="30px" border={'1px'} borderColor={'gray.300'} _hover={{ shadow: 'lg' }} shadow={'md'}>
+      <Card variant="outline" p={5} bg={bg} borderRadius="30px" border={'1px'} borderColor={'gray.300'} _hover={{ shadow: 'lg' }} shadow={'md'} bg={`linear-gradient(320deg, rgba(201,253,245,0.7) 0%, ${useColorModeValue(
+        "white",
+        "gray.800"
+      )} 70%)`}>
         <VStack align="start" spacing={4}>
           <HStack w="100%" justifyContent="space-between">
             <Text fontWeight="bold" fontSize="md" w={'fit-content'} textAlign={'start'}>
@@ -449,7 +452,7 @@ const Main = () => {
                       )}
                     </Card>}
                   </Box>
-                  
+
                   <NudityStats bodyList={bodyList} statsData={bodyStatsData} isLoading={isLoadingBodyStats} title={"آمار برهنگی"} isNudity />
                   <NudityStats bodyList={roknAbadiBodyList} statsData={roknAbadiStatsData} isLoading={isLoadingRoknData} title={"آمار برهنگی (رکن آبادی)"} />
                 </VStack>

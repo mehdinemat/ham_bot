@@ -224,8 +224,6 @@ const Main = () => {
     }
   }, [filters]);
 
-
-
   return (
     <MainLayout>
 
