@@ -121,7 +121,7 @@ const trans1 = {
 
 const trans2 = {
   "belly": "شکم",
-  "chest": "گردن و سینه",
+  "chest": "سینه",
   "leg": "پا",
   "thigh": "ران",
   "hand": "دست آرنج",

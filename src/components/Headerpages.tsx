@@ -713,7 +713,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               <option value={'rokn_abadi_classifier.arm'}>classifire(رکن آبادی)دست بازو</option>
               <option value={'rokn_abadi_classifier.leg'}>classifire(رکن آبادی)پا</option>
               <option value={'rokn_abadi_classifier.thigh'}>classifire(رکن آبادی)ران</option>
-              <option value={'rokn_abadi_classifier.chest'}>classifire(رکن آبادی)گردن و سینه</option>
+              <option value={'rokn_abadi_classifier.chest'}>classifire(رکن آبادی)سینه</option>
             </Select>
           </ModalBody>
 

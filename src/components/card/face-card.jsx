@@ -98,7 +98,7 @@ const trans1 = {
 
 const trans2 = {
   "belly": "شکم",
-  "chest": "گردن و سینه",
+  "chest": "سینه",
   "leg": "پا",
   "thigh": "ران",
   "hand": "دست آرنج",
@@ -310,7 +310,7 @@ const FaceCard = ({
     : truncate(probNude, 2)
     }`;
 
-  const chestLabel = trans2?.['chest'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.chest?.label] || 'برچسب گردن و سینه موجود نیست');
+  const chestLabel = trans2?.['chest'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.chest?.label] || 'برچسب سینه موجود نیست');
   const chestValue = item?.rokn_abadi_classifier?.chest?.label;
   const chestPercent = `${truncate(
     item?.rokn_abadi_classifier?.chest?.prob,
@@ -1074,9 +1074,6 @@ const FaceCard = ({
                         <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="semi_nude">
-                          <Text fontSize={"10px"}>عریان ناقص</Text>
-                        </Radio>
                         <Radio value="nude">
                           <Text fontSize={"10px"}>عریان کامل</Text>
                         </Radio>
@@ -1109,7 +1106,7 @@ const FaceCard = ({
                         </VStack>
                       ) : (
                         <Text fontSize="sm" color="gray.500">
-                          برچسب گردن و سینه موجود نیست
+                          برچسب سینه موجود نیست
                         </Text>
                       )}
                       <RadioGroup
@@ -1338,9 +1335,6 @@ const FaceCard = ({
                       >
                         <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
-                        </Radio>
-                        <Radio value="semi_nude">
-                          <Text fontSize={"10px"}> عریان ناقص</Text>
                         </Radio>
                         <Radio value="nude">
                           <Text fontSize={"10px"}> عریان کامل</Text>

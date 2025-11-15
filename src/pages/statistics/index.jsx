@@ -66,9 +66,9 @@ const bodyList = [
 ]
 
 const roknAbadiBodyList = [
-  { label: "عریانی گردن و سینه", type: "chestNudity" },
-  { label: "نیمه عریانی گردن و سینه", type: "chestPartial" },
-  { label: "پوشیدگی گردن و سینه", type: "chestCoverage" },
+  { label: "عریانی سینه", type: "chestNudity" },
+  { label: "نیمه عریانی سینه", type: "chestPartial" },
+  { label: "پوشیدگی سینه", type: "chestCoverage" },
 
   { label: "عریانی دست آرنج", type: "handNudity" },
   { label: "نیمه عریانی دست آرنج", type: "handPartial" },

@@ -9,7 +9,7 @@ const classifiersCharge = {
   "rokn_abadi_classifier.arm": "classifire(رکن آبادی)دست بازو",
   "rokn_abadi_classifier.leg": "classifire(رکن آبادی)پا",
   "rokn_abadi_classifier.thigh": "classifire(رکن آبادی)ران",
-  "rokn_abadi_classifier.chest": "classifire(رکن آبادی)گردن و سینه",
+  "rokn_abadi_classifier.chest": "classifire(رکن آبادی)سینه",
 }
 
 
