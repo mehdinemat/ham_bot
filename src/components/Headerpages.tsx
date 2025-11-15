@@ -710,7 +710,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               <option value={'nudity.lower_body'}>nudity(انصاریفرد)میان تنه</option>
               <option value={'rokn_abadi_classifier.belly'}>classifire(رکن آبادی)شکم</option>
               <option value={'rokn_abadi_classifier.hand'}>classifire(رکن آبادی)دست</option>
-              <option value={'rokn_abadi_classifier.arm'}>classifire(رکن آبادی)بازو</option>
+              <option value={'rokn_abadi_classifier.arm'}>classifire(رکن آبادی)دست بازو</option>
               <option value={'rokn_abadi_classifier.leg'}>classifire(رکن آبادی)پا</option>
               <option value={'rokn_abadi_classifier.thigh'}>classifire(رکن آبادی)ران</option>
               <option value={'rokn_abadi_classifier.chest'}>classifire(رکن آبادی)گردن و سینه</option>

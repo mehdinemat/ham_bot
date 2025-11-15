@@ -1184,7 +1184,7 @@ const FaceCard = ({
                         </VStack>
                       ) : (
                         <Text fontSize="sm" color="gray.500">
-                          برچسب بازو موجود نیست
+                          برچسب دست بازو موجود نیست
                         </Text>
                       )}
                       <RadioGroup
@@ -1199,13 +1199,13 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="بازو پوشیده">
+                        <Radio value="دست بازو پوشیده">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="بازو نیمه پوشیده">
+                        <Radio value="دست بازو نیمه پوشیده">
                           <Text fontSize={"10px"}> نیمه پوشیده</Text>
                         </Radio>
-                        <Radio value="بازو برهنه">
+                        <Radio value="دست بازو برهنه">
                           <Text fontSize={"10px"}> برهنه</Text>
                         </Radio>
                       </RadioGroup>

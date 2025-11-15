@@ -6,7 +6,7 @@ const classifiersCharge = {
   "nudity.lower_body": "nudity(انصاریفرد)میان تنه",
   "rokn_abadi_classifier.belly": "classifire(رکن آبادی)شکم",
   "rokn_abadi_classifier.hand": "classifire(رکن آبادی)دست",
-  "rokn_abadi_classifier.arm": "classifire(رکن آبادی)بازو",
+  "rokn_abadi_classifier.arm": "classifire(رکن آبادی)دست بازو",
   "rokn_abadi_classifier.leg": "classifire(رکن آبادی)پا",
   "rokn_abadi_classifier.thigh": "classifire(رکن آبادی)ران",
   "rokn_abadi_classifier.chest": "classifire(رکن آبادی)گردن و سینه",
