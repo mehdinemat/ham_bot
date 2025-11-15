@@ -474,10 +474,24 @@ const Main = () => {
                             2
                           )}`;
 
+                          const armLabel =
+                            item?._source?.rokn_abadi_classifier?.arm?.label;
+                          const armLabelPercent = `${truncate(
+                            item?._source?.rokn_abadi_classifier?.arm?.prob,
+                            2
+                          )}`;
+
                           const legLabel =
                             item?._source?.rokn_abadi_classifier?.leg?.label;
                           const legLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.leg?.prob,
+                            2
+                          )}`;
+
+                          const thighLabel =
+                            item?._source?.rokn_abadi_classifier?.thigh?.label;
+                          const thighLabelPercent = `${truncate(
+                            item?._source?.rokn_abadi_classifier?.thigh?.prob,
                             2
                           )}`;
 
@@ -1018,6 +1032,26 @@ const Main = () => {
                                             </Badge>
                                           </VStack>
                                         )}
+                                        {armLabel && (
+                                          <VStack alignItems={"start"}>
+                                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                            <Badge
+                                              colorScheme="blue"
+                                              px={3}
+                                              py={1}
+                                              borderRadius="full"
+                                              fontSize="sm"
+                                              shadow={"sm"}
+                                              variant="subtle"
+                                              _hover={{
+                                                transform: "scale(1.05)",
+                                                transition: "0.2s",
+                                              }}
+                                            >
+                                              {armLabel}: {armLabelPercent}
+                                            </Badge>
+                                          </VStack>
+                                        )}
                                         {legLabel && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
@@ -1035,6 +1069,26 @@ const Main = () => {
                                               }}
                                             >
                                               {legLabel}: {legLabelPercent}
+                                            </Badge>
+                                          </VStack>
+                                        )}
+                                        {thighLabel && (
+                                          <VStack alignItems={"start"}>
+                                            {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                                            <Badge
+                                              colorScheme="blue"
+                                              px={3}
+                                              py={1}
+                                              borderRadius="full"
+                                              fontSize="sm"
+                                              shadow={"sm"}
+                                              variant="subtle"
+                                              _hover={{
+                                                transform: "scale(1.05)",
+                                                transition: "0.2s",
+                                              }}
+                                            >
+                                              {thighLabel}: {thighLabelPercent}
                                             </Badge>
                                           </VStack>
                                         )}

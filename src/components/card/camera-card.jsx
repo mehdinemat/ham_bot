@@ -218,20 +218,24 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   }
 
   useEffect(() => {
-    if (flvjs.isSupported() && item?.kind == 'video') {
+    if (!item?.media_path) return;
+    if (!videoRef.current) return; // <--- IMPORTANT
 
-      const player = flvjs.createPlayer({ type: "flv", url: getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '') });
+    const url = getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '');
+    const isFlv = url.toLowerCase().endsWith(".flv");
+
+    if (isFlv && flvjs.isSupported()) {
+      const player = flvjs.createPlayer({ type: 'flv', url });
+
       player.attachMediaElement(videoRef.current);
       player.load();
-      player.on(flvjs.Events.METADATA_ARRIVED, (metadata) => {
-        console.log('salmmm3434')
-        setDuration(metadata.duration);
-        console.log("FLV Duration:", metadata.duration);
-      });
 
       return () => player.destroy();
+    } else {
+      // Handle mp4
+      videoRef.current.src = url;
     }
-  }, [item?.media_path]);
+  }, [item?.media_path, videoRef.current]);
 
   function toHHMMSS(totalSeconds) {
     const hours = Math.floor(totalSeconds / 3600);
@@ -386,9 +390,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             }}
           >
 
-            {item?.kind == 'video' ? <video ref={videoRef} controls style={{ width: '300px', height: '240px' }} onLoadedMetadata={() => {
-              console.log("Duration:", videoRef.current.duration);
-            }} /> : <Center height={'100%'}>
+            {item?.kind == 'video' ? <video ref={videoRef} controls style={{ width: '300px', height: '240px' }} /> : <Center height={'100%'}>
               <Image src={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} height={'250px'} w={'100%'} borderTopRadius={'15px'} />
             </Center>
             }

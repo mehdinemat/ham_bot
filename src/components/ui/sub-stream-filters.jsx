@@ -26,9 +26,15 @@ const classifiers = [
   "دست پوشیده",
   "دست نیمه پوشیده",
   "دست برهنه",
+  "بازو پوشیده",
+  "بازو نیمه پوشیده",
+  "بازو برهنه",
   "پا پوشیده",
   "پا نیمه پوشیده",
-  "پا برهنه"
+  "پا برهنه",
+  "ران پوشیده",
+  "ران نیمه پوشیده",
+  "ران برهنه"
 ];
 const classifiersCharge = [
   "nudity.lower_leg",
@@ -36,7 +42,9 @@ const classifiersCharge = [
   "nudity.lower_body",
   "rokn_abadi_classifier.belly",
   "rokn_abadi_classifier.hand",
+  "rokn_abadi_classifier.arm",
   "rokn_abadi_classifier.leg",
+  "rokn_abadi_classifier.thigh",
   "rokn_abadi_classifier.chest",
 ];
 

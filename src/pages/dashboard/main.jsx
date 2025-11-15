@@ -40,9 +40,17 @@ const roknAbadiBodyList = [
   { label: "نیمه عریانی دست", type: "handPartial" },
   { label: "پوشیدگی دست", type: "handCoverage" },
 
+  { label: "عریانی بازو", type: "armNudity" },
+  { label: "نیمه عریانی بازو", type: "armPartial" },
+  { label: "پوشیدگی بازو", type: "armCoverage" },
+
   { label: "عریانی پا", type: "legNudity" },
   { label: "نیمه عریانی پا", type: "legPartial" },
   { label: "پوشیدگی پا", type: "legCoverage" },
+
+  { label: "عریانی ران", type: "thighNudity" },
+  { label: "نیمه عریانی ران", type: "thighPartial" },
+  { label: "پوشیدگی ران", type: "thighCoverage" },
 
   { label: "عریانی شکم", type: "bellyNudity" },
   { label: "نیمه عریانی شکم", type: "bellyPartial" },

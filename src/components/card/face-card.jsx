@@ -305,9 +305,21 @@ const FaceCard = ({
     2
   )}`;
 
+  const armLabel = item?.rokn_abadi_classifier?.arm?.label;
+  const armLabelPercent = `${truncate(
+    item?.rokn_abadi_classifier?.arm?.prob,
+    2
+  )}`;
+
   const legLabel = item?.rokn_abadi_classifier?.leg?.label;
   const legLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.leg?.prob,
+    2
+  )}`;
+
+  const thighLabel = item?.rokn_abadi_classifier?.thigh?.label;
+  const thighLabelPercent = `${truncate(
+    item?.rokn_abadi_classifier?.thigh?.prob,
     2
   )}`;
 
@@ -1151,6 +1163,56 @@ const FaceCard = ({
                   }
                   {
                     <HStack alignItems={"start"}>
+                      {armLabel ? (
+                        <VStack alignItems={"start"}>
+                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                          <Badge
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="xs"
+                            shadow={"sm"}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >
+                            {armLabel}: {armLabelPercent}
+                          </Badge>
+                        </VStack>
+                      ) : (
+                        <Text fontSize="sm" color="gray.500">
+                          برچسب بازو موجود نیست
+                        </Text>
+                      )}
+                      <RadioGroup
+                        as={HStack}
+                        gap={"5px"}
+                        value={armLabel}
+                        onChange={(labelValue) =>
+                          handleUpdateLabel({
+                            elastic_id: item?.id,
+                            model_name: "rokn_abadi_classifier.arm",
+                            new_label: labelValue,
+                          })
+                        }
+                      >
+                        <Radio value="بازو پوشیده">
+                          <Text fontSize={"10px"}> پوشیده</Text>
+                        </Radio>
+                        <Radio value="بازو نیمه پوشیده">
+                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        </Radio>
+                        <Radio value="بازو برهنه">
+                          <Text fontSize={"10px"}> برهنه</Text>
+                        </Radio>
+                      </RadioGroup>
+                    </HStack>
+                  }
+                  {
+                    <HStack alignItems={"start"}>
                       {legLabel ? (
                         <VStack alignItems={"start"}>
                           {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
@@ -1194,6 +1256,56 @@ const FaceCard = ({
                           <Text fontSize={"10px"}> نیمه پوشیده</Text>
                         </Radio>
                         <Radio value="پا برهنه">
+                          <Text fontSize={"10px"}> برهنه</Text>
+                        </Radio>
+                      </RadioGroup>
+                    </HStack>
+                  }
+                  {
+                    <HStack alignItems={"start"}>
+                      {thighLabel ? (
+                        <VStack alignItems={"start"}>
+                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                          <Badge
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="xs"
+                            shadow={"sm"}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >
+                            {thighLabel}: {thighLabelPercent}
+                          </Badge>
+                        </VStack>
+                      ) : (
+                        <Text fontSize="sm" color="gray.500">
+                          برچسب ران موجود نیست
+                        </Text>
+                      )}
+                      <RadioGroup
+                        as={HStack}
+                        gap={"5px"}
+                        value={thighLabel}
+                        onChange={(labelValue) =>
+                          handleUpdateLabel({
+                            elastic_id: item?.id,
+                            model_name: "rokn_abadi_classifier.thigh",
+                            new_label: labelValue,
+                          })
+                        }
+                      >
+                        <Radio value="ران پوشیده">
+                          <Text fontSize={"10px"}> پوشیده</Text>
+                        </Radio>
+                        <Radio value="ران نیمه پوشیده">
+                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        </Radio>
+                        <Radio value="ران برهنه">
                           <Text fontSize={"10px"}> برهنه</Text>
                         </Radio>
                       </RadioGroup>
