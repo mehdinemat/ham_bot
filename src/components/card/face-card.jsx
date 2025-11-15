@@ -440,8 +440,8 @@ const FaceCard = ({
           <Grid
             templateAreas={`"main main frame frame find find find find find find"
                             "main main info info find find find find find find"
-                            "main2 main2 polygon polygon polygon polygon classifier classifier classifier classifier"
-                            "main2 main2 polygon polygon polygon polygon classifier classifier classifier classifier"`}
+                            "main2 main2 classifier classifier classifier classifier polygon polygon polygon polygon"
+                            "main2 main2 classifier classifier classifier classifier polygon polygon polygon polygon"`}
             templateRows="repeat(4, 1fr)"
             templateColumns="repeat(10, 1fr)"
             gap={"10px"}

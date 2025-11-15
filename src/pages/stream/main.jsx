@@ -466,7 +466,7 @@ const Main = () => {
                       <AnimatePresence mode="popLayout">
                         {dataStream?.map((item) => {
                           const bellyLabel =
-                            trans2?.['belly'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.belly?.label] || 'نامشخص');
+                            (item?._source?.rokn_abadi_classifier?.belly?.label != 'faild' && item?._source?.rokn_abadi_classifier?.belly?.label) ? trans2?.['belly'] + ' ' + trans1?.[item?._source?.rokn_abadi_classifier?.belly?.label] : 'null'
                           const probNude =
                             item?._source?.rokn_abadi_classifier?.belly
                               ?.prob_nude;
@@ -476,7 +476,7 @@ const Main = () => {
                             }`;
 
                           const chestLabel =
-                            trans2?.['chest'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.chest?.label] || 'نامشخص');
+                            (item?._source?.rokn_abadi_classifier?.chest?.label != 'faild' && item?._source?.rokn_abadi_classifier?.chest?.label) ? trans2?.['chest'] + ' ' + trans1?.[item?._source?.rokn_abadi_classifier?.chest?.label] : 'null'
                           const chestProb =
                             item?._source?.rokn_abadi_classifier?.chest?.prob;
                           const chestProbPercent = `${truncate(
@@ -485,28 +485,28 @@ const Main = () => {
                           ) || 0}`;
 
                           const handLabel =
-                            trans2?.['hand'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.hand?.label] || 'نامشخص');
+                            (item?._source?.rokn_abadi_classifier?.hand?.label != 'faild' && item?._source?.rokn_abadi_classifier?.hand?.label) ? trans2?.['hand'] + ' ' + trans1?.[item?._source?.rokn_abadi_classifier?.hand?.label] : 'null'
                           const handLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.hand?.prob,
                             2
                           ) || 0}`;
 
                           const armLabel =
-                            trans2?.['arm'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.arm?.label] || 'نامشخص');
+                            (item?._source?.rokn_abadi_classifier?.arm?.label != 'faild' && item?._source?.rokn_abadi_classifier?.arm?.label) ? trans2?.['arm'] + ' ' + trans1?.[item?._source?.rokn_abadi_classifier?.arm?.label] : 'null'
                           const armLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.arm?.prob,
                             2
                           ) || 0}`;
 
                           const legLabel =
-                            trans2?.['leg'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.leg?.label] || 'نامشخص');
+                            (item?._source?.rokn_abadi_classifier?.leg?.label != 'faild' && item?._source?.rokn_abadi_classifier?.leg?.label) ? trans2?.['leg'] + ' ' + trans1?.[item?._source?.rokn_abadi_classifier?.leg?.label] : 'null'
                           const legLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.leg?.prob,
                             2
                           ) || 0}`;
 
                           const thighLabel =
-                            trans2?.['thigh'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.thigh?.label] || 'نامشخص');
+                            (item?._source?.rokn_abadi_classifier?.thigh?.label != 'faild' && item?._source?.rokn_abadi_classifier?.thigh?.label) ? trans2?.['thigh'] + ' ' + trans1?.[item?._source?.rokn_abadi_classifier?.thigh?.label] : 'null'
                           const thighLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.thigh?.prob,
                             2
@@ -989,7 +989,7 @@ const Main = () => {
                                       </Text>
 
                                       <Wrap>
-                                        {bellyLabel && (
+                                        {bellyLabel != 'null' && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                                             <Badge
@@ -1009,7 +1009,7 @@ const Main = () => {
                                             </Badge>
                                           </VStack>
                                         )}
-                                        {chestLabel && (
+                                        {chestLabel != 'null' && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                                             <Badge
@@ -1029,7 +1029,7 @@ const Main = () => {
                                             </Badge>
                                           </VStack>
                                         )}
-                                        {handLabel && (
+                                        {handLabel != 'null' && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                                             <Badge
@@ -1049,7 +1049,7 @@ const Main = () => {
                                             </Badge>
                                           </VStack>
                                         )}
-                                        {armLabel && (
+                                        {armLabel != 'null' && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                                             <Badge
@@ -1069,7 +1069,7 @@ const Main = () => {
                                             </Badge>
                                           </VStack>
                                         )}
-                                        {legLabel && (
+                                        {legLabel != 'null' && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                                             <Badge
@@ -1089,7 +1089,7 @@ const Main = () => {
                                             </Badge>
                                           </VStack>
                                         )}
-                                        {thighLabel && (
+                                        {thighLabel != 'null' && (
                                           <VStack alignItems={"start"}>
                                             {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
                                             <Badge
