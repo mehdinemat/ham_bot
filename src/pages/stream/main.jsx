@@ -112,6 +112,7 @@ const classifierList = [
   "fajr_tak_zan_shekam",
 ];
 
+
 const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم" };
 
 const truncate = (num, decimals) =>

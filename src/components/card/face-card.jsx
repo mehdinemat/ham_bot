@@ -88,6 +88,22 @@ const classifierList = [
   "fajr_tak_zan_sharmgah",
   "fajr_tak_zan_shekam",
 ];
+
+const trans1 = {
+  "covered": "پوشیده",
+  "nude": "عریان کامل",
+  "semi_nude": "عریان ناقص",
+  "hide": "نامعلوم",
+}
+
+const trans2 = {
+  "belly": "شکم",
+  "chest": "گردن و سینه",
+  "leg": "پا",
+  "thigh": "ران",
+  "hand": "دست آرنج",
+  "arm": "دست بازو",
+}
 // const classTrans = [
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
@@ -146,7 +162,7 @@ const nudityLabelGroup = [
 ];
 const nudityLabelGroup1 = [
   { value: "nude", label: "عریان" },
-  { value: "semi_nude", label: "نیمه برهنه" },
+  { value: "semi_nude", label: "نیمه عریان" },
   { value: "covered", label: "پوشیده" },
   { value: "hide", label: "نامعلوم" },
 ];
@@ -286,42 +302,48 @@ const FaceCard = ({
   const bg = useColorModeValue("whiteAlpha.900", "whiteAlpha.100");
   const textColor = useColorModeValue("gray.800", "gray.100");
 
-  const bellyLabel = item?.rokn_abadi_classifier?.belly?.label;
+  const bellyLabel = trans2?.['belly'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.belly?.label] || 'برچسب شکم موجود نیست');
+  const bellyValue = item?.rokn_abadi_classifier?.belly?.label;
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
   const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
     ? truncate(1 - probNude, 2)
     : truncate(probNude, 2)
     }`;
 
-  const chestLabel = item?.rokn_abadi_classifier?.chest?.label;
+  const chestLabel = trans2?.['chest'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.chest?.label] || 'برچسب گردن و سینه موجود نیست');
+  const chestValue = item?.rokn_abadi_classifier?.chest?.label;
   const chestPercent = `${truncate(
     item?.rokn_abadi_classifier?.chest?.prob,
     2
-  )}`;
+  ) || 0}`;
 
-  const handLabel = item?.rokn_abadi_classifier?.hand?.label;
+  const handLabel = trans2?.['hand'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.hand?.label] || 'برچسب دست آرنج موجود نیست');
+  const handValue = item?.rokn_abadi_classifier?.hand?.label;
   const handLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.hand?.prob,
     2
-  )}`;
+  ) || 0}`;
 
-  const armLabel = item?.rokn_abadi_classifier?.arm?.label;
+  const armLabel = trans2?.['arm'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.arm?.label] || 'برچسب دست بازو موجود نیست');
+  const armValue = item?.rokn_abadi_classifier?.arm?.label;
   const armLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.arm?.prob,
     2
-  )}`;
+  ) || 0}`;
 
-  const legLabel = item?.rokn_abadi_classifier?.leg?.label;
+  const legLabel = trans2?.['leg'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.leg?.label] || 'برچسب پا موجود نیست');
+  const legValue = item?.rokn_abadi_classifier?.leg?.label;
   const legLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.leg?.prob,
     2
-  )}`;
+  ) || 0}`;
 
-  const thighLabel = item?.rokn_abadi_classifier?.thigh?.label;
+  const thighLabel = trans2?.['leg'] + ' ' + (item?.rokn_abadi_classifier?.thigh?.label || 'برچسب ران موجود نیست');
+  const thighValue = item?.rokn_abadi_classifier?.thigh?.label;
   const thighLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.thigh?.prob,
     2
-  )}`;
+  ) || 0}`;
 
   const handleUpdateLabel = async ({ elastic_id, model_name, new_label }) => {
     await triggerLabelReview({ elastic_id, model_name, new_label });
@@ -1040,7 +1062,7 @@ const FaceCard = ({
                       <RadioGroup
                         as={HStack}
                         gap={"5px"}
-                        value={bellyLabel}
+                        value={bellyValue}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
@@ -1049,14 +1071,17 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="شکم پوشیده">
+                        <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="شکم نیمه پوشیده">
-                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}>عریان ناقص</Text>
                         </Radio>
-                        <Radio value="شکم عریان کامل">
-                          <Text fontSize={"10px"}> برهنه</Text>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}>عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
                         </Radio>
                       </RadioGroup>
                     </HStack>
@@ -1090,7 +1115,7 @@ const FaceCard = ({
                       <RadioGroup
                         as={HStack}
                         gap={"5px"}
-                        value={chestLabel}
+                        value={chestValue}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
@@ -1099,14 +1124,17 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="گردن و سینه پوشیده">
-                          <Text fontSize={"10px"}> پوشیده</Text>
+                        <Radio value="covered">
+                          <Text fontSize={"10px"}>پوشیده</Text>
                         </Radio>
-                        <Radio value="گردن و سینه نیمه پوشیده">
-                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}>عریان ناقص</Text>
                         </Radio>
-                        <Radio value="گردن و سینه برهنه">
-                          <Text fontSize={"10px"}> برهنه</Text>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}>عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
                         </Radio>
                       </RadioGroup>
                     </HStack>
@@ -1140,7 +1168,7 @@ const FaceCard = ({
                       <RadioGroup
                         as={HStack}
                         gap={"5px"}
-                        value={handLabel}
+                        value={handValue}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
@@ -1149,14 +1177,17 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="دست پوشیده">
+                        <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="دست نیمه پوشیده">
-                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}>عریان ناقص</Text>
                         </Radio>
-                        <Radio value="دست برهنه">
-                          <Text fontSize={"10px"}> برهنه</Text>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}> عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
                         </Radio>
                       </RadioGroup>
                     </HStack>
@@ -1190,7 +1221,7 @@ const FaceCard = ({
                       <RadioGroup
                         as={HStack}
                         gap={"5px"}
-                        value={armLabel}
+                        value={armValue}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
@@ -1199,14 +1230,17 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="دست بازو پوشیده">
+                        <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="دست بازو نیمه پوشیده">
-                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}>عریان ناقص</Text>
                         </Radio>
-                        <Radio value="دست بازو برهنه">
-                          <Text fontSize={"10px"}> برهنه</Text>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}>عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
                         </Radio>
                       </RadioGroup>
                     </HStack>
@@ -1240,7 +1274,7 @@ const FaceCard = ({
                       <RadioGroup
                         as={HStack}
                         gap={"5px"}
-                        value={legLabel}
+                        value={legValue}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
@@ -1249,14 +1283,17 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="پا پوشیده">
+                        <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="پا نیمه پوشیده">
-                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}> عریان ناقص</Text>
                         </Radio>
-                        <Radio value="پا برهنه">
-                          <Text fontSize={"10px"}> برهنه</Text>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}>عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
                         </Radio>
                       </RadioGroup>
                     </HStack>
@@ -1290,7 +1327,7 @@ const FaceCard = ({
                       <RadioGroup
                         as={HStack}
                         gap={"5px"}
-                        value={thighLabel}
+                        value={thighValue}
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
@@ -1299,14 +1336,17 @@ const FaceCard = ({
                           })
                         }
                       >
-                        <Radio value="ران پوشیده">
+                        <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="ران نیمه پوشیده">
-                          <Text fontSize={"10px"}> نیمه پوشیده</Text>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}> عریان ناقص</Text>
                         </Radio>
-                        <Radio value="ران برهنه">
-                          <Text fontSize={"10px"}> برهنه</Text>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}> عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
                         </Radio>
                       </RadioGroup>
                     </HStack>
