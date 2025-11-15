@@ -455,7 +455,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Text fontSize={'xs'} >نام عامل:</Text>
                 <Text fontSize={'xs'} >{item?._bina_agent}</Text>
               </HStack>
-              <Badge colorScheme='blue' fontSize={'md'}>{item?.media_path?.includes("offline") ? 'آفلاین' : 'آنلاین'}</Badge>
+              <Badge colorScheme='blue' fontSize={'md'} shadow={'sm'} borderRadius={'5px'}>{item?.media_path?.includes("offline") ? 'آفلاین' : 'آنلاین'}</Badge>
             </HStack>
             {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
               {/* <Text color={'black'} w={'150px'} textAlign={'start'} fontSize={'xs'}>وضعیت:</Text> */}
