@@ -218,7 +218,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   }
 
   useEffect(() => {
-    if (flvjs.isSupported()) {
+    if (flvjs.isSupported() && item?.kind == 'video') {
 
       const player = flvjs.createPlayer({ type: "flv", url: getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '') });
       player.attachMediaElement(videoRef.current);
