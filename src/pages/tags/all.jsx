@@ -84,7 +84,7 @@ const All = () => {
 
   return (
     <MainLayout>
-      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'} >
         <FilterDrawer size='xl' isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame multiSubNav frameFilters={filters} UsersList={UsersList} setFrameFilters={setFilters} />} />
 
         <VStack
