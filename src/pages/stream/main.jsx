@@ -112,6 +112,22 @@ const classifierList = [
   "fajr_tak_zan_shekam",
 ];
 
+const trans1 = {
+  "covered": "پوشیده",
+  "nude": "عریان کامل",
+  "semi_nude": "عریان ناقص",
+  "hide": "نامعلوم",
+}
+
+const trans2 = {
+  "belly": "شکم",
+  "chest": "گردن و سینه",
+  "leg": "پا",
+  "thigh": "ران",
+  "hand": "دست آرنج",
+  "arm": "دست بازو",
+}
+
 
 const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم" };
 
@@ -450,7 +466,7 @@ const Main = () => {
                       <AnimatePresence mode="popLayout">
                         {dataStream?.map((item) => {
                           const bellyLabel =
-                            item?._source?.rokn_abadi_classifier?.belly?.label;
+                            trans2?.['belly'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.belly?.label] || 'نامشخص');
                           const probNude =
                             item?._source?.rokn_abadi_classifier?.belly
                               ?.prob_nude;
@@ -460,41 +476,41 @@ const Main = () => {
                             }`;
 
                           const chestLabel =
-                            item?._source?.rokn_abadi_classifier?.chest?.label;
+                            trans2?.['chest'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.chest?.label] || 'نامشخص');
                           const chestProb =
                             item?._source?.rokn_abadi_classifier?.chest?.prob;
                           const chestProbPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.chest?.prob,
                             2
-                          )}`;
+                          ) || 0}`;
 
                           const handLabel =
-                            item?._source?.rokn_abadi_classifier?.hand?.label;
+                            trans2?.['hand'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.hand?.label] || 'نامشخص');
                           const handLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.hand?.prob,
                             2
-                          )}`;
+                          ) || 0}`;
 
                           const armLabel =
-                            item?._source?.rokn_abadi_classifier?.arm?.label;
+                            trans2?.['arm'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.arm?.label] || 'نامشخص');
                           const armLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.arm?.prob,
                             2
-                          )}`;
+                          ) || 0}`;
 
                           const legLabel =
-                            item?._source?.rokn_abadi_classifier?.leg?.label;
+                            trans2?.['leg'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.leg?.label] || 'نامشخص');
                           const legLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.leg?.prob,
                             2
-                          )}`;
+                          ) || 0}`;
 
                           const thighLabel =
-                            item?._source?.rokn_abadi_classifier?.thigh?.label;
+                            trans2?.['thigh'] + ' ' + (trans1?.[item?._source?.rokn_abadi_classifier?.thigh?.label] || 'نامشخص');
                           const thighLabelPercent = `${truncate(
                             item?._source?.rokn_abadi_classifier?.thigh?.prob,
                             2
-                          )}`;
+                          ) || 0}`;
 
                           return (
                             <MotionGridItem
