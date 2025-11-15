@@ -338,7 +338,7 @@ const FaceCard = ({
     2
   ) || 0}`;
 
-  const thighLabel = trans2?.['leg'] + ' ' + (item?.rokn_abadi_classifier?.thigh?.label || 'برچسب ران موجود نیست');
+  const thighLabel = trans2?.['thigh'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.thigh?.label] || 'برچسب ران موجود نیست');
   const thighValue = item?.rokn_abadi_classifier?.thigh?.label;
   const thighLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.thigh?.prob,
