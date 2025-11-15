@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline, IoRepeat, IoRefresh } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -23,6 +23,7 @@ import { getConfig } from '../../config';
 import { MdLocationOn } from 'react-icons/md';
 import MapWithAccordion from '../ui/MapWithAccordion';
 import useSWRMutation from 'swr/mutation';
+import flvjs from "flv.js";
 
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) => {
@@ -209,27 +210,6 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
 
   const [rotate, setRotate] = useState(item?.device_info?.rotate)
 
-  const handlePlayPause = () => {
-    if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
-    } else {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    }
-  };
-
-
-
-  const handleTimeUpdate = () => {
-    setCurrentTime(videoRef.current.currentTime);
-  };
-
-  const handleDuration = (duration) => {
-    setDuration(duration);
-    console.log('Video duration:', duration);
-  };
-
   const handlePlay = () => setIsPlaying(true);
   const handlePause = () => setIsPlaying(false);
 
@@ -237,14 +217,21 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
     setRotate(rotate + 90)
   }
 
-  const handleProgress = (state) => {
-    setCurrentTime(state.playedSeconds);
-    console.log('Current time:', state.playedSeconds);
-  };
-
   useEffect(() => {
-    console.log(duration, currentTime)
-  }, [duration, currentTime])
+    if (flvjs.isSupported()) {
+
+      const player = flvjs.createPlayer({ type: "flv", url: getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '') });
+      player.attachMediaElement(videoRef.current);
+      player.load();
+      player.on(flvjs.Events.METADATA_ARRIVED, (metadata) => {
+        console.log('salmmm3434')
+        setDuration(metadata.duration);
+        console.log("FLV Duration:", metadata.duration);
+      });
+
+      return () => player.destroy();
+    }
+  }, [item?.media_path]);
 
   function toHHMMSS(totalSeconds) {
     const hours = Math.floor(totalSeconds / 3600);
@@ -284,7 +271,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       shadow="sm"
       _hover={{ shadow: 'md', transform: 'translateY(-2px)', cursor: 'pointer', zIndex: '1', p: '0px' }}
       role="group"
-      height={type == 'entezami' ? 'auto':"350px"}
+      height={type == 'entezami' ? 'auto' : "350px"}
       p={item?.progress_percent && '2px'}
       border={item?.progress_percent == null ? `1px solid #EEEEEE` : 'none'} // fallback border
       borderColor={item?.progress_percent == null ? `${type == 'entezami' ? 'blue' : processDic?.[item?.status]?.[1]}.200` : 'gray'} // fallback border
@@ -305,9 +292,6 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
         pointerEvents: 'none',
       } : undefined}
     >
-
-      {/* borderColor={`${processDic?.[item?.status]?.[1]}.200`} */}
-
 
       {type == 'entezami' && <VStack h={'100%'}>
         <Box
@@ -402,10 +386,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             }}
           >
 
-            {item?.kind == 'video' ? <ReactPlayer ref={videoRef} onProgress={handleProgress}
-              playing={isPlaying} onDuration={handleDuration} width={'300px'} height={'240px'} onTimeUpdate={handleTimeUpdate}
-
-              style={{ width: '100%', height: 'auto' }} url={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} /> : <Center height={'100%'}>
+            {item?.kind == 'video' ? <video ref={videoRef} controls style={{ width: '300px', height: '240px' }} onLoadedMetadata={() => {
+              console.log("Duration:", videoRef.current.duration);
+            }} /> : <Center height={'100%'}>
               <Image src={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} height={'250px'} w={'100%'} borderTopRadius={'15px'} />
             </Center>
             }
@@ -426,12 +409,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
 
       {type == 'mobile' && < Player src={`${getConfig()?.HLS_BASE_LIVE}${item?.camera_id}.m3u8`} />}
       {type == 'external' && <img width={'300'} height={'230'} id={id} />}
-
-
-      {/* {type == 'tagged' && <ReactPlayer width={'100%'} height={'300px'} stopOnUnmount controls url={cdn + item?.proc_path} />} */}
       {type == 'tagged' && <BoundingPlayer item={item} />}
-
-
 
       {type == 'image' && <Box position={'relative'}>
         <Image src={getConfig()?.CDN_BASE_URL + `bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
@@ -441,7 +419,6 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
         }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
       </Box>}
       {(type == 'archive' || type == 'tagged') && <VStack w={'100%'} h={'auto'} justifyContent={'space-between'}  >
-
 
         <VStack w={'100%'} position={'relative'}>
           <VStack w={'100%'} alignItems={'start'} sx={{
@@ -464,38 +441,27 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 style={{ width: '100%' }}
               />
               <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'} right={'0px'}>{toHHMMSS(item?.duration)}</Text>
+              <Text>{toHHMMSS(duration)}</Text>
               <HStack w={'100%'} justifyContent={'end'} position={'relative'} alignItems={'end'}>
                 <HStack>
-                  {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} shadow={'sm'}/> :
-                    <IconButton icon={<IoPause />} onClick={handlePause} shadow={'sm'}/>}
-                  <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} shadow={'sm'}/>
+                  {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} shadow={'sm'} /> :
+                    <IconButton icon={<IoPause />} onClick={handlePause} shadow={'sm'} />}
+                  <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} shadow={'sm'} />
                 </HStack>
               </HStack>
             </HStack>}
-            <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} >
-              <Text fontSize={'xs'} >نام عامل:</Text>
-              <Text fontSize={'xs'} >{item?.description}</Text>
+            <HStack w={'100%'} justifyContent={'space-between'}>
+              <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} >
+                <Text fontSize={'xs'} >نام عامل:</Text>
+                <Text fontSize={'xs'} >{item?._bina_agent}</Text>
+              </HStack>
+              <Badge colorScheme='blue' fontSize={'md'}>{item?.media_path?.includes("offline") ? 'آفلاین' : 'آنلاین'}</Badge>
             </HStack>
-            {/* {item?.progress_percent != null && <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
-              <Text color={'black'} w={'150px'} fontSize={'xs'} textAlign={'start'}>وضعیت پردازش:</Text>
-
-              {item?.progress_percent != 100 && <Spinner />}
-            </HStack>} */}
             {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
               {/* <Text color={'black'} w={'150px'} textAlign={'start'} fontSize={'xs'}>وضعیت:</Text> */}
               <Badge colorScheme={processDic?.[item?.status]?.[1]} fontSize={'md'} variant={'outline'} borderRadius={'7px'}>{processDic?.[item?.status]?.[0]}
               </Badge>
             </HStack>}
-            {/* <HStack w={'100%'} alignItems={'center'} justifyContent={'start'}>
-              <Text fontSize={'xs'} >اطلاعات عامل:</Text>
-              <Text fontSize={'xs'}>{(item?.phone_number || '' + ' | ' + item?.bina_camera_id != null ? item?.bina_camera_id : '' || '')}</Text>
-              {item?.device_info?.device_type == 'کلاه' ? <FaHatCowboy fontSize={'20px'} />
-                : item?.device_info?.device_type == 'موبایل' ?
-                  <IoPhonePortraitOutline fontSize={'20px'} /> : item?.device_info?.device_type == 'ماژیک' ?
-                    <FaPenAlt fontSize={'20px'} /> : item?.device_info?.device_type == 'عینک' ?
-                      <FaGlasses fontSize={'20px'} /> : ''}
-
-            </HStack> */}
             <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
               <HStack>
                 <Text fontSize={'xs'}>زمان بارگذاری:</Text>
