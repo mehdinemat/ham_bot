@@ -484,9 +484,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Text fontSize={'xs'}>زمان بارگذاری:</Text>
                 <Text fontSize={'xs'}>{item?.created_at && convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
               </HStack>
-              <Stack w={'100%'} alignItems={'center'} position={'absolute'} bottom={'10px'} display={'none'} _groupHover={{display:'block'}}>
+              {type == 'tagged' && <Stack w={'100%'} alignItems={'center'} position={'absolute'} bottom={'10px'} display={'none'} _groupHover={{ display: 'block' }}>
                 <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
-              </Stack>
+              </Stack>}
               <HStack>
                 {type == 'archive' && <Text fontSize={'xs'}>ثبت:</Text>}
                 {type == 'archive' && <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
