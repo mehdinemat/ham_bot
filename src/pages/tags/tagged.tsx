@@ -114,7 +114,7 @@ const Tagged = () => {
             </VStack>
             <Pagination
               currentPage={filters?.page}
-              totalPages={Math.ceil((dataArchive1?.total_counts) / 6)}
+              totalPages={Math.ceil((dataArchive1?.total_counts) / 10)}
               onPageChange={handlePageChange}
               totalCount={dataArchive1?.total_counts}
             />

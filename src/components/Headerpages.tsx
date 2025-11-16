@@ -373,7 +373,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               </FormControl>
 
               {previews.length > 0 && (
-                <Grid templateColumns='repeat(3, 1fr)' gap={6} spacing={6} mt={4}>
+                <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={4} bgColor={'gray.100'} padding={'10px'} borderRadius={'10px'} border={'1px'} borderColor={'gray.300'}>
                   {previews.map((url, i) => (
                     <Box key={i} position="relative">
                       <Flex justify="space-between" align="center" mb={2}>
@@ -544,7 +544,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                 </FormControl>
 
                 {previews.length > 0 && (
-                  <Grid templateColumns='repeat(3, 1fr)' gap={6} spacing={6} mt={4}>
+                  <Grid templateColumns='repeat(3, 1fr)' gap={6} mt={4} bgColor={'gray.100'} padding={'10px'} borderRadius={'10px'} border={'1px'} borderColor={'gray.300'}>
                     {previews.map((url, i) => (
                       <Box key={i} position="relative" role='group'>
                         <Flex justify="space-between" align="center" mb={2}>
