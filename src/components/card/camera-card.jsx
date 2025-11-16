@@ -440,7 +440,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           <VStack w={'100%'} alignItems={'start'} sx={{
             borderTop: "0.2px solid",
             borderColor: "gray",
-          }} position={'absolute'} color={'white'} px={'10px'} pt={'5px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={'-90px'} transition="all 0.3s ease" _groupHover={{
+          }} position={'absolute'} color={'white'} px={'10px'} pt={'5px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={type == 'tagged' ? '-50px' : '-90px'} transition="all 0.3s ease" _groupHover={{
             top: item?.kind == 'video' ? "0px" : "-20px"
             , // collapse height
             opacity: 1, // fade out
@@ -484,6 +484,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Text fontSize={'xs'}>زمان بارگذاری:</Text>
                 <Text fontSize={'xs'}>{item?.created_at && convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
               </HStack>
+              <Stack w={'100%'} alignItems={'center'} position={'absolute'} bottom={'10px'} display={'none'} _groupHover={{display:'block'}}>
+                <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
+              </Stack>
               <HStack>
                 {type == 'archive' && <Text fontSize={'xs'}>ثبت:</Text>}
                 {type == 'archive' && <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
@@ -505,9 +508,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
             </Grid>
           </VStack>
             :
-            <Stack w={'100%'} alignItems={'center'} mt={'10px'}>
-              <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
-            </Stack>}
+            <></>}
         </VStack>
       </VStack>}
       {

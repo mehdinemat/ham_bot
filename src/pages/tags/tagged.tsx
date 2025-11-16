@@ -31,7 +31,7 @@ const Tagged = () => {
   const [params, setParams] = useState('')
   const [kind, setKind] = useState(false)
 
-  
+
   useEffect(() => {
     setParams({
       size: filters?.size,
@@ -97,7 +97,7 @@ const Tagged = () => {
                     ))
                   }
                 </SimpleGrid>
-                : <SimpleGrid columns={[1, 2]} spacing={4} w={'100%'}  >
+                : <SimpleGrid columns={[1, 4]} spacing={4} w={'100%'}  >
                   {
                     dataArchive1?.data?.map((item, index) => (
                       <CameraCard type={'tagged'} item={item} key={index + (6 * (filters?.page - 1))} />

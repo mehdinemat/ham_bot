@@ -66,7 +66,6 @@ const SubArchive = ({ dataGroup }) => {
         <TabList gap={'10px'}>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>فیلتر ها</Tab>
           <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>عامل</Tab>
-          <Tab border={'1px'} h={'35px'} borderRadius={'5px'} _selected={{ borderColor: 'blue.400', color: 'blue.400' }}>جامعه هدف</Tab>
         </TabList>
 
         <TabPanels >
@@ -178,9 +177,6 @@ const SubArchive = ({ dataGroup }) => {
               </VStack>
 
             </VStack>
-          </TabPanel>
-          <TabPanel>
-            <p>two!</p>
           </TabPanel>
         </TabPanels>
       </Tabs>

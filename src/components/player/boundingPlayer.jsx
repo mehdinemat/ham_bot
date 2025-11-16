@@ -10,10 +10,10 @@ const BoundingPlayer = ({ item }) => {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const [jsonData, setJsonData] = useState({});
-  const [identityData , setIdentityData ] = useState('')
+  const [identityData, setIdentityData] = useState('')
   const [videoSize, setVideoSize] = useState('small');
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [frameRate , setFrameRate] = useState(30)
+  const [frameRate, setFrameRate] = useState(30)
   // const cdn = 'http://192.168.50.31:9000/'
   const cdn = 'https://cdn.d.aiengines.ir/'
 
@@ -21,14 +21,14 @@ const BoundingPlayer = ({ item }) => {
   const { data: dataIdentity, isLoading: isLoadingIdentity } = useSWR(item?.idtrack_identity_mapping_url && item?.idtrack_identity_mapping_url)
 
   useEffect(() => {
-    if(dataBounding){
-      setFrameRate(_?.last(Object.keys(dataBounding)) /item?.duration)
+    if (dataBounding) {
+      setFrameRate(_?.last(Object.keys(dataBounding)) / item?.duration)
       setJsonData(dataBounding)
     }
   }, [dataBounding])
-  useEffect(()=>{
+  useEffect(() => {
     setIdentityData(dataIdentity)
-  },[dataIdentity])
+  }, [dataIdentity])
 
   useEffect(() => {
     if (!videoRef.current || !canvasRef.current) return;
@@ -54,7 +54,7 @@ const BoundingPlayer = ({ item }) => {
       if (frameData) {
         frameData.forEach((data) => {
           const { x, y, w, h } = data.body_box;
-          const bodyConf = data.body_class === 'man' ? identityData[data?.track_id]?.[0] ? identityData[data?.track_id]?.[0] +' ' + 'مرد': 'مرد'  :data.body_class === 'nim-hijab'? identityData[data?.track_id]?.[0] ? identityData[data?.track_id]?.[0] +' '+'کم حجاب' :'کم حجاب':data.body_class === 'no-hijab' ? identityData[data?.track_id]?.[0] ? identityData[data?.track_id]?.[0] +' '+'بی حجاب' :'بی حجاب'  : '';
+          const bodyConf = data.body_class === 'man' ? identityData[data?.track_id]?.[0] ? identityData[data?.track_id]?.[0] + ' ' + 'مرد' : 'مرد' : data.body_class === 'nim-hijab' ? identityData[data?.track_id]?.[0] ? identityData[data?.track_id]?.[0] + ' ' + 'کم حجاب' : 'کم حجاب' : data.body_class === 'no-hijab' ? identityData[data?.track_id]?.[0] ? identityData[data?.track_id]?.[0] + ' ' + 'بی حجاب' : 'بی حجاب' : '';
 
           const videoRect = videoElement.getBoundingClientRect();
           const videoElementWidth = videoRect.width;
@@ -65,7 +65,7 @@ const BoundingPlayer = ({ item }) => {
           const width = w * videoElementWidth;
           const height = h * videoElementHeight;
 
-          ctx.strokeStyle = data.body_class === 'man' ? 'green' :data.body_class === 'nim-hijab'?'orange' :data.body_class === 'no-hijab' ?'red' : 'red';
+          ctx.strokeStyle = data.body_class === 'man' ? 'green' : data.body_class === 'nim-hijab' ? 'orange' : data.body_class === 'no-hijab' ? 'red' : 'red';
           ctx.lineWidth = 2;
           ctx.strokeRect(xPos - width / 2, yPos - height / 2, width, height);
 
@@ -74,7 +74,7 @@ const BoundingPlayer = ({ item }) => {
           const textWidth = ctx.measureText(text).width;
 
           const backgroundPadding = 4;
-          ctx.fillStyle = data.body_class === 'man' ? 'green' :data.body_class === 'nim-hijab'?'orange' :data.body_class === 'no-hijab' ?'red' : 'red';
+          ctx.fillStyle = data.body_class === 'man' ? 'green' : data.body_class === 'nim-hijab' ? 'orange' : data.body_class === 'no-hijab' ? 'red' : 'red';
           ctx.fillRect(
             xPos - width / 2,
             yPos - height / 2 + 20 - fontSize - backgroundPadding,
@@ -84,7 +84,7 @@ const BoundingPlayer = ({ item }) => {
 
           ctx.font = `${fontSize}px Arial`;
           ctx.fillStyle = 'white';
-          ctx.fillText(text, (xPos - width / 2) + (( data.body_class === 'nim-hijab' || data.body_class === 'no-hijab') ? identityData[data?.track_id]?.[0] ? 120:30 : identityData[data?.track_id]?.[0] ? 90:30 ) + backgroundPadding, yPos - height / 2 + 20 - backgroundPadding);
+          ctx.fillText(text, (xPos - width / 2) + ((data.body_class === 'nim-hijab' || data.body_class === 'no-hijab') ? identityData[data?.track_id]?.[0] ? 120 : 30 : identityData[data?.track_id]?.[0] ? 90 : 30) + backgroundPadding, yPos - height / 2 + 20 - backgroundPadding);
         });
       }
     };
@@ -135,13 +135,13 @@ const BoundingPlayer = ({ item }) => {
       : { width: 1280, height: 720 };
 
   return (
-    <div style={{ position: 'relative', width: videoDimensions.width, height: videoDimensions.height }}>
+    <div style={{ position: 'relative', width: videoDimensions.width, height: videoDimensions.height, width: '300px', height: '240px' }}  >
       <video
         ref={videoRef}
         id="video-player"
         controls
         className="video-controls"
-        style={{ width: '100%', height: '100%', position: 'absolute', top: 0, left: 0 }}
+        style={{ width: '300px', height: '240px', position: 'absolute', top: 0, left: 0 }}
       />
       <canvas
         ref={canvasRef}
@@ -157,13 +157,13 @@ const BoundingPlayer = ({ item }) => {
         تغییر اندازه ویدئو
       </button> */}
       <IconButton
-      variant={'ghost'}
+        variant={'ghost'}
         icon={<AiOutlineFullscreen />}
         colorScheme='blue'
         onClick={toggleFullscreen}
         style={{ position: 'absolute', top: 20, right: 20 }}
       />
-        {/* {isFullscreen ? 'خروج' : 'تمام صفحه'} */}
+      {/* {isFullscreen ? 'خروج' : 'تمام صفحه'} */}
       {/* </IconButton> */}
     </div>
   )
