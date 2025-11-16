@@ -129,7 +129,7 @@ const trans2 = {
 }
 
 
-const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم" };
+const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: 'غیر چسبان', skiny: 'چسبان' };
 
 const truncate = (num, decimals) =>
   Math.trunc(num * 10 ** decimals) / 10 ** decimals;
@@ -952,6 +952,39 @@ const Main = () => {
                                             ] + ":    " || "برچسبی موجود نیست"
                                             : "برچسبی موجود نیست"}
                                           {item?._source?.nudity?.lower_leg?.prob?.toFixed(
+                                            2
+                                          )}
+                                        </Badge>
+                                      </Box>
+                                      <Box
+                                        as={VStack}
+                                        w={"100%"}
+                                        alignItems={"start"}
+                                      >
+                                        <Text fontWeight={"bold"}>
+                                          پایین تنه چسبان:
+                                        </Text>
+                                        <Badge
+                                          colorScheme="blue"
+                                          px={3}
+                                          py={1}
+                                          borderRadius="full"
+                                          fontSize="sm"
+                                          shadow={"sm"}
+                                          variant="subtle"
+                                          _hover={{
+                                            transform: "scale(1.05)",
+                                            transition: "0.2s",
+                                          }}
+                                        >
+                                          {item?._source?.nudity?.skiny_lower_body
+                                            ?.label
+                                            ? transNudity?.[
+                                            item?._source?.nudity?.skiny_lower_body
+                                              ?.label
+                                            ] + ":    " || "برچسبی موجود نیست"
+                                            : "برچسبی موجود نیست"}
+                                          {item?._source?.nudity?.skiny_lower_body?.prob?.toFixed(
                                             2
                                           )}
                                         </Badge>

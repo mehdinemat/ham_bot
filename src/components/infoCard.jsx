@@ -36,11 +36,7 @@ export default function InfoCard({ item, convertToPersianNumber }) {
         <DataRow
           label="شناسه هویت"
           value={convertToPersianNumber(
-            _.replace(
-              _.last(_.split(item?.face_url, "/")),
-              /\.jpg$/,
-              ""
-            ).slice(0, 12)
+           item?.best_match?.identity_id
           )}
         />
         <Divider />

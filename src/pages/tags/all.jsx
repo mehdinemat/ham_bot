@@ -24,7 +24,7 @@ const All = () => {
     page: withDefault(NumberParam, 1),
     agent_phone_number: withDefault(StringParam, ''),
     name: withDefault(StringParam, ''),
-    size: withDefault(NumberParam, 6),
+    size: withDefault(NumberParam, 10),
     detect: withDefault(BooleanParam, false),
     option: withDefault(BooleanParam, 1),
     has_identity: withDefault(BooleanParam, false),
@@ -46,7 +46,7 @@ const All = () => {
     edited_type: withDefault(StringParam, 'all')
   })
 
-  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate: mutateFilterProcess } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}&size=10`)
+  const { data: allFrame, isLoading: isLoadingFrame, error: errorFram, mutate: mutateFilterProcess } = useSWR(`/v2/analyze/filter_process?video_id=&${new URLSearchParams(params)}`)
 
   const { data: UsersList, isLoading: isLoadingList, mutate: mutateUserList } = useSWR(`/v2/analyze/editor`)
 

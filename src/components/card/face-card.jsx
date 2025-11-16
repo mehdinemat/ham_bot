@@ -167,6 +167,11 @@ const nudityLabelGroup1 = [
   { value: "hide", label: "نامعلوم" },
 ];
 
+const nudityLabelGroup2 = [
+  { value: "nude", label: "چسبان" },
+  { value: "semi_nude", label: "غیر چسبان" },
+];
+
 const cdn = "https://cdn.d.aiengines.ir/";
 
 const patchRequest = (
@@ -981,6 +986,76 @@ const FaceCard = ({
                           handleUpdateLabel({
                             elastic_id: item?.id,
                             model_name: "nudity.lower_leg",
+                            new_label: labelValue,
+                          })
+                        }
+                      />
+                    </HStack>
+                  </Box>
+                  {/* <Box as={VStack} w={"100%"} alignItems={"start"} mt={'10px'}>
+                    <Text fontWeight={"bold"}>بالا تنه چسبان:</Text>
+                    <HStack gap={4}>
+                      <Badge
+                        colorScheme="blue"
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        fontSize="xs"
+                        shadow={"sm"}
+                        variant="subtle"
+                        _hover={{
+                          transform: "scale(1.05)",
+                          transition: "0.2s",
+                        }}
+                      >
+                        {item?.nudity?.lower_leg?.label
+                          ? transNudity?.[item?.nudity?.lower_leg?.label] +
+                          ":    " || "برچسبی موجود نیست"
+                          : "برچسبی موجود نیست"}
+                        {item?.nudity?.lower_leg?.prob?.toFixed(2)}
+                      </Badge>
+                      <LabelRadioGroup
+                        groupData={nudityLabelGroup2}
+                        value={item?.nudity?.lower_leg?.label}
+                        onChange={(labelValue) =>
+                          handleUpdateLabel({
+                            elastic_id: item?.id,
+                            model_name: "nudity.lower_leg",
+                            new_label: labelValue,
+                          })
+                        }
+                      />
+                    </HStack>
+                  </Box> */}
+                  <Box as={VStack} w={"100%"} alignItems={"start"} mt={'10px'}>
+                    <Text fontWeight={"bold"}>پایین تنه چسبان:</Text>
+                    <HStack gap={4}>
+                      <Badge
+                        colorScheme="blue"
+                        px={3}
+                        py={1}
+                        borderRadius="full"
+                        fontSize="xs"
+                        shadow={"sm"}
+                        variant="subtle"
+                        _hover={{
+                          transform: "scale(1.05)",
+                          transition: "0.2s",
+                        }}
+                      >
+                        {item?.nudity?.skiny_lower_body?.label
+                          ? transNudity?.[item?.nudity?.skiny_lower_body?.label] +
+                          ":    " || "برچسبی موجود نیست"
+                          : "برچسبی موجود نیست"}
+                        {item?.nudity?.skiny_lower_body?.prob?.toFixed(2)}
+                      </Badge>
+                      <LabelRadioGroup
+                        groupData={nudityLabelGroup2}
+                        value={item?.nudity?.skiny_lower_body?.label}
+                        onChange={(labelValue) =>
+                          handleUpdateLabel({
+                            elastic_id: item?.id,
+                            model_name: "nudity.skiny_lower_body",
                             new_label: labelValue,
                           })
                         }
