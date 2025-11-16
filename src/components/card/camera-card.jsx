@@ -440,7 +440,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           <VStack w={'100%'} alignItems={'start'} sx={{
             borderTop: "0.2px solid",
             borderColor: "gray",
-          }} position={'absolute'} color={'white'} px={'10px'} pt={'10px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={'-90px'} transition="all 0.3s ease" _groupHover={{
+          }} position={'absolute'} color={'white'} px={'10px'} pt={'0px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={'-90px'} transition="all 0.3s ease" _groupHover={{
             top: item?.kind == 'video' ? "0px" : "-20px"
             , // collapse height
             opacity: 1, // fade out
