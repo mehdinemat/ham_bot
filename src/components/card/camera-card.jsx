@@ -108,10 +108,10 @@ const status = [
 
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
-  console.log(item)
+
   const toast = useToast()
-  const [key, setKey] = useState(0); // key used to force re-render
-  console.log(item?.frames_labels_url)
+  const [key, setKey] = useState(0);
+
   const { trigger: triggerDelete, isMutating: isMutatingDelete, isLoading: isLoadingDelete } = useMutation(`/v2/stream/delete_media`, deleteRequest, {
     onSuccess(data, key, config) {
       toast({
@@ -217,6 +217,16 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
   const handleRotate = () => {
     setRotate(rotate + 90)
   }
+
+  useEffect(() => {
+    if (!videoRef.current) return;
+
+    if (isPlaying) {
+      videoRef.current.play();
+    } else {
+      videoRef.current.pause();
+    }
+  }, [isPlaying]);
 
   useEffect(() => {
     if (!item?.media_path) return;

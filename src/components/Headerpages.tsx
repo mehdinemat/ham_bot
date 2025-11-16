@@ -1,7 +1,7 @@
-import { Button, ButtonGroup, Divider, FormControl, FormLabel, HStack, Icon, IconButton, Input, InputGroup, InputLeftElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, Tooltip, useColorModeValue, useDisclosure, useToast, VStack } from '@chakra-ui/react'
+import { AspectRatio, Box, Button, ButtonGroup, Divider, Flex, FormControl, FormLabel, Grid, HStack, Icon, IconButton, Image, Input, InputGroup, InputLeftElement, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Radio, RadioGroup, Select, Text, Textarea, Tooltip, useColorModeValue, useDisclosure, useToast, VStack } from '@chakra-ui/react'
 import React, { useEffect, useMemo, useState } from 'react'
 import { AiOutlineCloudUpload, AiOutlineFilter, AiOutlinePlus } from "react-icons/ai";
-import { IoMenu, IoMagnet, IoPlay, IoVideocamOutline } from 'react-icons/io5';
+import { IoMenu, IoMagnet, IoPlay, IoVideocamOutline, IoCloseCircleOutline, IoTrash } from 'react-icons/io5';
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params';
 import { IoIosArrowForward, IoIosPause } from "react-icons/io";
 import { FaCity, FaImage, FaTable } from "react-icons/fa";
@@ -37,6 +37,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
 
   const [file, setFile] = useState(null);
   const [files, setFiles] = useState(null);
+  const [previews, setPreviews] = useState([]);
 
   const [clickedPosition, setClickedPosition] = useState({ lat: 35.6892, lng: 51.3890 });
 
@@ -149,6 +150,21 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   };
 
   useEffect(() => {
+    if (!files || files.length === 0) {
+      setPreviews([]);
+      return;
+    }
+
+    const urls = files.map((file) => URL.createObjectURL(file));
+    setPreviews(urls);
+
+    // Cleanup URLs
+    return () => {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [files]);
+
+  useEffect(() => {
     setFilters({ province: watch('province') })
     setValue('city', IranList?.[watch('province')]?.[0]?.city)
   }, [watch('province')])
@@ -193,6 +209,12 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
   const submitCharge = (e) => {
     chargeType == 0 ? handleEmptyCharge(e) : handleCharge(e)
   }
+
+  const removeVideo = (index) => {
+    const newFiles = [...files];
+    newFiles.splice(index, 1); // remove file
+    setFiles(newFiles);
+  };
 
   return (
     <HStack w={'100%'} justifyContent={'space-between'} mb={'10px'}>
@@ -318,18 +340,63 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
           <ModalBody>
             <VStack spacing={6} align="stretch">
 
-              {/* File Input */}
               <FormControl>
                 <FormLabel fontWeight="bold">انتخاب فایل ویدیو</FormLabel>
+
+                <Box
+                  border="3px dashed #CBD5E0"
+                  borderRadius="md"
+                  p={6}
+                  textAlign="center"
+                  cursor="pointer"
+                  background="white"
+                  _hover={{ borderColor: "blue.400" }}
+                  onClick={() => document.getElementById("videoInput").click()}
+                >
+                  <Text fontSize="md" color="gray.500">
+                    فایل ویدیویی خود را انتخاب کنید
+                  </Text>
+                  <Text fontSize="sm" color="gray.400" mt={2}>
+                    (فرمت: mp4, mov…)
+                  </Text>
+                </Box>
+
+                {/* Hidden input — logic unchanged */}
                 <Input
+                  id="videoInput"
                   type="file"
                   multiple
                   accept="video/*"
+                  display="none"
                   onChange={(e) => setFiles(Array.from(e.target.files))}
-                  background="white"
-                  p={2}
                 />
               </FormControl>
+
+              {previews.length > 0 && (
+                <Grid templateColumns='repeat(3, 1fr)' gap={6} spacing={6} mt={4}>
+                  {previews.map((url, i) => (
+                    <Box key={i} position="relative">
+                      <Flex justify="space-between" align="center" mb={2}>
+                        <Text fontWeight="semibold">پیش‌نمایش ویدیو {i + 1}</Text>
+
+                        {/* Remove Button */}
+                        <Icon
+                          as={IoTrash}
+                          fontSize="15px"
+                          color="red"
+                          cursor={'pointer'}
+                          variant="ghost"
+                          onClick={() => removeVideo(i)}
+                        />
+                      </Flex>
+
+                      <AspectRatio ratio={16 / 9} width="100%">
+                        <video src={url} controls style={{ borderRadius: "8px" }} />
+                      </AspectRatio>
+                    </Box>
+                  ))}
+                </Grid>
+              )}
 
               <Divider />
 
@@ -434,170 +501,219 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         </ModalContent>
       </Modal>
 
-      {!identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
-        <ModalOverlay />
-        <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
-          <ModalHeader>آپلود عکس</ModalHeader>
-          <ModalCloseButton />
-          <ModalBody>
-            <VStack spacing={6} align="stretch">
+      {
+        !identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
+          <ModalOverlay />
+          <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
+            <ModalHeader>آپلود عکس</ModalHeader>
+            <ModalCloseButton />
+            <ModalBody>
+              <VStack spacing={6} align="stretch">
 
-              {/* File Input */}
-              <FormControl>
-                <FormLabel fontWeight="bold">انتخاب فایل عکس</FormLabel>
-                <Input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={(e) => setFiles(Array.from(e.target.files))}
-                  background="white"
-                  p={2}
-                />
-              </FormControl>
-
-              <FormControl>
-                <FormLabel fontWeight="bold">شناسه</FormLabel>
-                <Input
-                  {...register('id')}
-                  background="white"
-                  p={2}
-                />
-              </FormControl>
-
-
-              <Divider />
-
-              <HStack spacing={4}>
                 <FormControl>
-                  <FormLabel fontWeight="bold">استان</FormLabel>
-                  <InputGroup>
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={MdPlace} color="gray.400" />
-                    </InputLeftElement>
-                    <Select {...register('province')} textIndent={'20px'}>
-                      {Object.keys(IranList)?.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </Select>
-                  </InputGroup>
+                  <FormLabel fontWeight="bold">انتخاب فایل عکس</FormLabel>
+
+                  <Box
+                    border="3px dashed #CBD5E0"
+                    borderRadius="md"
+                    p={6}
+                    textAlign="center"
+                    cursor="pointer"
+                    background="white"
+                    _hover={{ borderColor: "blue.400" }}
+                    onClick={() => document.getElementById("imageInput").click()}
+                  >
+                    <Text fontSize="md" color="gray.500">
+                      فایل تصویری خود را انتخاب کنید
+                    </Text>
+                    <Text fontSize="sm" color="gray.400" mt={2}>
+                      (فرمت: jpg, png...)
+                    </Text>
+                  </Box>
+
+                  {/* Hidden input — logic unchanged */}
+                  <Input
+                    id="imageInput"
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    display="none"
+                    background="white"
+                    onChange={(e) => setFiles(Array.from(e.target.files))}
+                  />
+                </FormControl>
+
+                {previews.length > 0 && (
+                  <Grid templateColumns='repeat(3, 1fr)' gap={6} spacing={6} mt={4}>
+                    {previews.map((url, i) => (
+                      <Box key={i} position="relative" role='group'>
+                        <Flex justify="space-between" align="center" mb={2}>
+                          <Text fontWeight="semibold">تصویر {i + 1}</Text>
+
+                          {/* Remove Button */}
+                          <Icon
+                            as={IoTrash}
+                            fontSize="15px"
+                            color="red"
+                            cursor={'pointer'}
+                            variant="ghost"
+                            onClick={() => removeVideo(i)}
+                          />
+                        </Flex>
+
+                        <Box p={'3px'} border={'1px'} borderColor={'gray.200'} borderRadius={'15px'} >
+                          <Image src={url} border={'1px'} borderColor={'gray.200'} borderRadius={'15px'} _groupHover={{ transform: 'scale(1.1)', transition: '0.3s' }} />
+                        </Box>
+                      </Box>
+                    ))}
+                  </Grid>
+                )}
+
+                <FormControl>
+                  <FormLabel fontWeight="bold">شناسه</FormLabel>
+                  <Input
+                    {...register('id')}
+                    background="white"
+                    p={2}
+                  />
+                </FormControl>
+
+
+                <Divider />
+
+                <HStack spacing={4}>
+                  <FormControl>
+                    <FormLabel fontWeight="bold">استان</FormLabel>
+                    <InputGroup>
+                      <InputLeftElement pointerEvents="none">
+                        <Icon as={MdPlace} color="gray.400" />
+                      </InputLeftElement>
+                      <Select {...register('province')} textIndent={'20px'}>
+                        {Object.keys(IranList)?.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </Select>
+                    </InputGroup>
+                  </FormControl>
+
+                  <FormControl>
+                    <FormLabel fontWeight="bold">شهر</FormLabel>
+                    <InputGroup>
+                      <InputLeftElement pointerEvents="none">
+                        <Icon as={FaCity} color="gray.400" />
+                      </InputLeftElement>
+                      <Select {...register('city')} textIndent={'20px'}>
+                        {IranList?.[filters?.province]?.map((item) => (
+                          <option key={item?.city} value={item?.city}>
+                            {item?.city}
+                          </option>
+                        ))}
+                      </Select>
+                    </InputGroup>
+                  </FormControl>
+                </HStack>
+
+                <HStack spacing={4}>
+                  <FormControl>
+                    <FormLabel fontWeight="bold">گروه</FormLabel>
+                    <InputGroup>
+                      <InputLeftElement pointerEvents="none">
+                        <Icon as={MdLabel} color="gray.400" />
+                      </InputLeftElement>
+                      <Input {...register('name_1')} placeholder="نام گروه" />
+                    </InputGroup>
+                  </FormControl>
+
+                  <FormControl>
+                    <FormLabel fontWeight="bold">نام دوربین</FormLabel>
+                    <InputGroup>
+                      <InputLeftElement pointerEvents="none">
+                        <Icon as={MdCameraAlt} color="gray.400" />
+                      </InputLeftElement>
+                      <Input {...register('name_2')} placeholder="نام دوربین" />
+                    </InputGroup>
+                  </FormControl>
+                </HStack>
+
+                <HStack spacing={4}>
+                  <FormControl>
+                    <FormLabel fontWeight="bold">کیفیت دوربین</FormLabel>
+                    <InputGroup>
+                      <InputLeftElement pointerEvents="none">
+                        <Icon as={MdHighQuality} color="gray.400" />
+                      </InputLeftElement>
+                      <Input {...register('quality')} placeholder="مثلاً 4K, HD" />
+                    </InputGroup>
+                  </FormControl>
+
+                  <FormControl>
+                    <FormLabel fontWeight="bold">نوع</FormLabel>
+                    <RadioGroup defaultValue="1">
+                      <HStack spacing={4}>
+                        <Radio value="1">ثابت</Radio>
+                        <Radio value="0">مردمی</Radio>
+                      </HStack>
+                    </RadioGroup>
+                  </FormControl>
+                </HStack>
+
+                <Divider />
+
+                {/* Map */}
+                <FormControl>
+                  <FormLabel fontWeight="bold">موقعیت مکانی روی نقشه</FormLabel>
+                  <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
+                </FormControl>
+              </VStack>
+            </ModalBody>
+
+            <ModalFooter>
+              <Button variant="ghost" colorScheme="blackAlpha" mr={3} onClick={onCloseUploadImage}>
+                بستن
+              </Button>
+              <Button backgroundColor="#0F172A" color="white" type="submit" isLoading={isMutatingPhoto}>
+                ارسال
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
+      }
+
+      {
+        identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
+          <ModalOverlay />
+          <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
+            <ModalHeader>آپلود عکس</ModalHeader>
+            <ModalCloseButton />
+            <ModalBody>
+              <VStack spacing={6} align="stretch">
+
+                {/* File Input */}
+                <FormControl>
+                  <FormLabel fontWeight="bold">انتخاب فایل عکس</FormLabel>
+                  <Input
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    onChange={(e) => setFiles(Array.from(e.target.files))}
+                    background="white"
+                    p={2}
+                  />
                 </FormControl>
 
                 <FormControl>
-                  <FormLabel fontWeight="bold">شهر</FormLabel>
-                  <InputGroup>
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={FaCity} color="gray.400" />
-                    </InputLeftElement>
-                    <Select {...register('city')} textIndent={'20px'}>
-                      {IranList?.[filters?.province]?.map((item) => (
-                        <option key={item?.city} value={item?.city}>
-                          {item?.city}
-                        </option>
-                      ))}
-                    </Select>
-                  </InputGroup>
-                </FormControl>
-              </HStack>
-
-              <HStack spacing={4}>
-                <FormControl>
-                  <FormLabel fontWeight="bold">گروه</FormLabel>
-                  <InputGroup>
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={MdLabel} color="gray.400" />
-                    </InputLeftElement>
-                    <Input {...register('name_1')} placeholder="نام گروه" />
-                  </InputGroup>
+                  <FormLabel fontWeight="bold">شناسه</FormLabel>
+                  <Input
+                    {...register('id')}
+                    background="white"
+                    p={2}
+                  />
                 </FormControl>
 
-                <FormControl>
-                  <FormLabel fontWeight="bold">نام دوربین</FormLabel>
-                  <InputGroup>
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={MdCameraAlt} color="gray.400" />
-                    </InputLeftElement>
-                    <Input {...register('name_2')} placeholder="نام دوربین" />
-                  </InputGroup>
-                </FormControl>
-              </HStack>
 
-              <HStack spacing={4}>
-                <FormControl>
-                  <FormLabel fontWeight="bold">کیفیت دوربین</FormLabel>
-                  <InputGroup>
-                    <InputLeftElement pointerEvents="none">
-                      <Icon as={MdHighQuality} color="gray.400" />
-                    </InputLeftElement>
-                    <Input {...register('quality')} placeholder="مثلاً 4K, HD" />
-                  </InputGroup>
-                </FormControl>
-
-                <FormControl>
-                  <FormLabel fontWeight="bold">نوع</FormLabel>
-                  <RadioGroup defaultValue="1">
-                    <HStack spacing={4}>
-                      <Radio value="1">ثابت</Radio>
-                      <Radio value="0">مردمی</Radio>
-                    </HStack>
-                  </RadioGroup>
-                </FormControl>
-              </HStack>
-
-              <Divider />
-
-              {/* Map */}
-              <FormControl>
-                <FormLabel fontWeight="bold">موقعیت مکانی روی نقشه</FormLabel>
-                <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
-              </FormControl>
-            </VStack>
-          </ModalBody>
-
-          <ModalFooter>
-            <Button variant="ghost" colorScheme="blackAlpha" mr={3} onClick={onCloseUploadImage}>
-              بستن
-            </Button>
-            <Button backgroundColor="#0F172A" color="white" type="submit" isLoading={isMutatingPhoto}>
-              ارسال
-            </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>}
-
-      {identity && <Modal isOpen={isOpenUploadImage} onClose={onCloseUploadImage} size={'2xl'}>
-        <ModalOverlay />
-        <ModalContent as="form" onSubmit={handleSubmit(handleSubmitPhoto)}>
-          <ModalHeader>آپلود عکس</ModalHeader>
-          <ModalCloseButton />
-          <ModalBody>
-            <VStack spacing={6} align="stretch">
-
-              {/* File Input */}
-              <FormControl>
-                <FormLabel fontWeight="bold">انتخاب فایل عکس</FormLabel>
-                <Input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  onChange={(e) => setFiles(Array.from(e.target.files))}
-                  background="white"
-                  p={2}
-                />
-              </FormControl>
-
-              <FormControl>
-                <FormLabel fontWeight="bold">شناسه</FormLabel>
-                <Input
-                  {...register('id')}
-                  background="white"
-                  p={2}
-                />
-              </FormControl>
-
-
-              {/* <Divider />
+                {/* <Divider />
 
               <HStack spacing={4}>
                 <FormControl>
@@ -633,7 +749,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                 </FormControl>
               </HStack> */}
 
-              {/* <HStack spacing={4}>
+                {/* <HStack spacing={4}>
                 <FormControl>
                   <FormLabel fontWeight="bold">گروه</FormLabel>
                   <InputGroup>
@@ -679,24 +795,25 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
 
               <Divider /> */}
 
-              {/* Map */}
-              {/* <FormControl>
+                {/* Map */}
+                {/* <FormControl>
                 <FormLabel fontWeight="bold">موقعیت مکانی روی نقشه</FormLabel>
                 <MapWithAccordion setClickedPosition={setClickedPosition} clickedPosition={clickedPosition} />
               </FormControl> */}
-            </VStack>
-          </ModalBody>
+              </VStack>
+            </ModalBody>
 
-          <ModalFooter>
-            <Button variant="ghost" colorScheme="blackAlpha" mr={3} onClick={onCloseUploadImage}>
-              بستن
-            </Button>
-            <Button backgroundColor="#0F172A" color="white" type="submit" isLoading={isMutatingPhoto}>
-              ارسال
-            </Button>
-          </ModalFooter>
-        </ModalContent>
-      </Modal>}
+            <ModalFooter>
+              <Button variant="ghost" colorScheme="blackAlpha" mr={3} onClick={onCloseUploadImage}>
+                بستن
+              </Button>
+              <Button backgroundColor="#0F172A" color="white" type="submit" isLoading={isMutatingPhoto}>
+                ارسال
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
+      }
 
       <Modal isOpen={isOpenCharge} onClose={onCloseCharge}>
         <ModalOverlay />
@@ -726,7 +843,7 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
         </ModalContent>
       </Modal>
 
-    </HStack>
+    </HStack >
   )
 }
 
