@@ -569,6 +569,8 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                   </Grid>
                 )}
 
+                <Divider />
+
                 <FormControl>
                   <FormLabel fontWeight="bold">شناسه</FormLabel>
                   <Input
@@ -577,9 +579,6 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
                     p={2}
                   />
                 </FormControl>
-
-
-                <Divider />
 
                 <HStack spacing={4}>
                   <FormControl>
