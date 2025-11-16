@@ -30,6 +30,7 @@ const Tagged = () => {
   const [isStreaming, setStreaming] = useState(false)
   const [params, setParams] = useState('')
   const [kind, setKind] = useState(false)
+  const [windowSize, setWindowSize] = useState('')
 
 
   useEffect(() => {
@@ -44,6 +45,11 @@ const Tagged = () => {
       sort_field: filters?.sort_field || 'created_at'
     })
   }, [filters])
+
+  useEffect(() => {
+    setWindowSize(window.innerWidth)
+  }, [])
+
 
   const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?${new URLSearchParams(params)}&status=completed`)
 
@@ -97,7 +103,7 @@ const Tagged = () => {
                     ))
                   }
                 </SimpleGrid>
-                : <SimpleGrid columns={[1, 4]} spacing={4} w={'100%'}  >
+                : <SimpleGrid columns={{ base: 1, md: 1, lg: 2, xl: windowSize > 1700 ? 4 : windowSize > 900 ? 3 : windowSize > 700 ? 2 : 1 }} spacing={4} w={'100%'}  >
                   {
                     dataArchive1?.data?.map((item, index) => (
                       <CameraCard type={'tagged'} item={item} key={index + (6 * (filters?.page - 1))} />
