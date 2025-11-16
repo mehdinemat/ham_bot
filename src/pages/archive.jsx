@@ -53,7 +53,7 @@ const Archive = () => {
     })
   }, [filters])
 
-    const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?media_type=all&page=${filters?.page}`, null, { refreshInterval: 2000 })
+  const { data: dataArchive1, isLoading: isLoadingArchive, error: errorArchive, mutate: mutateArchive } = useSWR(`/v2/stream/archive_medias?media_type=all&page=${filters?.page}`, null, { refreshInterval: 2000 })
 
   useEffect(() => {
     setWindowSize(window.innerWidth)
@@ -113,7 +113,7 @@ const Archive = () => {
                   }
                 </SimpleGrid>}
             </VStack>
-            <Pagination 
+            <Pagination
               currentPage={parseInt(filters?.page)}
               totalPages={Math.ceil((dataArchive1?.total_counts) / 6)}
               onPageChange={handlePageChange}

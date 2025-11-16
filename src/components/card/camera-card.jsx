@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio, Icon } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
-import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline, IoRepeat, IoRefresh } from "react-icons/io5";
+import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline, IoRepeat, IoRefresh, IoVideocamOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
 import { IoMdLocate } from "react-icons/io";
 import { Link } from 'react-router-dom';
@@ -24,6 +24,7 @@ import { MdLocationOn } from 'react-icons/md';
 import MapWithAccordion from '../ui/MapWithAccordion';
 import useSWRMutation from 'swr/mutation';
 import flvjs from "flv.js";
+import { BsPersonVideo } from 'react-icons/bs';
 
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) => {
@@ -387,8 +388,11 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               height: 'auto',
               transform: `rotate(${rotate}deg)`,
               transformOrigin: 'center center',
+              position: 'relative'
             }}
           >
+
+            {/* <Icon as={BsPersonVideo} position={'absolute'} left={0} fontSize={'25px'}/> */}
 
             {item?.kind == 'video' ? <video ref={videoRef} controls style={{ width: '300px', height: '240px' }} /> : <Center height={'100%'}>
               <Image src={getConfig()?.CDN_BASE_URL + _?.replace(item?.media_path, getConfig()?.CDN_BASE_URL, '')} height={'250px'} w={'100%'} borderTopRadius={'15px'} />
@@ -458,6 +462,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                 <Text fontSize={'xs'} >{item?._bina_agent}</Text>
               </HStack>
               <Badge colorScheme='blue' fontSize={'md'} shadow={'sm'} borderRadius={'5px'}>{item?.media_path?.includes("offline") ? 'آفلاین' : 'آنلاین'}</Badge>
+              <Icon as={item?.kind == 'video' ? IoVideocamOutline : BsPersonVideo} fontSize={'25px'} />
             </HStack>
             {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
               {/* <Text color={'black'} w={'150px'} textAlign={'start'} fontSize={'xs'}>وضعیت:</Text> */}
