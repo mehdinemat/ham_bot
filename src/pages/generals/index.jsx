@@ -1,8 +1,8 @@
-import { Badge, Box, Button, Checkbox, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr, useDisclosure, useToast, VStack } from '@chakra-ui/react'
+import { Badge, Box, Button, Checkbox, FormControl, FormLabel, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, Switch, Table, TableContainer, Tbody, Td, Text, Th, Thead, Tr, useDisclosure, useToast, VStack } from '@chakra-ui/react'
 import React, { useEffect, useState } from 'react'
 import MainLayout from '../../components/ui/main-layout'
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { IoAdd, IoAlbumsOutline, IoArchiveOutline, IoCamera, IoCameraOutline, IoDocumentAttachOutline, IoEarth, IoPencil, IoPerson, IoPlayForward, IoPricetagOutline, IoPricetagsOutline, IoRemoveCircleOutline, IoSettings } from 'react-icons/io5'
 import useSWR from 'swr'
 import { getApi } from '../../components/lib/api'
@@ -43,7 +43,7 @@ const Index = () => {
     menu: withDefault(BooleanParam, true),
   })
 
-  const { register, setValue, getValues, handleSubmit } = useForm()
+  const { register, setValue, getValues, handleSubmit, control } = useForm()
 
 
   useEffect(() => {
@@ -60,10 +60,10 @@ const Index = () => {
     <MainLayout>
       <HStack colSpan={8} backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'} w={'100%'} height={'100vh'} overflowY={'scroll'} >
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'} minH={'90vh'} alignItems={'start'} >
-          <VStack w={'100%'} alignItems={'start'}>
+          <VStack w={'100%'} alignItems={'start'} as={'form'} onSubmit={handleSubmit(addSetting)}>
             {
               dataSetting?.map((item) => (
-                <VStack alignItems={'start'} w={'100%'} as={'form'} justifyContent={'space-between'} onSubmit={handleSubmit(addSetting)}>
+                <VStack alignItems={'start'} w={'100%'} justifyContent={'space-between'} >
                   <VStack w={'100%'} alignItems={'start'}>
                     {item?.key?.split('>')?.[0] && <Text fontWeight={'bold'} fontSize={'25px'}>{item?.key?.split('>')?.[0]}</Text>}
                     {
@@ -72,13 +72,38 @@ const Index = () => {
                         <Input bgColor={'white'}  {...register(`${item?.key}`)} defaultValue={item?.value} w={'200px'} />
                       </VStack>
                     }
+                    {
+                      item?.type == "boolean" && <VStack pr={'10px'} w={'100%'} alignItems={'start'} >
+                        <FormControl display='flex' alignItems='center' dir='ltr' w={'fit-content'} >
+
+                          <Controller
+                            name={item.key}
+                            control={control}
+                            defaultValue={item.value === "1" ? "1" : "0"} // normalize on load
+                            render={({ field }) => (
+                              <Switch
+                                isChecked={field.value === "1"}         // UI shows ON if value === "1"
+                                onChange={(e) => {
+                                  const checked = e.target.checked;
+                                  field.onChange(checked ? "1" : "0");  // store "1" or "0"
+                                }}
+                              />
+                            )}
+                          />
+                          <FormLabel htmlFor='email-alerts' mb='0'>
+                            :{item?.label}
+                          </FormLabel>
+                        </FormControl>
+                      </VStack>
+                    }
                   </VStack>
+
                 </VStack>
               ))
             }
-          
+            <Button type='submit' bgColor='#0F172A' color={'white'}>ارسال</Button>
+
           </VStack>
-          <Button type='submit' bgColor='#0F172A' color={'white'}>ارسال</Button>
         </VStack>
       </HStack>
     </MainLayout>
