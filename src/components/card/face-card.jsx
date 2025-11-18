@@ -108,7 +108,7 @@ const trans2 = {
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
 
-const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: "گشاد" };
+const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: "غیر چسبان", skinny: "غیر چسبان" };
 
 const truncate = (num, decimals) =>
   Math.trunc(num * 10 ** decimals) / 10 ** decimals;
@@ -168,9 +168,9 @@ const nudityLabelGroup1 = [
 ];
 
 const nudityLabelGroup2 = [
-  { value: "nude", label: "چسبان" },
-  { value: "semi_nude", label: "غیر چسبان" },
-  { value: "loose", label: "گشاد" },
+  { value: "skinny", label: "چسبان" },
+  { value: "loose", label: "غیر چسبان" },
+  { value: "hide", label: "نامعلوم" },
 ];
 
 const cdn = "https://cdn.d.aiengines.ir/";
