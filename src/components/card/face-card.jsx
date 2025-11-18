@@ -108,7 +108,7 @@ const trans2 = {
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
 
-const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: "غیر چسبان", skinny: "چسبان" };
+const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: "غیر چسبان", skiny: "چسبان" };
 
 const truncate = (num, decimals) =>
   Math.trunc(num * 10 ** decimals) / 10 ** decimals;
@@ -168,7 +168,7 @@ const nudityLabelGroup1 = [
 ];
 
 const nudityLabelGroup2 = [
-  { value: "skinny", label: "چسبان" },
+  { value: "skiny", label: "چسبان" },
   { value: "loose", label: "غیر چسبان" },
   { value: "hide", label: "نامعلوم" },
 ];
