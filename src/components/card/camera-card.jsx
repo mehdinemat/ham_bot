@@ -15,7 +15,7 @@ import Player1 from '../player1';
 import useSWR from 'swr';
 import { BASE_URL } from '../../api';
 import { FaArrowsRotate } from 'react-icons/fa6';
-import { FaGlasses, FaHatCowboy, FaPenAlt } from 'react-icons/fa';
+import { FaGlasses, FaHatCowboy, FaMobileAlt, FaPenAlt } from 'react-icons/fa';
 import BoundingPlayer from '../player/boundingPlayer';
 import { FaDisplay } from "react-icons/fa6";
 import _, { replace } from 'lodash';
@@ -106,6 +106,12 @@ const status = [
   { pending: 'درصف' }, { processing: 'در حال پردازش' }, { completed: 'تکمیل شده' }, { failed: 'خطا' }, { all: 'همه' }
 ]
 
+const cameraTypes = {
+  "موبایل": FaMobileAlt,
+  "عینک": FaGlasses,
+  "کلاه": FaHatCowboy,
+  "ماژیک": FaPenAlt
+};
 
 const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
 
@@ -473,6 +479,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               </HStack>
               <Badge colorScheme='blue' fontSize={'md'} shadow={'sm'} borderRadius={'5px'}>{item?.description ? 'آفلاین' : 'آنلاین'}</Badge>
               <Icon as={item?.kind == 'video' ? IoVideocamOutline : BsPersonVideo} fontSize={'25px'} />
+              {item?.camera_type &&
+                <Icon fontSize={'20px'} as={cameraTypes?.[item?.camera_type]} />
+              }
             </HStack>
             {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
               {/* <Text color={'black'} w={'150px'} textAlign={'start'} fontSize={'xs'}>وضعیت:</Text> */}
