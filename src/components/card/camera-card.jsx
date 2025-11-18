@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio, Icon } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio, Icon, Flex } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline, IoRepeat, IoRefresh, IoVideocamOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -479,8 +479,22 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
               </HStack>
               <Badge colorScheme='blue' fontSize={'md'} shadow={'sm'} borderRadius={'5px'}>{item?.description ? 'آفلاین' : 'آنلاین'}</Badge>
               <Icon as={item?.kind == 'video' ? IoVideocamOutline : BsPersonVideo} fontSize={'25px'} />
-              {item?.camera_type &&
-                <Icon fontSize={'20px'} as={cameraTypes?.[item?.camera_type]} />
+              {console.log(item?.accessory?.type?.icon)}
+              {item?.accessory?.type?.icon &&
+                <Flex align="center" >
+                  <Box
+                    w="24px"
+                    h="24px"
+                    __css={{
+                      svg: {
+                        width: "100%",
+                        height: "100%",
+                        color:'black'
+                      }
+                    }}
+                    dangerouslySetInnerHTML={{ __html: item?.accessory?.type?.icon }}
+                  />
+                </Flex>
               }
             </HStack>
             {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
