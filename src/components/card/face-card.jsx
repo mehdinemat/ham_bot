@@ -108,7 +108,7 @@ const trans2 = {
 //   { name:'fajr_tak_zan_mu' , title:'' }
 // ]
 
-const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: "غیر چسبان", skinny: "غیر چسبان" };
+const transNudity = { nude: "عریان", covered: "پوشیده", hide: "نامعلوم", loose: "غیر چسبان", skinny: "چسبان" };
 
 const truncate = (num, decimals) =>
   Math.trunc(num * 10 ** decimals) / 10 ** decimals;
