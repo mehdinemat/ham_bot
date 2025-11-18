@@ -18,7 +18,7 @@ function CheckboxGroupCard({
   filters,
   setFilters,
   groupData,
-  checkboxValue, title
+  checkboxValue, title , widthBox='100%'
 }) {
   return (
     <Box
@@ -28,10 +28,11 @@ function CheckboxGroupCard({
       borderColor={"blue.800"}
       borderRadius="lg"
       boxShadow="md"
-      minW="100%"
+      minW={widthBox}
       flex="1"
       transition="all 0.2s"
       _hover={{ boxShadow: "lg" }}
+      h={'100%'}
     >
       <Text
         mb={"10px"}

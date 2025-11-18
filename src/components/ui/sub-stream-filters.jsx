@@ -1,4 +1,4 @@
-import { Box, Radio, RadioGroup, Select, Text, VStack } from "@chakra-ui/react";
+import { Box, HStack, Input, Radio, RadioGroup, Select, Text, VStack } from "@chakra-ui/react";
 import CheckboxGroupCard from "../card/checkbox-group-card";
 
 const gender = ["زن", "مرد"];
@@ -51,11 +51,7 @@ const classifiersCharge = [
 ];
 
 const checkboxGroups = [
-  {
-    cardTitle: "جنسیت",
-    groupData: gender,
-    checkboxValue: "gender",
-  },
+
   {
     cardTitle: "حجاب",
     groupData: hijab,
@@ -77,10 +73,45 @@ const checkboxGroups = [
     checkboxValue: "label_review_model_name",
   },
 ];
+const checkboxGroups2 = [
+  {
+    cardTitle: "جنسیت",
+    groupData: gender,
+    checkboxValue: "gender",
+  }
+]
 
 function SubStreamFilters({ filters, setFilters, UsersList }) {
   return (
+
     <VStack mt={6} gap={6} color={"white"}>
+
+      <HStack w={'100%'}>
+        <VStack alignItems={'center'} w={'fit-content'} p={3} borderWidth="1px"
+          borderColor={"blue.800"}
+          borderRadius="lg">
+          <Text
+          w={'100%'}
+            mb={"10px"}
+            pb={2}
+            textAlign="center"
+            fontSize={"lg"}
+            borderBottom={"1px solid"}
+            borderBottomColor={"blue.900"}
+          >fscore:</Text>
+          <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} size={'xs'}/>
+        </VStack>
+        {checkboxGroups2.map((item) => (
+          <CheckboxGroupCard
+            widthBox='fit-content'
+            key={item.checkboxValue}
+            title={item.checkboxValue}
+            {...item}
+            filters={filters}
+            setFilters={setFilters}
+          />
+        ))}
+      </HStack>
       {checkboxGroups.map((item) => (
         <CheckboxGroupCard
           key={item.checkboxValue}
@@ -150,6 +181,7 @@ function SubStreamFilters({ filters, setFilters, UsersList }) {
         </RadioGroup>
       </Box>
     </VStack>
+
   );
 }
 

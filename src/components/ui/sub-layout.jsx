@@ -12,7 +12,6 @@ import { MdOutlineResetTv } from 'react-icons/md'
 
 const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming, isStreaming, multiSubNav, streamFilters, setStreamFilters, fScore = false, proccess = false, proccessFilter = true, manageHls = false, handleClickResetStream, handleCLickRefresh }) => {
 
-
   const [filters, setFilters] = useQueryParams({
     name: withDefault(StringParam, ''),
     phone_number: withDefault(StringParam, ''),
@@ -158,7 +157,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                 >
                   <Text mb={3} fontSize={"16px"} fontWeight="semibold">مدیریت استریم ها</Text>
                   <HStack mt={6} gap={6} color={"white"} w={'100%'}>
-                  
+
                     <Tooltip label='ریست'>
                       <IconButton icon={<MdOutlineResetTv />} colorScheme='blue' onClick={e => handleClickResetStream()} />
                     </Tooltip>
@@ -243,8 +242,7 @@ const SubLayout = ({ dataGroup, mounted, setMounted, setKind, kind, setStreaming
                       </Checkbox>
                     </Stack>
                   </CheckboxGroup>
-                  {fScore && <Text mt={'10px'}>fscore:</Text>}
-                  {fScore && <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} />}
+                 
                   {/* <Text mt={'10px'}>surface:</Text>
                   <Input type='number' onChange={e => setFilters({ surface: e.target.value })} value={filters?.surface} /> */}
                   <Select p={1} className="p-1 vazir" color={'white'} onChange={e => setFilters({ leader_group_id: e.target.value })} value={filters.leader_group_id} w={'100%'} mt={'20px'}>
