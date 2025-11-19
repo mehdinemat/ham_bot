@@ -30,7 +30,7 @@ const SmsModal = ({ isOpen, onClose, onOpen, items, setFilters, filters }) => {
 
   const { data: dataTextList } = useSWR(`/v2/agent_manager/notification_text`)
 
-  const { trigger: triggerAddSmsText, isLoading } = useSWRMutation(`/v2/agent_manager/notification`, postRequest, {
+  const { trigger: triggerAddSmsText, isLoading , isMutating } = useSWRMutation(`/v2/agent_manager/notification`, postRequest, {
     onSuccess: () => {
       toast({
         title: 'موفقیت',
@@ -182,7 +182,7 @@ const SmsModal = ({ isOpen, onClose, onOpen, items, setFilters, filters }) => {
             <Button variant='ghost' mr={3} onClick={onClose}>
               بستن
             </Button>
-            <Button colorScheme='blue' type="submit">ارسال</Button>
+            <Button colorScheme='blue' type="submit" isLoading={isMutating}>ارسال</Button>
           </ModalFooter>
         </ModalContent>
       </Modal >

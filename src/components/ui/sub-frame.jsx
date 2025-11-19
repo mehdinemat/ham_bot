@@ -223,16 +223,6 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
 
                               <Text>برخط بودن:</Text>
                               <HStack mr={4}>
-                                <Checkbox isChecked={filters?.kind == 'photo-offline'} onChange={(e) => {
-                                  if (e.target.checked) {
-                                    setFilters({ kind: 'photo-offline' })
-                                  } else {
-                                    setFilters({ kind: '' })
-                                  }
-                                }}  ></Checkbox>
-                                <Text fontSize={'xs'}>تصویر آفلاین ارسال شده</Text>
-                              </HStack>
-                              <HStack mr={4}>
                                 <Checkbox isChecked={filters?.kind == 'photo-archive'} onChange={(e) => {
                                   if (e.target.checked) {
                                     setFilters({ kind: 'photo-archive' })
@@ -240,12 +230,22 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                                     setFilters({ kind: '' })
                                   }
                                 }}  ></Checkbox>
+                                <Text fontSize={'xs'}>تصویر آفلاین ارسال شده</Text>
+                              </HStack>
+                              <HStack mr={4}>
+                                <Checkbox isChecked={filters?.kind == 'photo-offline'} onChange={(e) => {
+                                  if (e.target.checked) {
+                                    setFilters({ kind: 'photo-offline' })
+                                  } else {
+                                    setFilters({ kind: '' })
+                                  }
+                                }}  ></Checkbox>
                                 <Text fontSize={'xs'}>تصویر آفلاین آپلود شده</Text>
                               </HStack>
                               <HStack mr={4}>
-                                <Checkbox isChecked={filters?.kind == 'video-offline'} onChange={(e) => {
+                                <Checkbox isChecked={filters?.kind == 'video-archive'} onChange={(e) => {
                                   if (e.target.checked) {
-                                    setFilters({ kind: 'video-offline' })
+                                    setFilters({ kind: 'video-archive' })
                                   } else {
                                     setFilters({ kind: '' })
                                   }
@@ -253,9 +253,9 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                                 <Text fontSize={'xs'}>فیلم آفلاین ارسال شده</Text>
                               </HStack>
                               <HStack mr={4}>
-                                <Checkbox isChecked={filters?.kind == 'video-archive'} onChange={(e) => {
+                                <Checkbox isChecked={filters?.kind == 'video-offline'} onChange={(e) => {
                                   if (e.target.checked) {
-                                    setFilters({ kind: 'video-archive' })
+                                    setFilters({ kind: 'video-offline' })
                                   } else {
                                     setFilters({ kind: '' })
                                   }

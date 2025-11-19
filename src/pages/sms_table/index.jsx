@@ -3,7 +3,14 @@ import MainLayout from '../../components/ui/main-layout'
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
 import Pagination from '../../components/Pagination2'
+import { IoRefresh } from 'react-icons/io5'
+import useSWRMutation from 'swr/mutation'
+import { getApi } from '../../components/lib/api'
 
+const postRequest = (url, { arg: { id, ...data } }) => {
+  const api = getApi()
+  return api.post(url + `${id}`)
+}
 
 const Index = () => {
 
@@ -14,13 +21,21 @@ const Index = () => {
     page: withDefault(NumberParam, 1),
   })
 
-  const { data: dataNotif, isLoading } = useSWR(`/v2/agent_manager/notification?page=${filters?.page}`)
+  const { data: dataNotif, isLoading, mutate } = useSWR(`/v2/agent_manager/notification?page=${filters?.page}`)
 
-
+  const { trigger: triggerRefresh } = useSWRMutation(`/v2/agent_manager/check_delivery/`, postRequest, {
+    onSuccess: () => {
+      mutate()
+    }
+  })
 
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
   };
+
+  const handleRefreshStatus = (id) => {
+    triggerRefresh({ id })
+  }
 
   return (
     <MainLayout>
@@ -43,18 +58,20 @@ const Index = () => {
                     <Th >متن پیام</Th>
                     <Th >پیامک یا نوتیفیکیشن</Th>
                     <Th >وضعیت</Th>
+                    <Th></Th>
                   </Tr>
                 </Thead>
                 <Tbody>
                   {
                     dataNotif?.data?.map((item, index) => (
                       <Tr>
-                        <Td>{index + 1}</Td>
-                        <Td>{item?.owner == 'operator' ? 'اپراتور' : 'کاربر'}</Td>
-                        <Td >{item?.owner != 'operator' ? 'اپراتور' : 'کاربر'}</Td>
-                        <Td >{item?.feedback?.slice(0, 60)}</Td>
+                        <Td>{(((filters?.page - 1) * 10) + (index + 1))}</Td>
+                        <Td>{item?.owner == 'operator' ? 'اپراتور' : item?._bina_agent}</Td>
+                        <Td >{item?.owner != 'operator' ? 'اپراتور' : item?._bina_agent}</Td>
+                        <Td whiteSpace={'normal'} w={'300px'}>{item?.feedback}</Td>
                         <Td ></Td>
                         <Td >{item?.notification_delivery_status}</Td>
+                        <Td><IconButton icon={<IoRefresh />} onClick={e => handleRefreshStatus(item?.message_id)} /></Td>
                       </Tr>
                     ))
                   }
