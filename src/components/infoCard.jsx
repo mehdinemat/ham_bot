@@ -27,7 +27,7 @@ export default function InfoCard({ item, convertToPersianNumber }) {
       bgColor={'blue.50'}
       shadow={'sm'}
     >
-      <VStack align="stretch" spacing={3} fontSize="sm" color={valueColor} >
+      <VStack align="stretch" spacing={'5px'} fontSize="sm" color={valueColor} >
         <DataRow
           label="شناسه ترک"
           value={convertToPersianNumber(item?.track_id)}
@@ -36,7 +36,7 @@ export default function InfoCard({ item, convertToPersianNumber }) {
         <DataRow
           label="شناسه هویت"
           value={convertToPersianNumber(
-           item?.best_match?.identity_id
+            item?.best_match?.identity_id
           )}
         />
         <Divider />
@@ -55,6 +55,11 @@ export default function InfoCard({ item, convertToPersianNumber }) {
         <DataRow
           label="شناسه ویدئو"
           value={item?.video_id}
+        />
+        <Divider />
+        <DataRow
+          label="مشخصات"
+          value={item?.description}
         />
       </VStack>
     </Box>
