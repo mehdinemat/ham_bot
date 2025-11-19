@@ -8,7 +8,7 @@ import Eng from '../../../public/eng.png'
 import { useLocation } from 'react-router-dom';
 import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
 import { FaFilter } from "react-icons/fa";
-import { AiOutlineBank, AiOutlineTag } from "react-icons/ai";
+import { AiOutlineBank, AiOutlineMessage, AiOutlineTag } from "react-icons/ai";
 import { FaCommentSms } from "react-icons/fa6";
 import { LuLayoutDashboard } from "react-icons/lu";
 
@@ -34,6 +34,7 @@ const menuList = [
   { title: 'اضافه کردن دوربین', icon: <IoCamera />, status: true, link: 'addstream' },
   { title: 'اضافه کردن هویت', icon: <IoPerson />, status: true, link: 'identity' },
   { title: 'مدیریت کاربران', icon: <IoPerson />, status: true, link: 'settings' },
+  { title: 'گزارشات پیامکی', icon: <AiOutlineMessage />, status: true, link: 'sms_table' },
   { title: 'تنظیمات', icon: <IoSettings />, status: true, link: 'generals' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },

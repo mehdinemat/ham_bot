@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio, Icon, Flex } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Image, Stack, Heading, Text, Divider, ButtonGroup, Button, VStack, HStack, IconButton, useToast, Box, Tooltip, Grid, Slider, SliderTrack, SliderFilledTrack, SliderThumb, Center, Progress, Spinner, Badge, Popover, PopoverTrigger, PopoverContent, PopoverArrow, PopoverCloseButton, PopoverHeader, PopoverBody, Modal, ModalOverlay, ModalContent, ModalHeader, ModalCloseButton, ModalBody, ModalFooter, useDisclosure, AspectRatio, Icon, Flex, TableContainer, Table, TableCaption, Thead, Tr, Th, Tbody, Td, GridItem } from '@chakra-ui/react'
 import convertToPersianNumber from '../lib/convertPersianNumber'
 import { IoCheckmark, IoDownloadOutline, IoBandageOutline, IoCheckmarkDoneSharp, IoPlayOutline, IoPlay, IoPause, IoPhonePortraitOutline, IoRepeat, IoRefresh, IoVideocamOutline } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
@@ -20,11 +20,12 @@ import BoundingPlayer from '../player/boundingPlayer';
 import { FaDisplay } from "react-icons/fa6";
 import _, { replace } from 'lodash';
 import { getConfig } from '../../config';
-import { MdLocationOn } from 'react-icons/md';
+import { MdLocationOn, MdOutlineSms } from 'react-icons/md';
 import MapWithAccordion from '../ui/MapWithAccordion';
 import useSWRMutation from 'swr/mutation';
 import flvjs from "flv.js";
 import { BsPersonVideo } from 'react-icons/bs';
+import SmsModal from '../sms/smsModal'
 
 
 const createConfirm = (url, { arg: { id, ...data } = {} } = {}) => {
@@ -113,7 +114,7 @@ const cameraTypes = {
   "ماژیک": FaPenAlt
 };
 
-const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate }) => {
+const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen, mutate }) => {
 
   const toast = useToast()
   const [key, setKey] = useState(0);
@@ -206,6 +207,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
 
 
   const { isOpen: isOpenMap, onOpen: onOpenMap, onClose: onCloseMap } = useDisclosure()
+  const { isOpen: isOpenSms, onOpen: onOpenSms, onClose: onCloseSms } = useDisclosure()
 
   const videoRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -325,8 +327,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           <Player src={item?.hls_url} width="100%" />
         </Box>
         <VStack w={'100%'} alignItems={'start'} justifyContent={'space-between'} p={2} height={'100%'} >
-          <VStack align="start" spacing={2} px={2} pb={2} height={'100%'}>
-            <HStack>
+          <VStack align="start" spacing={2} px={2} pb={2} height={'100%'} w={'100%'}>
+            <HStack w={'100%'} justifyContent={'space-between'}>
               <Text fontWeight="bold" fontSize="lg" color="gray.800">
                 {item?.name_1}
               </Text>
@@ -352,6 +354,10 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
                   </g>
                 </g>
               </svg> : ''}
+              <Button rightIcon={<MdOutlineSms />} onClick={e => {
+                setFilters({ stream_selected: item?.id })
+                onOpenSms()
+              }}>ارسال پیامک</Button>
 
             </HStack>
             <Text color="gray.600" fontSize="md" noOfLines={1}>
@@ -395,7 +401,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
         </VStack>
       </VStack>
       }
-      {type == 'archive' &&
+      {
+        type == 'archive' &&
         <div style={{ position: 'relative', width: '100%', maxWidth: '100%' }}>
 
           <div
@@ -433,107 +440,111 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
       {type == 'external' && <img width={'300'} height={'230'} id={id} />}
       {type == 'tagged' && <BoundingPlayer item={item} />}
 
-      {type == 'image' && <Box position={'relative'}>
-        <Image src={getConfig()?.CDN_BASE_URL + `bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
-        <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
-          setFilters({ stream_id: item })
-          onOpen()
-        }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
-      </Box>}
-      {(type == 'archive' || type == 'tagged') && <VStack w={'100%'} h={'auto'} justifyContent={'space-between'}  >
+      {
+        type == 'image' && <Box position={'relative'}>
+          <Image src={getConfig()?.CDN_BASE_URL + `bina/camera-thumbs/${item}.jpg?${key}`} width={'100%'} height={'350px'} id={item} />
+          <IconButton icon={<IoPlayOutline />} position={'absolute'} top={'50%'} left={0} right={0} bottom={0} variant={'ghost'} color={'white'} fontSize={'50px'} onClick={e => {
+            setFilters({ stream_id: item })
+            onOpen()
+          }} _hover={{ backgroundColor: 'none' }} _active={{ backgroundColor: 'none' }} />
+        </Box>
+      }
+      {
+        (type == 'archive' || type == 'tagged') && <VStack w={'100%'} h={'auto'} justifyContent={'space-between'}  >
 
-        <VStack w={'100%'} position={'relative'}>
-          <VStack w={'100%'} alignItems={'start'} sx={{
-            borderTop: "0.2px solid",
-            borderColor: "gray",
-          }} position={'absolute'} color={'white'} px={'10px'} pt={'5px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={type == 'tagged' ? '-50px' : '-90px'} transition="all 0.3s ease" _groupHover={{
-            top: item?.kind == 'video' ? "0px" : "-20px"
-            , // collapse height
-            opacity: 1, // fade out
-            backgroundColor: 'white',
-            color: 'black'
-          }} borderTopRadius={'10px'}>
-            {item?.kind == 'video' && <HStack w={'100%'} justifyContent={'space-between'} position={'relative'} display={'none'} _groupHover={{ display: 'flex' }}>
-              <input
-                type="range"
-                min="0"
-                max={duration}
-                value={currentTime}
-                step="0.1"
-                style={{ width: '100%' }}
-              />
-              <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'} right={'0px'}>{toHHMMSS(item?.duration)}</Text>
-              <Text>{toHHMMSS(duration)}</Text>
-              <HStack w={'100%'} justifyContent={'end'} position={'relative'} alignItems={'end'}>
-                <HStack>
-                  {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} shadow={'sm'} /> :
-                    <IconButton icon={<IoPause />} onClick={handlePause} shadow={'sm'} />}
-                  <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} shadow={'sm'} />
+          <VStack w={'100%'} position={'relative'}>
+            <VStack w={'100%'} alignItems={'start'} sx={{
+              borderTop: "0.2px solid",
+              borderColor: "gray",
+            }} position={'absolute'} color={'white'} px={'10px'} pt={'5px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={type == 'tagged' ? '-50px' : '-90px'} transition="all 0.3s ease" _groupHover={{
+              top: item?.kind == 'video' ? "0px" : "-20px"
+              , // collapse height
+              opacity: 1, // fade out
+              backgroundColor: 'white',
+              color: 'black'
+            }} borderTopRadius={'10px'}>
+              {item?.kind == 'video' && <HStack w={'100%'} justifyContent={'space-between'} position={'relative'} display={'none'} _groupHover={{ display: 'flex' }}>
+                <input
+                  type="range"
+                  min="0"
+                  max={duration}
+                  value={currentTime}
+                  step="0.1"
+                  style={{ width: '100%' }}
+                />
+                <Text fontWeight={'bold'} fontSize={'xs'} position={'absolute'} top={'-30px'} right={'0px'}>{toHHMMSS(item?.duration)}</Text>
+                <Text>{toHHMMSS(duration)}</Text>
+                <HStack w={'100%'} justifyContent={'end'} position={'relative'} alignItems={'end'}>
+                  <HStack>
+                    {!isPlaying ? <IconButton icon={<IoPlay />} onClick={handlePlay} shadow={'sm'} /> :
+                      <IconButton icon={<IoPause />} onClick={handlePause} shadow={'sm'} />}
+                    <IconButton icon={<FaArrowsRotate />} onClick={handleRotate} shadow={'sm'} />
+                  </HStack>
                 </HStack>
+              </HStack>}
+              <HStack w={'100%'} justifyContent={'space-between'}>
+                <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} >
+                  <Text fontSize={'xs'} >نام عامل:</Text>
+                  <Text fontSize={'xs'} >{item?._bina_agent}</Text>
+                </HStack>
+                <Badge colorScheme='blue' fontSize={'md'} shadow={'sm'} borderRadius={'5px'}>{item?.description ? 'آفلاین' : 'آنلاین'}</Badge>
+                <Icon as={item?.kind == 'video' ? IoVideocamOutline : BsPersonVideo} fontSize={'25px'} />
+                {console.log(item?.accessory?.type?.icon)}
+                {item?.accessory?.type?.icon &&
+                  <Flex align="center" >
+                    <Box
+                      w="24px"
+                      h="24px"
+                      __css={{
+                        svg: {
+                          width: "100%",
+                          height: "100%",
+                          color: 'black'
+                        }
+                      }}
+                      dangerouslySetInnerHTML={{ __html: item?.accessory?.type?.icon }}
+                    />
+                  </Flex>
+                }
               </HStack>
-            </HStack>}
-            <HStack w={'100%'} justifyContent={'space-between'}>
-              <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} >
-                <Text fontSize={'xs'} >نام عامل:</Text>
-                <Text fontSize={'xs'} >{item?._bina_agent}</Text>
-              </HStack>
-              <Badge colorScheme='blue' fontSize={'md'} shadow={'sm'} borderRadius={'5px'}>{item?.description ? 'آفلاین' : 'آنلاین'}</Badge>
-              <Icon as={item?.kind == 'video' ? IoVideocamOutline : BsPersonVideo} fontSize={'25px'} />
-              {console.log(item?.accessory?.type?.icon)}
-              {item?.accessory?.type?.icon &&
-                <Flex align="center" >
-                  <Box
-                    w="24px"
-                    h="24px"
-                    __css={{
-                      svg: {
-                        width: "100%",
-                        height: "100%",
-                        color:'black'
-                      }
-                    }}
-                    dangerouslySetInnerHTML={{ __html: item?.accessory?.type?.icon }}
-                  />
-                </Flex>
-              }
-            </HStack>
-            {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
-              {/* <Text color={'black'} w={'150px'} textAlign={'start'} fontSize={'xs'}>وضعیت:</Text> */}
-              <Badge colorScheme={processDic?.[item?.status]?.[1]} fontSize={'md'} variant={'outline'} borderRadius={'7px'}>{processDic?.[item?.status]?.[0]}
-              </Badge>
-            </HStack>}
-            <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-              <HStack>
-                <Text fontSize={'xs'}>زمان بارگذاری:</Text>
-                <Text fontSize={'xs'}>{item?.created_at && convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
-              </HStack>
-              {type == 'tagged' && <Stack w={'100%'} alignItems={'center'} position={'absolute'} bottom={'10px'} display={'none'} _groupHover={{ display: 'block' }}>
-                <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
-              </Stack>}
-              <HStack>
-                {type == 'archive' && <Text fontSize={'xs'}>ثبت:</Text>}
-                {type == 'archive' && <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
-              </HStack>
+              {item?.status && <HStack w={'100%'} alignItems={'start'} justifyContent={'start'} position={'absolute'} top={'-30px'} right={'10px'}>
+                {/* <Text color={'black'} w={'150px'} textAlign={'start'} fontSize={'xs'}>وضعیت:</Text> */}
+                <Badge colorScheme={processDic?.[item?.status]?.[1]} fontSize={'md'} variant={'outline'} borderRadius={'7px'}>{processDic?.[item?.status]?.[0]}
+                </Badge>
+              </HStack>}
+              <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
+                <HStack>
+                  <Text fontSize={'xs'}>زمان بارگذاری:</Text>
+                  <Text fontSize={'xs'}>{item?.created_at && convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
+                </HStack>
+                {type == 'tagged' && <Stack w={'100%'} alignItems={'center'} position={'absolute'} bottom={'10px'} display={'none'} _groupHover={{ display: 'block' }}>
+                  <Button variant={'outline'} color={'blue.500'} borderColor={'blue.500'} _hover={{ backgroundColor: 'none' }} as={Link} to={`/frame/${item?.id}`}>نمایش فریم ها</Button>
+                </Stack>}
+                <HStack>
+                  {type == 'archive' && <Text fontSize={'xs'}>ثبت:</Text>}
+                  {type == 'archive' && <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
+                </HStack>
+              </VStack>
+              {/* {item?.progress_percent != null && <Progress value={item?.progress_percent} w={'calc( 100% - 0px )'} size='xs' borderRadius={'5px'} zIndex={'9'} bottom={'-6px'} />} */}
+              {type == 'archive' && <Badge color={'black'} fontSize={'xs'}>{status?.[item?.status]}</Badge>}
             </VStack>
-            {/* {item?.progress_percent != null && <Progress value={item?.progress_percent} w={'calc( 100% - 0px )'} size='xs' borderRadius={'5px'} zIndex={'9'} bottom={'-6px'} />} */}
-            {type == 'archive' && <Badge color={'black'} fontSize={'xs'}>{status?.[item?.status]}</Badge>}
+            {type != 'tagged' ? <VStack w={'100%'} position={'relative'} px={'10px'} top={'5px'}>
+              <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2} transition="all 0.3s ease" _groupHover={{ color: 'red', position: 'absolute', top: item?.kind == 'video' ? '110px' : '60px', px: '10px', bgColor: 'white', zIndex: '99999', pb: '10px', borderBottomRadius: '10px', borderBottom: '1px', borderColor: 'gray.400' }}>
+                <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })} shadow={'sm'} borderRadius={'10px'}> پردازش سریع</Button>
+                <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} shadow={'sm'} borderRadius={'10px'}>تایید</Button>
+                <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)} shadow={'sm'} borderRadius={'10px'}>حذف</Button>
+                <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(getConfig()?.CDN_BASE_URL + item?.media_path)} shadow={'sm'} borderRadius={'10px'}>دانلود</Button>
+                <Button size={'sm'} leftIcon={<IoBandageOutline />} onClick={e => handleContention(item?.id, `${item.contention ? "false" : "true"}`)} shadow={'sm'} borderRadius={'10px'}>درگیری</Button>
+                <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank' >
+                  <Button size={'sm'} leftIcon={<IoMdLocate />} w={'100%'} shadow={'sm'} borderRadius={'10px'}>مکان</Button>
+                </Link>
+              </Grid>
+            </VStack>
+              :
+              <></>}
           </VStack>
-          {type != 'tagged' ? <VStack w={'100%'} position={'relative'} px={'10px'} top={'5px'}>
-            <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2} transition="all 0.3s ease" _groupHover={{ color: 'red', position: 'absolute', top: item?.kind == 'video' ? '110px' : '60px', px: '10px', bgColor: 'white', zIndex: '99999', pb: '10px', borderBottomRadius: '10px', borderBottom: '1px', borderColor: 'gray.400' }}>
-              <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })} shadow={'sm'} borderRadius={'10px'}> پردازش سریع</Button>
-              <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} shadow={'sm'} borderRadius={'10px'}>تایید</Button>
-              <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)} shadow={'sm'} borderRadius={'10px'}>حذف</Button>
-              <Button size={'sm'} leftIcon={<IoDownloadOutline />} onClick={() => window.open(getConfig()?.CDN_BASE_URL + item?.media_path)} shadow={'sm'} borderRadius={'10px'}>دانلود</Button>
-              <Button size={'sm'} leftIcon={<IoBandageOutline />} onClick={e => handleContention(item?.id, `${item.contention ? "false" : "true"}`)} shadow={'sm'} borderRadius={'10px'}>درگیری</Button>
-              <Link to={`/show_loc/video_idsplit${item._id}`} target='_blank' >
-                <Button size={'sm'} leftIcon={<IoMdLocate />} w={'100%'} shadow={'sm'} borderRadius={'10px'}>مکان</Button>
-              </Link>
-            </Grid>
-          </VStack>
-            :
-            <></>}
         </VStack>
-      </VStack>}
+      }
       {
         (type == 'mobile' || type == 'image') && <VStack w={'100%'} p={4}>
           <HStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
@@ -559,6 +570,9 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, onOpen, mutate 
           </ModalBody>
         </ModalContent>
       </Modal>
+
+
+      <SmsModal onOpen={onOpenSms} onClose={onCloseSms} isOpen={isOpenSms} filters={filters} setFilters={setFilters} />
 
     </VStack >
   )

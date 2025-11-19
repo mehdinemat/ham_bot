@@ -106,6 +106,7 @@ const Main = () => {
     camera_type: withDefault(ArrayParam, ['sabet', 'mardomi']),
     leader_group_id: withDefault(StringParam, ''),
     status: withDefault(StringParam, ''),
+    stream_selected: withDefault(StringParam, '')
   })
 
 
@@ -311,7 +312,7 @@ const Main = () => {
                           >
                             {
                               dataCameraStream?.data?.map((item, index) => (
-                                <CameraCard type={'entezami'} item={item} mutate={mutate} />
+                                <CameraCard type={'entezami'} item={item} mutate={mutate} setFilters={setFilters} filters={filters} />
                               ))
                             }
                           </Grid>}

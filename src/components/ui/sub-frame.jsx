@@ -1,9 +1,24 @@
-import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, Checkbox, Accordion, AccordionItem, AccordionButton, AccordionIcon, AccordionPanel, Stack, RadioGroup, Radio, Divider } from '@chakra-ui/react'
+import { Box, HStack, Text, Tabs, TabList, TabPanels, Tab, TabPanel, VStack, Input, Button, Checkbox, Accordion, AccordionItem, AccordionButton, AccordionIcon, AccordionPanel, Stack, RadioGroup, Radio, Divider, CheckboxIcon } from '@chakra-ui/react'
 import { color } from 'framer-motion'
 import React from 'react'
 import { BooleanParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
 import { DebouncedInput } from '../base/input'
 import SubStreamFilters from './sub-stream-filters'
+import CheckboxGroupCard from '../card/checkbox-group-card'
+
+const description = [
+  "dataset",
+];
+
+
+const checkBoxDatasSet = [
+  {
+    cardTitle: "نوع دیتا",
+    groupData: description,
+    checkboxValue: "description",
+  },
+]
+
 
 const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => {
 
@@ -61,7 +76,7 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                       <Input color={'white'} placeholder='شناسه ویدئو...' onChange={e => setFrameFilters({ video_id: e.target.value })} />
                     </HStack>
                   </Box>
-                  <Box border={'1px'} borderRadius={'10px'} borderColor={'blue.800'} w={'100%'} padding={'10px'} >
+                  {/* <Box border={'1px'} borderRadius={'10px'} borderColor={'blue.800'} w={'100%'} padding={'10px'} >
                     <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
                       <Text textAlign={'start'} fontSize={'18px'}>فریم</Text>
                     </HStack>
@@ -80,8 +95,8 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                         </HStack>
                       </RadioGroup>
                     </HStack>
-                  </Box>
-                  <Box border={'1px'} borderRadius={'10px'} borderColor={'blue.800'} w={'100%'} padding={'10px'} >
+                  </Box> */}
+                  {/* <Box border={'1px'} borderRadius={'10px'} borderColor={'blue.800'} w={'100%'} padding={'10px'} >
                     <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
                       <Text textAlign={'start'} fontSize={'18px'}>رزولوشن</Text>
                     </HStack>
@@ -100,7 +115,7 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                         </HStack>
                       </RadioGroup>
                     </VStack>
-                  </Box>
+                  </Box> */}
                   <VStack w={'100%'} alignItems={'start'}>
                     <Box border={'1px'} borderRadius={'10px'} borderColor={'blue.800'} w={'100%'} padding={'10px'} >
                       <HStack w={'100%'} alignItems={'center'} justifyContent={'center'}>
@@ -242,6 +257,17 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                         </Accordion>
                       </HStack>
                     </Box>
+
+                    {checkBoxDatasSet.map((item) => (
+                      <CheckboxGroupCard
+                        widthBox='100%'
+                        key={item.checkboxValue}
+                        title={item.checkboxValue}
+                        {...item}
+                        filters={filters}
+                        setFilters={setFilters}
+                      />
+                    ))}
                   </VStack>
                 </VStack>
               </HStack>

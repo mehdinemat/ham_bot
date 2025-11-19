@@ -40,6 +40,7 @@ import Dashboard from './pages/dashboard/main'
 import Statistics from './pages/statistics/index'
 import { isConfigLoaded } from './config'
 import Identity from './pages/identity'
+import SmsTable from './pages/sms_table'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -93,6 +94,7 @@ function App() {
             <Route path='/show_loc/:id' element={<ProtectedRoute><ShowLoc /></ProtectedRoute>} />
             <Route path='/settings' element={<ProtectedRoute><Settings /></ProtectedRoute>} />
             <Route path='/generals' element={<ProtectedRoute><Generals /></ProtectedRoute>} />
+            <Route path='/sms_table' element={<ProtectedRoute><SmsTable /></ProtectedRoute>} />
             <Route path='/login' element={<Login />} />
           </Routes>
         </SWRConfig>

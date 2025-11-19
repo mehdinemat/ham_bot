@@ -50,9 +50,6 @@ const classifiersCharge = [
   "rokn_abadi_classifier.chest",
 ];
 
-const description = [
-  "dataset",
-];
 
 const checkboxGroups = [
   {
@@ -75,11 +72,7 @@ const checkboxGroups = [
     groupData: classifiersCharge,
     checkboxValue: "label_review_model_name",
   },
-  {
-    cardTitle: "نوع دیتا",
-    groupData: description,
-    checkboxValue: "description",
-  },
+
 ];
 const checkboxGroups2 = [
   {
@@ -88,6 +81,7 @@ const checkboxGroups2 = [
     checkboxValue: "gender",
   }
 ]
+
 
 function SubStreamFilters({ filters, setFilters, UsersList }) {
   return (
