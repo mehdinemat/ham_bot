@@ -230,7 +230,17 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                                     setFilters({ kind: '' })
                                   }
                                 }}  ></Checkbox>
-                                <Text fontSize={'xs'}>تصویر آفلاین</Text>
+                                <Text fontSize={'xs'}>تصویر آفلاین ارسال شده</Text>
+                              </HStack>
+                              <HStack mr={4}>
+                                <Checkbox isChecked={filters?.kind == 'photo-archive'} onChange={(e) => {
+                                  if (e.target.checked) {
+                                    setFilters({ kind: 'photo-archive' })
+                                  } else {
+                                    setFilters({ kind: '' })
+                                  }
+                                }}  ></Checkbox>
+                                <Text fontSize={'xs'}>تصویر آفلاین آپلود شده</Text>
                               </HStack>
                               <HStack mr={4}>
                                 <Checkbox isChecked={filters?.kind == 'video-offline'} onChange={(e) => {
@@ -240,7 +250,17 @@ const SubFrame = ({ multiSubNav, frameFilters, setFrameFilters, UsersList }) => 
                                     setFilters({ kind: '' })
                                   }
                                 }} ></Checkbox>
-                                <Text fontSize={'xs'}>فیلم آفلاین</Text>
+                                <Text fontSize={'xs'}>فیلم آفلاین ارسال شده</Text>
+                              </HStack>
+                              <HStack mr={4}>
+                                <Checkbox isChecked={filters?.kind == 'video-archive'} onChange={(e) => {
+                                  if (e.target.checked) {
+                                    setFilters({ kind: 'video-archive' })
+                                  } else {
+                                    setFilters({ kind: '' })
+                                  }
+                                }} ></Checkbox>
+                                <Text fontSize={'xs'}>فیلم آفلاین آپلود شده</Text>
                               </HStack>
                               <HStack mr={4}>
                                 <Checkbox isChecked={filters?.kind == 'online'} onChange={(e) => {
