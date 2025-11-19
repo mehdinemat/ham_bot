@@ -311,9 +311,7 @@ const FaceCard = ({
   const bellyLabel = trans2?.['belly'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.belly?.label] || 'برچسب شکم موجود نیست');
   const bellyValue = item?.rokn_abadi_classifier?.belly?.label;
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
-  const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
-    ? truncate(1 - probNude, 2)
-    : truncate(probNude, 2)
+  const bellyLabelPercent = `${truncate(probNude, 2) || 0
     }`;
 
   const chestLabel = trans2?.['chest'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.chest?.label] || 'برچسب سینه موجود نیست');

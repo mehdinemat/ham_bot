@@ -185,6 +185,7 @@ const Main = () => {
     gender: withDefault(ArrayParam, []),
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
+    description: withDefault(ArrayParam, []),
   });
 
   const { data: dataStream, isLoading: isLoadingStream } = useSWR(
@@ -470,9 +471,7 @@ const Main = () => {
                           const probNude =
                             item?._source?.rokn_abadi_classifier?.belly
                               ?.prob_nude;
-                          const bellyLabelPercent = `${bellyLabel === "شکم پوشیده"
-                            ? truncate(1 - probNude, 2)
-                            : truncate(probNude, 2)
+                          const bellyLabelPercent = `$${truncate(probNude, 2) || 0
                             }`;
 
                           const chestLabel =

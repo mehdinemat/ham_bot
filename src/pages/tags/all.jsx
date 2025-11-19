@@ -42,6 +42,7 @@ const All = () => {
     hijab: withDefault(ArrayParam, []),
     classifier: withDefault(ArrayParam, []),
     label_review_model_name: withDefault(ArrayParam, []),
+    description: withDefault(ArrayParam, []),
     editor_id: withDefault(StringParam, '0'),
     edited_type: withDefault(StringParam, 'all')
   })
@@ -75,6 +76,7 @@ const All = () => {
       editor_id: filters?.editor_id?.toString(),
       edited_type: filters?.edited_type?.toString(),
       label_review_model_name: filters?.label_review_model_name?.toString(),
+      description: filters?.description?.toString(),
     }
     console.log(next)
     if (!_.isEqual(next, params)) {

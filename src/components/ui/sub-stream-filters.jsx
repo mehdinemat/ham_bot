@@ -50,8 +50,11 @@ const classifiersCharge = [
   "rokn_abadi_classifier.chest",
 ];
 
-const checkboxGroups = [
+const description = [
+  "dataset",
+];
 
+const checkboxGroups = [
   {
     cardTitle: "حجاب",
     groupData: hijab,
@@ -72,6 +75,11 @@ const checkboxGroups = [
     groupData: classifiersCharge,
     checkboxValue: "label_review_model_name",
   },
+  {
+    cardTitle: "نوع دیتا",
+    groupData: description,
+    checkboxValue: "description",
+  },
 ];
 const checkboxGroups2 = [
   {
@@ -91,7 +99,7 @@ function SubStreamFilters({ filters, setFilters, UsersList }) {
           borderColor={"blue.800"}
           borderRadius="lg">
           <Text
-          w={'100%'}
+            w={'100%'}
             mb={"10px"}
             pb={2}
             textAlign="center"
@@ -99,7 +107,7 @@ function SubStreamFilters({ filters, setFilters, UsersList }) {
             borderBottom={"1px solid"}
             borderBottomColor={"blue.900"}
           >fscore:</Text>
-          <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} size={'xs'}/>
+          <Input type='number' onChange={e => setFilters({ fscore: e.target.value })} value={filters?.fscore} size={'xs'} />
         </VStack>
         {checkboxGroups2.map((item) => (
           <CheckboxGroupCard
