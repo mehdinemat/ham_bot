@@ -1,19 +1,26 @@
 import { Badge, Box, Button, Card, Checkbox, Grid, GridItem, HStack, IconButton, Input, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Select, Table, TableCaption, TableContainer, Tbody, Td, Text, Th, Thead, Tr, useDisclosure, useToast, VStack } from '@chakra-ui/react'
 import MainLayout from '../../components/ui/main-layout'
-import { BooleanParam, useQueryParams, withDefault } from 'use-query-params'
+import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params'
 import useSWR from 'swr'
+import Pagination from '../../components/Pagination2'
 
 
 const Index = () => {
 
   const toast = useToast()
 
-  const { data: dataNotif, isLoading } = useSWR(`/v2/agent_manager/notification`)
-
   const [filters, setFilters] = useQueryParams({
     menu: withDefault(BooleanParam, true),
+    page: withDefault(NumberParam, 1),
   })
 
+  const { data: dataNotif, isLoading } = useSWR(`/v2/agent_manager/notification?page=${filters?.page}`)
+
+
+
+  const handlePageChange = (pageNumber) => {
+    setFilters({ page: pageNumber })
+  };
 
   return (
     <MainLayout>
@@ -35,6 +42,7 @@ const Index = () => {
                     <Th >دریافت کننده</Th>
                     <Th >متن پیام</Th>
                     <Th >پیامک یا نوتیفیکیشن</Th>
+                    <Th >وضعیت</Th>
                   </Tr>
                 </Thead>
                 <Tbody>
@@ -42,15 +50,24 @@ const Index = () => {
                     dataNotif?.data?.map((item, index) => (
                       <Tr>
                         <Td>{index + 1}</Td>
-                        <Td></Td>
+                        <Td>{item?.owner == 'operator' ? 'اپراتور' : 'کاربر'}</Td>
+                        <Td >{item?.owner != 'operator' ? 'اپراتور' : 'کاربر'}</Td>
+                        <Td >{item?.feedback?.slice(0, 60)}</Td>
                         <Td ></Td>
+                        <Td >{item?.notification_delivery_status}</Td>
                       </Tr>
                     ))
                   }
                 </Tbody>
               </Table>
             </TableContainer>
-
+            <Pagination
+              currentPage={parseInt(filters?.page)}
+              totalPages={Math.ceil((dataNotif?.total_count) / 10)}
+              onPageChange={handlePageChange}
+              totalCount={dataNotif?.total_count}
+              textSize='13px'
+            />
           </VStack >
 
         </VStack>
