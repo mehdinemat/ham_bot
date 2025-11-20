@@ -1,5 +1,5 @@
 import { Button, Grid, GridItem, HStack, SimpleGrid, Skeleton, Stack, Tab, TabList, Tabs, Text, VStack, useDisclosure } from '@chakra-ui/react'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import CameraCard from '../../components/card/camera-card'
 import Pagination from '../../components/Pagination2'
 import SubArchive from '../../components/ui/sub-archive'
@@ -51,9 +51,14 @@ const All = () => {
 
   const { data: UsersList, isLoading: isLoadingList, mutate: mutateUserList } = useSWR(`/v2/analyze/editor`)
 
+  const ids = useMemo(() => allFrame?.data?.map((it) => (it?.id)), [allFrame])
+
+  const { data: smsStatus, isLoading: isLoadingStatus } = useSWR(`/v2/analyze/sms_status?ids=${ids}`)
+
   const handlePageChange = (pageNumber) => {
     setFilters({ page: pageNumber })
   };
+
 
   useEffect(() => {
     const next = {
@@ -137,7 +142,7 @@ const All = () => {
                 <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'30px'} w={'100%'} mb={'10px'}>
                   {
                     allFrame?.data?.map((item) => (
-                      <FaceCard key={item?.id} item={item} mutate={mutateFilterProcess} />
+                      <FaceCard key={item?.id} item={item} mutate={mutateFilterProcess} sms={smsStatus?.includes(item?.id)} />
                     ))
                   }
                 </SimpleGrid>}

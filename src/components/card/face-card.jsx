@@ -79,15 +79,8 @@ import { MdOutlineLabelOff } from "react-icons/md";
 import PoseTiles from "../../components/poseTiles";
 import LabelRadioGroup from "../ui/LabelRadioGroup";
 import { FaMale } from "react-icons/fa";
+import { BiMessageSquareCheck, BiMessageSquareX } from "react-icons/bi";
 
-const classifierList = [
-  "fajr_tak_zan_mu",
-  "fajr_tak_zan_dast",
-  "fajr_tak_zan_gardan",
-  "fajr_tak_zan_raan",
-  "fajr_tak_zan_sharmgah",
-  "fajr_tak_zan_shekam",
-];
 
 const trans1 = {
   "covered": "پوشیده",
@@ -219,9 +212,10 @@ const FaceCard = ({
   dataTag,
   setDataTag,
   mutate,
-  labeling = false,
+  labeling = false, sms = false
 }) => {
   const toast = useToast();
+
 
   const { isOpen, onOpen, onClose } = useDisclosure();
 
@@ -514,7 +508,7 @@ const FaceCard = ({
                   </Box>
 
                   <Box
-                    h="90px"
+                    h="130px"
                     w="100%"
                     background="rgba(50, 53, 49, 0.17)"
                     backdropFilter="blur(6.2px)"
@@ -534,7 +528,7 @@ const FaceCard = ({
                   />
                   <VStack
                     position={"absolute"}
-                    bottom={"6px"}
+                    bottom={"16px"}
                     px={2}
                     w={"100%"}
                     alignItems={"start"}
@@ -544,10 +538,10 @@ const FaceCard = ({
                       opacity: 0, // fade out
                     }}
                   >
-                    <HStack w={"100%"} justifyContent={"space-between"} gap={0}>
-                      <VStack w={"100%"} alignItems={"start"} gap={0}>
+                    <HStack w={"100%"} justifyContent={"space-between"} alignItems={'flex-start'} gap={0}>
+                      <VStack w={"100%"} alignItems={"start"} gap={'5px'}>
                         {filters.gender && (
-                          <HStack gap={0}>
+                          <HStack gap={'5px'}>
                             <Icon
                               as={FaMale}
                               color={"white"}
@@ -560,8 +554,8 @@ const FaceCard = ({
                             </Text>
                           </HStack>
                         )}
-                        {filters.hijab && (
-                          <HStack gap={0}>
+                        {(filters.hijab && item?.gender2_class != 'مرد') && (
+                          <HStack gap={'5px'}>
                             <Icon as={FaUserShield} color={"white"} />
                             <Text
                               color={"white"}
@@ -574,8 +568,13 @@ const FaceCard = ({
                             </Text>
                           </HStack>
                         )}
+                        {
+                          sms ? <HStack><Icon as={BiMessageSquareCheck} color={'white'} /><Text color={'white'} fontSize={"10px"}>با پیامک</Text></HStack> : <HStack>
+                            <Icon as={BiMessageSquareX} color={'white'} /> <Text color={'white'} fontSize={"10px"}>بدون پیامک</Text>
+                          </HStack>
+                        }
                       </VStack>
-                      <VStack w={"100%"} alignItems={"start"} gap={0}>
+                      <VStack w={"100%"} alignItems={"start"} gap={'5px'} justifyContent={'start'}>
                         <Text color={"white"} fontSize={"10px"}>
                           فریم {item?.track_id}
                         </Text>

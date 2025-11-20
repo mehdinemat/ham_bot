@@ -283,9 +283,11 @@ export default function Home() {
                         bg={`#${cell.color}`}
                         onContextMenu={(e) => handleRightClick(e, cell)}
                         cursor="pointer"
+                        borderRadius={'5px'}
+                        shadow={'sm'}
                       >
 
-                        <Text fontSize="lg" fontWeight="bold" color={'white'}>
+                        <Text fontSize="lg" fontWeight="normal" color={'white'}>
                           {cell.label}
                         </Text>
                       </GridItem>
