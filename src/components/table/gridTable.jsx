@@ -301,15 +301,15 @@ export default function Home() {
               <Box
                 ref={menuRef}
                 position="fixed"
-                top={menuPos.y}
-                left={menuPos.x}
+                top={menuPos.y - 140}
+                left={menuPos.x }
                 zIndex={1000}
                 bg="white"
                 boxShadow="lg"
                 borderRadius="md"
                 border="1px solid #ccc"
               >
-                <Menu isOpen>
+                <Menu isOpen >
                   <MenuList>
                     {dataMenu?.data?.map((it) => (
                       <MenuItem
