@@ -354,11 +354,13 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen
                   </g>
                 </g>
               </svg> : ''}
-              <Button rightIcon={<MdOutlineSms />} onClick={e => {
-                setFilters({ stream_selected: item?.id })
-                onOpenSms()
-              }}>ارسال پیامک</Button>
+              <Tooltip label='ارسال پیامک'>
+                <IconButton icon={<MdOutlineSms />} onClick={e => {
+                  setFilters({ stream_selected: item?.id })
+                  onOpenSms()
+                }} />
 
+              </Tooltip>
             </HStack>
             <Text color="gray.600" fontSize="md" noOfLines={1}>
               {item?.name_2}
@@ -529,7 +531,7 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen
               </HStack>}
               <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
                 <HStack>
-                  {type == 'archive' && <Text fontSize={'xs'}>شناسه {item?.kind == 'video'  ? 'ویدئو':'تصویر'}:</Text>}
+                  {type == 'archive' && <Text fontSize={'xs'}>شناسه {item?.kind == 'video' ? 'ویدئو' : 'تصویر'}:</Text>}
                   {type == 'archive' && <Text fontSize={'xs'}>{item?.id}</Text>}
                 </HStack>
                 <HStack>
