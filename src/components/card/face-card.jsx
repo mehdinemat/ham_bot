@@ -843,7 +843,7 @@ const FaceCard = ({
                 <Box
                   h="60px"
                   w="100%"
-                  background="rgba(50, 53, 49, 0.17)"
+                  background={sms ?"rgba(107, 48, 40, 0.59)" :"rgba(39, 70, 29, 0.54)"}
                   backdropFilter="blur(6.2px)"
                   position="absolute"
                   bottom="-0px"
@@ -864,8 +864,8 @@ const FaceCard = ({
                   bottom={"16px"}
                   px={2}
                   w={"100%"}
-                  alignItems={"start"}
-                  justifyContent={"start"}
+                  alignItems={"center"}
+                  justifyContent={"center"}
                   _groupHover={{
                     h: "0px", // collapse height
                     opacity: 0, // fade out
