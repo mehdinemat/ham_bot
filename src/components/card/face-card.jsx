@@ -822,6 +822,7 @@ const FaceCard = ({
                 justifyContent={"start"}
                 borderRadius={"20px"}
                 shadow={"md"}
+                role="group"
               >
                 <Stack spacing={2} align="start" w="100%" zIndex={99999999999}>
                   <Text
