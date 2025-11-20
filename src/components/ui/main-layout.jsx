@@ -1,13 +1,17 @@
-import { Box, Button, ButtonGroup, Container, HStack, IconButton, Image, Input, InputGroup, InputLeftElement, Stack, Text, Tooltip, VStack } from '@chakra-ui/react'
-import React, { useEffect, useState } from 'react'
-import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline, IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline, IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline, IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson, IoMenu, IoSettings } from "react-icons/io5";
-import { IoIosArrowDown, IoIosArrowForward, IoMdPricetags } from "react-icons/io";
-import SubLayout from './sub-layout';
-import Eng from '../../../public/eng.png'
-import { useLocation } from 'react-router-dom';
-import { BooleanParam, useQueryParams, withDefault } from 'use-query-params';
-import { FaFilter } from "react-icons/fa";
+import {
+  Box, Button, Container, HStack, IconButton, Image, Input,
+  InputGroup, InputLeftElement, Stack, Text, Tooltip, VStack
+} from '@chakra-ui/react';
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import {
+  IoRadioOutline, IoPower, IoEarth, IoCameraOutline, IoPricetagOutline,
+  IoAlbumsOutline, IoDocumentTextOutline, IoAnalytics, IoAlertCircleOutline,
+  IoAddCircleOutline, IoArchiveOutline, IoPricetagsOutline,
+  IoDocumentAttachOutline, IoPlayForward, IoCamera, IoPerson, IoSettings
+} from "react-icons/io5";
+import { IoIosArrowDown } from "react-icons/io";
+import { BooleanParam, withDefault, useQueryParams } from "use-query-params";
 import { AiOutlineBank, AiOutlineMessage, AiOutlineTag } from "react-icons/ai";
 import { FaCommentSms } from "react-icons/fa6";
 import { LuLayoutDashboard } from "react-icons/lu";
@@ -23,7 +27,6 @@ const menuList = [
   { title: 'فریم های آرشیو شده', status: true, icon: <IoArchiveOutline />, link: 'archive_frame' },
   { title: `کنترل انسانی فریم های برچسب خورده`, link: 'frame_control', status: true, icon: <IoPricetagsOutline /> },
   { title: 'گزارشات دوربین', icon: <IoEarth />, status: true, link: 'report_camera' },
-  // { title: 'آمار و ارقام', icon: <IoAnalytics />, link: 'statistics', status: true },
   { title: 'فریم های برچسب خورده صحت سنجی شده با BTS', status: true, icon: <AiOutlineTag />, link: 'bts' },
   { title: 'بانک جامعه هدف', link: 'activity', icon: <AiOutlineBank />, status: true },
   { title: 'ارسال پیامک به جامعه هدف', status: true, icon: <FaCommentSms />, link: 'sms' },
@@ -37,119 +40,168 @@ const menuList = [
   { title: 'گزارشات پیامکی', icon: <AiOutlineMessage />, status: true, link: 'sms_table' },
   { title: 'تنظیمات', icon: <IoSettings />, status: true, link: 'generals' },
   { title: 'تنظیمات ارسال پیامک', icon: <IoSettings />, status: true, link: 'generals_sms' },
-  { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
-  { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
-  { title: 'نمودار ها', icon: <IoAnalytics />, status: false },
-  { title: 'قوانین حجاب', icon: <IoAlertCircleOutline />, status: false },
-  { title: 'افزودن کاربر جدید', icon: <IoAddCircleOutline />, status: false }
-]
+];
 
 const MainLayout = ({ children }) => {
+
+  const sidebarRef = React.useRef(null);
+  const itemRefs = React.useRef({});
+
   const [filters, setFilters] = useQueryParams({
     option: withDefault(BooleanParam, 1),
     setting: withDefault(BooleanParam, 0),
-    menu: withDefault(BooleanParam, true, true)
-  })
-  const [isAdmin, setIsAdmin] = useState('')
+    menu: withDefault(BooleanParam, true)
+  });
 
-  const location = useLocation()
-  const navigate = useNavigate()
+  const [winWidth, setWinWidth] = useState(0);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const logoutHandle = e => {
-    localStorage.removeItem('tokencameratracker')
-    navigate('/login')
-  }
-
+  // Track window width safely
   useEffect(() => {
-    const token = localStorage.getItem('tokencameratracker')
-    if (!token) {
-      navigate('/login')
-    }
-  }, [navigate])
+    setWinWidth(window.innerWidth);
+  }, []);
 
+  // Redirect if no token
   useEffect(() => {
-    setIsAdmin(localStorage.getItem('account_role'))
-  }, [])
+    if (!localStorage.getItem("tokencameratracker")) {
+      navigate("/login");
+    }
+  }, [navigate]);
 
+  // Auto close menu on small screens for /stream
   useEffect(() => {
-
-    if (location.pathname == `/stream` && window.innerWidth < 1400) {
-      setFilters({ menu: false })
+    if (location.pathname === "/stream" && window.innerWidth < 1400) {
+      setFilters({ menu: false });
     }
-  }, [])
+  }, []);
 
-  const safeParse = (input) => {
-    try {
-      return JSON.parse(input || '[]'); // Default to an empty array
-    } catch (error) {
-      return [];
-    }
+  const logoutHandle = () => {
+    localStorage.removeItem("tokencameratracker");
+    navigate("/login");
   };
 
+  const isActive = (link) => {
+    if (location.pathname === `/${link}`) return true;
+    if (location.pathname === "/" && link === "cameras") return true;
+    return false;
+  };
+  useEffect(() => {
+    const activeItem = itemRefs.current[location.pathname.replace("/", "")];
 
+    if (activeItem && sidebarRef.current) {
+      activeItem.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+  }, [location.pathname]);
+
+  const menuOpen = filters?.menu && winWidth > 900;
 
   return (
-    <Stack h={'100vh'} overflowY={'auto'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} backgroundColor={'#f1f5f9'} >
+    <Stack h="100vh" overflowY="auto" bg="#f1f5f9" sx={{ '::-webkit-scrollbar': { display: 'none' } }}>
+      {/* Sidebar */}
       <Box
+        ref={sidebarRef}
+
         position="fixed"
         right={0}
         top={0}
         bottom={0}
-        width={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'}
-        backgroundColor="#0F172A"
-        alignItems={'center'}
-        justifyContent={'center'}
-        sx={{ '::-webkit-scrollbar': { display: 'none' }, 'scrollbar-width': 'none', '-ms-overflow-style': 'none' }}
-        borderLeft={'1px'}
-        overflowY={'scroll'}
+        width={menuOpen ? "250px" : "50px"}
+        bg="#0F172A"
+        overflowY="scroll"
         zIndex={99}
-        height={'100vh'}
+        h="100vh"
+        sx={{ '::-webkit-scrollbar': { display: 'none' } }}
       >
-        <HStack marginBottom="20px" alignItems={'center'} justifyContent={'center'} mt={'20px'}>
-          {
-            filters?.menu ? <IconButton _hover={{ bgColor: 'none' }} icon={<IoRadioOutline color='white' />} fontSize={'20px'} variant={'ghost'} onClick={e => setFilters({ menu: !filters?.menu })} /> : <IconButton _hover={{ bgColor: 'none' }} variant={'ghost'} icon={<IoRadioOutline color='white' />} onClick={e => setFilters({ menu: !filters?.menu })} fontSize={'20px'} />
-          }
-          {/* <IconButton icon={<IoRadioOutline />} variant={'ghost'} color={'white'} fontSize={'30px'} /> */}
-          {(filters?.menu && window.innerWidth > 900) && <Text fontSize="lg" color={'white'}>سامانه نظارت دوربین</Text>}
+        {/* Header */}
+        <HStack justify="center" mt="20px" mb="20px">
+          <IconButton
+            icon={<IoRadioOutline color="white" />}
+            variant="ghost"
+            fontSize="20px"
+            onClick={() => setFilters({ menu: !filters?.menu })}
+            _hover={{ bg: "none" }}
+          />
+          {menuOpen && <Text fontSize="lg" color="white">سامانه نظارت دوربین</Text>}
         </HStack>
-        <VStack alignItems={'center'} justifyContent={'space-between'} h={'92%'} w={'100%'} >
 
-          <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
-            {
-              menuList?.map((item) => (
-                <Tooltip label={!filters?.menu && item?.title}>
+        {/* Menu List */}
+        <VStack h="92%" justify="space-between" w="100%">
+          <VStack w="100%" align="start">
+            {menuList.map((item) => (
+              <Tooltip key={item.link} label={!menuOpen && item.title}>
+                <HStack
+                  ref={(el) => (itemRefs.current[item.link] = el)}
+
+                  w="100%"
+                  as={Link}
+                  to={`/${item.link}?${new URLSearchParams(filters)}`}
+                  borderRight={isActive(item.link) ? "4px" : "none"}
+                  borderColor="blue.400"
+                >
                   <HStack
-                    // cursor={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'pointer' : 'not-allowed'}
-                    // pointerEvents={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 'auto' : 'none'}
-                    // opacity={(safeParse(isAdmin)?.includes(item?.link) || item?.link == '/' || item?.link == 'dashboard') ? 1 : 0.4}
-                    gap={0} justifyContent={'start'} alignItems={'center'} w={'100%'} as={Link} to={`/${item?.link || ''}?${new URLSearchParams(filters)}`} borderRight={location.pathname != `/${item?.link}` ? location.pathname == '/' && item?.link == 'cameras' ? '4px' : 'none' : '4px'} borderColor={'blue.400'} pl={filters?.menu ? '0' : 0} _hover={{ backgroundColor: 'none' }}>
-                    <HStack gap={0} alignItems={'center'} w={'100%'} h={'100%'} justifyContent={'center'} as={Button} background={'none'} borderRadius={0} isDisabled={!item?.status} px={0} sx={{
-                      '&:hover': {
-                        '.hover-icon': { color: 'black' },
-                        '.hover-text': { color: 'black' }
-                      },
-                    }}
-                      _hover={(filters?.menu && window.innerWidth > 900) ? { backgroundColor: 'gray.300' } : { background: 'none' }} pl={(filters?.menu && window.innerWidth > 900) ? '10px' : '0px'} backgroundColor={location.pathname == `/${item?.link}` ? 'white' : (location?.pathname == '/' && item?.link == 'cameras') ? 'white' : 'none'}>
-                      <IconButton icon={item?.icon} variant={'ghost'} color={location.pathname == `/${item?.link}` ? 'black' : (location?.pathname == '/' && item?.link == 'cameras') ? 'black' : 'white'} fontSize={'14px'} justifyContent={'center'} _hover={!(filters?.menu && window.innerWidth > 900) && { backgroundColor: 'white', color: 'black' }} className="hover-icon" />
-                      <Text display={(filters?.menu && window.innerWidth > 900) ? 'block' : 'none'} color={location.pathname == `/${item?.link}` ? 'black' : (location?.pathname == '/' && item?.link == 'cameras') ? 'black' : 'white'} overflowWrap={'break-word'} w={'100%'} textAlign={'start'} fontSize={'12px'} whiteSpace={'normal'} className='hover-text'>{item?.title}</Text>
-                    </HStack>
-                    {
-                      item?.hasArrow && <IconButton icon={<IoIosArrowDown />} variant={'ghost'} color={'white'} _hover={{ backgroundColor: 'none' }} />
-                    }
+                    as={Button}
+                    w="100%"
+                    borderRadius="0"
+                    bg={isActive(item.link) ? "white" : "none"}
+                    px={0}
+                    isDisabled={!item.status}
+                    justify="center"
+                    _hover={menuOpen ? { bg: "gray.300" } : { bg: "none" }}
+                    pl={menuOpen ? "10px" : "0"}
+                  >
+                    <IconButton
+                      icon={item.icon}
+                      variant="ghost"
+                      fontSize="14px"
+                      color={isActive(item.link) ? "black" : "white"}
+                      _hover={!menuOpen && { bg: "white", color: "black" }}
+                    />
+                    {menuOpen && (
+                      <Text
+                        color={isActive(item.link) ? "black" : "white"}
+                        fontSize="12px"
+                        textAlign="start"
+                        w="80%"
+                        whiteSpace={'normal'}
+                      >
+                        {item.title}
+                      </Text>
+                    )}
                   </HStack>
-                </Tooltip>
-              ))
-            }
+                </HStack>
+              </Tooltip>
+            ))}
           </VStack>
-          <HStack w={'100%'} justifyContent={'center'} borderTop={'1px'} paddingTop={'10px'} borderColor={'black'} onClick={logoutHandle} cursor={'pointer'}>
-            {(filters?.menu && window.innerWidth > 900) && <Text color={'red'}>خروج از حساب </Text>}
-            <IconButton icon={<IoPower />} color={'red'} minH={'40px'} fontSize={'20px'} borderRightRadius={0} borderColor={'gray'} w={'10%'} onClick={logoutHandle} variant={'ghost'} _hover={{ background: 'none' }} />
+
+          {/* Logout */}
+          <HStack
+            w="100%"
+            justify="center"
+            borderTop="1px"
+            borderColor="black"
+            pt="10px"
+            cursor="pointer"
+            onClick={logoutHandle}
+          >
+            {menuOpen && <Text color="red">خروج از حساب </Text>}
+            <IconButton
+              icon={<IoPower />}
+              color="red"
+              fontSize="20px"
+              variant="ghost"
+              _hover={{ bg: "none" }}
+            />
           </HStack>
         </VStack>
-      </Box >
+      </Box>
+
       {children}
     </Stack>
-  )
-}
+  );
+};
 
-export default MainLayout
+export default MainLayout;
