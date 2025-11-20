@@ -6,7 +6,7 @@ import Pagination from '../../components/Pagination2'
 import { IoRefresh } from 'react-icons/io5'
 import useSWRMutation from 'swr/mutation'
 import { getApi } from '../../components/lib/api'
-
+import GridTable from '../../components/table/gridTable'
 const postRequest = (url, { arg: { id, ...data } }) => {
   const api = getApi()
   return api.post(url + `${id}`)
@@ -46,7 +46,7 @@ const Index = () => {
 
           <VStack padding={'15px'} pt={'35px'} w={'100%'} alignItems={'start'} gap={'20px'} display={{ base: 'none', lg: 'flex' }} >
             <HStack w={'100%'} justifyContent={'end'} >
-              <Button backgroundColor={'#0F172A'} color={'white'} m={'10px'}>salam</Button>
+              {/* <Button backgroundColor={'#0F172A'} color={'white'} m={'10px'}>salam</Button> */}
             </HStack>
             <TableContainer w={'100%'} as={Card}>
               <Table variant='simple'>
@@ -86,6 +86,8 @@ const Index = () => {
               textSize='13px'
             />
           </VStack >
+
+
 
         </VStack>
       </HStack>
