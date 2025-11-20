@@ -36,6 +36,7 @@ const menuList = [
   { title: 'مدیریت کاربران', icon: <IoPerson />, status: true, link: 'settings' },
   { title: 'گزارشات پیامکی', icon: <AiOutlineMessage />, status: true, link: 'sms_table' },
   { title: 'تنظیمات', icon: <IoSettings />, status: true, link: 'generals' },
+  { title: 'تنظیمات ارسال پیامک', icon: <IoSettings />, status: true, link: 'generals_sms' },
   { title: 'نقشه دوربین ها', icon: <IoEarth />, status: false },
   { title: 'فعالیت ها و مستندات', icon: <IoDocumentTextOutline />, status: false },
   { title: 'نمودار ها', icon: <IoAnalytics />, status: false },

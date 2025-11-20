@@ -450,19 +450,19 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen
         </Box>
       }
       {
-        (type == 'archive' || type == 'tagged') && <VStack w={'100%'} h={'auto'} justifyContent={'space-between'}  >
+        (type == 'archive' || type == 'tagged') && <VStack w={'100%'} h={'auto'} justifyContent={'start'}  >
 
           <VStack w={'100%'} position={'relative'}>
             <VStack w={'100%'} alignItems={'start'} sx={{
               borderTop: "0.2px solid",
               borderColor: "gray",
-            }} position={'absolute'} color={'white'} px={'10px'} pt={'5px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={type == 'tagged' ? '-50px' : '-100px'} transition="all 0.3s ease" _groupHover={{
+            }} position={'absolute'} color={'white'} px={'10px'} pt={'5px'} backdropFilter={'blur(8px)'} background="rgba(76, 80, 74, 0.23)" top={type == 'tagged' ? '-50px' : '-120px'} transition="all 0.3s ease" _groupHover={{
               top: item?.kind == 'video' ? "0px" : "-20px"
               , // collapse height
               opacity: 1, // fade out
               backgroundColor: 'white',
               color: 'black'
-            }} borderTopRadius={'10px'}>
+            }} borderTopRadius={'10px'} justifyContent={'start'}>
               {item?.kind == 'video' && <HStack w={'100%'} justifyContent={'space-between'} position={'relative'} display={'none'} _groupHover={{ display: 'flex' }}>
                 <input
                   type="range"
@@ -482,8 +482,8 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen
                   </HStack>
                 </HStack>
               </HStack>}
-              <HStack w={'100%'} justifyContent={'space-between'}>
-                <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} >
+              <HStack w={'100%'} justifyContent={'space-between'} >
+                <HStack w={'100%'} alignItems={'center'} justifyContent={'start'} fontWeight={'bold'}>
                   <Text fontSize={'xs'} >نام عامل:</Text>
                   <Text fontSize={'xs'} >{item?._bina_agent}</Text>
                 </HStack>
@@ -529,6 +529,14 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen
               </HStack>}
               <VStack w={'100%'} alignItems={'start'} justifyContent={'start'}>
                 <HStack>
+                  {type == 'archive' && <Text fontSize={'xs'}>شناسه {item?.kind == 'video'  ? 'ویدئو':'تصویر'}:</Text>}
+                  {type == 'archive' && <Text fontSize={'xs'}>{item?.id}</Text>}
+                </HStack>
+                <HStack>
+                  {type == 'archive' && <Text fontSize={'xs'}>شماره تلفن:</Text>}
+                  {type == 'archive' && <Text fontSize={'xs'}>{item?.phone_number}</Text>}
+                </HStack>
+                <HStack>
                   <Text fontSize={'xs'}>زمان بارگذاری:</Text>
                   <Text fontSize={'xs'}>{item?.created_at && convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>
                 </HStack>
@@ -539,16 +547,13 @@ const CameraCard = ({ type, item, dataUser, src, id, setFilters, filters, onOpen
                   {type == 'archive' && <Text fontSize={'xs'}>ثبت:</Text>}
                   {type == 'archive' && <Text fontSize={'xs'}>{convertToPersianNumber(moment(item?.created_at).format('HH:mm:ss_jYYYY/jM/jD'))}</Text>}
                 </HStack>
-                <HStack>
-                  {type == 'archive' && <Text fontSize={'xs'}>شماره تلفن:</Text>}
-                  {type == 'archive' && <Text fontSize={'xs'}>{item?.phone_number}</Text>}
-                </HStack>
+
               </VStack>
               {/* {item?.progress_percent != null && <Progress value={item?.progress_percent} w={'calc( 100% - 0px )'} size='xs' borderRadius={'5px'} zIndex={'9'} bottom={'-6px'} />} */}
               {type == 'archive' && <Badge color={'black'} fontSize={'xs'}>{status?.[item?.status]}</Badge>}
             </VStack>
             {type != 'tagged' ? <VStack w={'100%'} position={'relative'} px={'10px'} top={'15px'}>
-              <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2} transition="all 0.3s ease" _groupHover={{ color: 'red', position: 'absolute', top: item?.kind == 'video' ? '130px' : '60px', px: '10px', bgColor: 'white', zIndex: '99999', pb: '10px', borderBottomRadius: '10px', borderBottom: '1px', borderColor: 'gray.400' }}>
+              <Grid templateColumns={'repeat(3 ,1fr)'} w={'100%'} gap={2} transition="all 0.3s ease" _groupHover={{ color: 'red', position: 'absolute', top: item?.kind == 'video' ? '155px' : '93px', px: '10px', bgColor: 'white', zIndex: '99999', pb: '10px', borderBottomRadius: '10px', borderBottom: '1px', borderColor: 'gray.400' }}>
                 <Button size={'sm'} leftIcon={<IoCheckmarkDoneSharp r={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handlePriority({ stream_id: item?.elastic_id, sql_id: item?.id, media_path: item?.media_path })} shadow={'sm'} borderRadius={'10px'}> پردازش سریع</Button>
                 <Button size={'sm'} leftIcon={<IoCheckmark color={`${(item.viewed_at && !item.deleted_at) ? "#1cd440" : "blue.500"}`} />} onClick={() => handleConfirm(item?.id)} shadow={'sm'} borderRadius={'10px'}>تایید</Button>
                 <Button size={'sm'} leftIcon={<AiOutlineDelete />} onClick={e => handleDelete(item?.id)} shadow={'sm'} borderRadius={'10px'}>حذف</Button>

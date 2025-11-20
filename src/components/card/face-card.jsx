@@ -308,41 +308,41 @@ const FaceCard = ({
   const bg = useColorModeValue("whiteAlpha.900", "whiteAlpha.100");
   const textColor = useColorModeValue("gray.800", "gray.100");
 
-  const bellyLabel = !trans1?.[item?.rokn_abadi_classifier?.belly?.label] ? 'عدم وجود برچسب' : trans2?.['belly'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.belly?.label] || 'برچسب شکم موجود نیست');
+  const bellyLabel = trans2?.['belly'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.belly?.label] || '');
   const bellyValue = item?.rokn_abadi_classifier?.belly?.label;
   const probNude = item?.rokn_abadi_classifier?.belly?.prob_nude;
   const bellyLabelPercent = `${truncate(probNude, 2) || 0
     }`;
 
-  const chestLabel = !trans1?.[item?.rokn_abadi_classifier?.chest?.label] ? 'عدم وجود برچسب' : trans2?.['chest'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.chest?.label] || 'برچسب سینه موجود نیست');
+  const chestLabel = trans2?.['chest'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.chest?.label] || '');
   const chestValue = item?.rokn_abadi_classifier?.chest?.label;
   const chestPercent = `${truncate(
     item?.rokn_abadi_classifier?.chest?.prob,
     2
   ) || 0}`;
 
-  const handLabel = !trans1?.[item?.rokn_abadi_classifier?.hand?.label] ? 'عدم وجود برچسب' : trans2?.['hand'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.hand?.label] || 'برچسب دست آرنج موجود نیست');
+  const handLabel = trans2?.['hand'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.hand?.label] || '');
   const handValue = item?.rokn_abadi_classifier?.hand?.label;
   const handLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.hand?.prob,
     2
   ) || 0}`;
 
-  const armLabel = !trans1?.[item?.rokn_abadi_classifier?.arm?.label] ? 'عدم وجود برچسب' : trans2?.['arm'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.arm?.label] || 'برچسب دست بازو موجود نیست');
+  const armLabel = trans2?.['arm'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.arm?.label] || '');
   const armValue = item?.rokn_abadi_classifier?.arm?.label;
   const armLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.arm?.prob,
     2
   ) || 0}`;
 
-  const legLabel = !trans1?.[item?.rokn_abadi_classifier?.leg?.label] ? 'عدم وجود برچسب' : trans2?.['leg'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.leg?.label] || 'برچسب پا موجود نیست');
+  const legLabel = trans2?.['leg'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.leg?.label] || '');
   const legValue = item?.rokn_abadi_classifier?.leg?.label;
   const legLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.leg?.prob,
     2
   ) || 0}`;
 
-  const thighLabel = !trans1?.[item?.rokn_abadi_classifier?.thigh?.label] ? 'عدم وجود برچسب' : trans2?.['thigh'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.thigh?.label] || 'برچسب ران موجود نیست');
+  const thighLabel = trans2?.['thigh'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.thigh?.label] || '');
   const thighValue = item?.rokn_abadi_classifier?.thigh?.label;
   const thighLabelPercent = `${truncate(
     item?.rokn_abadi_classifier?.thigh?.prob,
