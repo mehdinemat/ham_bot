@@ -508,7 +508,7 @@ const FaceCard = ({
                   </Box>
 
                   <Box
-                    h="130px"
+                    h="110px"
                     w="100%"
                     background="rgba(50, 53, 49, 0.17)"
                     backdropFilter="blur(6.2px)"
@@ -568,11 +568,7 @@ const FaceCard = ({
                             </Text>
                           </HStack>
                         )}
-                        {
-                          sms ? <HStack><Icon as={BiMessageSquareCheck} color={'white'} /><Text color={'white'} fontSize={"10px"}>با پیامک</Text></HStack> : <HStack>
-                            <Icon as={BiMessageSquareX} color={'white'} /> <Text color={'white'} fontSize={"10px"}>بدون پیامک</Text>
-                          </HStack>
-                        }
+
                       </VStack>
                       <VStack w={"100%"} alignItems={"start"} gap={'5px'} justifyContent={'start'}>
                         <Text color={"white"} fontSize={"10px"}>
@@ -813,6 +809,7 @@ const FaceCard = ({
               position={"relative"}
               h={"100%"}
             >
+
               <Box
                 as={VStack}
                 h={"100%"}
@@ -842,6 +839,43 @@ const FaceCard = ({
                   src={item?.body_url}
                   keypoints={item?.keypoints || []}
                 />
+                <Box
+                  h="60px"
+                  w="100%"
+                  background="rgba(50, 53, 49, 0.17)"
+                  backdropFilter="blur(6.2px)"
+                  position="absolute"
+                  bottom="-0px"
+                  borderBottomLeftRadius="15px"
+                  overflow="hidden"
+                  transition="all 0.3s ease"
+                  borderRadius={"10px"}
+                  borderTop={"1px"}
+                  borderColor={"white"}
+                  shadow={"md"}
+                  _groupHover={{
+                    h: "0px", // collapse height
+                    opacity: 0, // fade out
+                  }}
+                />
+                <VStack
+                  position={"absolute"}
+                  bottom={"16px"}
+                  px={2}
+                  w={"100%"}
+                  alignItems={"start"}
+                  justifyContent={"start"}
+                  _groupHover={{
+                    h: "0px", // collapse height
+                    opacity: 0, // fade out
+                  }}
+                >
+                  {
+                    sms ? <HStack><Icon as={BiMessageSquareCheck} color={'white'} fontSize={'25px'}/><Text color={'white'} fontSize={"15px"}>با پیامک</Text></HStack> : <HStack>
+                      <Icon as={BiMessageSquareX} color={'white'} fontSize={'25px'}/> <Text color={'white'} fontSize={"15px"}>بدون پیامک</Text>
+                    </HStack>
+                  }
+                </VStack>
                 {/* {item?.polygon?.result && <AnnotatedImage src={item?.body_url} annotations={_?.isArray(JSON.parse(item?.polygon?.result)) ? JSON.parse(item?.polygon?.result)?.[0]?.result : []} setImage={setImage} onOpen={onOpen} setAnnotation={setAnnotation} />} */}
               </Box>
             </GridItem>
