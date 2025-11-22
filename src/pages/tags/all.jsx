@@ -140,9 +140,12 @@ const All = () => {
                 :
 
                 <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [1, 2, 2, 3, 4]} spacing={'30px'} w={'100%'} mb={'10px'}>
+                  {/* {
+                    console.log(Object.keys(smsStatus)?.includes(item?.id) , item?.id)
+                  } */}
                   {
                     allFrame?.data?.map((item) => (
-                      <FaceCard key={item?.id} item={item} mutate={mutateFilterProcess} sms={smsStatus?.includes(item?.id)} />
+                      <FaceCard key={item?.id} item={item} mutate={mutateFilterProcess} sms={Object.keys(smsStatus || [])?.includes(item?.id)} smsList={Object?.values(smsStatus?.[item?.id] || [])} />
                     ))
                   }
                 </SimpleGrid>}

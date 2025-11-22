@@ -38,6 +38,7 @@ import {
   ModalFooter,
   useDisclosure,
   Icon,
+  WrapItem,
 } from "@chakra-ui/react";
 import convertToPersianNumber from "../lib/convertPersianNumber";
 import {
@@ -46,7 +47,7 @@ import {
   IoBandageOutline,
 } from "react-icons/io5";
 import { AiOutlineDelete } from "react-icons/ai";
-import { IoMdLocate } from "react-icons/io";
+import { IoMdLocate, IoMdOpen } from "react-icons/io";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -212,12 +213,13 @@ const FaceCard = ({
   dataTag,
   setDataTag,
   mutate,
-  labeling = false, sms = false
+  labeling = false, sms = false, smsList = false
 }) => {
   const toast = useToast();
 
 
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const { isOpen: isOpenDetailsSms, onOpen: onOpenDetailsSms, onClose: onCloseDetailsSms } = useDisclosure();
 
   const [image, setImage] = useState("");
   const [annotation, setAnnotation] = useState("");
@@ -843,7 +845,7 @@ const FaceCard = ({
                 <Box
                   h="60px"
                   w="100%"
-                  background={sms ?"rgba(107, 48, 40, 0.59)" :"rgba(39, 70, 29, 0.54)"}
+                  background={sms ? "rgba(121, 35, 24, 0.73)" : "rgba(43, 88, 27, 0.73)"}
                   backdropFilter="blur(6.2px)"
                   position="absolute"
                   bottom="-0px"
@@ -854,26 +856,30 @@ const FaceCard = ({
                   borderTop={"1px"}
                   borderColor={"white"}
                   shadow={"md"}
-                  _groupHover={{
-                    h: "0px", // collapse height
-                    opacity: 0, // fade out
-                  }}
+
                 />
                 <VStack
                   position={"absolute"}
-                  bottom={"16px"}
-                  px={2}
+                  bottom={"0px"}
+                  px={4}
                   w={"100%"}
+                  h="60px"
                   alignItems={"center"}
                   justifyContent={"center"}
-                  _groupHover={{
-                    h: "0px", // collapse height
-                    opacity: 0, // fade out
-                  }}
+                  onClick={onOpenDetailsSms}
+                  cursor={'pointer'}
                 >
                   {
-                    sms ? <HStack><Icon as={BiMessageSquareCheck} color={'white'} fontSize={'25px'}/><Text color={'white'} fontSize={"15px"}>با پیامک</Text></HStack> : <HStack>
-                      <Icon as={BiMessageSquareX} color={'white'} fontSize={'25px'}/> <Text color={'white'} fontSize={"15px"}>بدون پیامک</Text>
+                    sms ? <HStack w={'100%'} justifyContent={'space-between'}>
+                      <HStack ><Icon as={BiMessageSquareCheck} color={'white'} fontSize={'25px'} /><Text color={'white'} fontSize={"15px"}>با پیامک</Text></HStack>
+                      <Button colorScheme="gray" variant={'solid'} rightIcon={<IoMdOpen fontSize={'20px'} />}>لیست اعضا</Button>
+                    </HStack> : <HStack >
+                      <Icon as={BiMessageSquareX} color={'white'} fontSize={'25px'} /> <Text color={'white'} fontSize={"15px"}>بدون پیامک</Text>
+                      {/* {
+                        smsList?.map((list)=>(
+                          <Text>{list}</Text>
+                        ))
+                      } */}
                     </HStack>
                   }
                 </VStack>
@@ -1833,6 +1839,32 @@ const FaceCard = ({
           </ModalBody>
         </ModalContent>
       </Modal>
+
+      <Modal isOpen={isOpenDetailsSms} onClose={onCloseDetailsSms} size={'5xl'}>
+        <ModalOverlay />
+        <ModalContent>
+          <ModalHeader>لیست اعضا</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody>
+            <Wrap>
+              {
+                smsList?.map((item) => (
+                  <WrapItem>
+                    <Badge colorScheme="blue" whiteSpace={'normal'} fontSize={'lg'}>{item}</Badge>
+                  </WrapItem>
+                ))
+              }
+            </Wrap>
+          </ModalBody>
+
+          <ModalFooter>
+            <Button colorScheme='blue' variant={'outline'} mr={3} onClick={onCloseDetailsSms}>
+              بستن
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+
     </Card>
   );
 };
