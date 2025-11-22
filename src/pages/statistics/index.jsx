@@ -91,6 +91,14 @@ const roknAbadiBodyList = [
   { label: "عریانی شکم", type: "bellyNudity" },
   { label: "نیمه عریانی شکم", type: "bellyPartial" },
   { label: "پوشیدگی شکم", type: "bellyCoverage" },
+
+  { label: "سنگشور کامل ران", type: "legNudity" },
+  { label: "سنگشور ناقص ران", type: "legNudity" },
+  { label: "غیر سنگشور ران", type: "legNudity" },
+
+  { label: "سنگشور کامل ساق", type: "legNudity" },
+  { label: "سنگشور ناقص ساق", type: "legNudity" },
+  { label: "غیر سنگشور ساق", type: "legNudity" },
 ];
 
 const Index = () => {

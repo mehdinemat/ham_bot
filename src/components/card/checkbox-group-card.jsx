@@ -10,6 +10,8 @@ const classifiersCharge = {
   "rokn_abadi_classifier.leg": "classifire(رکن آبادی)پا",
   "rokn_abadi_classifier.thigh": "classifire(رکن آبادی)ران",
   "rokn_abadi_classifier.chest": "classifire(رکن آبادی)سینه",
+  "rokn_abadi_classifier.sangshoor_thigh": "classifire(رکن آبادی)سنگشور ران",
+  "rokn_abadi_classifier.sangshoor_shin": "classifire(رکن آبادی)سنگشور شاق",
 }
 
 
@@ -18,7 +20,7 @@ function CheckboxGroupCard({
   filters,
   setFilters,
   groupData,
-  checkboxValue, title , widthBox='100%'
+  checkboxValue, title, widthBox = '100%'
 }) {
   return (
     <Box

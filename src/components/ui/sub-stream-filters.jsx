@@ -36,7 +36,14 @@ const classifiers = [
   "پا عریان کامل",
   "ران پوشیده",
   "ران عریان ناقص",
-  "ران عریان کامل"
+  "ران عریان کامل",
+  "سنگشور کامل ران",
+  "سنگشور ناقص ران",
+  "غیر سنگشور ران",
+  "سنگشور کامل ساق",
+  "سنگشور ناقص ساق",
+  "غیر سنگشور ساق",
+
 ];
 const classifiersCharge = [
   "nudity.lower_leg",
@@ -48,6 +55,8 @@ const classifiersCharge = [
   "rokn_abadi_classifier.leg",
   "rokn_abadi_classifier.thigh",
   "rokn_abadi_classifier.chest",
+  "rokn_abadi_classifier.sangshoor_thigh",
+  "rokn_abadi_classifier.sangshoor_shin",
 ];
 
 

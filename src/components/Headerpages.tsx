@@ -830,8 +830,13 @@ const Headerpages = ({ filterButton, title, filter = true, table = false, openTa
               <option value={'rokn_abadi_classifier.leg'}>classifire(رکن آبادی)پا</option>
               <option value={'rokn_abadi_classifier.thigh'}>classifire(رکن آبادی)ران</option>
               <option value={'rokn_abadi_classifier.chest'}>classifire(رکن آبادی)سینه</option>
+
+              <option value={'rokn_abadi_classifier.sangshoor_thigh'}>classifire(رکن آبادی)سنگشور ران</option>
+              <option value={'rokn_abadi_classifier.sangshoor_shin'}>classifire(رکن آبادی)سنگشور ساق</option>
             </Select>
           </ModalBody>
+
+
 
           <ModalFooter as={HStack}>
             <Button mr={3} colorScheme='blue' variant={'ghost'} onClick={onCloseCharge}>
