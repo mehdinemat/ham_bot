@@ -1,6 +1,0 @@
-id,stream_url,name_1,name_2,image,leader_group_id,device_type,province,city,quality,width,height,kind,is_streaming
-9000,rtmp://192.168.130.23/live/cam_3853,Name 1,Name 2,,48,G0,,,,,,0,
-9001,rtmp://192.168.130.23/live/cam_3853,Name 2,Name 3,,48,G1,,,,,,0,
-9002,rtmp://192.168.130.23/live/cam_3853,Name 3,Name 4,,48,G0,,,,,,0,
-9003,rtmp://192.168.130.23/live/cam_3853,Name 4,Name 5,,48,G1,,,,,,0,
-9004,rtmp://192.168.130.23/live/cam_3853,Name 5,Name 6,,48,G1,,,,,,0,
