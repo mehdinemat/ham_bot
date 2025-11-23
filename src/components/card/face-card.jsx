@@ -1466,9 +1466,6 @@ const FaceCard = ({
                         <Radio value="covered">
                           <Text fontSize={"10px"}> پوشیده</Text>
                         </Radio>
-                        <Radio value="semi_nude">
-                          <Text fontSize={"10px"}> عریان ناقص</Text>
-                        </Radio>
                         <Radio value="nude">
                           <Text fontSize={"10px"}>عریان کامل</Text>
                         </Radio>
