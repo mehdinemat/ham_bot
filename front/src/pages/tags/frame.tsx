@@ -1,0 +1,77 @@
+import { Grid, HStack, SimpleGrid, Text, VStack, useDisclosure } from '@chakra-ui/react'
+import React, { useEffect, useState } from 'react'
+import CameraCard from '../../components/card/camera-card'
+import Pagination from '../../components/Pagination'
+import SubArchive from '../../components/ui/sub-archive'
+import SubLayout from '../../components/ui/sub-layout'
+import SubFrame from '../../components/ui/sub-frame'
+import FrameCard from '../../components/card/frame-card'
+import FaceCard from '../../components/card/face-card'
+import { useParams } from 'react-router-dom'
+import { BooleanParam, NumberParam, StringParam, useQueryParams, withDefault } from 'use-query-params'
+import useSWR from 'swr'
+import MainLayout from '../../components/ui/main-layout'
+import FilterDrawer from '../../components/FilterDrawer'
+import Headerpages from '../../components/Headerpages'
+
+const Frame = () => {
+
+  const { isOpen, onOpen, onClose } = useDisclosure()
+
+  const [params, setParams] = useState('')
+  const param = useParams()
+  const [filters, setFilters] = useQueryParams({
+    page: withDefault(NumberParam, 1),
+    agent_phone_number: withDefault(StringParam, ''),
+    agent_family: withDefault(StringParam, ''),
+    size: withDefault(NumberParam, 6),
+    detect: withDefault(BooleanParam, false),
+    option: withDefault(BooleanParam, 1),
+    menu: withDefault(BooleanParam, true),
+    findface: withDefault(BooleanParam, false)
+  })
+
+  const { data: dataFrame, isLoading: isLoadingFrame, error: errorFrame } = useSWR(`/v2/analyze/filter_process?${new URLSearchParams(params)}&video_id=${param?.id}${!filters.detect ? '&is_kandid=true' : '&is_kandid=false'}`)
+  const handlePageChange = (pageNumber) => {
+    setFilters({ page: pageNumber })
+  };
+
+  
+  useEffect(() => {
+    setParams({
+      page: filters?.page,
+      agent_phone_number: filters?.agent_phone_number,
+      agent_family: filters?.agent_family,
+      size: filters?.size,
+      detect: !filters?.detect
+    })
+  }, [filters])
+
+  return (
+    <MainLayout>
+      <HStack className='taggedBg' backgroundColor={'#f1f5f9'}>
+        {/* <SubFrame /> */}
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
+
+        <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} minH={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'auto'} justifyContent={'space-between'}>
+          <VStack w={'100%'} h={'100%'}>
+            <Headerpages filterButton={onOpen} title={'فریم های برچسب خورده'} />
+            <SimpleGrid columns={filters?.findface ? [2, 2, 1] : [2, 2, 1]} spacing={4} w={'100%'}>
+              {
+                dataFrame?.data?.map((item) => (
+                  <FaceCard item={item} />
+                ))
+              }
+            </SimpleGrid>
+          </VStack>
+          <Pagination currentPage={filters?.page}
+            totalPages={dataFrame?.total_counts / 6}
+            onPageChange={handlePageChange}
+          />
+        </VStack>
+      </HStack>
+    </MainLayout>
+  )
+}
+
+export default Frame
