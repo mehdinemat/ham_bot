@@ -1511,7 +1511,7 @@ const FaceCard = ({
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
-                            model_name: "rokn_abadi_classifier.thigh",
+                            model_name: "rokn_abadi_classifier.sangshoor_shin",
                             new_label: labelValue,
                           })
                         }
@@ -1561,7 +1561,7 @@ const FaceCard = ({
                         onChange={(labelValue) =>
                           handleUpdateLabel({
                             elastic_id: item?.id,
-                            model_name: "rokn_abadi_classifier.thigh",
+                            model_name: "rokn_abadi_classifier.sangshoor_thigh",
                             new_label: labelValue,
                           })
                         }
