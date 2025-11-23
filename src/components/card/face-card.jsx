@@ -340,6 +340,13 @@ const FaceCard = ({
     2
   ) || 0}`;
 
+  const thighLabel = trans2?.['thigh'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.thigh?.label] || '');
+  const thighValue = item?.rokn_abadi_classifier?.thigh?.label;
+  const thighLabelPercent = `${truncate(
+    item?.rokn_abadi_classifier?.thigh?.prob,
+    2
+  ) || 0}`;
+
   const sangshoor_shinLabel = trans2?.['sangshoor_shin'] + ' ' + (trans1?.[item?.rokn_abadi_classifier?.sangshoor_shin?.label] || '');
   const sangshoor_shinValue = item?.rokn_abadi_classifier?.sangshoor_shin?.label;
   const sangshoor_shinLabelPercent = `${truncate(
@@ -1399,6 +1406,59 @@ const FaceCard = ({
                           handleUpdateLabel({
                             elastic_id: item?.id,
                             model_name: "rokn_abadi_classifier.leg",
+                            new_label: labelValue,
+                          })
+                        }
+                      >
+                        <Radio value="covered">
+                          <Text fontSize={"10px"}> پوشیده</Text>
+                        </Radio>
+                        <Radio value="semi_nude">
+                          <Text fontSize={"10px"}> عریان ناقص</Text>
+                        </Radio>
+                        <Radio value="nude">
+                          <Text fontSize={"10px"}>عریان کامل</Text>
+                        </Radio>
+                        <Radio value="hide">
+                          <Text fontSize={"10px"}>نامعلوم</Text>
+                        </Radio>
+                      </RadioGroup>
+                    </HStack>
+                  }
+                  {
+                    <HStack alignItems={"start"}>
+                      {thighLabel ? (
+                        <VStack alignItems={"start"}>
+                          {/* <Text color={'gray.400'} fontSize={'xs'}>{cls}</Text> */}
+                          <Badge
+                            colorScheme="blue"
+                            px={3}
+                            py={1}
+                            borderRadius="full"
+                            fontSize="xs"
+                            shadow={"sm"}
+                            variant="subtle"
+                            _hover={{
+                              transform: "scale(1.05)",
+                              transition: "0.2s",
+                            }}
+                          >
+                            {thighLabel}: {thighLabelPercent}
+                          </Badge>
+                        </VStack>
+                      ) : (
+                        <Text fontSize="sm" color="gray.500">
+                          برچسب ران موجود نیست
+                        </Text>
+                      )}
+                      <RadioGroup
+                        as={HStack}
+                        gap={"5px"}
+                        value={thighValue}
+                        onChange={(labelValue) =>
+                          handleUpdateLabel({
+                            elastic_id: item?.id,
+                            model_name: "rokn_abadi_classifier.thigh",
                             new_label: labelValue,
                           })
                         }
