@@ -1,0 +1,61 @@
+kind: pipeline
+name: CI
+type: docker
+
+steps:
+  - name: build
+    image: docker.d.aiengines.ir/node:18
+    pull: if-not-exists
+    commands:
+      - unset CI
+      - yarn install
+      - yarn build
+    volumes:
+      - name: node-cache
+        path: /drone/src/node_modules
+    when:
+      branch:
+        - main
+
+  - name: docker
+    image: docker.d.aiengines.ir/plugins/docker:20.14.4
+    privileged: true
+    volumes:
+      - name: node-cache
+        path: /drone/src/node_modules
+    when:
+      branch:
+        - main
+    settings:
+      registry: https://git.d.aiengines.ir
+      repo: git.d.aiengines.ir/${DRONE_REPO_OWNER}/${DRONE_REPO_NAME}
+      cache_from: git.d.aiengines.ir/${DRONE_REPO_OWNER}/${DRONE_REPO_NAME}:latest
+      purge: false
+      tags:
+        - v${DRONE_BUILD_NUMBER}
+        - latest
+      username:
+        from_secret: registry-user
+      password:
+        from_secret: registry-token
+    
+  - name: deploy
+    image: docker.d.aiengines.ir/appleboy/drone-ssh
+    pull: if-not-exists
+    settings:
+      command_timeout: 2m
+      host: 192.168.130.25
+      timeout: 1m
+      username: bagher
+      key:
+        from_secret: ssh-key
+      script:
+        - docker service update -d --image git.d.aiengines.ir/${DRONE_REPO_OWNER}/${DRONE_REPO_NAME}:v${DRONE_BUILD_NUMBER} --with-registry-auth ${DRONE_REPO_NAME}
+    when:
+      branch:
+        - main
+volumes:
+  - name: node-cache
+    host:
+      path: /tmp/drone/cache/${DRONE_REPO_NAME}-node_modules
+  

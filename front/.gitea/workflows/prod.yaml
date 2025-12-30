@@ -1,0 +1,20 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches:
+      - prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: deploy on server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: 192.168.130.25
+          username: bagher
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            docker service update -d --image registry.ibagher.ir/bina/front:latest --force --with-registry-auth camera2
