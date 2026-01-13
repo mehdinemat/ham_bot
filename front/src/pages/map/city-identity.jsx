@@ -260,7 +260,7 @@ const CameraCityChropleth = (props) => {
   return (
     <MainLayout>
       <HStack backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'} backgroundSize={'cover'}>
-        <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'نمایش حجم تردد بین مناطق شهری'} sidebar={<SubIdentity setFilter={setFilter} filter_data={filter_data} testData={testData} />} showHealthUi={showHealthUi} setTestData={setTestData} />
+        <FilterDrawer isOpen={isOpenFilter} onClose={onCloseFilter} title={'نمایش حجم تردد بین مناطق شهری'} sidebar={<SubIdentity setFilter={setFilter} filter_data={filter_data} testData={testData} />} showHealthUi={showHealthUi} setTestData={setTestData} size="sm" />
         <VStack marginRight={(filters?.menu && window.innerWidth > 900) ? '250px' : '50px'} transition={'.5s'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} overflow={'auto'} justifyContent={'space-between'} h={'100vh'} position={'relative'} >
           <Stack w={'100%'} pt={'20px'} position={'absolute'} zIndex={999} top={0} left={0} >
             <Headerpages filterButton={onOpenFilter} title={'فیلم آنلاین'} table={true} openTable={onOpenTable} />

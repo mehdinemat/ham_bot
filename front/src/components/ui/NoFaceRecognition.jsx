@@ -1,5 +1,5 @@
-import { Box, Flex, Text, Icon } from '@chakra-ui/react';
-import { MdOutlineFaceRetouchingOff } from 'react-icons/md';
+import { Box, Flex, Text, Icon } from "@chakra-ui/react";
+import { MdOutlineFaceRetouchingOff } from "react-icons/md";
 
 const NoFaceRecognition = () => {
   return (
@@ -8,13 +8,18 @@ const NoFaceRecognition = () => {
       align="center"
       justify="center"
       height="200px"
-      border="2px dashed"
+      border="6px dashed"
       borderColor="gray.300"
-      borderRadius="md"
+      borderRadius="30px"
       background="gray.50"
       p={6}
     >
-      <Icon as={MdOutlineFaceRetouchingOff} boxSize={12} color="gray.500" mb={4} />
+      <Icon
+        as={MdOutlineFaceRetouchingOff}
+        boxSize={12}
+        color="gray.500"
+        mb={4}
+      />
       <Text fontSize="lg" fontWeight="medium" color="gray.600">
         چهره ای شناسایی نشد
       </Text>

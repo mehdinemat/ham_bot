@@ -55,7 +55,7 @@ const Bts = () => {
     <MainLayout>
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
         {/* <SubFrame /> */}
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} />
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فیلم های برچسب خورده'} sidebar={<SubFrame />} size='md' />
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} h={'100vh'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'hidden'} justifyContent={'space-between'} alignItems={"stretch"}>
           <VStack w="100%" h="calc(100vh - 20px)" alignItems="stretch" spacing={4}>

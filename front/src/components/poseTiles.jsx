@@ -1,66 +1,110 @@
 "use client";
-import { Box, Image as ChakraImage, Modal, ModalBody, ModalContent, ModalOverlay, useDisclosure } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
 
-// const FACE_CONNECTIONS = [
-//   [1, 2], // Left Eye ↔ Right Eye
-//   [0, 1], // Nose ↔ Left Eye
-//   [0, 2], // Nose ↔ Right Eye
-//   [1, 3], // Left Eye ↔ Left Ear
-//   [2, 4], // Right Eye ↔ Right Ear
-// ];
+import {
+  Box,
+  Image as ChakraImage,
+  IconButton,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalOverlay,
+  useDisclosure,
+} from "@chakra-ui/react";
+import { useEffect, useState } from "react";
+import { IoClose } from "react-icons/io5";
 
 const SKELETON = [
-  // ...FACE_CONNECTIONS,
-  [5, 6],   // Shoulders
-  [5, 7], [7, 9],   // Left Arm
-  [6, 8], [8, 10],  // Right Arm
-  [5, 11], [6, 12], // Body
-  [11, 12],         // Hips
-  [11, 13], [13, 15], // Left Leg
-  [12, 14], [14, 16]  // Right Leg
+  [5, 6],
+  [5, 7],
+  [7, 9],
+  [6, 8],
+  [8, 10],
+  [5, 11],
+  [6, 12],
+  [11, 12],
+  [11, 13],
+  [13, 15],
+  [12, 14],
+  [14, 16],
 ];
 
-const height = 310
-const width = 130
+const height = 310;
+const width = 150;
 
 export default function PoseTiles({ src, keypoints }) {
+  const { isOpen, onClose, onOpen } = useDisclosure();
 
-  const { isOpen, onClose, onOpen } = useDisclosure()
-
+  const [scale, setScale] = useState(1);
   const [imgSize, setImgSize] = useState({ width: 0, height: 0 });
 
-  // Load real image dimensions
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [start, setStart] = useState({ x: 0, y: 0 });
+
+  // ✅ Load image size
   useEffect(() => {
     const img = new Image();
     img.src = src;
     img.onload = () => {
-      setImgSize({ width: img.naturalWidth, height: img.naturalHeight });
+      setImgSize({
+        width: img.naturalWidth,
+        height: img.naturalHeight,
+      });
     };
   }, [src]);
 
-  // Wait until we know the real image size
-  if (!imgSize.width) return null;
+  // ✅ Reset zoom when modal opens
+  useEffect(() => {
+    if (isOpen) setScale(1);
+  }, [isOpen]);
+
+  const handleWheel = (e) => {
+    e.preventDefault();
+    setScale((prev) => {
+      const zoomSpeed = 0.1;
+      const next = e.deltaY < 0 ? prev + zoomSpeed : prev - zoomSpeed;
+      return Math.min(Math.max(next, 0.5), 3);
+    });
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setScale(1);
+      setPosition({ x: 0, y: 0 });
+    }
+  }, [isOpen]);
+
+  const handleMouseDown = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+    setStart({
+      x: e.clientX - position.x,
+      y: e.clientY - position.y,
+    });
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    setPosition({
+      x: e.clientX - start.x,
+      y: e.clientY - start.y,
+    });
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  // ⛔ DO NOT return early before hooks
+  if (!imgSize.width) {
+    return <Box width={`${width}px`} height={`${height}px`} />;
+  }
 
   const originalWidth = imgSize.width;
   const originalHeight = imgSize.height;
-  let widthDivisor = 1;
-  let heightDivisor = 1;
-  widthDivisor = originalWidth / width
-  heightDivisor = originalHeight / height
 
-  // Display scaled size (same scaling logic as before)
-
-  // if (originalWidth > 200 && originalWidth < 400) widthDivisor = 3;
-  // if (originalWidth > 400 && originalWidth < 600) widthDivisor = 4;
-  // if (originalWidth >= 600 && originalWidth < 1000) widthDivisor = 3;
-  // if (originalWidth >= 1000) widthDivisor = 4;
-
-
-  // if (originalHeight > 250 && originalHeight < 400) heightDivisor = 1.3;
-  // if (originalHeight > 400 && originalHeight < 600) heightDivisor = 2;
-  // if (originalHeight >= 600 && originalHeight < 1000) heightDivisor = 3;
-  // if (originalHeight >= 1000) heightDivisor = 4;
+  const widthDivisor = originalWidth / width;
+  const heightDivisor = originalHeight / height;
 
   const displayWidth = originalWidth / widthDivisor;
   const displayHeight = originalHeight / heightDivisor;
@@ -69,8 +113,16 @@ export default function PoseTiles({ src, keypoints }) {
   const heightScale = displayHeight / originalHeight;
 
   return (
-    <Box position="relative" width={`${displayWidth}px`} height={`${displayHeight}px`} onClick={e => onOpen()} cursor={'pointer'} shadow={'sm'} padding={'2px'} borderRadius="15px">
-      {/* Base Image */}
+    <Box
+      position="relative"
+      width={`${displayWidth}px`}
+      height={`${displayHeight}px`}
+      onClick={onOpen}
+      cursor="pointer"
+      shadow="sm"
+      p="2px"
+      borderRadius="15px"
+    >
       <ChakraImage
         src={src}
         alt="Pose Image"
@@ -80,7 +132,7 @@ export default function PoseTiles({ src, keypoints }) {
         borderRadius="15px"
       />
 
-      {/* Draw Keypoints */}
+      {/* Skeleton */}
       <Box
         as="svg"
         width={displayWidth}
@@ -90,18 +142,17 @@ export default function PoseTiles({ src, keypoints }) {
         left="0"
         pointerEvents="none"
       >
-        {/* Draw Skeleton Lines */}
         {SKELETON.map(([a, b], i) => {
           const kpA = keypoints[a];
           const kpB = keypoints[b];
           if (kpA?.score > 0.05 && kpB?.score > 0.05) {
             return (
               <line
-                key={`line-${i}`}
-                x1={kpA?.x * widthScale}
-                y1={kpA?.y * heightScale}
-                x2={kpB?.x * widthScale}
-                y2={kpB?.y * heightScale}
+                key={i}
+                x1={kpA.x * widthScale}
+                y1={kpA.y * heightScale}
+                x2={kpB.x * widthScale}
+                y2={kpB.y * heightScale}
                 stroke="yellow"
                 strokeWidth="3"
               />
@@ -110,39 +161,71 @@ export default function PoseTiles({ src, keypoints }) {
           return null;
         })}
 
-        {/* Draw Keypoints */}
-        {keypoints.map((kp, i) =>
-          kp.score > 0.05 && (
-            <circle
-              key={`kp-${i}`}
-              cx={kp.x * widthScale}
-              cy={kp.y * heightScale}
-              r="6"
-              fill="red"
-            />
-          )
+        {keypoints.map(
+          (kp, i) =>
+            kp.score > 0.05 && (
+              <circle
+                key={i}
+                cx={kp.x * widthScale}
+                cy={kp.y * heightScale}
+                r="6"
+                fill="red"
+              />
+            )
         )}
       </Box>
 
-      <Modal isOpen={isOpen} onClose={onClose} isCentered>
-        <ModalOverlay bg="rgba(0,0,0,0.7)" /> {/* optional dark overlay */}
-        <ModalContent
-          bg="transparent"
-          boxShadow="none"
-          maxW="fit-content"
-          overflow="hidden"
-        >
-          <ModalBody p={0} bg="transparent">
-            <ChakraImage
-              src={src}
-              alt="Pose Image"
-              objectFit="fill"
-              borderRadius="md"
-            />
+      {/* Zoom Modal */}
+      <Modal isOpen={isOpen} onClose={onClose} isCentered size="xl">
+        <ModalOverlay bg="rgba(0,0,0,0.7)" />
+
+        <ModalContent bg="transparent" boxShadow="none">
+          {/* Close Button */}
+          {/* <IconButton
+            aria-label="Close modal"
+            icon={<IoClose />}
+            position="absolute"
+            top="20px"
+            right="20px"
+            zIndex={10}
+            onClick={onClose}
+            bg="red.700"
+            color="white"
+            _hover={{ bg: "blackAlpha.800" }}
+            _active={{ bg: "blackAlpha.900" }}
+          /> */}
+
+          <ModalBody
+            p={0}
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+          >
+            {/* Zoomable Image */}
+            <Box
+              onWheel={handleWheel}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              cursor={isDragging ? "grabbing" : "grab"}
+            >
+              <ChakraImage
+                src={src}
+                alt="Pose Image"
+                transform={`translate(${position.x}px, ${position.y}px) scale(${scale})`}
+                transformOrigin="center center"
+                transition="transform 0.1s ease-out"
+                maxH="90vh"
+                maxW="90vw"
+                objectFit="contain"
+                draggable={false}
+                userSelect="none"
+              />
+            </Box>
           </ModalBody>
         </ModalContent>
       </Modal>
-
     </Box>
   );
 }

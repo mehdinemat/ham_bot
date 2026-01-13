@@ -5,7 +5,7 @@ import useTehranLocations from "../../components/hooks/useTehranLocations";
 import _ from "lodash";
 import { TbArrowsMinimize } from "react-icons/tb";
 import { useLocation } from "react-router";
-import 'leaflet/dist/leaflet.css';
+import "leaflet/dist/leaflet.css";
 import { Box } from "@chakra-ui/react";
 
 let Months = [
@@ -23,8 +23,7 @@ let Months = [
   { label: "November", value: "11" },
   { label: "December", value: "12" },
 ];
-const position = [51.505, -0.09]
-
+const position = [51.505, -0.09];
 
 function BasicMap(props) {
   const mapRef = useRef();
@@ -55,11 +54,6 @@ function BasicMap(props) {
   let originsSum = _.sumBy(props.data?.odLinesOrigin, "flow");
   let destinationSum = _.sumBy(props.data?.odLinesDest, "flow");
 
-
- 
-
-
-
   useEffect(() => {
     if (mapRef.current == null) return;
     // if (centerRef.current[0] != null && centerRef.current[0][0] == props.center[0] && centerRef.current[0][1] == props.center[1]) return;
@@ -73,9 +67,7 @@ function BasicMap(props) {
   };
 
   return (
-
     <>
-
       <Box height="100%" width="100%">
         <MapContainer
           ref={(map) => {
@@ -84,7 +76,6 @@ function BasicMap(props) {
           style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
           center={props.center || [29.606022, 52.537804]}
           zoom={props.zoom || 6}
-
         >
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -95,7 +86,6 @@ function BasicMap(props) {
         </MapContainer>
       </Box>
     </>
-
   );
 }
 

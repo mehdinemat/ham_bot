@@ -1,20 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import BaseCard from '../components/activity/baseCard'
 import MainLayout from '../components/ui/main-layout'
 import {
-  HStack, SimpleGrid, VStack, Drawer,
-  DrawerBody,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerOverlay,
-  DrawerContent,
-  DrawerCloseButton,
+  HStack, SimpleGrid, VStack,
   useDisclosure,
-  Button,
-  Input,
   GridItem,
   Skeleton,
-  IconButton,
 } from '@chakra-ui/react'
 import { BooleanParam, NumberParam, useQueryParams, withDefault } from 'use-query-params'
 import SubLayout from '../components/ui/sub-layout'
@@ -22,8 +13,7 @@ import useSWR from 'swr'
 import Pagination from '../components/Pagination2'
 import HeaderPages from '../components/Headerpages'
 import FilterDrawer from '../components/FilterDrawer'
-import { IoPlay } from 'react-icons/io5'
-import { IoIosPause } from 'react-icons/io'
+
 const Activity = () => {
 
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -38,7 +28,7 @@ const Activity = () => {
 
   const [videoIds, setVideoIds] = useState('')
 
-  const { data: dataTarget, isLoading: isLoadingTarget, error: errorTarget, mutate: mutateTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}&per_page=12`, {
+  const { data: dataTarget, isLoading: isLoadingTarget } = useSWR(`/v2/analyze/target_process?page=${filters?.page}&per_page=12`, {
     refreshInterval: stopRequest ? 0 : 2000, // Pause when stopRequest is true
     revalidateOnFocus: false, // Optional: disable revalidation on focus
   })
@@ -64,7 +54,7 @@ const Activity = () => {
 
       <HStack className='taggedBg' backgroundColor={'#f1f5f9'} backgroundImage={'../../public/Group.png'}>
 
-        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubLayout />} />
+        <FilterDrawer isOpen={isOpen} onClose={onClose} title={'فعالیت جامعه هدف'} sidebar={<SubLayout />} size='sm' />
 
         <VStack marginRight={filters?.menu ? '250px' : '50px'} transition={'.5s'} paddingY={'20px'} px={'20px'} sx={{ '::-webkit-scrollbar': { display: 'none' } }} w={'100%'} gap={'20px'} overflow={'hidden'} alignItems={"stretch"} justifyContent={'space-between'} h={'100vh'}>
           <VStack w="100%" h="calc(100vh - 25px)" alignItems="stretch" spacing={4}>
@@ -74,8 +64,8 @@ const Activity = () => {
               {isLoadingTarget
                 ? <SimpleGrid columns={[2, 2, 4]} spacing={4} w={'100%'} minH={'100vh'} paddingY={'20px'} px={'20px'}>
                   {
-                    Array(6).fill().map((item) => (
-                      <GridItem>
+                    Array(6).fill().map((item, index) => (
+                      <GridItem key={index}>
                         <HStack>
                           <Skeleton
                             height='50px'
@@ -131,7 +121,7 @@ const Activity = () => {
 
                     {
                       videoIds && dataTarget?.data?.map((item) => (
-                        <BaseCard item={item} userTarget={userTarget?.data} />
+                        <BaseCard key={item?.id} item={item} userTarget={userTarget?.data} />
                       ))
                     }
                   </SimpleGrid>

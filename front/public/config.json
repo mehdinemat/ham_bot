@@ -3,5 +3,6 @@
   "PROCESSED_HLS_BASE_URL": "https://srhls.aiengines.ir/hls/",
   "CDN_BASE_URL": "https://cdn.d.aiengines.ir/",
   "HLS_BASE_URL": "https://srhls.aiengines.ir/hls/",
-  "HLS_BASE_LIVE": "https://srhls.aiengines.ir/live/"
+  "HLS_BASE_LIVE": "https://srhls.aiengines.ir/live/",
+  "MAP_LINK": "http://172.20.1.20:8080/styles/basic-preview/512/{z}/{x}/{y}.png"
 }

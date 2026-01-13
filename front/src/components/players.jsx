@@ -1,6 +1,6 @@
-import { useContext, useRef, useState, useEffect } from 'react';
-import { PlayerContext } from './lib/player_context';
-import ReactHlsPlayer from 'react-hls-player';
+import { useContext, useRef, useState, useEffect } from "react";
+import { PlayerContext } from "./lib/player_context";
+import ReactHlsPlayer from "react-hls-player";
 import {
   Box,
   Center,
@@ -10,11 +10,16 @@ import {
   IconButton,
   VStack,
   AspectRatio,
-} from '@chakra-ui/react';
+} from "@chakra-ui/react";
 import { FiCameraOff } from "react-icons/fi";
 import { IoIosRefresh } from "react-icons/io";
 
-function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false }) {
+function Player1({
+  src,
+  auth: { user, pass } = {},
+  width = "100%",
+  main = false,
+}) {
   const { play } = useContext(PlayerContext);
   const videoRef = useRef();
   const [hasError, setHasError] = useState(false);
@@ -45,19 +50,31 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
         setLoading(false);
       };
 
-      video.addEventListener('canplay', handleCanPlay);
-      video.addEventListener('error', handleError);
+      video.addEventListener("canplay", handleCanPlay);
+      video.addEventListener("error", handleError);
 
       // Cleanup
       return () => {
-        video.removeEventListener('canplay', handleCanPlay);
-        video.removeEventListener('error', handleError);
+        video.removeEventListener("canplay", handleCanPlay);
+        video.removeEventListener("error", handleError);
         clearTimeout(errorTimeout);
       };
     }, 100); // wait for DOM to render the <video>
 
     return () => clearTimeout(timeout);
   }, [src, retryKey]);
+
+  useEffect(() => {
+    if (hasError) {
+      const t = setTimeout(() => {
+        setRetryKey((k) => k + 1);
+        setHasError(false);
+        setLoading(true);
+      }, 2000);
+
+      return () => clearTimeout(t);
+    }
+  }, [hasError]);
 
   const handleRetry = () => {
     setHasError(false);
@@ -66,9 +83,18 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
   };
 
   return (
-    <AspectRatio maxW='100%' ratio={{ base: 1 / 1, sm: 4 / 3, md: 8 / 3, xl: 8 / 3, '2xl': 6 / 3 }} borderRadius={'20px'}>
-      <Box width={width} height="200px" position="relative" bgColor={'black'}>
-
+    <AspectRatio
+      maxW="100%"
+      ratio={{ base: 1 / 1, sm: 4 / 3, md: 8 / 3, xl: 8 / 3, "2xl": 6 / 3 }}
+      borderRadius={"20px"}
+    >
+      <Box
+        width={width}
+        height="200px"
+        position="relative"
+        bgColor={"black"}
+        borderTopRadius={"15px"}
+      >
         <>
           {loading && (
             <Center
@@ -96,13 +122,12 @@ function Player1({ src, auth: { user, pass } = {}, width = '100%', main = false 
             autoPlay
             onPlay={() => play(src, videoRef)}
             style={{
-              objectFit: 'cover',
-              borderBottomRightRadius: '0',
-              borderBottomLeftRadius: '0',
+              objectFit: "cover",
+              borderBottomRightRadius: "0",
+              borderBottomLeftRadius: "0",
             }}
           />
         </>
-
       </Box>
     </AspectRatio>
   );

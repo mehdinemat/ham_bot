@@ -10,9 +10,20 @@ import { IoPlay, IoStop } from "react-icons/io5";
 import { IoIosPause } from "react-icons/io";
 import { CiCalendarDate, CiFilter } from "react-icons/ci";
 
-const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDate, weekAgo, today, stopRequest, setStopRequest, Cameralength }) => {
+const DateRangeFilter = ({
+  onDateChange,
+  fromDate,
+  setFromDate,
+  toDate,
+  setToDate,
+  weekAgo,
+  today,
+  stopRequest,
+  setStopRequest,
+  Cameralength,
+  stop = true,
+}) => {
   // Define today and 7 days ago in Jalali
-
 
   // ✅ This gets real Gregorian ISO string like '2025-06-07'
   const getGregorianDateTime = (dateObject) => {
@@ -35,7 +46,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
       from: getGregorianDateTime(fromDate),
       to: getGregorianDateTime(toDate),
     });
-  }, [toDate, fromDate])
+  }, [toDate, fromDate]);
 
   const handleFromDateChange = (date) => {
     setFromDate(date);
@@ -46,7 +57,7 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
   };
 
   const handleToDateChange = (date) => {
-    console.log(date)
+    console.log(date);
     setToDate(date);
     onDateChange({
       from: getGregorianDateTime(fromDate),
@@ -55,11 +66,35 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
   };
 
   return (
-    <HStack style={{ display: "flex", gap: "1rem", marginBottom: '10px' }} w="100%" alignItems="start" justifyContent="space-between" bgColor={'white'} padding={'10px'} px={'10px'} borderRadius={'28px'} borderTopRadius={'0px'} border={'1px'} borderColor={'red.100'} borderTop={'none'} h={'100%'}shadow={'sm'}>
-      <HStack alignItems={'center'} h={'100%'}>
-        <Box as={HStack} height="45px" fontWeight={'bold'} alignItems={'center'} justifyContent={'start'}>
-          <Icon as={CiCalendarDate} fontSize={'35px'} />
-          <Text w={'fit-content'} fontSize={'12px'} color={'gray'}> از تاریخ و ساعت:</Text>
+    <HStack
+      style={{ display: "flex", gap: "1rem", marginBottom: "10px" }}
+      w="100%"
+      alignItems="start"
+      justifyContent="space-between"
+      bgColor={"white"}
+      padding={"10px"}
+      px={"10px"}
+      borderRadius={"28px"}
+      borderTopRadius={"0px"}
+      border={"1px"}
+      borderColor={"red.100"}
+      borderTop={"none"}
+      h={"100%"}
+      shadow={"sm"}
+    >
+      <HStack alignItems={"center"} h={"100%"}>
+        <Box
+          as={HStack}
+          height="45px"
+          fontWeight={"bold"}
+          alignItems={"center"}
+          justifyContent={"start"}
+        >
+          <Icon as={CiCalendarDate} fontSize={"35px"} />
+          <Text w={"fit-content"} fontSize={"12px"} color={"gray"}>
+            {" "}
+            از تاریخ و ساعت:
+          </Text>
           <DatePicker
             value={fromDate}
             onChange={handleFromDateChange}
@@ -68,12 +103,26 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', marginLeft: '5px', borderRadius: '12px', backgroundColor: '#f5f2f25b', width: '150px' }}
-
+            style={{
+              height: "35px",
+              marginLeft: "5px",
+              borderRadius: "12px",
+              backgroundColor: "#f5f2f25b",
+              width: "150px",
+            }}
           />
         </Box>
-        <Box as={HStack} height="35px" fontWeight={'bold'} alignItems={'center'} justifyContent={'start'}>
-          <Text w={'fit-content'} fontSize={'12px'} color={'gray'}> تا تاریخ و ساعت:</Text>
+        <Box
+          as={HStack}
+          height="35px"
+          fontWeight={"bold"}
+          alignItems={"center"}
+          justifyContent={"start"}
+        >
+          <Text w={"fit-content"} fontSize={"12px"} color={"gray"}>
+            {" "}
+            تا تاریخ و ساعت:
+          </Text>
           <DatePicker
             value={toDate}
             onChange={handleToDateChange}
@@ -82,22 +131,46 @@ const DateRangeFilter = ({ onDateChange, fromDate, setFromDate, toDate, setToDat
             calendarPosition="bottom-right"
             plugins={[<TimePicker position="bottom" />]}
             format="YYYY/MM/DD HH:mm:ss"
-            style={{ height: '35px', borderRadius: '12px', backgroundColor: '#f5f2f25b', width: '150px' }}
+            style={{
+              height: "35px",
+              borderRadius: "12px",
+              backgroundColor: "#f5f2f25b",
+              width: "150px",
+            }}
           />
         </Box>
       </HStack>
-      <HStack w={'fit-content'} alignItems={'center'} justifyContent={'center'} h={'100%'}>
-        {Cameralength && <HStack w={'fit-content'}>
-          <Text fontWeight={'bold'} fontSize={'12px'} w={'fit-content'}>تعداد دوربین ها:</Text>
-          <Text fontWeight={'bold'} fontSize={'12px'} color={'gray'}>{Cameralength || ''}</Text>
-        </HStack>}
-        <IconButton
-          icon={stopRequest ? <IoPlay color="white" /> : <IoIosPause color="white" />}
-          variant="solid"
-          bgColor="#0F172A"
-          borderRadius={'12px'}
-          onClick={() => setStopRequest(!stopRequest)}
-        />
+      <HStack
+        w={"fit-content"}
+        alignItems={"center"}
+        justifyContent={"center"}
+        h={"100%"}
+      >
+        {Cameralength && (
+          <HStack w={"fit-content"}>
+            <Text fontWeight={"bold"} fontSize={"12px"} w={"fit-content"}>
+              تعداد دوربین ها:
+            </Text>
+            <Text fontWeight={"bold"} fontSize={"12px"} color={"gray"}>
+              {Cameralength || ""}
+            </Text>
+          </HStack>
+        )}
+        {stop && (
+          <IconButton
+            icon={
+              stopRequest ? (
+                <IoPlay color="white" />
+              ) : (
+                <IoIosPause color="white" />
+              )
+            }
+            variant="solid"
+            bgColor="#0F172A"
+            borderRadius={"12px"}
+            onClick={() => setStopRequest(!stopRequest)}
+          />
+        )}
       </HStack>
     </HStack>
   );

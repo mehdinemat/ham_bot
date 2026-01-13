@@ -1,6 +1,7 @@
 import {
   Box,
   Grid,
+  GridItem,
   HStack,
   Icon,
   SimpleGrid,
@@ -11,28 +12,68 @@ import { useMemo } from "react";
 import { PiPresentationChartLight } from "react-icons/pi";
 import StatCard from "./StatCard";
 
-function NudityStats({ bodyList, statsData, isLoading, title, isNudity }) {
+function NudityStats({
+  bodyList,
+  statsData,
+  isLoading,
+  title,
+  isNudity,
+  humanFinallySms,
+  total,
+  partialHijab,
+  withoutHijab,
+}) {
   const groupedBody = useMemo(() => {
-    const groups = [];
+    const order = [];
+    const map = new Map();
 
-    for (let i = 0; i < bodyList.length; i += 3) {
-      groups.push(bodyList.slice(i, i + 3));
-    }
+    bodyList.forEach((item) => {
+      console.log(item);
+      const key = item.group || "default";
+      const label = item?.label;
+      console.log(
+        statsData &&
+          Object?.keys(statsData)?.map((it) => statsData?.[it]?.[label]),
+        label,
+        statsData?.["hijab_nude_data"]?.["پوشیدگی دست آرنج"]
+      );
 
-    return groups;
-  }, [bodyList]);
+      if (!map.has(key)) {
+        map.set(key, []);
+        order.push(key);
+      }
+      map.get(key).push({
+        tt: item,
+        t2:
+          statsData &&
+          Object?.keys(statsData)?.map((it) => statsData?.[it]?.[label]),
+      });
+    });
 
-  const groupTotals = useMemo(() => {
-    return groupedBody.map((group) =>
-      group.reduce((sum, item) => {
-        return sum + statsData?.[item.label];
-      }, 0)
-    );
-  }, [statsData, groupedBody]);
+    return order.map((key) => map.get(key));
+  }, [bodyList, statsData]);
 
-  const firstTotal = `(تعداد کل: ${groupTotals?.[0]})`;
+  // const groupTotals = useMemo(() => {
+  //   if (!statsData) return groupedBody.map(() => 0);
 
-  const percent = (num, base) => ((num / base) * 100 || 0).toFixed(1);
+  //   return groupedBody.map((group) =>
+  //     group.reduce((sum, item) => {
+  //       const val = statsData?.[item.label] ?? 0;
+  //       return sum + val;
+  //     }, 0)
+  //   );
+  // }, [statsData, groupedBody]);
+
+  const firstTotal = 0;
+
+  const percent = (num, base) => {
+    const result = (num / base) * 100;
+    return !result ? 0 : result.toFixed(1);
+  };
+
+  // useEffect(() => {
+  //   console.log(groupedBody);
+  // }, [groupedBody]);
 
   return (
     <Box
@@ -49,7 +90,7 @@ function NudityStats({ bodyList, statsData, isLoading, title, isNudity }) {
     >
       <HStack
         alignItems={"center"}
-        mb={"20px"}
+        mb={"10px"}
         justifyContent={"space-between"}
         w={"100%"}
       >
@@ -65,7 +106,7 @@ function NudityStats({ bodyList, statsData, isLoading, title, isNudity }) {
         templateColumns={{ base: "repeat(1, 1fr)", "2xl": "repeat(2, 1fr)" }}
       >
         {groupedBody.map((group, index) => {
-          const total = groupTotals?.[index];
+          // const total = groupTotals?.[index];
 
           return (
             <Box
@@ -77,21 +118,124 @@ function NudityStats({ bodyList, statsData, isLoading, title, isNudity }) {
               bg="gray.50"
               w="100%"
             >
-              <SimpleGrid columns={[1, 2, 3]} spacing={5} w="100%">
+              <SimpleGrid columns={[1, 1, 1]} spacing={5} w="100%">
                 {group.map((item) => {
-                  const value = statsData?.[item.label];
-                  const percentOfGroup = percent(value, total);
+                  console.log(item)
+                  // const value = statsData?.[item.label] ?? 0;
+                  // const percentOfGroup = percent(value, total || 0);
+                  const percentOfGroup = 0;
                   const helpText = `٪${percentOfGroup} از کل بی حجاب و ناقص حجاب`;
 
                   return (
-                    <StatCard
-                      key={item.type}
-                      label={item.label}
-                      type={item.type}
-                      value={value}
-                      isLoadingChart={isLoading}
-                      helpText={helpText}
-                    />
+                    <VStack key={item?.tt?.type} w={"100%"}>
+                      <StatCard
+                        hasBgColor={false}
+                        label={item?.tt?.label}
+                        type={item?.tt?.type}
+                        value={item?.t1?.[index]}
+                        isLoadingChart={isLoading}
+                        helpText={helpText}
+                        percent={false}
+                        titleSize={"25px"}
+                      />
+                      <Grid
+                        templateColumns="repeat(4, 1fr)"
+                        w={"100%"}
+                        gap={"5px"}
+                      >
+                        {item?.t2?.map((it, inx) => (
+                          <GridItem key={inx}>
+                            <VStack
+                              w={"100%"}
+                              justifyContent={"space-between"}
+                              alignItems={"center"}
+                            >
+                              <VStack
+                                border={"1px"}
+                                borderColor={"gray.300"}
+                                w={"100%"}
+                                borderRadius={"15px"}
+                                p={"15px"}
+                                h={"100%"}
+                                bgColor={"white"}
+                                _hover={{ transform: "scale(1.03)" }}
+                              >
+                                <Text fontWeight={"bold"} textAlign={"center"}>
+                                  {inx == 0
+                                    ? "تعداد کل در حالت بی حجاب"
+                                    : inx == 1
+                                    ? "تعداد کل در حالت حجاب ناقص"
+                                    : inx == 2
+                                    ? "تعداد کنترل انسانی"
+                                    : "تعداد کنترل نهایی انسانی"}
+                                  <Text fontSize={"20px"}>{it}</Text>
+                                </Text>
+                              </VStack>
+                              <VStack
+                                border={"1px"}
+                                borderColor={"gray.300"}
+                                borderRadius={"15px"}
+                                w={"100%"}
+                                p={"15px"}
+                                bgColor={"white"}
+                              >
+                                <Text fontWeight={"bold"}>
+                                  {inx == 0
+                                    ? `از تعداد بی حجاب`
+                                    : inx == 1
+                                    ? `از تعداد حجاب ناقص`
+                                    : inx == 2
+                                    ? `از تعداد کل`
+                                    : `از تعداد کنترل انسانی`}
+                                </Text>
+                                <Text fontWeight={"bold"} fontSize={"20px"}>
+                                  {inx == 0
+                                    ? withoutHijab
+                                    : inx == 1
+                                    ? partialHijab
+                                    : inx == 2
+                                    ? total
+                                    : humanFinallySms}
+                                </Text>
+                              </VStack>
+                              <VStack
+                                gap={"0px"}
+                                border={"1px"}
+                                borderColor={"gray.300"}
+                                w={"100%"}
+                                borderRadius={"15px"}
+                                p={"15px"}
+                                h={"100%"}
+                                bgColor={"white"}
+                              >
+                                <Text fontWeight={"bold"}>{`درصد از ${
+                                  inx == 0
+                                    ? `بی حجاب`
+                                    : inx == 1
+                                    ? `حجاب ناقص`
+                                    : inx == 2
+                                    ? ``
+                                    : ``
+                                }`}</Text>
+                                <Text
+                                  fontSize={"20px"}
+                                  fontWeight={"bold"}
+                                >{`${percent(
+                                  it,
+                                  inx == 0
+                                    ? withoutHijab
+                                    : inx == 1
+                                    ? partialHijab
+                                    : inx == 2
+                                    ? total
+                                    : humanFinallySms
+                                )}%`}</Text>
+                              </VStack>
+                            </VStack>
+                          </GridItem>
+                        ))}
+                      </Grid>
+                    </VStack>
                   );
                 })}
               </SimpleGrid>

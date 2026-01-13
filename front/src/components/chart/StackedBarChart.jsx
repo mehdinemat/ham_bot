@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 import { Box, HStack, Spinner, Text } from '@chakra-ui/react';
 import jmoment from 'jalali-moment';
 import moment from 'moment-timezone';
+
 const StackedBarChart = ({ rawData, loading }) => {
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
